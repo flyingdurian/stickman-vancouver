@@ -1,12 +1,13 @@
 extends RigidBody3D
 signal impact(body_id:int, impulse:Vector3, relative:Vector3, point:Vector3, normal:Vector3, source_id:int)
+var min_impulse := 15.0
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	for i in range(state.get_contact_count()):
 		var other:=state.get_contact_collider_object(i)
 		if not is_instance_valid(other):
 			continue
 		var j:=state.get_contact_impulse(i)
-		if j.length()<15:
+		if j.length()<min_impulse:
 			continue
 		var relative:=state.get_contact_local_velocity_at_position(i)-state.get_contact_collider_velocity_at_position(i)
 		var n:=state.get_contact_local_normal(i)

@@ -21,6 +21,19 @@ var combat_focus := false
 var player_stamina := 100.0
 var aim_body := false
 var last_contact_guard := false
+var gp3:Dictionary={}
+var sim5:Dictionary={}
+var inspect_car:=false
+var weapon_recovery:=0.0
+
+func _ready() -> void:
+	gp3=read_json("res://assets/gp003_rules.json")
+	sim5=read_json("res://assets/sim005_policies.json")
+	super._ready()
+	for l in title_panel.find_children("*","Label",true,false):
+		if l.text=="RAINLINE YARD 02":
+			l.text="RAINLINE YARD 03"
+	print("RY03_DATA gp=",gp3.get("version","missing")," sim=",sim5.get("asset_version","missing"))
 
 func reset_arena() -> void:
 	panels.clear()
@@ -39,9 +52,12 @@ func reset_arena() -> void:
 	dodge_until=0
 	dodge_ready=0
 	combat_focus=false
+	inspect_car=false
+	weapon_recovery=0
 	player_stamina=100.0
 	aim_body=false
 	super.reset_arena()
+	car.set("min_impulse",1.0)
 	# Remove original static wall from tree BEFORE adding real dynamic target.
 	if is_instance_valid(wall):
 		arena.remove_child(wall)
@@ -57,7 +73,7 @@ func reset_arena() -> void:
 		for row in range(3):
 			for col in range(4):
 				var p:=Vector3(7+(float(col)-1.5)*.81,.31+float(row)*.625,9)
-				var b:=rigid_box(p,Vector3(.80,.62,.28),Color("#cbb387") if row%2==0 else Color("#a99875"),4.0)
+				var b:=rigid_box(p,Vector3(.80,.62,.28),Color("#cbb387") if row%2==0 else Color("#a99875"),7.0)
 				b.name="BreakawayPanel_"+str(row)+"_"+str(col)
 				b.set_meta("weak_panel",true)
 				b.continuous_cd=true
@@ -148,7 +164,8 @@ func process_impacts() -> void:
 			continue
 		var impulse:Vector3=e.impulse
 		var dv:=planar(impulse).length()/car.mass
-		if dv<.18 or absf(Vector3(e.normal).y)>.75 or tick-int(last_contact_tick.get(id,-999))<12:
+		var normal_speed:=absf(Vector3(e.relative).dot(Vector3(e.normal)))
+		if dv<.06 or normal_speed<1.25 or absf(Vector3(e.normal).y)>.75 or tick-int(last_contact_tick.get(id,-999))<12:
 			continue
 		last_contact_tick[id]=tick
 		var weak:=body.has_meta("weak_panel")
@@ -188,6 +205,9 @@ func drive(dt:float,move:Vector3) -> void:
 
 func _unhandled_key_input(e:InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_X:
+			inspect_car=not inspect_car
+			return
 		if e.keycode==KEY_C:
 			hard_target=not hard_target
 			reset_arena()
@@ -200,14 +220,14 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			aim_body=not aim_body
 			notify("Aim: "+("BODY" if aim_body else "HIGH"))
 			return
-		if e.keycode==KEY_Q and player_stamina>=20 and not seated and not shop_open and tick>=dodge_ready and attack_elapsed<0 and actors[0].down<=0:
+		if e.keycode==KEY_Q and player_stamina>=float(gp3.evade.cost)/1000 and not seated and not shop_open and tick>=dodge_ready and attack_elapsed<0 and actors[0].down<=0:
 			var side:=float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D))
 			var f:Vector3=actors[0].facing
 			var direction:=Vector3(f.z,0,-f.x)*side if absf(side)>.1 else -f
 			actors[0].knock=direction*4.8
-			dodge_until=tick+12
-			dodge_ready=tick+42
-			player_stamina-=20
+			dodge_until=tick+ceili(float(gp3.evade.commit)*.06)
+			dodge_ready=tick+ceili(float(gp3.evade.cooldown)*.06)
+			player_stamina-=float(gp3.evade.cost)/1000
 			print("RY03_EVADE dir=",direction," tick=",tick)
 			return
 	super._unhandled_key_input(e)
@@ -245,7 +265,19 @@ func attack_step(dt:float) -> void:
 	var prior:=attack_count
 	var prev:=hit_count
 	var previous_clip:=active_clip
+	if attack_elapsed<0 and attack_buffer>0 and cooldown<=0:
+		var kind:="kick" if kick_buffer else ("heavy" if buffered_heavy else "light")
+		var cost:=float(gp3.actions[kind].cost)
+		if kind=="heavy" and equipped.tool==gp3.tool.id:
+			cost+=float(gp3.tool.costExtra)
+		if player_stamina<cost:
+			attack_buffer=0
+			notify("Recover stamina")
+			return
+		player_stamina-=cost
 	super.attack_step(dt)
+	if previous_clip!="" and active_clip=="" and previous_clip=="heavy_swing" and equipped.tool==gp3.tool.id:
+		cooldown+=float(gp3.tool.recoveryExtra)/1000
 	if tick>combo_deadline:
 		combo_hits.clear()
 	if attack_count>prior:
@@ -255,7 +287,7 @@ func attack_step(dt:float) -> void:
 	elif hit_count>prev:
 		var kind:="kick" if kicking else ("heavy" if attack_heavy else "light")
 		combo_hits.append(kind)
-		combo_deadline=tick+65
+		combo_deadline=tick+ceili((float(gp3.combo.buffer)+float(gp3.combo.grace)+650)*.06)
 		if combo_hits.size()>3:
 			combo_hits.pop_front()
 		if combo_hits==["light","light","heavy"] or (combo_hits.size()>=2 and combo_hits[-2]=="light" and combo_hits[-1]=="kick"):
@@ -311,14 +343,16 @@ func posed_region(a:Dictionary,tip:Vector3,radius:float) -> Dictionary:
 func clear_strike(source:Dictionary,target:Dictionary,tip:Vector3) -> bool:
 	var ray:=PhysicsRayQueryParameters3D.create(Vector3(source.body.position)+Vector3(0,.85,0),tip,3)
 	ray.exclude=[source.body.get_rid(),target.body.get_rid()]
+	var excludes:Array[RID]=[source.body.get_rid(),target.body.get_rid()]
 	for b in target.dolls:
 		if is_instance_valid(b):
-			ray.exclude.append(b.get_rid())
+			excludes.append(b.get_rid())
+	ray.exclude=excludes
 	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 func resolve_contact(tip:Vector3) -> bool:
 	var radius:=.30 if attack_heavy else .25
-	if equipped.tool=="gp.tool.puff" and not kicking:
+	if equipped.tool==gp3.tool.id and attack_heavy and not kicking:
 		radius+=.065
 	var selected:Dictionary={}
 	var target:Node3D
@@ -362,7 +396,7 @@ func resolve_contact(tip:Vector3) -> bool:
 	var dir:=planar(target.global_position-player.position).normalized()
 	var kind := "grounded" if grounded_action else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
 	if (grounded and not grounded_action) or (grounded_action and not grounded and a.blend<=0):
-		continue
+		return false
 	var rule: Dictionary = combat_rules.actions[kind]
 	var profile: Dictionary = combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
 	var affinity := int(profile.affinity.get(kind,1000))
@@ -372,9 +406,11 @@ func resolve_contact(tip:Vector3) -> bool:
 	var outcome := "immune" if immune else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit")))
 	var guard: bool = tick<int(a.get("guard_until",0)) and Vector3(a.facing).dot(-dir)>.45
 	last_contact_guard=guard
-	var raw := float(rule.hp)*float(stats.strength)/100*limb_power(actors[0],"leg_R" if kicking else "arm_R")*float(affinity)/1000*(1.5 if crit else 1.0)*(.35 if guard else 1.0)
+	var tool_damage:=float(gp3.tool.damage)/1000 if equipped.tool==gp3.tool.id and kind=="heavy" else 1.0
+	var raw := float(rule.hp)*float(stats.strength)/100*tool_damage*limb_power(actors[0],"leg_R" if kicking else "arm_R")*float(affinity)/1000*(1.5 if crit else 1.0)*(.35 if guard else 1.0)
 	var actual := 0 if immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
-	var poise := roundi(float(rule.poise)*float(stats.power)/100*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
+	var tool_poise:=float(gp3.tool.poise)/1000 if equipped.tool==gp3.tool.id and kind=="heavy" else 1.0
+	var poise := roundi(float(rule.poise)*float(stats.power)/100*tool_poise*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
 	var protected: bool = tick<int(a.get("protected_tick",0)) or a.stagger>0 or guard
 	var recoil := .22 if protected else 1.0
 	a.aggressive=true
@@ -432,7 +468,6 @@ func resolve_contact(tip:Vector3) -> bool:
 	print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
 	print("RY03_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected," clip=",active_clip)
 	return true
-	return false
 
 func prop_contact(tip:Vector3,radius:float) -> bool:
 	var q:=PhysicsShapeQueryParameters3D.new()
@@ -460,7 +495,10 @@ func prop_contact(tip:Vector3,radius:float) -> bool:
 	return false
 
 func limb_power(a:Dictionary,region:String) -> float:
-	return clampf(1-float(a.get("injury_points",{}).get(region,0))*.007,.30,1.0)
+	var points:=float(a.get("injury_points",{}).get(region,0))
+	var level:=0 if points<20 else (1 if points<45 else (2 if points<70 else 3))
+	var values:Array=gp3.limbs.legDamage if region.begins_with("leg") else gp3.limbs.armDamage
+	return float(values[level])/1000
 
 func leg_mobility(a:Dictionary) -> float:
 	var p:Dictionary=a.get("injury_points",{})
@@ -491,8 +529,8 @@ func update_limb_indicator(a:Dictionary,region:String,points:int) -> void:
 
 func attack_tip(a:Dictionary) -> Vector3:
 	var tip:=super.attack_tip(a)
-	if a.is_player and equipped.tool=="gp.tool.puff" and not kicking and not grounded_action:
-		tip+=Vector3(a.facing)*.20
+	if a.is_player and equipped.tool==gp3.tool.id and attack_heavy and not kicking and not grounded_action:
+		tip+=Vector3(a.facing)*float(gp3.tool.reachBonus)/1000
 	return tip
 
 func npc_tip(a:Dictionary) -> Vector3:
@@ -513,13 +551,15 @@ func step_npc(a:Dictionary,dt:float) -> void:
 	var delta:=planar(player.position-b.position)
 	var dist:=delta.length()
 	var direction:=delta.normalized()
-	var heavy:bool=a.id=="toybox.brace"
+	var tier:String=sim5.encounter_mapping.get(a.id,"brawler")
+	var policy:Dictionary=sim5.tiers[tier]
+	var heavy:bool=tier=="heavy" or (tier=="brawler" and int(a.get("npc_serial",0))%3==2)
 	var vel:=Vector3.ZERO
 	var state: String="READY"
 	if a.aggressive and a.expiry>0 and dist<float(cfg.pursuit_m) and player_hp>0 and not seated:
 		a.facing=direction
 		if tick>=int(a.get("sense_at",0)):
-			a.sense_at=tick+12
+			a.sense_at=tick+ceili(float(policy.reaction_ms)*.06)
 			a.sensed_attack=attack_elapsed>=0
 		if not str(a.get("npc_clip","")).is_empty():
 			state="COMMITTED"
@@ -532,27 +572,28 @@ func step_npc(a:Dictionary,dt:float) -> void:
 					var sample:=Vector3(a.npc_prev).lerp(tip,float(n)/4)
 					var hit:=posed_region(actors[0],sample,.27)
 					if not hit.is_empty() and clear_strike(a,actors[0],sample) and actors[0].down<=0 and not shop_open:
-						npc_damage(a,hit.region,sample,heavy)
+						npc_damage(a,hit.region,sample,a.npc_clip=="heavy_swing")
 						a.npc_hit=true
 						break
 			a.npc_prev=tip
 			if a.npc_time>=float(clip.duration_s):
 				a.npc_clip=""
-				a.cd=.85 if heavy else .52
+				a.cd=float(policy.recovery_floor_ms)/1000
 				a.telegraph=0.0
 				state="RECOVER"
 		elif a.stagger<=0:
-			if dist>1.34:
+			if dist>float(policy.near_m)+.12:
 				vel=direction*(2.1 if heavy else 3.1)*leg_mobility(a)
 				state="APPROACH"
 			elif a.cd<=0 and tick>=int(a.get("guard_until",0)):
-				if not heavy and bool(a.get("sensed_attack",false)) and tick>=int(a.get("defense_ready",0)):
-					a.guard_until=tick+19
-					a.defense_ready=tick+100
-					a.cd=.38
+				if bool(a.get("sensed_attack",false)) and tick>=int(a.get("defense_ready",0)) and seed_rng.randi_range(0,99)<int(policy.defense_pct):
+					a.guard_until=tick+ceili(float(policy.guard_ms)*.06)
+					a.defense_ready=tick+ceili(float(policy.defense_window_ms)*.06)
+					a.cd=float(policy.defense_recovery_ms)/1000
 					state="GUARD"
 					print("RY03_AI actor=",a.id," decision=guard")
 				else:
+					a.npc_serial=int(a.get("npc_serial",0))+1
 					a.npc_clip="heavy_swing" if heavy else "light_swing"
 					a.npc_time=0.0
 					a.npc_hit=false
@@ -560,7 +601,7 @@ func step_npc(a:Dictionary,dt:float) -> void:
 					a.telegraph=float(clips[a.npc_clip].markers_s.contact_start)
 					state="WINDUP"
 					print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist)
-			elif not heavy and a.cd>0:
+			elif tier=="duelist" and a.cd>0:
 				var side:=1.0 if int(tick/90)%2==0 else -1.0
 				vel=Vector3(direction.z,0,-direction.x)*side*1.15*leg_mobility(a)
 				state="CIRCLE"
@@ -611,7 +652,7 @@ func step_core(dt: float) -> void:
 	seat_transition_cd = maxf(0,seat_transition_cd-dt)
 	car_pre_velocity = car.linear_velocity
 	message_time = maxf(0,message_time-dt)
-	player_stamina=minf(100,player_stamina+dt*(7.0 if attack_elapsed>=0 else 18.0))
+	player_stamina=minf(100,player_stamina+dt*(0.0 if attack_elapsed>=0 else float(gp3.resources.staminaRegen)))
 	var move := Vector3(float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D)),0,float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S)))
 	var p: Dictionary = actors[0]
 	if seated:
@@ -654,6 +695,9 @@ func step_core(dt: float) -> void:
 	var offset := Vector3(0,5.0,-8.0) if seated else Vector3(0,3.7,-5.8)
 	camera.position = camera.position.lerp(focus+offset,minf(1,dt*8))+shake
 	camera.look_at(focus+Vector3(0,1,1.25))
+	if inspect_car:
+		camera.position=car.position+car.global_basis.z*5.8+car.global_basis.x*3.8+Vector3.UP*2.7
+		camera.look_at(car.position+Vector3.UP*.35)
 	hud.text = "STICKMAN: VANCOUVER   /   0.6C PHYSICS FEEL\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E collect/drive • I shop • T reset" % [player_hp,int(stats.health),cash,items[equipped.tool].name]
 	status_line.text = message if message_time>0 else ("Wall: %d   Vehicle: %d%%   Drops: %d" % [maxi(0,wall_hp),car_hp,drops.size()])
 	if seated:
