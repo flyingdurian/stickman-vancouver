@@ -1,0 +1,85 @@
+{
+  "task_id": "AUDIO-001",
+  "contract_version": "0.3",
+  "product_version": "3.0",
+  "repository": "flyingdurian/stickman-vancouver",
+  "base_ref": "main",
+  "contract_blob_shas": {
+    "AGENTS.md": "c76890fc018700eb892233467ba62dc6efab0c36",
+    "docs/PRODUCT.md": "1e43d61b36f7a7f21279aaecf8c79f78b1f8c6fa",
+    "contracts/interfaces.md": "7a823acc2e0ee3a3bff3e0124a8131d19d927447",
+    "contracts/asset_requests.json": "108adf4a904d3a16686bb647a3ee511d59e17534"
+  },
+  "status": {
+    "delivered": true,
+    "objective_tested": true,
+    "subjective_audition": "not performed; pending headphone and speaker review",
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "banks": {
+    "AUDIO-001A": {
+      "manifest": "assets/audio/rain_city/manifest.json",
+      "assets": 4,
+      "loops": 4,
+      "one_shots": 0,
+      "manifest_sha256": "1d1c4d41fd7de54ab75dbe3f428a042592e1c4dacc51a9f6926f7ea80d5da643"
+    },
+    "AUDIO-001B": {
+      "manifest": "assets/audio/vehicle/manifest.json",
+      "assets": 14,
+      "loops": 7,
+      "one_shots": 7,
+      "manifest_sha256": "55bf806f72aa8faf1a26ae6c5e2d46e15b396bf7fc77b112fbc247a823219aa3"
+    },
+    "AUDIO-001C": {
+      "manifest": "assets/audio/footsteps/manifest.json",
+      "assets": 20,
+      "loops": 0,
+      "one_shots": 20,
+      "manifest_sha256": "55bce949f5ac5e5e58b259328e7f26973140f090326392868c646a313158ab06"
+    },
+    "AUDIO-001D": {
+      "manifest": "assets/audio/emergency/manifest.json",
+      "assets": 2,
+      "loops": 2,
+      "one_shots": 0,
+      "manifest_sha256": "468c10c731e757167ea77d7014b11605a0f222db77771d6dfb0ba71b57e4f02c"
+    },
+    "AUDIO-001E": {
+      "manifest": "assets/audio/combat/manifest.json",
+      "assets": 9,
+      "loops": 0,
+      "one_shots": 9,
+      "manifest_sha256": "c2e11b608654343b623bddb68ba1a8df11c72f93ea49de3823e630f7af2397fc"
+    },
+    "AUDIO-001F": {
+      "manifest": "assets/audio/vancouver/manifest.json",
+      "assets": 3,
+      "loops": 3,
+      "one_shots": 0,
+      "manifest_sha256": "79037a5e09a4636b0dc274bc343dbea454b81be6285d76c5a1c8fa52466b50e6"
+    },
+    "AUDIO-001G": {
+      "manifest": "assets/audio/ui/manifest.json",
+      "assets": 9,
+      "loops": 0,
+      "one_shots": 9,
+      "manifest_sha256": "38cecbf492150e389c6b25122d077fec82a48668c29bd31902949c31769aca12"
+    }
+  },
+  "total_wavs": 61,
+  "total_loops": 16,
+  "total_one_shots": 45,
+  "provenance": "original deterministic synthesis; no third-party audio samples",
+  "validation_path": "assets/audio/AUDIO-001_validation.json",
+  "validation_sha256": "74b148c732a34a4e5e240510998fa72f2406d4d77473ffc75b0d9ad994fa26fa",
+  "license_path": "assets/audio/AUDIO-001_LICENSE.md",
+  "proposed_contract_changes": "delivery/PROPOSED_CONTRACT_CHANGES.md",
+  "blockers": [
+    "No headphone/speaker audition capability in this environment; creative quality gate remains open.",
+    "No direct git network access or practical binary transfer to GitHub connector; ZIP fallback. No branch/PR created.",
+    "Runtime event mapping, mixer, spatialization and integration owned by lead.",
+    "Vancouver texture is fictionalized, not verified location recordings. Crowd voices are not an explicit AUDIO-001 asset request."
+  ]
+}
