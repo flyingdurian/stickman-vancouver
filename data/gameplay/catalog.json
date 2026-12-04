@@ -282,7 +282,7 @@
   "encounters": [
     {
       "id": "toybox.brace",
-      "sim_mapping": "pending",
+      "sim_mapping": "confirmed_exact_key_SIM_004",
       "tier": "core",
       "equipped": [
         "gp.vest.padded",
@@ -310,7 +310,7 @@
     },
     {
       "id": "toybox.rebound",
-      "sim_mapping": "pending",
+      "sim_mapping": "confirmed_exact_key_SIM_004",
       "tier": "core",
       "equipped": [
         "gp.boots.rebound",
@@ -342,7 +342,7 @@
     },
     {
       "id": "toybox.rare_showboat",
-      "sim_mapping": "pending_optional",
+      "sim_mapping": "confirmed_exact_key_SIM_004",
       "tier": "rare_optional",
       "equipped": [
         "gp.cap.showboat",

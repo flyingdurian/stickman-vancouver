@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "status": "delivered_offline_tested_pending_integration",
   "provenance": "Original project-authored data, logic and documentation; commercial redistribution and modification permitted; no third-party content",
-  "compatibility": "Engine-neutral; current interfaces v0.3 rig names; proposed SIM/ART mapping only",
+  "compatibility": "Engine-neutral; current interfaces v0.3 rig names; SIM exact keys confirmed, ART mapping proposed",
   "units": "integer fictional credits, stat indices/points, uint32 seeds, basis-point weights",
   "limitations": [
     "No runtime or creative acceptance",
-    "SIM/ART actual mappings pending",
+    "ART actual mappings pending; SIM exact keys confirmed",
     "Node CLI not executed; V8 function tests executed",
     "No save migration or long-run ledger compaction"
   ],
@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "data/gameplay/catalog.json",
-      "sha256": "c4f5c4a1d99b8e5ce208fd7c1b3efaaf9906579dc2a34dd442fcdcfc1e4dc383",
-      "bytes": 8981
+      "sha256": "95f53906f740451bc1d57d3536f337594cce7aa3cc415ef5688d5cfa3ac3f9f7",
+      "bytes": 9032
     },
     {
       "path": "data/gameplay/reference.cjs",
@@ -30,8 +30,8 @@
     },
     {
       "path": "data/gameplay/README.md",
-      "sha256": "8c2d5001e914463d22b848b6002f0f5da821716be489b9670dd6ea2116409fa2",
-      "bytes": 4702
+      "sha256": "0ca37e6109e0351740a450335205e77fe53fa54aede1830e40bcc09e0d0517de",
+      "bytes": 4870
     },
     {
       "path": "data/gameplay/validation.json",
