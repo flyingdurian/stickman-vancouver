@@ -1,0 +1,2613 @@
+{
+  "request_id": "AUDIO-003",
+  "version": "0.3",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "soundfile": "0.13.1"
+  },
+  "assets": 49,
+  "loops": 6,
+  "one_shots": 43,
+  "masters_bytes": 15035236,
+  "runtime_bytes": 10024190,
+  "highest_runtime_peak_dbfs": -3.0,
+  "highest_runtime_estimated_true_peak_dbtp": -2.8902,
+  "loop_max_seam_delta": 0.003173828125,
+  "loop_max_rms_delta_db": 0.051641251882634104,
+  "variants": [
+    {
+      "group": "bump",
+      "count": 4,
+      "max_abs_aligned_100ms_corr": 0.7158197972480528,
+      "pass": true
+    },
+    {
+      "group": "contact",
+      "count": 4,
+      "max_abs_aligned_100ms_corr": 0.5943062354590992,
+      "pass": true
+    },
+    {
+      "group": "guard",
+      "count": 4,
+      "max_abs_aligned_100ms_corr": 0.2509955207755465,
+      "pass": true
+    },
+    {
+      "group": "miss",
+      "count": 4,
+      "max_abs_aligned_100ms_corr": 0.13428894192168825,
+      "pass": true
+    },
+    {
+      "group": "cloth",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.02832739170238234,
+      "pass": true
+    },
+    {
+      "group": "tumble",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.7327504926759725,
+      "pass": true
+    },
+    {
+      "group": "landing",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.4099179552317713,
+      "pass": true
+    },
+    {
+      "group": "prop_small",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.06135164085153237,
+      "pass": true
+    },
+    {
+      "group": "prop_large",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.6624629697873838,
+      "pass": true
+    },
+    {
+      "group": "car_light",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.32984898704016374,
+      "pass": true
+    },
+    {
+      "group": "car_heavy",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.46836300375839357,
+      "pass": true
+    },
+    {
+      "group": "scrape",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.04769466528861322,
+      "pass": true
+    },
+    {
+      "group": "door_force",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.34103325677521845,
+      "pass": true
+    },
+    {
+      "group": "glass",
+      "count": 3,
+      "max_abs_aligned_100ms_corr": 0.08887924590555621,
+      "pass": true
+    }
+  ],
+  "hashes_unique": true,
+  "manifest_references_verified": true,
+  "per_asset": [
+    {
+      "asset_id": "AUDIO-003.bump.01",
+      "master": {
+        "frames": 13432,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9945,
+        "rms_dbfs": -26.2426,
+        "clipped_samples": 0,
+        "dc_max": 0.0002613488480475348,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 13432,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -10.0001,
+        "estimated_4x_true_peak_dbtp": -9.9946,
+        "rms_dbfs": -26.2426,
+        "clipped_samples": 0,
+        "dc_max": 0.000276432639434978,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.bump.02",
+      "master": {
+        "frames": 13936,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9939,
+        "rms_dbfs": -29.3405,
+        "clipped_samples": 0,
+        "dc_max": 0.0001693158383758142,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 13936,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -10.0001,
+        "estimated_4x_true_peak_dbtp": -9.9943,
+        "rms_dbfs": -29.3405,
+        "clipped_samples": 0,
+        "dc_max": 0.00018447192747201492,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.bump.03",
+      "master": {
+        "frames": 14139,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9945,
+        "rms_dbfs": -27.6359,
+        "clipped_samples": 0,
+        "dc_max": 0.00018308892665889746,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 14139,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.9993,
+        "estimated_4x_true_peak_dbtp": -9.9938,
+        "rms_dbfs": -27.6358,
+        "clipped_samples": 0,
+        "dc_max": 0.00019822288279537097,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.bump.04",
+      "master": {
+        "frames": 12935,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9875,
+        "rms_dbfs": -28.2059,
+        "clipped_samples": 0,
+        "dc_max": 0.0002115718545165355,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 12935,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.9993,
+        "estimated_4x_true_peak_dbtp": -9.9868,
+        "rms_dbfs": -28.2059,
+        "clipped_samples": 0,
+        "dc_max": 0.00022691299798270197,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.contact.01",
+      "master": {
+        "frames": 14135,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.0,
+        "estimated_4x_true_peak_dbtp": -3.9893,
+        "rms_dbfs": -19.8408,
+        "clipped_samples": 0,
+        "dc_max": 0.0004328702758637932,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 14135,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -3.9997,
+        "estimated_4x_true_peak_dbtp": -3.9889,
+        "rms_dbfs": -19.8408,
+        "clipped_samples": 0,
+        "dc_max": 0.0004481582452688362,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.contact.02",
+      "master": {
+        "frames": 16004,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.0,
+        "estimated_4x_true_peak_dbtp": -3.9945,
+        "rms_dbfs": -23.2311,
+        "clipped_samples": 0,
+        "dc_max": 0.0002300467782543767,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 16004,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.0001,
+        "estimated_4x_true_peak_dbtp": -3.9946,
+        "rms_dbfs": -23.2311,
+        "clipped_samples": 0,
+        "dc_max": 0.00024521419388805145,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.contact.03",
+      "master": {
+        "frames": 13933,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.0,
+        "estimated_4x_true_peak_dbtp": -3.9918,
+        "rms_dbfs": -22.8002,
+        "clipped_samples": 0,
+        "dc_max": 0.00028181449942430353,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 13933,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.0001,
+        "estimated_4x_true_peak_dbtp": -3.9918,
+        "rms_dbfs": -22.8002,
+        "clipped_samples": 0,
+        "dc_max": 0.000296837274114288,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.contact.04",
+      "master": {
+        "frames": 16379,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.0,
+        "estimated_4x_true_peak_dbtp": -3.978,
+        "rms_dbfs": -21.4012,
+        "clipped_samples": 0,
+        "dc_max": 0.0002264843310793937,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 16379,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -3.9997,
+        "estimated_4x_true_peak_dbtp": -3.9777,
+        "rms_dbfs": -21.4012,
+        "clipped_samples": 0,
+        "dc_max": 0.00024165882427574944,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.guard.01",
+      "master": {
+        "frames": 14655,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9945,
+        "rms_dbfs": -26.5609,
+        "clipped_samples": 0,
+        "dc_max": 9.131931843752748e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 14655,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9944,
+        "rms_dbfs": -26.5609,
+        "clipped_samples": 0,
+        "dc_max": 0.00010652102857919652,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.guard.02",
+      "master": {
+        "frames": 12285,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.922,
+        "rms_dbfs": -26.6379,
+        "clipped_samples": 0,
+        "dc_max": 0.00010247018990305124,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 12285,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9219,
+        "rms_dbfs": -26.6379,
+        "clipped_samples": 0,
+        "dc_max": 0.0001176634599486162,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.guard.03",
+      "master": {
+        "frames": 14594,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.8559,
+        "rms_dbfs": -26.4131,
+        "clipped_samples": 0,
+        "dc_max": 0.00011078583895220762,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 14594,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.8556,
+        "rms_dbfs": -26.4131,
+        "clipped_samples": 0,
+        "dc_max": 0.0001259325823915222,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.guard.04",
+      "master": {
+        "frames": 12391,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9933,
+        "rms_dbfs": -25.3646,
+        "clipped_samples": 0,
+        "dc_max": 0.00015792859378925835,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 12391,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9932,
+        "rms_dbfs": -25.3646,
+        "clipped_samples": 0,
+        "dc_max": 0.0001731603488671213,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.miss.01",
+      "master": {
+        "frames": 12577,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9414,
+        "rms_dbfs": -25.729,
+        "clipped_samples": 0,
+        "dc_max": 5.1713912999050844e-08,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 12577,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.9993,
+        "estimated_4x_true_peak_dbtp": -9.9407,
+        "rms_dbfs": -25.729,
+        "clipped_samples": 0,
+        "dc_max": 1.3724053579947524e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.miss.02",
+      "master": {
+        "frames": 12897,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.8823,
+        "rms_dbfs": -26.2979,
+        "clipped_samples": 0,
+        "dc_max": 5.5708644500469766e-08,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 12897,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -10.0001,
+        "estimated_4x_true_peak_dbtp": -9.8823,
+        "rms_dbfs": -26.2979,
+        "clipped_samples": 0,
+        "dc_max": 1.430400556452082e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.miss.03",
+      "master": {
+        "frames": 13173,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9919,
+        "rms_dbfs": -25.2764,
+        "clipped_samples": 0,
+        "dc_max": 5.333785414198016e-08,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 13173,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -10.0001,
+        "estimated_4x_true_peak_dbtp": -9.9921,
+        "rms_dbfs": -25.2764,
+        "clipped_samples": 0,
+        "dc_max": 1.3849091477358992e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.miss.04",
+      "master": {
+        "frames": 14146,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9945,
+        "rms_dbfs": -25.4541,
+        "clipped_samples": 0,
+        "dc_max": 5.701753521140859e-08,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 14146,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -10.0001,
+        "estimated_4x_true_peak_dbtp": -9.9946,
+        "rms_dbfs": -25.4541,
+        "clipped_samples": 0,
+        "dc_max": 1.3882413066193624e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.cloth.01",
+      "master": {
+        "frames": 16550,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.0,
+        "estimated_4x_true_peak_dbtp": -11.9945,
+        "rms_dbfs": -29.5266,
+        "clipped_samples": 0,
+        "dc_max": 1.488682726718868e-06,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 16550,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -11.9999,
+        "estimated_4x_true_peak_dbtp": -11.9944,
+        "rms_dbfs": -29.5266,
+        "clipped_samples": 0,
+        "dc_max": 1.3767023461102719e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.cloth.02",
+      "master": {
+        "frames": 18021,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.0,
+        "estimated_4x_true_peak_dbtp": -11.9289,
+        "rms_dbfs": -28.8711,
+        "clipped_samples": 0,
+        "dc_max": 2.094156819756291e-06,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 18021,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -12.001,
+        "estimated_4x_true_peak_dbtp": -11.9299,
+        "rms_dbfs": -28.8711,
+        "clipped_samples": 0,
+        "dc_max": 1.3183471821936907e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.cloth.03",
+      "master": {
+        "frames": 16337,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.0,
+        "estimated_4x_true_peak_dbtp": -11.9792,
+        "rms_dbfs": -29.4519,
+        "clipped_samples": 0,
+        "dc_max": 1.1943841189220836e-06,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 16337,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -11.9999,
+        "estimated_4x_true_peak_dbtp": -11.979,
+        "rms_dbfs": -29.4518,
+        "clipped_samples": 0,
+        "dc_max": 1.6352505288991246e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.tumble.01",
+      "master": {
+        "frames": 40971,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9858,
+        "rms_dbfs": -23.1956,
+        "clipped_samples": 0,
+        "dc_max": 6.923397146422689e-08,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 40971,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -6.0005,
+        "estimated_4x_true_peak_dbtp": -5.9862,
+        "rms_dbfs": -23.1956,
+        "clipped_samples": 0,
+        "dc_max": 1.5205531713742647e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.tumble.02",
+      "master": {
+        "frames": 42721,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9799,
+        "rms_dbfs": -23.8563,
+        "clipped_samples": 0,
+        "dc_max": 5.240956148832596e-08,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 42721,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9799,
+        "rms_dbfs": -23.8563,
+        "clipped_samples": 0,
+        "dc_max": 1.5175567746248917e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.tumble.03",
+      "master": {
+        "frames": 39909,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9945,
+        "rms_dbfs": -23.768,
+        "clipped_samples": 0,
+        "dc_max": 2.463760209658859e-07,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 39909,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9944,
+        "rms_dbfs": -23.768,
+        "clipped_samples": 0,
+        "dc_max": 1.5334874632758274e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.landing.01",
+      "master": {
+        "frames": 22964,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9945,
+        "rms_dbfs": -23.5049,
+        "clipped_samples": 0,
+        "dc_max": 0.00013001609130969675,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 22964,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9944,
+        "rms_dbfs": -23.5049,
+        "clipped_samples": 0,
+        "dc_max": 0.0001452654792215533,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.landing.02",
+      "master": {
+        "frames": 21885,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9778,
+        "rms_dbfs": -23.0539,
+        "clipped_samples": 0,
+        "dc_max": 0.0001361717991505362,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 21885,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9777,
+        "rms_dbfs": -23.0539,
+        "clipped_samples": 0,
+        "dc_max": 0.00015131754501513593,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.landing.03",
+      "master": {
+        "frames": 24883,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9945,
+        "rms_dbfs": -21.9227,
+        "clipped_samples": 0,
+        "dc_max": 0.00015664496845511653,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 24883,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9944,
+        "rms_dbfs": -21.9227,
+        "clipped_samples": 0,
+        "dc_max": 0.00017197182030653457,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.prop_small.01",
+      "master": {
+        "frames": 22011,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.0,
+        "estimated_4x_true_peak_dbtp": -8.9945,
+        "rms_dbfs": -28.3911,
+        "clipped_samples": 0,
+        "dc_max": 1.8543535476649216e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 22011,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.0004,
+        "estimated_4x_true_peak_dbtp": -8.9949,
+        "rms_dbfs": -28.3911,
+        "clipped_samples": 0,
+        "dc_max": 3.390056347891395e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.prop_small.02",
+      "master": {
+        "frames": 24877,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.0,
+        "estimated_4x_true_peak_dbtp": -8.935,
+        "rms_dbfs": -29.1967,
+        "clipped_samples": 0,
+        "dc_max": 1.8449756796971373e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 24877,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.0004,
+        "estimated_4x_true_peak_dbtp": -8.9352,
+        "rms_dbfs": -29.1968,
+        "clipped_samples": 0,
+        "dc_max": 3.3685017394958195e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.prop_small.03",
+      "master": {
+        "frames": 27909,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.0,
+        "estimated_4x_true_peak_dbtp": -8.8263,
+        "rms_dbfs": -31.4028,
+        "clipped_samples": 0,
+        "dc_max": 1.9435983543227876e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 27909,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.0004,
+        "estimated_4x_true_peak_dbtp": -8.8268,
+        "rms_dbfs": -31.4028,
+        "clipped_samples": 0,
+        "dc_max": 3.4708838182799454e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.prop_large.01",
+      "master": {
+        "frames": 39874,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.988,
+        "rms_dbfs": -25.5386,
+        "clipped_samples": 0,
+        "dc_max": 7.107343406790135e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 39874,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9879,
+        "rms_dbfs": -25.5386,
+        "clipped_samples": 0,
+        "dc_max": 8.62511528012458e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.prop_large.02",
+      "master": {
+        "frames": 37607,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9827,
+        "rms_dbfs": -23.1144,
+        "clipped_samples": 0,
+        "dc_max": 9.670808364917259e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 37607,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9825,
+        "rms_dbfs": -23.1144,
+        "clipped_samples": 0,
+        "dc_max": 0.00011180013756581221,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.prop_large.03",
+      "master": {
+        "frames": 43667,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9516,
+        "rms_dbfs": -23.5712,
+        "clipped_samples": 0,
+        "dc_max": 8.343725357127298e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 43667,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.0004,
+        "estimated_4x_true_peak_dbtp": -4.9518,
+        "rms_dbfs": -23.5712,
+        "clipped_samples": 0,
+        "dc_max": 9.858057612334544e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.car_light.01",
+      "master": {
+        "frames": 33797,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9945,
+        "rms_dbfs": -26.085,
+        "clipped_samples": 0,
+        "dc_max": 7.771227025885545e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 33797,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9944,
+        "rms_dbfs": -26.085,
+        "clipped_samples": 0,
+        "dc_max": 9.286474553029854e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.car_light.02",
+      "master": {
+        "frames": 29430,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.95,
+        "rms_dbfs": -24.9154,
+        "clipped_samples": 0,
+        "dc_max": 0.00010821576269151725,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 29430,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.0004,
+        "estimated_4x_true_peak_dbtp": -4.9503,
+        "rms_dbfs": -24.9154,
+        "clipped_samples": 0,
+        "dc_max": 0.00012348368181649253,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.car_light.03",
+      "master": {
+        "frames": 35622,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.0,
+        "estimated_4x_true_peak_dbtp": -4.9329,
+        "rms_dbfs": -28.1562,
+        "clipped_samples": 0,
+        "dc_max": 6.206273483765546e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 35622,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -4.9999,
+        "estimated_4x_true_peak_dbtp": -4.9328,
+        "rms_dbfs": -28.1562,
+        "clipped_samples": 0,
+        "dc_max": 7.72637364089432e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.car_heavy.01",
+      "master": {
+        "frames": 57800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.0,
+        "estimated_4x_true_peak_dbtp": -2.9945,
+        "rms_dbfs": -23.0616,
+        "clipped_samples": 0,
+        "dc_max": 7.497130174537844e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 57800,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -3.0,
+        "estimated_4x_true_peak_dbtp": -2.9945,
+        "rms_dbfs": -23.0616,
+        "clipped_samples": 0,
+        "dc_max": 9.012030895193555e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.car_heavy.02",
+      "master": {
+        "frames": 54545,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.0,
+        "estimated_4x_true_peak_dbtp": -2.9791,
+        "rms_dbfs": -22.1685,
+        "clipped_samples": 0,
+        "dc_max": 7.534021635804738e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 54545,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -3.0004,
+        "estimated_4x_true_peak_dbtp": -2.9794,
+        "rms_dbfs": -22.1685,
+        "clipped_samples": 0,
+        "dc_max": 9.058704843048172e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.car_heavy.03",
+      "master": {
+        "frames": 58178,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.0,
+        "estimated_4x_true_peak_dbtp": -2.8902,
+        "rms_dbfs": -24.5789,
+        "clipped_samples": 0,
+        "dc_max": 5.828141920252399e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 58178,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -3.0,
+        "estimated_4x_true_peak_dbtp": -2.8902,
+        "rms_dbfs": -24.5789,
+        "clipped_samples": 0,
+        "dc_max": 7.352219511805365e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.scrape.01",
+      "master": {
+        "frames": 144000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9496,
+        "rms_dbfs": -23.8174,
+        "clipped_samples": 0,
+        "dc_max": 4.440959956910875e-08,
+        "finite": true,
+        "seam_delta": 0.0031931400299072266,
+        "interior_adjacent_delta_p99": 0.057201426029205305,
+        "seam_delta_to_p99": 0.05582273470379753,
+        "seam_20ms_rms_delta_db": 0.05163681063529367
+      },
+      "runtime": {
+        "frames": 144000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -10.0001,
+        "estimated_4x_true_peak_dbtp": -9.9498,
+        "rms_dbfs": -23.8174,
+        "clipped_samples": 0,
+        "dc_max": 1.5247556898328992e-05,
+        "finite": true,
+        "seam_delta": 0.003173828125,
+        "interior_adjacent_delta_p99": 0.05718994140625,
+        "seam_delta_to_p99": 0.05549626467449306,
+        "seam_20ms_rms_delta_db": 0.051641251882634104
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": 85327,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.scrape.02",
+      "master": {
+        "frames": 144000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.921,
+        "rms_dbfs": -23.898,
+        "clipped_samples": 0,
+        "dc_max": 1.0602010620964899e-07,
+        "finite": true,
+        "seam_delta": 0.0025441646575927734,
+        "interior_adjacent_delta_p99": 0.057062211036682096,
+        "seam_delta_to_p99": 0.04458580576131676,
+        "seam_20ms_rms_delta_db": 0.03781897900233239
+      },
+      "runtime": {
+        "frames": 144000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.9993,
+        "estimated_4x_true_peak_dbtp": -9.9203,
+        "rms_dbfs": -23.898,
+        "clipped_samples": 0,
+        "dc_max": 1.533932156032986e-05,
+        "finite": true,
+        "seam_delta": 0.0025634765625,
+        "interior_adjacent_delta_p99": 0.05706787109375,
+        "seam_delta_to_p99": 0.044919786096256686,
+        "seam_20ms_rms_delta_db": 0.03791430629201048
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": 103013,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.scrape.03",
+      "master": {
+        "frames": 144000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.0,
+        "estimated_4x_true_peak_dbtp": -9.9945,
+        "rms_dbfs": -24.9162,
+        "clipped_samples": 0,
+        "dc_max": 1.1086463928222656e-08,
+        "finite": true,
+        "seam_delta": 7.402896881103516e-05,
+        "interior_adjacent_delta_p99": 0.050351984500885,
+        "seam_delta_to_p99": 0.0014702294168710273,
+        "seam_20ms_rms_delta_db": 0.03465586174495002
+      },
+      "runtime": {
+        "frames": 144000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -9.9993,
+        "estimated_4x_true_peak_dbtp": -9.9938,
+        "rms_dbfs": -24.9162,
+        "clipped_samples": 0,
+        "dc_max": 1.5192879570855035e-05,
+        "finite": true,
+        "seam_delta": 6.103515625e-05,
+        "interior_adjacent_delta_p99": 0.05035400390625,
+        "seam_delta_to_p99": 0.0012121212121212121,
+        "seam_20ms_rms_delta_db": 0.03472262665855033
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": 135039,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.door_force.01",
+      "master": {
+        "frames": 28248,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9945,
+        "rms_dbfs": -23.6812,
+        "clipped_samples": 0,
+        "dc_max": 8.669968655412577e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 28248,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -6.0005,
+        "estimated_4x_true_peak_dbtp": -5.995,
+        "rms_dbfs": -23.6812,
+        "clipped_samples": 0,
+        "dc_max": 0.0001019337669508682,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.door_force.02",
+      "master": {
+        "frames": 23568,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9262,
+        "rms_dbfs": -22.5457,
+        "clipped_samples": 0,
+        "dc_max": 0.00012655265867022211,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 23568,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -6.0005,
+        "estimated_4x_true_peak_dbtp": -5.9268,
+        "rms_dbfs": -22.5457,
+        "clipped_samples": 0,
+        "dc_max": 0.00014178217145268478,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.door_force.03",
+      "master": {
+        "frames": 25039,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9945,
+        "rms_dbfs": -23.9743,
+        "clipped_samples": 0,
+        "dc_max": 9.729999423555503e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 25039,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9944,
+        "rms_dbfs": -23.9743,
+        "clipped_samples": 0,
+        "dc_max": 0.00011255268928908402,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.glass.01",
+      "master": {
+        "frames": 36875,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.9945,
+        "rms_dbfs": -30.1704,
+        "clipped_samples": 0,
+        "dc_max": 2.708467386536679e-07,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 36875,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -5.9999,
+        "estimated_4x_true_peak_dbtp": -5.9944,
+        "rms_dbfs": -30.1704,
+        "clipped_samples": 0,
+        "dc_max": 1.4957130561440678e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.glass.02",
+      "master": {
+        "frames": 41579,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.8513,
+        "rms_dbfs": -30.8681,
+        "clipped_samples": 0,
+        "dc_max": 4.859887985082332e-07,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 41579,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -6.0005,
+        "estimated_4x_true_peak_dbtp": -5.8518,
+        "rms_dbfs": -30.8681,
+        "clipped_samples": 0,
+        "dc_max": 1.5720820747477694e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.glass.03",
+      "master": {
+        "frames": 36539,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0,
+        "estimated_4x_true_peak_dbtp": -5.6389,
+        "rms_dbfs": -29.4755,
+        "clipped_samples": 0,
+        "dc_max": 2.2141431469534798e-07,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "runtime": {
+        "frames": 36539,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "peak_dbfs": -6.0005,
+        "estimated_4x_true_peak_dbtp": -5.6393,
+        "rms_dbfs": -29.4755,
+        "clipped_samples": 0,
+        "dc_max": 1.5453809574615478e-05,
+        "finite": true,
+        "endpoint_max": 0.0
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "endpoints": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": null,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.crowd_murmur.01",
+      "master": {
+        "frames": 576000,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.0,
+        "estimated_4x_true_peak_dbtp": -11.9796,
+        "rms_dbfs": -26.1003,
+        "clipped_samples": 0,
+        "dc_max": 5.006086495187547e-08,
+        "finite": true,
+        "seam_delta": 0.002085089683532715,
+        "interior_adjacent_delta_p99": 0.019429820775985734,
+        "seam_delta_to_p99": 0.10731389175291721,
+        "seam_20ms_rms_delta_db": 0.028485632032290032
+      },
+      "runtime": {
+        "frames": 576000,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_16",
+        "peak_dbfs": -11.9999,
+        "estimated_4x_true_peak_dbtp": -11.9793,
+        "rms_dbfs": -26.1003,
+        "clipped_samples": 0,
+        "dc_max": 1.5266471438937716e-05,
+        "finite": true,
+        "seam_delta": 0.002105712890625,
+        "interior_adjacent_delta_p99": 0.019439697265625,
+        "seam_delta_to_p99": 0.10832025117739404,
+        "seam_20ms_rms_delta_db": 0.028626464114928345
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": 377146,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.crowd_shuffle.01",
+      "master": {
+        "frames": 480000,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "peak_dbfs": -15.0,
+        "estimated_4x_true_peak_dbtp": -14.9655,
+        "rms_dbfs": -28.3628,
+        "clipped_samples": 0,
+        "dc_max": 5.501250425974528e-07,
+        "finite": true,
+        "seam_delta": 0.0003237724304199219,
+        "interior_adjacent_delta_p99": 0.018436558246612555,
+        "seam_delta_to_p99": 0.01756143560468561,
+        "seam_20ms_rms_delta_db": 0.005071741668091635
+      },
+      "runtime": {
+        "frames": 480000,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_16",
+        "peak_dbfs": -15.0001,
+        "estimated_4x_true_peak_dbtp": -14.966,
+        "rms_dbfs": -28.3628,
+        "clipped_samples": 0,
+        "dc_max": 1.5285301208496093e-05,
+        "finite": true,
+        "seam_delta": 0.000335693359375,
+        "interior_adjacent_delta_p99": 0.0184326171875,
+        "seam_delta_to_p99": 0.018211920529801324,
+        "seam_20ms_rms_delta_db": 0.004787062516986506
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": 319069,
+      "passed": true
+    },
+    {
+      "asset_id": "AUDIO-003.crowd_festival.01",
+      "master": {
+        "frames": 672000,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "peak_dbfs": -14.0,
+        "estimated_4x_true_peak_dbtp": -13.9945,
+        "rms_dbfs": -29.9803,
+        "clipped_samples": 0,
+        "dc_max": 2.9032074269794283e-08,
+        "finite": true,
+        "seam_delta": 0.0013854503631591797,
+        "interior_adjacent_delta_p99": 0.018693089485168457,
+        "seam_delta_to_p99": 0.0741156438724818,
+        "seam_20ms_rms_delta_db": 0.024703033342569423
+      },
+      "runtime": {
+        "frames": 672000,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_16",
+        "peak_dbfs": -14.0001,
+        "estimated_4x_true_peak_dbtp": -13.9946,
+        "rms_dbfs": -29.9803,
+        "clipped_samples": 0,
+        "dc_max": 1.5180814833868118e-05,
+        "finite": true,
+        "seam_delta": 0.001373291015625,
+        "interior_adjacent_delta_p99": 0.018707275390625,
+        "seam_delta_to_p99": 0.0734094616639478,
+        "seam_20ms_rms_delta_db": 0.024740573813839952
+      },
+      "checks_master": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "checks_runtime": {
+        "format": true,
+        "finite": true,
+        "peak": true,
+        "no_clipping": true,
+        "dc": true,
+        "seam_delta": true,
+        "local_rms": true
+      },
+      "frame_match": true,
+      "max_quantization_error": 3.039836883544922e-05,
+      "quantization_pass": true,
+      "rotation_frames": 124762,
+      "passed": true
+    }
+  ],
+  "passed": 49,
+  "subjective_listening": "NOT RUN; no headphone/speaker playback access",
+  "engine_playback": "NOT RUN; lead owned",
+  "audition_duration_s": 25.660208333333333,
+  "audition_peak_dbfs": -2.9999878172428636,
+  "all_pass": true
+}
