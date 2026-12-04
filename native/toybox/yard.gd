@@ -17,7 +17,7 @@ var title_panel: PanelContainer
 var objective_panel: PanelContainer
 var fx: Array[Node3D] = []
 var motion: Dictionary = {}
-var motion_label := "PROCEDURAL"
+var motion_label := "PROVISIONAL_LEAD"
 var last_step := 0
 var last_sound_time := 0
 var start_msec := 0
@@ -220,7 +220,7 @@ func build_chain_lane() -> void:
 	ball.body_entered.connect(ball_contact)
 	for row in range(4):
 		for col in range(row+1):
-			var p := Vector3(-6+(float(col)-float(row)*.5)*.57,.48,.85+float(row)*.63)
+			var p := Vector3(-6+(float(col)-float(row)*.5)*.57,.46,.85+float(row)*.63)
 			var b := RigidBody3D.new()
 			arena.add_child(b)
 			b.position = p
@@ -231,7 +231,7 @@ func build_chain_lane() -> void:
 			b.max_contacts_reported = 5
 			b.set_meta("yard_pin",true)
 			var cc := CollisionShape3D.new()
-			var cap := CapsuleShape3D.new()
+			var cap := CylinderShape3D.new()
 			cap.radius = .17
 			cap.height = .92
 			cc.shape = cap
@@ -312,7 +312,7 @@ func make_ui() -> void:
 	title_panel = PanelContainer.new()
 	layer.add_child(title_panel)
 	title_panel.position = Vector2(18,16)
-	title_panel.add_theme_stylebox_override("panel",panel_style(Color("#e923333d"),Color("#668c90")))
+	title_panel.add_theme_stylebox_override("panel",panel_style(Color("#23333de9"),Color("#668c90")))
 	var v := VBoxContainer.new()
 	title_panel.add_child(v)
 	v.add_theme_constant_override("separation",2)
@@ -331,7 +331,7 @@ func make_ui() -> void:
 	objective_panel.offset_left = -290
 	objective_panel.offset_right = -18
 	objective_panel.offset_top = 16
-	objective_panel.add_theme_stylebox_override("panel",panel_style(Color("#e923333d"),Color("#668c90")))
+	objective_panel.add_theme_stylebox_override("panel",panel_style(Color("#23333de9"),Color("#668c90")))
 	var ov := VBoxContainer.new()
 	objective_panel.add_child(ov)
 	text_line(ov,"FREE PLAY  /  THREE TOYS",15,Color("#e4ba7b"))
@@ -344,13 +344,13 @@ func make_ui() -> void:
 	footer.offset_right = -18
 	footer.offset_top = -76
 	footer.offset_bottom = -16
-	footer.add_theme_stylebox_override("panel",panel_style(Color("#eb23333d"),Color("#668c90")))
+	footer.add_theme_stylebox_override("panel",panel_style(Color("#23333deb"),Color("#668c90")))
 	var foot := VBoxContainer.new()
 	footer.add_child(foot)
 	bottom_line = text_line(foot,"",20,Color("#f7e8cb"))
 	text_line(foot,"WASD move  •  J light  •  K heavy  •  B guard  •  E interact  •  I gear  •  T reset",15,Color("#c1d1d0"))
 	shop.position = Vector2(22,170)
-	shop.add_theme_stylebox_override("panel",panel_style(Color("#f223333d"),Color("#668c90")))
+	shop.add_theme_stylebox_override("panel",panel_style(Color("#23333df2"),Color("#668c90")))
 	shop.move_to_front()
 
 func pose(a: Dictionary, dt: float, speed: float) -> void:
