@@ -1,0 +1,1351 @@
+{
+  "task_id": "SIM-003",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "format": "compact test recipes; expanded v0.3 event envelopes, not runtime schema",
+  "cases": [
+    {
+      "id": "low_spawn",
+      "seed": 1,
+      "preset": "low",
+      "initial": {
+        "kind": "spawn"
+      },
+      "expected": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "total": 50
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "unique IDs",
+        "no excess population"
+      ]
+    },
+    {
+      "id": "medium_spawn",
+      "seed": 2,
+      "preset": "medium",
+      "initial": {
+        "kind": "spawn"
+      },
+      "expected": {
+        "counts": [
+          12,
+          28,
+          80
+        ],
+        "total": 120
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "unique IDs",
+        "no excess population"
+      ]
+    },
+    {
+      "id": "festival_spawn",
+      "seed": 3,
+      "preset": "festival",
+      "initial": {
+        "kind": "spawn"
+      },
+      "expected": {
+        "counts": [
+          20,
+          55,
+          175
+        ],
+        "total": 250
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "unique IDs",
+        "group-coherent routes",
+        "ambient has no full profile"
+      ]
+    },
+    {
+      "id": "capacity",
+      "seed": 4,
+      "preset": "low",
+      "initial": {
+        "kind": "tiers",
+        "now": 10,
+        "patches": [
+          {
+            "i": 20,
+            "d": 2
+          }
+        ]
+      },
+      "expected": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "promotions": 0,
+        "demotions": 0
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no extra spawn or forced eviction"
+      ]
+    },
+    {
+      "id": "bounded_swap",
+      "seed": 5,
+      "preset": "low",
+      "initial": {
+        "kind": "tiers",
+        "now": 10,
+        "ranges": [
+          {
+            "start": 8,
+            "n": 12,
+            "d": 40
+          },
+          {
+            "start": 20,
+            "n": 30,
+            "d": 5
+          }
+        ]
+      },
+      "expected": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "promotions": 8,
+        "demotions": 8,
+        "promoted": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "demoted": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "stable tie order",
+        "bounded transitions"
+      ]
+    },
+    {
+      "id": "pins_and_hysteresis",
+      "seed": 6,
+      "preset": "low",
+      "initial": {
+        "kind": "tiers",
+        "now": 10,
+        "patches": [
+          {
+            "i": 0,
+            "d": 100
+          },
+          {
+            "i": 8,
+            "d": 40,
+            "busy": true
+          },
+          {
+            "i": 9,
+            "d": 40,
+            "memory_until": 15
+          },
+          {
+            "i": 10,
+            "d": 31
+          },
+          {
+            "i": 11,
+            "d": 40,
+            "since": 8
+          },
+          {
+            "i": 12,
+            "d": 32
+          },
+          {
+            "i": 20,
+            "d": 18
+          },
+          {
+            "i": 21,
+            "d": 19
+          }
+        ]
+      },
+      "expected": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "promotions": 1,
+        "demotions": 1,
+        "promoted": [
+          20
+        ],
+        "demoted": [
+          12
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "persistent unchanged",
+        "busy/memory pins",
+        "dwell and hysteresis"
+      ]
+    },
+    {
+      "id": "identity_roundtrip",
+      "seed": 7,
+      "preset": "low",
+      "initial": {
+        "kind": "identity"
+      },
+      "expected": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "identity_preserved": true,
+        "persistent_state_preserved": true
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no reset on reactivation",
+        "no new identity"
+      ]
+    },
+    {
+      "id": "festival_lifecycle",
+      "seed": 8,
+      "preset": "festival",
+      "initial": {
+        "kind": "festival",
+        "start": 100,
+        "times": [
+          99,
+          100,
+          279,
+          280
+        ]
+      },
+      "expected": {
+        "active": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "traffic": [
+          "normal",
+          "yield",
+          "yield",
+          "normal"
+        ],
+        "route_reset": true
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no endless event",
+        "no forced participation"
+      ]
+    },
+    {
+      "id": "local_witness",
+      "seed": 9,
+      "preset": "low",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "character.hit",
+            "subject": 8,
+            "zone": null
+          }
+        ],
+        "observations": [
+          {
+            "event": "e000",
+            "observer": 9,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 80
+          },
+          {
+            "event": "e000",
+            "observer": 20,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 80
+          },
+          {
+            "event": "e000",
+            "observer": 10,
+            "range": 3,
+            "los": false,
+            "fov": true,
+            "confidence": 80
+          },
+          {
+            "event": "e000",
+            "observer": 11,
+            "range": 30,
+            "los": true,
+            "fov": true,
+            "confidence": 80
+          },
+          {
+            "event": "e000",
+            "observer": 12,
+            "range": 3,
+            "los": true,
+            "fov": false,
+            "confidence": 80
+          }
+        ]
+      },
+      "expected": {
+        "processed": 1,
+        "intents": 3,
+        "reports": 1,
+        "panic": [
+          8
+        ],
+        "avoid": [
+          9,
+          20
+        ],
+        "reporters": [
+          9
+        ],
+        "zones": 0
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no ambient report",
+        "no occluded/out-of-range witness",
+        "no global reaction"
+      ]
+    },
+    {
+      "id": "no_witness",
+      "seed": 10,
+      "preset": "low",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "character.hit",
+            "subject": 8,
+            "zone": null
+          }
+        ],
+        "observations": []
+      },
+      "expected": {
+        "processed": 1,
+        "intents": 1,
+        "reports": 0,
+        "panic": [
+          8
+        ],
+        "avoid": [],
+        "reporters": [],
+        "zones": 0
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no fabricated suspect"
+      ]
+    },
+    {
+      "id": "no_retroactive_witness",
+      "seed": 11,
+      "preset": "low",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "character.hit",
+            "subject": 8,
+            "zone": null
+          }
+        ],
+        "observations": [
+          {
+            "event": "e000",
+            "observer": 9,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 80,
+            "capture": "ambient"
+          }
+        ]
+      },
+      "expected": {
+        "processed": 1,
+        "intents": 2,
+        "reports": 0,
+        "panic": [
+          8
+        ],
+        "avoid": [
+          9
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "promotion does not create evidence"
+      ]
+    },
+    {
+      "id": "traffic_coalescing",
+      "seed": 12,
+      "preset": "medium",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "market_walk"
+          },
+          {
+            "id": "e001",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "market_walk"
+          },
+          {
+            "id": "e002",
+            "type": "news.published",
+            "subject": null,
+            "zone": "waterfront_loop"
+          }
+        ],
+        "observations": []
+      },
+      "expected": {
+        "processed": 3,
+        "intents": 0,
+        "reports": 0,
+        "zones": 1
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no news feedback",
+        "no duplicate zone"
+      ]
+    },
+    {
+      "id": "recovery",
+      "seed": 13,
+      "preset": "low",
+      "initial": {
+        "kind": "recovery",
+        "now": 15,
+        "states": [
+          {
+            "i": 8,
+            "last": 10,
+            "safe": true
+          },
+          {
+            "i": 9,
+            "last": 10,
+            "safe": false
+          },
+          {
+            "i": 10,
+            "last": 13,
+            "safe": true
+          }
+        ]
+      },
+      "expected": {
+        "resume": [
+          8
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no forced recovery"
+      ]
+    },
+    {
+      "id": "stress_400_contacts",
+      "seed": 14,
+      "preset": "festival",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "generate": {
+          "unique": 400,
+          "duplicates": 100,
+          "observed_events": 8,
+          "observers_per_event": 3
+        }
+      },
+      "expected": {
+        "processed": 64,
+        "duplicates": 100,
+        "overflow": 336,
+        "intents": 24,
+        "reports": 16,
+        "zones": 1
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no physics outputs",
+        "bounded summaries",
+        "one intent per shell",
+        "permutation invariance"
+      ]
+    },
+    {
+      "id": "replay_and_expiry",
+      "seed": 15,
+      "preset": "low",
+      "initial": {
+        "kind": "replay"
+      },
+      "expected": {
+        "first": 1,
+        "replay": 0,
+        "duplicates": 1,
+        "ledger_after_expiry": 0,
+        "zones": 0
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no repeat effects within TTL"
+      ]
+    },
+    {
+      "id": "ledger_saturation",
+      "seed": 16,
+      "preset": "festival",
+      "initial": {
+        "kind": "ledger"
+      },
+      "expected": {
+        "processed": 0,
+        "ledger_rejected": 1,
+        "ledger_size": 1024
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "no live ledger eviction"
+      ]
+    },
+    {
+      "id": "conflicting_witnesses",
+      "seed": 17,
+      "preset": "low",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "character.hit",
+            "subject": 8,
+            "zone": null
+          }
+        ],
+        "observations": [
+          {
+            "event": "e000",
+            "observer": 9,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 80,
+            "claim": "claim.a"
+          },
+          {
+            "event": "e000",
+            "observer": 10,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 80,
+            "claim": "claim.b"
+          },
+          {
+            "event": "e000",
+            "observer": 11,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 80,
+            "claim": "claim.c"
+          }
+        ]
+      },
+      "expected": {
+        "processed": 1,
+        "intents": 4,
+        "reports": 2,
+        "reporters": [
+          9,
+          10
+        ],
+        "claims": [
+          "claim.a",
+          "claim.b"
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "preserve contradictory claims",
+        "no suspect inference",
+        "per-event cap"
+      ]
+    },
+    {
+      "id": "traffic_zone_cap",
+      "seed": 18,
+      "preset": "medium",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "zone_0"
+          },
+          {
+            "id": "e001",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "zone_1"
+          },
+          {
+            "id": "e002",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "zone_2"
+          },
+          {
+            "id": "e003",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "zone_3"
+          },
+          {
+            "id": "e004",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "zone_4"
+          },
+          {
+            "id": "e005",
+            "type": "traffic.collision",
+            "subject": null,
+            "zone": "zone_5"
+          }
+        ],
+        "observations": []
+      },
+      "expected": {
+        "processed": 6,
+        "intents": 0,
+        "reports": 0,
+        "zones": 4
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "bounded traffic zones"
+      ]
+    },
+    {
+      "id": "ambient_contact",
+      "seed": 19,
+      "preset": "low",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "character.hit",
+            "subject": 20,
+            "zone": null
+          }
+        ],
+        "observations": []
+      },
+      "expected": {
+        "processed": 1,
+        "intents": 1,
+        "reports": 0,
+        "panic": [],
+        "avoid": [
+          20
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "ambient cheap avoidance only"
+      ]
+    },
+    {
+      "id": "low_confidence",
+      "seed": 20,
+      "preset": "low",
+      "initial": {
+        "kind": "events",
+        "now": 10,
+        "events": [
+          {
+            "id": "e000",
+            "type": "character.hit",
+            "subject": 8,
+            "zone": null
+          }
+        ],
+        "observations": [
+          {
+            "event": "e000",
+            "observer": 9,
+            "range": 3,
+            "los": true,
+            "fov": true,
+            "confidence": 59
+          }
+        ]
+      },
+      "expected": {
+        "processed": 1,
+        "intents": 2,
+        "reports": 0,
+        "avoid": [
+          9
+        ]
+      },
+      "bounds": {
+        "total": [
+          0,
+          250
+        ],
+        "promotions": [
+          0,
+          8
+        ],
+        "demotions": [
+          0,
+          8
+        ],
+        "processed": [
+          0,
+          64
+        ],
+        "intents": [
+          0,
+          24
+        ],
+        "reports": [
+          0,
+          16
+        ],
+        "zones": [
+          0,
+          4
+        ]
+      },
+      "negative_checks": [
+        "low confidence cannot report"
+      ]
+    }
+  ]
+}

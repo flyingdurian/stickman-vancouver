@@ -1,0 +1,422 @@
+{
+  "result": "PASS",
+  "cases": 20,
+  "expected_field_checks": 81,
+  "metamorphic_checks": 44,
+  "dependency_ids_verified": true,
+  "scope": "reference data only",
+  "detail": [
+    {
+      "id": "low_spawn",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "total": 50
+      }
+    },
+    {
+      "id": "medium_spawn",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          12,
+          28,
+          80
+        ],
+        "total": 120
+      }
+    },
+    {
+      "id": "festival_spawn",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          20,
+          55,
+          175
+        ],
+        "total": 250
+      }
+    },
+    {
+      "id": "capacity",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "promotions": 0,
+        "demotions": 0,
+        "promoted": [],
+        "demoted": []
+      }
+    },
+    {
+      "id": "bounded_swap",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "promotions": 8,
+        "demotions": 8,
+        "promoted": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "demoted": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "pins_and_hysteresis",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "promotions": 1,
+        "demotions": 1,
+        "promoted": [
+          20
+        ],
+        "demoted": [
+          12
+        ]
+      }
+    },
+    {
+      "id": "identity_roundtrip",
+      "result": "PASS",
+      "actual": {
+        "counts": [
+          8,
+          12,
+          30
+        ],
+        "identity_preserved": true,
+        "persistent_state_preserved": true
+      }
+    },
+    {
+      "id": "festival_lifecycle",
+      "result": "PASS",
+      "actual": {
+        "active": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "traffic": [
+          "normal",
+          "yield",
+          "yield",
+          "normal"
+        ],
+        "route_reset": true
+      }
+    },
+    {
+      "id": "local_witness",
+      "result": "PASS",
+      "actual": {
+        "processed": 1,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 3,
+        "reports": 1,
+        "panic": [
+          8
+        ],
+        "avoid": [
+          9,
+          20
+        ],
+        "reporters": [
+          9
+        ],
+        "claims": [
+          null
+        ],
+        "zones": 0
+      }
+    },
+    {
+      "id": "no_witness",
+      "result": "PASS",
+      "actual": {
+        "processed": 1,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 1,
+        "reports": 0,
+        "panic": [
+          8
+        ],
+        "avoid": [],
+        "reporters": [],
+        "claims": [],
+        "zones": 0
+      }
+    },
+    {
+      "id": "no_retroactive_witness",
+      "result": "PASS",
+      "actual": {
+        "processed": 1,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 2,
+        "reports": 0,
+        "panic": [
+          8
+        ],
+        "avoid": [
+          9
+        ],
+        "reporters": [],
+        "claims": [],
+        "zones": 0
+      }
+    },
+    {
+      "id": "traffic_coalescing",
+      "result": "PASS",
+      "actual": {
+        "processed": 3,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 0,
+        "reports": 0,
+        "panic": [],
+        "avoid": [],
+        "reporters": [],
+        "claims": [],
+        "zones": 1
+      }
+    },
+    {
+      "id": "recovery",
+      "result": "PASS",
+      "actual": {
+        "resume": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "stress_400_contacts",
+      "result": "PASS",
+      "actual": {
+        "processed": 64,
+        "duplicates": 100,
+        "overflow": 336,
+        "ledger_rejected": 0,
+        "intents": 24,
+        "reports": 16,
+        "panic": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "avoid": [],
+        "reporters": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          0,
+          18,
+          1,
+          2
+        ],
+        "claims": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "zones": 1
+      }
+    },
+    {
+      "id": "replay_and_expiry",
+      "result": "PASS",
+      "actual": {
+        "first": 1,
+        "replay": 0,
+        "duplicates": 1,
+        "ledger_after_expiry": 0,
+        "zones": 0
+      }
+    },
+    {
+      "id": "ledger_saturation",
+      "result": "PASS",
+      "actual": {
+        "processed": 0,
+        "ledger_rejected": 1,
+        "ledger_size": 1024
+      }
+    },
+    {
+      "id": "conflicting_witnesses",
+      "result": "PASS",
+      "actual": {
+        "processed": 1,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 4,
+        "reports": 2,
+        "panic": [
+          8
+        ],
+        "avoid": [
+          9,
+          10,
+          11
+        ],
+        "reporters": [
+          9,
+          10
+        ],
+        "claims": [
+          "claim.a",
+          "claim.b"
+        ],
+        "zones": 0
+      }
+    },
+    {
+      "id": "traffic_zone_cap",
+      "result": "PASS",
+      "actual": {
+        "processed": 6,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 0,
+        "reports": 0,
+        "panic": [],
+        "avoid": [],
+        "reporters": [],
+        "claims": [],
+        "zones": 4
+      }
+    },
+    {
+      "id": "ambient_contact",
+      "result": "PASS",
+      "actual": {
+        "processed": 1,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 1,
+        "reports": 0,
+        "panic": [],
+        "avoid": [
+          20
+        ],
+        "reporters": [],
+        "claims": [],
+        "zones": 0
+      }
+    },
+    {
+      "id": "low_confidence",
+      "result": "PASS",
+      "actual": {
+        "processed": 1,
+        "duplicates": 0,
+        "overflow": 0,
+        "ledger_rejected": 0,
+        "intents": 2,
+        "reports": 0,
+        "panic": [
+          8
+        ],
+        "avoid": [
+          9
+        ],
+        "reporters": [],
+        "claims": [],
+        "zones": 0
+      }
+    }
+  ],
+  "execution": "Reference function executed in JavaScript isolate against authored objects and fetched profile IDs from PR #11 head. Node CLI not executed here.",
+  "performance": "not measured",
+  "integration": "pending"
+}

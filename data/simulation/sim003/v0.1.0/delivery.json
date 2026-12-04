@@ -1,0 +1,49 @@
+{
+  "task_id": "SIM-003",
+  "contract_version": "0.3",
+  "asset_version": "0.1.0",
+  "status": "delivered",
+  "test_status": "reference-tested",
+  "integration_status": "pending",
+  "creative_acceptance": "pending",
+  "units": "m, simulated s, Hz, uint32 seed, counts",
+  "compatibility": "v0.3 engine-neutral data; SIM-002 #11 dependency",
+  "files": [
+    {
+      "path": "data/simulation/sim003/v0.1.0/crowd_tiers.json",
+      "sha256": "7337417e679c8902bc90b996dab3f6cd89fb1ac92f970c4adb1868189ad12a85",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim003/v0.1.0/event_vectors.json",
+      "sha256": "029d2aae9fff1dd6265b4e26dde1f5b0ba0851fe4c3d6f77ee3b3b461164b507",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim003/v0.1.0/validate.cjs",
+      "sha256": "69719bcf7b7a87692df599190f8e68794988947dbc1e22086f25e5d989a53021",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim003/v0.1.0/validation.json",
+      "sha256": "cd4d205a1469f5773a0a4e9aa12598e959fbb71bd93f199908c531d30d6bffc4",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim003/v0.1.0/README.md",
+      "sha256": "6350df1b37d64143fc9b31cc00ec4c8295b2b4f965eaf5ae8cbf22cfc46fe039",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim003/v0.1.0/proposed_schema.md",
+      "sha256": "37981407fe3c2464098babee2ff5d3c6b1b738e80dc99df2733305b42d1aa114",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; owner to confirm final license"
+    }
+  ],
+  "validation": "20 deterministic reference cases; see validation.json; Node CLI and runtime pending",
+  "limitations": [
+    "Not measured performance",
+    "SIM-003 issue-defined; asset_requests unchanged",
+    "PR #11 still open"
+  ]
+}

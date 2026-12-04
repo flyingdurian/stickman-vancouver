@@ -1,0 +1,3 @@
+# SIM-003 adapter proposals only
+
+Extend proposal #12 if lead approves: session shell ID, persistent actor ID, tier, tier_since_s, profile ref, group/route tokens, RNG cursor, memory expiry, busy/safe flags, observation capture tier, dedupe ledger and traffic yield TTL. Keep v0.3 envelope and names unchanged. Old saves: named actors persistent; optional shell state; no retroactive reports. Lead decides migration and registration of SIM-003 in asset_requests. Intents are local adapter output, not authoritative events. Actual physics budget, pathfinding, streaming, persistence and GPU/CPU benchmark lead-owned. No new shared contract or engine edits.
