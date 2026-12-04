@@ -1,0 +1,97 @@
+{
+  "request_id": "ART-002F-cordova_sign",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/cordova_sign.glb",
+  "sha256": "3f4f91ea61ec81769d5d83d0ee8760aa3b0d4bfa9daa62ffe3f084242f6b3c44",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.46000000834465027,
+      2.3841857821338408e-08,
+      -0.04500000178813934
+    ],
+    [
+      0.46000000834465027,
+      2.799999976158142,
+      0.05900000035762787
+    ]
+  ],
+  "triangles": 1180,
+  "materials": [
+    "metal",
+    "sign",
+    "white"
+  ],
+  "node_transforms": {
+    "sign_text_anchor": {
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        2.55,
+        0.055
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "sockets": [
+    {
+      "node": "sign_text_anchor",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        2.55,
+        0.055
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "id": "pole",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        1.4,
+        0
+      ],
+      "size_m": [
+        0.09,
+        2.8,
+        0.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Independent module; runtime placement and collision pending."
+  ]
+}
