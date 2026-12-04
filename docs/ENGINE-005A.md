@@ -1,0 +1,17 @@
+# ENGINE-005A — contact combat checkpoint
+Status: lead development preview, not the integrated Waterfront 0.5 release; independent QA and creative acceptance pending. Base `work/engine-004-waterfront`, a7550506272e7e741097cbbc7035e418fdd14596. No ART/AUDIO/SIM/QA-owned files or shared contract changes.
+
+## Implementation
+- `engine/combat05.js`: pure deterministic state machine, attack phase timing, stamina, one queued recovery input, interruption, swept contact via finite segment/capsule distance, AABB obstruction, facing guard and timed dodge checks before damage.
+- `engine/combat05_runtime.js`: uses the 18-joint ART-001 pose matrices for both rendering and strike endpoints; tests fist/foot sweeps at up to 120 Hz within the active window against approximated body-part capsules. Contact may occur only once per action. NPC attackers and player share one resolver. Limited facing-based aim assistance; movement locks during attacks, guarding and stagger. Temporary NPC personality responses use existing lab traits, delayed guard/flee decisions. Impact feedback uses current placeholder sound, stagger and the existing passive constrained doll solver. Recovery checks for clear ground. Diagnostic `window.engine05.events()` is local debug data, NOT an implementation of the shared world-event contract.
+- `tools/build_waterfront_05a.py`: injects new live melee adapter instead of the legacy 0.4 wrapper; preserves 0.4 and 0.3 sources for reproducibility. Original historical functions remain in lab file but the new attack/tick path does not invoke the old strike or tickPerson damage code.
+- Controls: WASD, J punch, K kick, B guard, L sidestep dodge, space jump/brake, existing vehicle and phone controls. Combat currently requires very close contact (e.g. tested 0.60 m punch); movement lock/aim assistance are provisional tuning choices.
+
+## Tests performed
+- `node tools/test_combat05.cjs`: 16/16 deterministic checks passed.
+- `python tools/build_waterfront_05a.py`; `python tools/test_combat05_browser.py`: Chromium with manual 1/120 s stepping, 8/8 runtime scenario checks passed: exact rig hit once, range miss, obstructed miss, front NPC guard, NPC strike via shared resolver, player guard, knockdown and safe recovery, jump/walk. Render smoke check passed in CPU depth-buffer mode; no observed page errors. This is not a real-time benchmark or exhaustive QA.
+
+## Remaining release gates
+- Active muscular ragdoll, body collision/angular limits, animated get-up and contact feedback remain incomplete; current passive physics can still look awkward. Body-part capsule approximation, moving-target sampling and close range need tuning; only attack endpoints are swept, not a full articulated rigid-body collision system. NPC guarding and retreat are preliminary; NPC dodges, interventions, persistent relationships, proper witness perception and SIM data integration remain outstanding. Player/NPC attacks are currently limited to each other (no NPC-NPC combat, no police combat integration).
+- New art vehicles/accessories, real AUDIO-001/002 sounds, SIM-001/002 data and independent QA pending. Existing city layout, audio and vehicle meshes are unchanged. GPU, full save roundtrip and ten-minute real-time test not verified. Do not label this as creative-approved 0.5.
+- Next integration: connect SIM profile/test vectors, accepted audio mapping and assets; ART-002 vehicle sockets and meshes; add defensive variety, contact animation polish and balance/recovery. QA should run the tests and report experiential shortcomings separately.

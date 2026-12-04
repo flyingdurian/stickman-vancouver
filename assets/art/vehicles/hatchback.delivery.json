@@ -1,0 +1,532 @@
+{
+  "request_id": "ART-002B",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/vehicles/hatchback.glb",
+  "sha256": "47db558e4ece8ce2e2f30e77c79c9edaabc0c1360033471a9fc27bd1098fcbbc",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -1.0199999988079071,
+      -1.1920928966180355e-08,
+      -2.0375000001862644
+    ],
+    [
+      1.0199999988079071,
+      1.5499999523162842,
+      2.0375000001862644
+    ]
+  ],
+  "triangles": 3592,
+  "materials": [
+    "body_paint",
+    "glass",
+    "headlamp",
+    "hub",
+    "rim",
+    "rubber",
+    "seat",
+    "tail",
+    "trim",
+    "white"
+  ],
+  "node_transforms": {
+    "wheel_front_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.73,
+        0.3,
+        1.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "wheel_rear_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.73,
+        0.3,
+        -1.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_front_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.86,
+        0.86,
+        1.01
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_front_L": {
+      "parent": "asset_root",
+      "translation_m": [
+        1.28,
+        0,
+        0.28965
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_rear_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.86,
+        0.86,
+        -0.4807
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_rear_L": {
+      "parent": "asset_root",
+      "translation_m": [
+        1.28,
+        0,
+        -1.0403499999999999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "wheel_front_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.73,
+        0.3,
+        1.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "wheel_rear_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.73,
+        0.3,
+        -1.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_front_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.86,
+        0.86,
+        1.01
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_front_R": {
+      "parent": "asset_root",
+      "translation_m": [
+        -1.28,
+        0,
+        0.28965
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_rear_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.86,
+        0.86,
+        -0.4807
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_rear_R": {
+      "parent": "asset_root",
+      "translation_m": [
+        -1.28,
+        0,
+        -1.0403499999999999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "driver_seat": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.38,
+        0.69,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "passenger_seat": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.38,
+        0.69,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "sockets": [
+    {
+      "node": "entry_front_L",
+      "parent": "asset_root",
+      "translation_m": [
+        1.28,
+        0,
+        0.28965
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "entry_rear_L",
+      "parent": "asset_root",
+      "translation_m": [
+        1.28,
+        0,
+        -1.0403499999999999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "entry_front_R",
+      "parent": "asset_root",
+      "translation_m": [
+        -1.28,
+        0,
+        0.28965
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "entry_rear_R",
+      "parent": "asset_root",
+      "translation_m": [
+        -1.28,
+        0,
+        -1.0403499999999999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "driver_seat",
+      "parent": "asset_root",
+      "translation_m": [
+        0.38,
+        0.69,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "passenger_seat",
+      "parent": "asset_root",
+      "translation_m": [
+        -0.38,
+        0.69,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "id": "door_front_L_pivot_proxy",
+      "node": "door_front_L_pivot",
+      "shape": "box",
+      "center_m": [
+        0.0,
+        -0.12249999999999994,
+        -0.72035
+      ],
+      "size_m": [
+        0.06,
+        0.245,
+        1.4407
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "door_rear_L_pivot_proxy",
+      "node": "door_rear_L_pivot",
+      "shape": "box",
+      "center_m": [
+        0.0,
+        -0.12249999999999994,
+        -0.5596499999999999
+      ],
+      "size_m": [
+        0.06,
+        0.245,
+        1.1193
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "door_front_R_pivot_proxy",
+      "node": "door_front_R_pivot",
+      "shape": "box",
+      "center_m": [
+        0.0,
+        -0.12249999999999994,
+        -0.72035
+      ],
+      "size_m": [
+        0.06,
+        0.245,
+        1.4407
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "door_rear_R_pivot_proxy",
+      "node": "door_rear_R_pivot",
+      "shape": "box",
+      "center_m": [
+        0.0,
+        -0.12249999999999994,
+        -0.5596499999999999
+      ],
+      "size_m": [
+        0.06,
+        0.245,
+        1.1193
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "chassis",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.48,
+        0
+      ],
+      "size_m": [
+        1.5308,
+        0.55,
+        3.8024
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "cabin",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        1.205,
+        -0.465
+      ],
+      "size_m": [
+        1.1696,
+        0.6900000000000001,
+        1.71
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Opaque stylized glazing; door opening reveals simplified cabin and fixed floor. No damage morphs, runtime handling or physics tested.",
+    "Mirrors included in actual bounds. Physics proxy intentionally coarse; gameplay owns mass and constraints."
+  ],
+  "vehicle_type": "hatchback",
+  "wheel_radius_m": 0.3,
+  "wheelbase_m": 2.48,
+  "wheel_spin_axis_local": [
+    1,
+    0,
+    0
+  ],
+  "front_steer_axis_local": [
+    0,
+    1,
+    0
+  ],
+  "door_hinge_axis_local": [
+    0,
+    1,
+    0
+  ],
+  "door_open_sign_by_side": {
+    "L": -1,
+    "R": 1
+  },
+  "driver_side": "+X (vehicle left)",
+  "nominal_dimensions_m": [
+    1.72,
+    1.55,
+    3.92
+  ],
+  "wheel_nodes": [
+    "wheel_front_L_pivot",
+    "wheel_rear_L_pivot",
+    "wheel_front_R_pivot",
+    "wheel_rear_R_pivot"
+  ],
+  "door_nodes": [
+    "door_front_L_pivot",
+    "door_rear_L_pivot",
+    "door_front_R_pivot",
+    "door_rear_R_pivot"
+  ]
+}

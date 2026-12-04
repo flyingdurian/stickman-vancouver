@@ -1,0 +1,42 @@
+[
+  {
+    "path": "native/toybox/audio/step1.ogg",
+    "sha256": "d31a5d7c3b63b0faa3e9ec4e3fe29b45877b7f74a74495c14a1a1c3d91d79e37",
+    "source_path": "assets/audio/runtime/v0.3/footsteps/concrete_01.wav",
+    "source_sha256": "af055e6c886627c133caea6716f3230a8a7389f07dc791683ea81e9e3ee083eb",
+    "duration_s": 0.27,
+    "loop": false,
+    "source_archive_sha256": "1ffea647690855dcddb29a60b676d495774185ce566f087aa12fae19004b3ad1",
+    "provenance": "Original AUDIO-002 runtime asset transcoded to Ogg Vorbis by lead; no external samples."
+  },
+  {
+    "path": "native/toybox/audio/step2.ogg",
+    "sha256": "42ef39aaa051e392afc1778df235cabc31c8664217fc572107cc0055781a95af",
+    "source_path": "assets/audio/runtime/v0.3/footsteps/concrete_02.wav",
+    "source_sha256": "e21c5d9950816eec3ee04309d1c26514b3c9d8926bac0e8147b88459c0e0a687",
+    "duration_s": 0.27,
+    "loop": false,
+    "source_archive_sha256": "1ffea647690855dcddb29a60b676d495774185ce566f087aa12fae19004b3ad1",
+    "provenance": "Original AUDIO-002 runtime asset transcoded to Ogg Vorbis by lead; no external samples."
+  },
+  {
+    "path": "native/toybox/audio/motor.ogg",
+    "sha256": "0d1ec7454b59b1e77ed5fbb5164ccbeb00b1a4b35c3e469600cb43c9bd9e9b45",
+    "source_path": "assets/audio/runtime/v0.3/vehicle/engine_idle.wav",
+    "source_sha256": "440791b720ed9b678385a65c971f6c7a289af0398a8f13b88f368f230a1e12f6",
+    "duration_s": 5,
+    "loop": true,
+    "source_archive_sha256": "1ffea647690855dcddb29a60b676d495774185ce566f087aa12fae19004b3ad1",
+    "provenance": "Original AUDIO-002 runtime asset transcoded to Ogg Vorbis by lead; no external samples."
+  },
+  {
+    "path": "native/toybox/audio/harbour.ogg",
+    "sha256": "2cb6c0c8f5fb85fc5a13a1cd9043921cbaf27413e6f360aae4c1868ed1e95a99",
+    "source_path": "assets/audio/runtime/v0.3/rain_city/harbour_waterfront.opus",
+    "source_sha256": "9b2aa4b9483a5516684851fde94bcadd2f8025fc10b760b095cbd0ef1426f7e2",
+    "duration_s": 28,
+    "loop": true,
+    "source_archive_sha256": "1ffea647690855dcddb29a60b676d495774185ce566f087aa12fae19004b3ad1",
+    "provenance": "Original AUDIO-002 runtime asset transcoded to Ogg Vorbis by lead; no external samples."
+  }
+]

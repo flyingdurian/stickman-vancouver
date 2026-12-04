@@ -1,0 +1,380 @@
+{
+  "task_id": "SIM-001A",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "units": {
+    "traits": "integer 0..100",
+    "time": "seconds except schedule minute_of_day",
+    "distance": "metres",
+    "stamina": "integer 0..100"
+  },
+  "seed_rule": {
+    "algorithm": "uint32 LCG; next=(1664525*seed+1013904223) mod 2^32; use next mod 101 for jitter in milliseconds",
+    "stream": "one draw per isolated reaction fixture; runtime stream ownership pending"
+  },
+  "memory_schema": {
+    "required": {
+      "event_id": "string stable event reference",
+      "observed_at_s": "number",
+      "expires_at_s": "number",
+      "observed_actor_id": "string or null; not ground truth",
+      "confidence": "integer 0..100",
+      "reported": "boolean"
+    },
+    "max_entries": 16,
+    "ttl_s": 120,
+    "expiry": "valid only when observed_at_s <= now_s < expires_at_s; dedupe by event_id per observer; no global event awareness"
+  },
+  "schedule_rule": "minute of simulated day modulo 1440; intervals [start_min,end_min); resume schedule after safe state; zone names logical, not scene nodes",
+  "profiles": [
+    {
+      "id": "npc.cautious.1",
+      "personality": "cautious",
+      "seed": 1001,
+      "traits": {
+        "assertiveness": 25,
+        "anxiety": 75,
+        "empathy": 45,
+        "hostility": 30,
+        "civic_duty": 65
+      },
+      "reaction_delay_ms": 350,
+      "perception_range_m": 12,
+      "stamina_max": 100,
+      "schedule_id": "civilian.1",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.cautious.2",
+      "personality": "cautious",
+      "seed": 1002,
+      "traits": {
+        "assertiveness": 20,
+        "anxiety": 80,
+        "empathy": 40,
+        "hostility": 35,
+        "civic_duty": 60
+      },
+      "reaction_delay_ms": 410,
+      "perception_range_m": 13,
+      "stamina_max": 100,
+      "schedule_id": "civilian.2",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.assertive.1",
+      "personality": "assertive",
+      "seed": 1003,
+      "traits": {
+        "assertiveness": 75,
+        "anxiety": 35,
+        "empathy": 65,
+        "hostility": 55,
+        "civic_duty": 70
+      },
+      "reaction_delay_ms": 220,
+      "perception_range_m": 15,
+      "stamina_max": 100,
+      "schedule_id": "civilian.1",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.assertive.2",
+      "personality": "assertive",
+      "seed": 1004,
+      "traits": {
+        "assertiveness": 70,
+        "anxiety": 40,
+        "empathy": 60,
+        "hostility": 60,
+        "civic_duty": 65
+      },
+      "reaction_delay_ms": 280,
+      "perception_range_m": 16,
+      "stamina_max": 100,
+      "schedule_id": "civilian.2",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.protective.1",
+      "personality": "protective",
+      "seed": 1005,
+      "traits": {
+        "assertiveness": 65,
+        "anxiety": 45,
+        "empathy": 95,
+        "hostility": 35,
+        "civic_duty": 80
+      },
+      "reaction_delay_ms": 260,
+      "perception_range_m": 14,
+      "stamina_max": 100,
+      "schedule_id": "civilian.1",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.protective.2",
+      "personality": "protective",
+      "seed": 1006,
+      "traits": {
+        "assertiveness": 60,
+        "anxiety": 50,
+        "empathy": 90,
+        "hostility": 40,
+        "civic_duty": 75
+      },
+      "reaction_delay_ms": 320,
+      "perception_range_m": 15,
+      "stamina_max": 100,
+      "schedule_id": "civilian.2",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.aggressive.1",
+      "personality": "aggressive",
+      "seed": 1007,
+      "traits": {
+        "assertiveness": 90,
+        "anxiety": 20,
+        "empathy": 35,
+        "hostility": 95,
+        "civic_duty": 35
+      },
+      "reaction_delay_ms": 180,
+      "perception_range_m": 13,
+      "stamina_max": 100,
+      "schedule_id": "civilian.1",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.aggressive.2",
+      "personality": "aggressive",
+      "seed": 1008,
+      "traits": {
+        "assertiveness": 85,
+        "anxiety": 25,
+        "empathy": 30,
+        "hostility": 100,
+        "civic_duty": 30
+      },
+      "reaction_delay_ms": 240,
+      "perception_range_m": 14,
+      "stamina_max": 100,
+      "schedule_id": "civilian.2",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.anxious.1",
+      "personality": "anxious",
+      "seed": 1009,
+      "traits": {
+        "assertiveness": 15,
+        "anxiety": 95,
+        "empathy": 40,
+        "hostility": 15,
+        "civic_duty": 70
+      },
+      "reaction_delay_ms": 480,
+      "perception_range_m": 11,
+      "stamina_max": 100,
+      "schedule_id": "civilian.1",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.anxious.2",
+      "personality": "anxious",
+      "seed": 1010,
+      "traits": {
+        "assertiveness": 10,
+        "anxiety": 100,
+        "empathy": 35,
+        "hostility": 20,
+        "civic_duty": 65
+      },
+      "reaction_delay_ms": 540,
+      "perception_range_m": 12,
+      "stamina_max": 100,
+      "schedule_id": "civilian.2",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.indifferent.1",
+      "personality": "indifferent",
+      "seed": 1011,
+      "traits": {
+        "assertiveness": 35,
+        "anxiety": 40,
+        "empathy": 15,
+        "hostility": 25,
+        "civic_duty": 20
+      },
+      "reaction_delay_ms": 650,
+      "perception_range_m": 10,
+      "stamina_max": 100,
+      "schedule_id": "civilian.1",
+      "memory_ttl_s": 120
+    },
+    {
+      "id": "npc.indifferent.2",
+      "personality": "indifferent",
+      "seed": 1012,
+      "traits": {
+        "assertiveness": 30,
+        "anxiety": 45,
+        "empathy": 10,
+        "hostility": 30,
+        "civic_duty": 15
+      },
+      "reaction_delay_ms": 710,
+      "perception_range_m": 11,
+      "stamina_max": 100,
+      "schedule_id": "civilian.2",
+      "memory_ttl_s": 120
+    }
+  ],
+  "schedules": [
+    {
+      "id": "civilian.1",
+      "intervals": [
+        {
+          "start_min": 0,
+          "end_min": 420,
+          "activity": "rest",
+          "zone": "home"
+        },
+        {
+          "start_min": 420,
+          "end_min": 540,
+          "activity": "commute",
+          "zone": "street"
+        },
+        {
+          "start_min": 540,
+          "end_min": 1020,
+          "activity": "work",
+          "zone": "commercial"
+        },
+        {
+          "start_min": 1020,
+          "end_min": 1320,
+          "activity": "leisure",
+          "zone": "waterfront"
+        },
+        {
+          "start_min": 1320,
+          "end_min": 1440,
+          "activity": "rest",
+          "zone": "home"
+        }
+      ]
+    },
+    {
+      "id": "civilian.2",
+      "intervals": [
+        {
+          "start_min": 0,
+          "end_min": 540,
+          "activity": "rest",
+          "zone": "home"
+        },
+        {
+          "start_min": 540,
+          "end_min": 780,
+          "activity": "errands",
+          "zone": "commercial"
+        },
+        {
+          "start_min": 780,
+          "end_min": 1140,
+          "activity": "leisure",
+          "zone": "street"
+        },
+        {
+          "start_min": 1140,
+          "end_min": 1440,
+          "activity": "rest",
+          "zone": "home"
+        }
+      ]
+    }
+  ],
+  "test_vectors": [
+    {
+      "id": "schedule_midnight",
+      "seed": 1001,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "minute_of_day": 1440
+      },
+      "expected": {
+        "activity": "rest",
+        "zone": "home"
+      },
+      "bounds": {
+        "minute_min": 0,
+        "minute_max": 1439
+      },
+      "negative_checks": [
+        "no gap at midnight"
+      ]
+    },
+    {
+      "id": "schedule_boundary",
+      "seed": 1002,
+      "initial": {
+        "profile_id": "npc.cautious.2",
+        "minute_of_day": 540
+      },
+      "expected": {
+        "activity": "errands",
+        "zone": "commercial"
+      },
+      "bounds": {
+        "minute_min": 0,
+        "minute_max": 1439
+      },
+      "negative_checks": [
+        "no overlap with previous interval"
+      ]
+    },
+    {
+      "id": "schedule_work",
+      "seed": 1003,
+      "initial": {
+        "profile_id": "npc.assertive.1",
+        "minute_of_day": 540
+      },
+      "expected": {
+        "activity": "work",
+        "zone": "commercial"
+      },
+      "bounds": {
+        "minute_min": 0,
+        "minute_max": 1439
+      },
+      "negative_checks": [
+        "no rest during work slot"
+      ]
+    },
+    {
+      "id": "seed_repeat",
+      "seed": 1,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "minute_of_day": 420
+      },
+      "expected": {
+        "activity": "commute",
+        "zone": "street",
+        "next_seed": 1015568748
+      },
+      "bounds": {
+        "minute_min": 0,
+        "minute_max": 1439
+      },
+      "negative_checks": [
+        "no random wall-clock dependency"
+      ]
+    }
+  ]
+}
