@@ -129,7 +129,14 @@ try:
    except RuntimeError:return False
    hold(["w"],16);wait_ticks(3)
   wait_ticks(50)
-  return any("sequence=" in l for l in rows("RY04_COMBO")[baseline:])
+  expected=["light","light","heavy"] if sequence==["j","j","k"] else ["light","kick"]
+  for line in rows("RY04_COMBO")[baseline:]:
+   m=re.search(r"sequence=(\[.*?\])",line)
+   if m:
+    try:
+     if json.loads(m[1])==expected:return True
+    except ValueError:pass
+  return False
  report("normal_jjk_chain",chain_probe(["j","j","k"]))
  report("normal_jl_chain",chain_probe(["j","l"]))
  reset();hold(["w"],40);wait_ticks(6);tap("f");tap("j");wait_ticks(28)
@@ -148,7 +155,9 @@ try:
   if len(rows("RY04_PARRY_SUCCESS"))>parries:
    hold(["w"],8);tap("j");wait_ticks(45);break
  report("normal_parry",len(rows("RY04_PARRY_SUCCESS"))>parries)
- report("normal_counter",len(rows("RY04_COUNTER"))>counters)
+ successful=rows("RY04_PARRY_SUCCESS")[parries:]
+ actor=re.search(r"actor=(\S+)",successful[0])[1] if successful else None
+ report("normal_counter",bool(actor and any("target="+actor+" " in l for l in rows("RY04_COUNTER")[counters:])))
  shot("parry_probe")
 
 except Exception as e:
