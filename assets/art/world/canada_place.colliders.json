@@ -1,0 +1,64 @@
+{
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground-level asset root",
+  "collider_space": "named node local coordinates",
+  "collision_proxies": [
+    {
+      "node": "waterfront_base",
+      "shape": "box",
+      "center_m": [
+        0,
+        1.35,
+        0
+      ],
+      "size_m": [
+        34,
+        2.7,
+        116
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "waterfront_base",
+      "shape": "box",
+      "center_m": [
+        0,
+        4.65,
+        0
+      ],
+      "size_m": [
+        27,
+        4,
+        103
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "materials": [
+    "concrete",
+    "dark_concrete",
+    "glass",
+    "sail_edge",
+    "steel",
+    "sail"
+  ],
+  "lod_intent": "LOD0 only; far LOD preserve five sail peaks, eliminate posts and merge podium; roof non-walkable by default pending lead.",
+  "design_dimensions_m": [
+    34,
+    20.8,
+    116
+  ],
+  "scale_note": "Fictionalized landmark dimensions, not surveyed; art silhouette only."
+}
