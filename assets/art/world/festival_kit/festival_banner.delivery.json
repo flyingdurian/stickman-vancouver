@@ -1,0 +1,208 @@
+{
+  "request_id": "ART-003F",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/festival_kit/festival_banner.glb",
+  "sha256": "be44303d47ba9908ef26f0694cac60c541d99a0dbed24906f97306d3fd9b6490",
+  "description": "Fictional festival entry banner on two slim anchored posts, with pennants",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -1.73,
+      0.0,
+      -0.18
+    ],
+    [
+      1.73,
+      2.76,
+      0.18
+    ]
+  ],
+  "triangles": 316,
+  "materials": [
+    "coral",
+    "dark_steel",
+    "navy",
+    "ochre",
+    "steel",
+    "teal"
+  ],
+  "root_node": "asset_root",
+  "pivot": {
+    "node": "asset_root",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion_class_suggestion": "static",
+  "mass_class_suggestion": "anchored",
+  "colliders": [
+    {
+      "id": "base_-1.55",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -1.55,
+        0.0375,
+        0
+      ],
+      "size_m": [
+        0.36,
+        0.075,
+        0.36
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "post_-1.55",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -1.55,
+        1.39,
+        0
+      ],
+      "size_m": [
+        0.1,
+        2.63,
+        0.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "base_1.55",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        1.55,
+        0.0375,
+        0
+      ],
+      "size_m": [
+        0.36,
+        0.075,
+        0.36
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "post_1.55",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        1.55,
+        1.39,
+        0
+      ],
+      "size_m": [
+        0.1,
+        2.63,
+        0.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "node": "anchor_R",
+      "parent": "asset_root",
+      "translation_m": [
+        -1.55,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "node": "anchor_L",
+      "parent": "asset_root",
+      "translation_m": [
+        1.55,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "node": "banner_attach",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        2.63,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+  "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+  "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+  "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+  "known_limitations": [
+    "Decorative cloth, pennants and high crossbar deliberately non-colliding; clear pedestrian opening; static suggested for posts.",
+    "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+  ]
+}

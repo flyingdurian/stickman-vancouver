@@ -1,0 +1,185 @@
+{
+  "request_id": "ART-003E",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/interaction_props/freestanding_bench.glb",
+  "sha256": "c338a14edacb0327e8975386c738decc73ead80e4b794fdebabe56a221bdcc3c",
+  "description": "Unbolted slatted bench, freestanding steel feet and wood seat",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.81,
+      0.0,
+      -0.325
+    ],
+    [
+      0.81,
+      0.9225,
+      0.325
+    ]
+  ],
+  "triangles": 156,
+  "materials": [
+    "dark_steel",
+    "steel",
+    "wood"
+  ],
+  "root_node": "asset_root",
+  "pivot": {
+    "node": "asset_root",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion_class_suggestion": "movable",
+  "mass_class_suggestion": "medium",
+  "colliders": [
+    {
+      "id": "leg_-0.65",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -0.65,
+        0.25,
+        0
+      ],
+      "size_m": [
+        0.17,
+        0.5,
+        0.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "leg_0.65",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0.65,
+        0.25,
+        0
+      ],
+      "size_m": [
+        0.17,
+        0.5,
+        0.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "seat",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.48,
+        0
+      ],
+      "size_m": [
+        1.62,
+        0.065,
+        0.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "back",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.75,
+        -0.25
+      ],
+      "size_m": [
+        1.62,
+        0.35,
+        0.08
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "node": "seat_L",
+      "parent": "asset_root",
+      "translation_m": [
+        0.43,
+        0.5125,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "seat_R",
+      "parent": "asset_root",
+      "translation_m": [
+        -0.43,
+        0.5125,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+  "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+  "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+  "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+  "known_limitations": [
+    "Seat sockets are geometric markers only; no sit action or anchoring decision.",
+    "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+  ]
+}

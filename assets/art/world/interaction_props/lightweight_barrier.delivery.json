@@ -1,0 +1,144 @@
+{
+  "request_id": "ART-003D",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/interaction_props/lightweight_barrier.glb",
+  "sha256": "3d896799b22ee84b958cfd2b05811575e40c291e5ad3a89d11ad3979f55e52e6",
+  "description": "Orange plastic temporary street divider with feet and contrasting panel",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.79,
+      0.0,
+      -0.26
+    ],
+    [
+      0.79,
+      0.855,
+      0.26
+    ]
+  ],
+  "triangles": 132,
+  "materials": [
+    "cone_orange",
+    "reflective_cream",
+    "rubber"
+  ],
+  "root_node": "asset_root",
+  "pivot": {
+    "node": "asset_root",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion_class_suggestion": "movable",
+  "mass_class_suggestion": "light",
+  "colliders": [
+    {
+      "id": "panel",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.525,
+        0
+      ],
+      "size_m": [
+        1.42,
+        0.68,
+        0.15
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "foot_-0.62",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -0.62,
+        0.04,
+        0
+      ],
+      "size_m": [
+        0.34,
+        0.08,
+        0.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "foot_0.62",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0.62,
+        0.04,
+        0
+      ],
+      "size_m": [
+        0.34,
+        0.08,
+        0.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "node": "grip_socket",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0.855,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+  "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+  "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+  "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+  "known_limitations": [
+    "Panel proxy closes decorative gaps; no deformable plastic.",
+    "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+  ]
+}
