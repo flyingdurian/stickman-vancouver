@@ -1,0 +1,2746 @@
+{
+  "request_id": "ART-002",
+  "contract_version": "0.3",
+  "source_issue": 6,
+  "milestone_issue": 8,
+  "status": "delivered_offline_tested_pending_integration",
+  "asset_ids_proposed": true,
+  "assets": [
+    {
+      "request_id": "ART-002A",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/vehicles/sedan.glb",
+      "sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.0599999988079072,
+          -1.3113021835042815e-08,
+          -2.3875000001862645
+        ],
+        [
+          1.0599999988079072,
+          1.440000057220459,
+          2.3875000001862645
+        ]
+      ],
+      "triangles": 3592,
+      "materials": [
+        "body_paint",
+        "glass",
+        "headlamp",
+        "hub",
+        "rim",
+        "rubber",
+        "seat",
+        "tail",
+        "trim",
+        "white"
+      ],
+      "node_transforms": {
+        "wheel_front_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.77,
+            0.33,
+            1.35
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_rear_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.77,
+            0.33,
+            -1.35
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_front_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.9,
+            0.91,
+            1.06
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_front_L": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.32,
+            0,
+            0.42000000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_rear_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.9,
+            0.91,
+            -0.26999999999999996
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_rear_L": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.32,
+            0,
+            -0.875
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_front_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.77,
+            0.33,
+            1.35
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_rear_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.77,
+            0.33,
+            -1.35
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_front_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.9,
+            0.91,
+            1.06
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_front_R": {
+          "parent": "asset_root",
+          "translation_m": [
+            -1.32,
+            0,
+            0.42000000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_rear_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.9,
+            0.91,
+            -0.26999999999999996
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_rear_R": {
+          "parent": "asset_root",
+          "translation_m": [
+            -1.32,
+            0,
+            -0.875
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "driver_seat": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "passenger_seat": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "entry_front_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.32,
+            0,
+            0.42000000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.32,
+            0,
+            -0.875
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_front_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.32,
+            0,
+            0.42000000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.32,
+            0,
+            -0.875
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "driver_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "passenger_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "door_front_L_pivot_proxy",
+          "node": "door_front_L_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.64
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.28
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_rear_L_pivot_proxy",
+          "node": "door_rear_L_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.605
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.21
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_front_R_pivot_proxy",
+          "node": "door_front_R_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.64
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.28
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_rear_R_pivot_proxy",
+          "node": "door_rear_R_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.605
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.21
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "chassis",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.48,
+            0
+          ],
+          "size_m": [
+            1.602,
+            0.55,
+            4.4814
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "cabin",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            1.175,
+            -0.24999999999999997
+          ],
+          "size_m": [
+            1.2240000000000002,
+            0.5299999999999999,
+            1.38
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Opaque stylized glazing; door opening reveals simplified cabin and fixed floor. No damage morphs, runtime handling or physics tested.",
+        "Mirrors included in actual bounds. Physics proxy intentionally coarse; gameplay owns mass and constraints."
+      ],
+      "vehicle_type": "sedan",
+      "wheel_radius_m": 0.33,
+      "wheelbase_m": 2.7,
+      "wheel_spin_axis_local": [
+        1,
+        0,
+        0
+      ],
+      "front_steer_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_hinge_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_open_sign_by_side": {
+        "L": -1,
+        "R": 1
+      },
+      "driver_side": "+X (vehicle left)",
+      "nominal_dimensions_m": [
+        1.8,
+        1.44,
+        4.62
+      ],
+      "wheel_nodes": [
+        "wheel_front_L_pivot",
+        "wheel_rear_L_pivot",
+        "wheel_front_R_pivot",
+        "wheel_rear_R_pivot"
+      ],
+      "door_nodes": [
+        "door_front_L_pivot",
+        "door_rear_L_pivot",
+        "door_front_R_pivot",
+        "door_rear_R_pivot"
+      ]
+    },
+    {
+      "request_id": "ART-002B",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/vehicles/hatchback.glb",
+      "sha256": "47db558e4ece8ce2e2f30e77c79c9edaabc0c1360033471a9fc27bd1098fcbbc",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.0199999988079071,
+          -1.1920928966180355e-08,
+          -2.0375000001862644
+        ],
+        [
+          1.0199999988079071,
+          1.5499999523162842,
+          2.0375000001862644
+        ]
+      ],
+      "triangles": 3592,
+      "materials": [
+        "body_paint",
+        "glass",
+        "headlamp",
+        "hub",
+        "rim",
+        "rubber",
+        "seat",
+        "tail",
+        "trim",
+        "white"
+      ],
+      "node_transforms": {
+        "wheel_front_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.73,
+            0.3,
+            1.24
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_rear_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.73,
+            0.3,
+            -1.24
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_front_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.86,
+            0.86,
+            1.01
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_front_L": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.28,
+            0,
+            0.28965
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_rear_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.86,
+            0.86,
+            -0.4807
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_rear_L": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.28,
+            0,
+            -1.0403499999999999
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_front_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.73,
+            0.3,
+            1.24
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_rear_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.73,
+            0.3,
+            -1.24
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_front_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.86,
+            0.86,
+            1.01
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_front_R": {
+          "parent": "asset_root",
+          "translation_m": [
+            -1.28,
+            0,
+            0.28965
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_rear_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.86,
+            0.86,
+            -0.4807
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_rear_R": {
+          "parent": "asset_root",
+          "translation_m": [
+            -1.28,
+            0,
+            -1.0403499999999999
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "driver_seat": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "passenger_seat": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "entry_front_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.28,
+            0,
+            0.28965
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.28,
+            0,
+            -1.0403499999999999
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_front_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.28,
+            0,
+            0.28965
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.28,
+            0,
+            -1.0403499999999999
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "driver_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "passenger_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "door_front_L_pivot_proxy",
+          "node": "door_front_L_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.12249999999999994,
+            -0.72035
+          ],
+          "size_m": [
+            0.06,
+            0.245,
+            1.4407
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_rear_L_pivot_proxy",
+          "node": "door_rear_L_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.12249999999999994,
+            -0.5596499999999999
+          ],
+          "size_m": [
+            0.06,
+            0.245,
+            1.1193
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_front_R_pivot_proxy",
+          "node": "door_front_R_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.12249999999999994,
+            -0.72035
+          ],
+          "size_m": [
+            0.06,
+            0.245,
+            1.4407
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_rear_R_pivot_proxy",
+          "node": "door_rear_R_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.12249999999999994,
+            -0.5596499999999999
+          ],
+          "size_m": [
+            0.06,
+            0.245,
+            1.1193
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "chassis",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.48,
+            0
+          ],
+          "size_m": [
+            1.5308,
+            0.55,
+            3.8024
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "cabin",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            1.205,
+            -0.465
+          ],
+          "size_m": [
+            1.1696,
+            0.6900000000000001,
+            1.71
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Opaque stylized glazing; door opening reveals simplified cabin and fixed floor. No damage morphs, runtime handling or physics tested.",
+        "Mirrors included in actual bounds. Physics proxy intentionally coarse; gameplay owns mass and constraints."
+      ],
+      "vehicle_type": "hatchback",
+      "wheel_radius_m": 0.3,
+      "wheelbase_m": 2.48,
+      "wheel_spin_axis_local": [
+        1,
+        0,
+        0
+      ],
+      "front_steer_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_hinge_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_open_sign_by_side": {
+        "L": -1,
+        "R": 1
+      },
+      "driver_side": "+X (vehicle left)",
+      "nominal_dimensions_m": [
+        1.72,
+        1.55,
+        3.92
+      ],
+      "wheel_nodes": [
+        "wheel_front_L_pivot",
+        "wheel_rear_L_pivot",
+        "wheel_front_R_pivot",
+        "wheel_rear_R_pivot"
+      ],
+      "door_nodes": [
+        "door_front_L_pivot",
+        "door_rear_L_pivot",
+        "door_front_R_pivot",
+        "door_rear_R_pivot"
+      ]
+    },
+    {
+      "request_id": "ART-002C",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/vehicles/police_cruiser.glb",
+      "sha256": "3e6e5c3f60961b29a1889fb912007ff1f8f19282d03721caca624103d0a89134",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.099999998807907,
+          -1.3113021835042815e-08,
+          -2.4875000001862646
+        ],
+        [
+          1.099999998807907,
+          1.6449999997019769,
+          2.4875000001862646
+        ]
+      ],
+      "triangles": 3628,
+      "materials": [
+        "blue_light",
+        "body_paint",
+        "glass",
+        "headlamp",
+        "hub",
+        "red_light",
+        "rim",
+        "rubber",
+        "seat",
+        "tail",
+        "trim",
+        "white"
+      ],
+      "node_transforms": {
+        "wheel_front_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.8099999999999999,
+            0.33,
+            1.42
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_rear_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.8099999999999999,
+            0.33,
+            -1.42
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_front_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.94,
+            0.91,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_front_L": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.3599999999999999,
+            0,
+            0.43510000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_rear_L_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.94,
+            0.91,
+            -0.27980000000000005
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_rear_L": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.3599999999999999,
+            0,
+            -0.9099
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_front_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.8099999999999999,
+            0.33,
+            1.42
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "wheel_rear_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.8099999999999999,
+            0.33,
+            -1.42
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_front_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.94,
+            0.91,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_front_R": {
+          "parent": "asset_root",
+          "translation_m": [
+            -1.3599999999999999,
+            0,
+            0.43510000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_rear_R_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.94,
+            0.91,
+            -0.27980000000000005
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "entry_rear_R": {
+          "parent": "asset_root",
+          "translation_m": [
+            -1.3599999999999999,
+            0,
+            -0.9099
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "driver_seat": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "passenger_seat": {
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "lightbar_emitter": {
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            1.65,
+            -0.05
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "entry_front_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.3599999999999999,
+            0,
+            0.43510000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.3599999999999999,
+            0,
+            -0.9099
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_front_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.3599999999999999,
+            0,
+            0.43510000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.3599999999999999,
+            0,
+            -0.9099
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "driver_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "passenger_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "lightbar_emitter",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            1.65,
+            -0.05
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "door_front_L_pivot_proxy",
+          "node": "door_front_L_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.6649
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.3298
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_rear_L_pivot_proxy",
+          "node": "door_rear_L_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.6301
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.2602
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_front_R_pivot_proxy",
+          "node": "door_front_R_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.6649
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.3298
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_rear_R_pivot_proxy",
+          "node": "door_rear_R_pivot",
+          "shape": "box",
+          "center_m": [
+            0.0,
+            -0.11750000000000005,
+            -0.6301
+          ],
+          "size_m": [
+            0.06,
+            0.235,
+            1.2602
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "chassis",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.48,
+            0
+          ],
+          "size_m": [
+            1.6732,
+            0.55,
+            4.6754
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "cabin",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            1.195,
+            -0.26
+          ],
+          "size_m": [
+            1.2784,
+            0.57,
+            1.48
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Opaque stylized glazing; door opening reveals simplified cabin and fixed floor. No damage morphs, runtime handling or physics tested.",
+        "Mirrors included in actual bounds. Physics proxy intentionally coarse; gameplay owns mass and constraints."
+      ],
+      "vehicle_type": "police_cruiser",
+      "wheel_radius_m": 0.33,
+      "wheelbase_m": 2.84,
+      "wheel_spin_axis_local": [
+        1,
+        0,
+        0
+      ],
+      "front_steer_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_hinge_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_open_sign_by_side": {
+        "L": -1,
+        "R": 1
+      },
+      "driver_side": "+X (vehicle left)",
+      "nominal_dimensions_m": [
+        1.88,
+        1.48,
+        4.82
+      ],
+      "wheel_nodes": [
+        "wheel_front_L_pivot",
+        "wheel_rear_L_pivot",
+        "wheel_front_R_pivot",
+        "wheel_rear_R_pivot"
+      ],
+      "door_nodes": [
+        "door_front_L_pivot",
+        "door_rear_L_pivot",
+        "door_front_R_pivot",
+        "door_rear_R_pivot"
+      ]
+    },
+    {
+      "request_id": "ART-002D-backpack",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/characters/accessories/backpack.glb",
+      "sha256": "f8ede89df3825d96e49eb97a137b95ddb0d4c1f1a8a2f3bb85766b4d25bcc278",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "bone-local attachment origin",
+      "bounds_m": [
+        [
+          -0.11500000208616257,
+          -0.2749999964237213,
+          -0.24250000089406967
+        ],
+        [
+          0.11500000208616257,
+          0.06750000089406967,
+          0.0925000000745058
+        ]
+      ],
+      "triangles": 60,
+      "materials": [
+        "accent",
+        "fabric_dark"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+      ],
+      "attachment_space": "bone_local",
+      "attach_joint": "chest",
+      "variant_id": "harbour_commuter",
+      "material_override_slot": "accent"
+    },
+    {
+      "request_id": "ART-002D-beanie",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/characters/accessories/beanie.glb",
+      "sha256": "a793e806bdda829013753f7ace62624f29fd53282e96b8891ed9b3a0cdfd32ef",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "bone-local attachment origin",
+      "bounds_m": [
+        [
+          -0.20499999821186066,
+          0.03200000327825547,
+          -0.20499999821186066
+        ],
+        [
+          0.20499999821186066,
+          0.29300000008940696,
+          0.20499999821186066
+        ]
+      ],
+      "triangles": 240,
+      "materials": [
+        "accent",
+        "fabric_dark"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+      ],
+      "attachment_space": "bone_local",
+      "attach_joint": "head",
+      "variant_id": "gastown_regular",
+      "material_override_slot": "accent"
+    },
+    {
+      "request_id": "ART-002D-cap",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/characters/accessories/cap.glb",
+      "sha256": "4fa24d8afdd11e28ffa07a5ce24664457c3907ad703a12306be406d3d3f809dc",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "bone-local attachment origin",
+      "bounds_m": [
+        [
+          -0.20499999821186066,
+          0.04999999642372133,
+          -0.20499999821186066
+        ],
+        [
+          0.20499999821186066,
+          0.2300000035762787,
+          0.3449999958276749
+        ]
+      ],
+      "triangles": 160,
+      "materials": [
+        "accent",
+        "fabric_dark"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+      ],
+      "attachment_space": "bone_local",
+      "attach_joint": "head",
+      "variant_id": "waterfront_runner",
+      "material_override_slot": "accent"
+    },
+    {
+      "request_id": "ART-002D-scarf",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/characters/accessories/scarf.glb",
+      "sha256": "fb64ea85efab4256d5680056540cd29eac1977a512f3e387e2c687c49da079da",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "bone-local attachment origin",
+      "bounds_m": [
+        [
+          -0.09200000017881393,
+          -0.1975000000745058,
+          -0.09200000017881393
+        ],
+        [
+          0.09200000017881393,
+          0.06899999839067458,
+          0.10100000075995923
+        ]
+      ],
+      "triangles": 104,
+      "materials": [
+        "accent",
+        "fabric_dark"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+      ],
+      "attachment_space": "bone_local",
+      "attach_joint": "neck",
+      "variant_id": "rainy_day_shopper",
+      "material_override_slot": "accent"
+    },
+    {
+      "request_id": "ART-002D-crossbody_bag",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/characters/accessories/crossbody_bag.glb",
+      "sha256": "5e02593600803acf33da3b44fb165bf96092b556698454b0cdf19bd39c2623c1",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "bone-local attachment origin",
+      "bounds_m": [
+        [
+          0.06999999701976775,
+          -0.029999998807907102,
+          0.008000001341104512
+        ],
+        [
+          0.22000000298023223,
+          0.15999999932944775,
+          0.13600000005215407
+        ]
+      ],
+      "triangles": 36,
+      "materials": [
+        "accent",
+        "fabric_dark",
+        "gold"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+      ],
+      "attachment_space": "bone_local",
+      "attach_joint": "pelvis",
+      "variant_id": "late_shift_worker",
+      "material_override_slot": "accent"
+    },
+    {
+      "request_id": "ART-002D-earmuffs",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/characters/accessories/earmuffs.glb",
+      "sha256": "bcfd68e1166be2f2a6496b861261a3e63321d1a26bc788b13407cae7efb772c7",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "bone-local attachment origin",
+      "bounds_m": [
+        [
+          -0.27099999970197675,
+          -0.06499999672174453,
+          -0.09000000357627869
+        ],
+        [
+          0.27099999970197675,
+          0.292000001847744,
+          0.09000000357627869
+        ]
+      ],
+      "triangles": 880,
+      "materials": [
+        "accent",
+        "fabric_dark"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+      ],
+      "attachment_space": "bone_local",
+      "attach_joint": "head",
+      "variant_id": "downtown_visitor",
+      "material_override_slot": "accent"
+    },
+    {
+      "request_id": "ART-002E",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/gastown_storefront_v2.glb",
+      "sha256": "412aad15ea65c0b367836806d31b7e575b4cdee66cb3c8655904b66e64755141",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -2.799999986886978,
+          -4.768371586472142e-08,
+          -0.1899999976158142
+        ],
+        [
+          2.799999986886978,
+          3.720000000298023,
+          0.30000000074505806
+        ]
+      ],
+      "triangles": 1404,
+      "materials": [
+        "brick",
+        "glass",
+        "gold",
+        "mortar",
+        "stone",
+        "wood"
+      ],
+      "node_transforms": {
+        "door_pivot": {
+          "parent": "asset_root",
+          "translation_m": [
+            0.76,
+            0,
+            0.12
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_interact": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.35,
+            0,
+            0.82
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "door_threshold": {
+          "parent": "asset_root",
+          "translation_m": [
+            1.35,
+            0,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "door_interact",
+          "parent": "asset_root",
+          "translation_m": [
+            1.35,
+            0,
+            0.82
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "door_threshold",
+          "parent": "asset_root",
+          "translation_m": [
+            1.35,
+            0,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "left_pier",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -2.38,
+            1.85,
+            0
+          ],
+          "size_m": [
+            0.84,
+            3.7,
+            0.32
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "right_pier",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            2.38,
+            1.85,
+            0
+          ],
+          "size_m": [
+            0.84,
+            3.7,
+            0.32
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "central_pier",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0.58,
+            1.85,
+            0
+          ],
+          "size_m": [
+            0.26,
+            3.7,
+            0.32
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "lintel",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            3.25,
+            0
+          ],
+          "size_m": [
+            5.6,
+            0.9,
+            0.38
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "cornice",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            3.65,
+            0
+          ],
+          "size_m": [
+            5.6,
+            0.14,
+            0.38
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "window_sill",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.73,
+            0.3,
+            0
+          ],
+          "size_m": [
+            2.35,
+            0.25,
+            0.34
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "window_glazing",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.73,
+            1.56,
+            0.07
+          ],
+          "size_m": [
+            2.3,
+            2.35,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "door_leaf",
+          "node": "door_pivot",
+          "shape": "box",
+          "center_m": [
+            0.57,
+            1.31,
+            0
+          ],
+          "size_m": [
+            1.11,
+            2.62,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Facade module only; lead places interior, back walls and runtime door collision. Window glass is opaque stylized material."
+      ],
+      "door_hinge_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "door_open_sign": -1
+    },
+    {
+      "request_id": "ART-002F-curb_v2",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/curb_v2.glb",
+      "sha256": "16724fb4783970a8f312e890f7d061cdbb348ba86c2bcb25482159f57ed885f1",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.0,
+          -7.450580430390374e-11,
+          -0.14000000059604645
+        ],
+        [
+          1.0,
+          0.15999999821186067,
+          0.355
+        ]
+      ],
+      "triangles": 24,
+      "materials": [
+        "metal",
+        "stone"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [
+        {
+          "id": "curb",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.08,
+            0
+          ],
+          "size_m": [
+            2,
+            0.16,
+            0.28
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Independent module; runtime placement and collision pending."
+      ]
+    },
+    {
+      "request_id": "ART-002F-waterfront_bench",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/waterfront_bench.glb",
+      "sha256": "dad44d18630a6ef899ba4c24be97a14e289cda115f767cbb89b6d8d1cbbd24bb",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.824999988079071,
+          1.1920928966180355e-09,
+          -0.23500000014901162
+        ],
+        [
+          0.824999988079071,
+          0.9399999904632569,
+          0.21500000074505807
+        ]
+      ],
+      "triangles": 132,
+      "materials": [
+        "metal",
+        "wood"
+      ],
+      "node_transforms": {
+        "sit_reference": {
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            0.48,
+            0.03
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "sit_reference",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            0.48,
+            0.03
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "bench",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.45,
+            0
+          ],
+          "size_m": [
+            1.7,
+            0.9,
+            0.5
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Independent module; runtime placement and collision pending."
+      ]
+    },
+    {
+      "request_id": "ART-002F-waterfront_railing",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/waterfront_railing.glb",
+      "sha256": "af35755ba98a92c8ee7816a923dc9a4b0e2844e1b833121acee0b65c76545623",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.0700000002980232,
+          -3.725290284584126e-10,
+          -0.07000000029802322
+        ],
+        [
+          1.0700000002980232,
+          1.0725000008940697,
+          0.07000000029802322
+        ]
+      ],
+      "triangles": 264,
+      "materials": [
+        "metal"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [
+        {
+          "id": "barrier",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.53,
+            0
+          ],
+          "size_m": [
+            2.1,
+            1.06,
+            0.12
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Independent module; runtime placement and collision pending."
+      ]
+    },
+    {
+      "request_id": "ART-002F-street_sign_v2",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/street_sign_v2.glb",
+      "sha256": "4a69fc60425ac31b89859d621ff36ee9398ef208f7ebcbc967eb69c86b53f220",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.46000000834465027,
+          2.3841857821338408e-08,
+          -0.04500000178813934
+        ],
+        [
+          0.46000000834465027,
+          2.799999976158142,
+          0.05900000035762787
+        ]
+      ],
+      "triangles": 892,
+      "materials": [
+        "metal",
+        "sign",
+        "white"
+      ],
+      "node_transforms": {
+        "sign_text_anchor": {
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.55,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "sign_text_anchor",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.55,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "pole",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            1.4,
+            0
+          ],
+          "size_m": [
+            0.09,
+            2.8,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Independent module; placement and interaction runtime lead-owned.",
+        "Geometric lettering; text anchor also provided."
+      ]
+    },
+    {
+      "request_id": "ART-002F-cordova_sign",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/cordova_sign.glb",
+      "sha256": "3f4f91ea61ec81769d5d83d0ee8760aa3b0d4bfa9daa62ffe3f084242f6b3c44",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.46000000834465027,
+          2.3841857821338408e-08,
+          -0.04500000178813934
+        ],
+        [
+          0.46000000834465027,
+          2.799999976158142,
+          0.05900000035762787
+        ]
+      ],
+      "triangles": 1180,
+      "materials": [
+        "metal",
+        "sign",
+        "white"
+      ],
+      "node_transforms": {
+        "sign_text_anchor": {
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.55,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "sign_text_anchor",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.55,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "pole",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            1.4,
+            0
+          ],
+          "size_m": [
+            0.09,
+            2.8,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Independent module; runtime placement and collision pending."
+      ]
+    },
+    {
+      "request_id": "ART-002F-granville_sign",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/granville_sign.glb",
+      "sha256": "3b14ecedbf5ef5ee2fee00e88331f043ccd0427bec5d293df55023040ec595b5",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.46000000834465027,
+          2.3841857821338408e-08,
+          -0.04500000178813934
+        ],
+        [
+          0.46000000834465027,
+          2.799999976158142,
+          0.05900000035762787
+        ]
+      ],
+      "triangles": 1132,
+      "materials": [
+        "metal",
+        "sign",
+        "white"
+      ],
+      "node_transforms": {
+        "sign_text_anchor": {
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.55,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sockets": [
+        {
+          "node": "sign_text_anchor",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.55,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "id": "pole",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            1.4,
+            0
+          ],
+          "size_m": [
+            0.09,
+            2.8,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Independent module; runtime placement and collision pending."
+      ]
+    },
+    {
+      "request_id": "ART-002F-mountain_silhouette",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/mountain_silhouette.glb",
+      "sha256": "800f3507121b3ec74b6cecb83f05217bed29600120e80e6c892b6471e3e1fe6c",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -600.0,
+          0.0,
+          -235.0
+        ],
+        [
+          600.0,
+          520.0,
+          55.0
+        ]
+      ],
+      "triangles": 64,
+      "materials": [
+        "mountain_far",
+        "mountain_near"
+      ],
+      "node_transforms": {},
+      "sockets": [],
+      "colliders": [],
+      "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+      "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+      "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+      "known_limitations": [
+        "Backdrop only; intentionally no collider or terrain/navigation geometry."
+      ]
+    }
+  ],
+  "notes": [
+    "No changes to existing ART-001 assets, shared contracts or engine.",
+    "Proposed IDs not registered until lead approves.",
+    "Reference combat poses omitted: no approved pose schema; lead owns timing and physics."
+  ]
+}

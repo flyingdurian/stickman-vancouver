@@ -1,0 +1,21 @@
+const C=require('../engine/combat05.js');const assert=require('node:assert/strict');let count=0;
+function test(name,fn){fn();count++;console.log('PASS',name)}
+const target={id:'n1',heading:Math.PI,origin:[0,1,1],parts:[{id:'torso',a:[0,.8,1],b:[0,1.4,1],radius:.14}]};const a=[0,1,.3],b=[0,1,1.15],o=[0,1,0];
+const wall={min:[-.5,0,.55],max:[.5,3,.65]};
+test('finite 3D segment crossing',()=>assert.ok(C.closest([0,0,0],[1,0,0],[.5,-1,0],[.5,1,0]).distance<1e-8));
+test('degenerate sphere capsule',()=>assert.equal(C.closest([0,0,0],[0,0,0],[1,0,0],[1,0,0]).distance,1));
+test('swept contact selects exact limb',()=>assert.equal(C.contact(a,b,.12,o,[target],[]).part,'torso'));
+test('miss out of reach',()=>assert.equal(C.contact(a,[0,1,.5],.12,o,[target],[]),null));
+test('wall blocks strike',()=>assert.equal(C.contact(a,b,.12,o,[target],[wall]),null));
+test('vertical miss',()=>assert.equal(C.contact([0,2,.3],[0,2,1.1],.12,o,[target],[]),null));
+test('off-axis miss',()=>assert.equal(C.contact([.7,1,.3],[.7,1,1.2],.12,o,[target],[]),null));
+test('phase progression + stamina',()=>{const s=C.state();assert.ok(C.request(s,'punch',0,0));assert.equal(s.stamina,88);assert.equal(C.phase(s.action,.05),'windup');assert.equal(C.phase(s.action,.19),'active');assert.equal(C.phase(s.action,.3),'recovery');assert.equal(C.phase(s.action,.6),'idle');});
+test('one result per attack',()=>{const s=C.state(),d=C.state();C.request(s,'punch',0,0);const h=C.contact(a,b,.12,o,[target],[]);assert.equal(C.resolve(s.action,h,d,.2,o).damage,19);assert.equal(C.resolve(s.action,h,d,.21,o),null)});
+test('front guard before damage',()=>{const s=C.state(),d=C.state();d.guard=true;C.request(s,'punch',0,0);const h=C.contact(a,b,.12,o,[target],[]);assert.deepEqual(C.resolve(s.action,h,d,.2,o),{kind:'guard',damage:3,force:.528});assert.equal(d.stamina,90)});
+test('rear guard not effective',()=>{const s=C.state(),d=C.state();d.guard=true;C.request(s,'punch',0,0);const h=C.contact(a,b,.12,o,[{...target,heading:0}],[]);assert.equal(C.resolve(s.action,h,d,.2,o).kind,'hit')});
+test('insufficient stamina guard fails',()=>{const s=C.state(),d=C.state();d.guard=true;d.stamina=9;C.request(s,'punch',0,0);assert.equal(C.resolve(s.action,C.contact(a,b,.12,o,[target],[]),d,.2,o).kind,'hit')});
+test('evade window before damage',()=>{const s=C.state(),d=C.state();C.request(s,'punch',0,0);assert.ok(C.evade(d,.1));assert.equal(C.resolve(s.action,C.contact(a,b,.12,o,[target],[]),d,.2,o).damage,0)});
+test('queued recovery follow-up',()=>{const s=C.state();C.request(s,'punch',0,0);assert.equal(C.request(s,'kick',.36,0),false);C.finish(s,.57,.01,0);assert.equal(s.action.kind,'kick')});
+test('interrupt clears queue',()=>{const s=C.state();C.request(s,'punch',0,0);C.request(s,'kick',.35,0);C.cancel(s,.4,.25);assert.equal(s.action,null);assert.equal(s.queued,null);assert.equal(C.request(s,'kick',.5,0),false)});
+test('empty stamina rejects action',()=>{const s=C.state();s.stamina=11;assert.equal(C.request(s,'punch',0,0),false)});
+console.log(`${count} deterministic checks passed`);

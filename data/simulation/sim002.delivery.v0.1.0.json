@@ -1,0 +1,45 @@
+{
+  "task_id": "SIM-002",
+  "contract_version": "0.3",
+  "asset_version": "0.1.0",
+  "status": "delivered",
+  "files": [
+    {
+      "path": "data/simulation/sim002_profiles.v0.1.0.json",
+      "sha256": "e0377978fe317429da065c865f5ca0cae1bb5a492066c20a772817a2cf83b08a",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim002_scenarios.v0.1.0.json",
+      "sha256": "a2dd49c2b253008c764b87ec7995cb5ddec22852f4f0db76ca1ce3605b8fa4d1",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/validate.v0.1.0.cjs",
+      "sha256": "12224302878abc96a67c161135ee16f90d45318d1a4a4029a9d86cb7e8358801",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/validation.v0.1.0.json",
+      "sha256": "64a0e65f238b57e043e8065081d1ff6264f7c73e7be8efc35b8e979cd806d283",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/README.v0.1.0.md",
+      "sha256": "9bf51f80e344a4ed55826053e6fd3184da95baeedf64ff8ccc1281b6a07f1ec8",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/proposed_contract_changes.v0.1.0.md",
+      "sha256": "13c12135f66ef2964bf61b8ada7f79881f2311d3a5ec31c02a239d4b2d094b5d",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    }
+  ],
+  "units": "metres, simulated seconds, milliseconds, normalized integer scores and percentages as declared in data",
+  "compatibility": "engine-neutral interface contract v0.3; no runtime consumer assumed",
+  "validation": "Reference JavaScript evaluator PASS; see validation.v0.1.0.json; Node wrapper and runtime integration pending",
+  "limitations": [
+    "Reference fixtures only; no live engine, physics, save/load, navigation or creative acceptance",
+    "SIM-002 ID comes from issue #9, not registered in v0.3 asset_requests.json"
+  ]
+}
