@@ -1,0 +1,117 @@
+[
+  {
+    "label": "bump",
+    "start_s": 0.0,
+    "end_s": 0.2798333333333333
+  },
+  {
+    "label": "contact",
+    "start_s": 0.43983333333333335,
+    "end_s": 0.7343125
+  },
+  {
+    "label": "contact variant 2",
+    "start_s": 0.8943125,
+    "end_s": 1.2277291666666668
+  },
+  {
+    "label": "guard",
+    "start_s": 1.3877291666666667,
+    "end_s": 1.6930416666666666
+  },
+  {
+    "label": "guard variant 2",
+    "start_s": 1.8530416666666667,
+    "end_s": 2.108979166666667
+  },
+  {
+    "label": "miss",
+    "start_s": 2.2689791666666665,
+    "end_s": 2.531
+  },
+  {
+    "label": "miss variant 2",
+    "start_s": 2.691,
+    "end_s": 2.9596875
+  },
+  {
+    "label": "cloth",
+    "start_s": 3.1196875,
+    "end_s": 3.4644791666666666
+  },
+  {
+    "label": "tumble",
+    "start_s": 3.6244791666666667,
+    "end_s": 4.478041666666667
+  },
+  {
+    "label": "landing",
+    "start_s": 4.638041666666667,
+    "end_s": 5.116458333333333
+  },
+  {
+    "label": "prop_small",
+    "start_s": 5.276458333333333,
+    "end_s": 5.7350208333333335
+  },
+  {
+    "label": "prop_large",
+    "start_s": 5.895020833333334,
+    "end_s": 6.7257291666666665
+  },
+  {
+    "label": "car_light",
+    "start_s": 6.885729166666667,
+    "end_s": 7.589833333333333
+  },
+  {
+    "label": "car_light variant 2",
+    "start_s": 7.749833333333333,
+    "end_s": 8.362958333333333
+  },
+  {
+    "label": "car_heavy",
+    "start_s": 8.522958333333333,
+    "end_s": 9.727125
+  },
+  {
+    "label": "car_heavy variant 2",
+    "start_s": 9.887125,
+    "end_s": 11.023479166666666
+  },
+  {
+    "label": "scrape (loop seam at +1 s)",
+    "start_s": 11.183479166666666,
+    "end_s": 13.183479166666666
+  },
+  {
+    "label": "door_force",
+    "start_s": 13.343479166666667,
+    "end_s": 13.931979166666666
+  },
+  {
+    "label": "glass",
+    "start_s": 14.091979166666667,
+    "end_s": 14.860208333333333
+  },
+  {
+    "label": "crowd_murmur (loop seam at +1 s)",
+    "start_s": 15.020208333333333,
+    "end_s": 17.020208333333333
+  },
+  {
+    "label": "crowd_shuffle (loop seam at +1 s)",
+    "start_s": 17.180208333333333,
+    "end_s": 19.180208333333333
+  },
+  {
+    "label": "crowd_festival (loop seam at +1 s)",
+    "start_s": 19.340208333333333,
+    "end_s": 21.340208333333333
+  },
+  {
+    "label": "crowd layers combined, preview only",
+    "start_s": 21.500208333333333,
+    "end_s": 25.500208333333333
+  }
+]
