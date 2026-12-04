@@ -1,0 +1,2567 @@
+{
+  "task_id": "SIM-004",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "format": "Local adapter snapshots/test recipes, not shared events or runtime schema",
+  "cases": [
+    {
+      "id": "brace_retains_after_ragdoll",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "stagger",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 200,
+            "physical": "ragdoll",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 900,
+            "physical": "recovering",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 5,
+            "t": 1200,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 6,
+            "t": 1850,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "none",
+          "telegraph",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "startled",
+          "startled",
+          "determined",
+          "determined",
+          "determined"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no counter during physical recovery",
+        "grievance not erased"
+      ]
+    },
+    {
+      "id": "rebound_retaliates_faster",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rebound",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 399,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 400,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 401,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack",
+          "none"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no early or repeated counter"
+      ]
+    },
+    {
+      "id": "brace_slower_telegraph",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 400,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 650,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "telegraph before counter"
+      ]
+    },
+    {
+      "id": "showboat_readable",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rare_showboat",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 899,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 900,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "rare is not instant"
+      ]
+    },
+    {
+      "id": "recover_unsafe",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ragdoll",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 1000,
+            "physical": "ready",
+            "safe": false,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 1100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 5,
+            "t": 1750,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "telegraph",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "unsafe ready does not act"
+      ]
+    },
+    {
+      "id": "terminal_guard_regression",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "health_zero": true
+          },
+          {
+            "seq": 3,
+            "t": 1000,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "terminal": [
+          false,
+          true,
+          true
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "A07 contradictory ready + zero health cannot act",
+        "no automatic revive"
+      ]
+    },
+    {
+      "id": "terminal_does_not_complete",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rebound",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 50,
+            "physical": "terminal",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "completions": 0,
+        "terminal": [
+          false,
+          true,
+          true
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "terminal alone not reward eligible"
+      ]
+    },
+    {
+      "id": "blocked_contact_retelegraph",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 650,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": false,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 700,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 1349,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 5,
+            "t": 1350,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "telegraph",
+          "none",
+          "counterattack"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "blocked path cancels telegraph"
+      ]
+    },
+    {
+      "id": "lost_target_recovery",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ragdoll",
+            "safe": true,
+            "visible": false,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 1000,
+            "physical": "recovering",
+            "safe": true,
+            "visible": false,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 1800,
+            "physical": "ready",
+            "safe": true,
+            "visible": false,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 5,
+            "t": 4100,
+            "physical": "ready",
+            "safe": true,
+            "visible": false,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "none",
+          "disengage"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          null
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no omniscient pursuit",
+        "loss evaluated after recovery"
+      ]
+    },
+    {
+      "id": "expiry_during_ragdoll",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 17000,
+            "physical": "ragdoll",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 18000,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "disengage"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          null
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no indefinite grievance",
+        "no clear until ready"
+      ]
+    },
+    {
+      "id": "voluntary_disengagement",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rebound",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "disengage": true
+          },
+          {
+            "seq": 3,
+            "t": 500,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "disengage",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no auto renewal"
+      ]
+    },
+    {
+      "id": "leash",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rebound",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 23,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 1000,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "disengage",
+          "none"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "bounded pursuit"
+      ]
+    },
+    {
+      "id": "range_and_stamina",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 8,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 10
+          },
+          {
+            "seq": 3,
+            "t": 200,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 850,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "pursue",
+          "none",
+          "telegraph",
+          "counterattack"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "engine stamina gate",
+        "no out-of-range attack"
+      ]
+    },
+    {
+      "id": "pursuit_bound",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 13,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 11,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 200,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 20,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "none",
+          "pursue",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no pursuit beyond bound"
+      ]
+    },
+    {
+      "id": "unperceived_contact",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": false,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 1000,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "none",
+          "none"
+        ],
+        "targets": [
+          null,
+          null
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no ground truth target"
+      ]
+    },
+    {
+      "id": "unconfirmed_contact",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": false,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "none"
+        ],
+        "targets": [
+          null
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no retaliation on miss"
+      ]
+    },
+    {
+      "id": "bystander_not_opponent",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": null,
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 50,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "completion_confirmed": true
+          },
+          {
+            "seq": 3,
+            "t": 100,
+            "physical": "ragdoll",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "none",
+          "none",
+          "none"
+        ],
+        "targets": [
+          null,
+          null,
+          null
+        ],
+        "emotions": [
+          "fearful",
+          "fearful",
+          "startled"
+        ],
+        "completions": 0
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no bystander opponent or reward"
+      ]
+    },
+    {
+      "id": "completion_once",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ragdoll",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 500,
+            "physical": "recovering",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 1000,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 5,
+            "t": 2000,
+            "physical": "terminal",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "completion_confirmed": true
+          },
+          {
+            "seq": 6,
+            "t": 2100,
+            "physical": "terminal",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "completion_confirmed": true
+          }
+        ]
+      },
+      "expected": {
+        "completions": 1,
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "down and recovery do not complete",
+        "one completion candidate"
+      ]
+    },
+    {
+      "id": "creative_no_completion",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rebound",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "terminal",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "completion_confirmed": true
+          }
+        ],
+        "mode": "creative"
+      },
+      "expected": {
+        "completions": 0
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "creative reward disabled"
+      ]
+    },
+    {
+      "id": "reset_no_completion",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 100,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "reset": true,
+            "completion_confirmed": true
+          },
+          {
+            "seq": 3,
+            "t": 1000,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "completions": 0,
+        "intents": [
+          "telegraph",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "reset not completion"
+      ]
+    },
+    {
+      "id": "duplicate_and_stale_seq",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 650,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 3,
+            "t": 600,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 700,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack",
+          "none",
+          "none",
+          "none"
+        ],
+        "rejected": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no duplicate intent",
+        "no backwards time"
+      ]
+    },
+    {
+      "id": "counter_cooldown",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.rebound",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 400,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 3,
+            "t": 1449,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 4,
+            "t": 1450,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          },
+          {
+            "seq": 5,
+            "t": 1850,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "counterattack",
+          "none",
+          "telegraph",
+          "counterattack"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "bounded frequency"
+      ]
+    },
+    {
+      "id": "target_switch_cancels_telegraph",
+      "kind": "behavior",
+      "seed": 101,
+      "initial": {
+        "archetype": "toybox.brace",
+        "steps": [
+          {
+            "seq": 1,
+            "t": 0,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "player.fixture"
+            }
+          },
+          {
+            "seq": 2,
+            "t": 600,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "contact": {
+              "confirmed": true,
+              "perceived": true,
+              "source": "other.fixture"
+            },
+            "perceived_target": "other.fixture"
+          },
+          {
+            "seq": 3,
+            "t": 650,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "perceived_target": "other.fixture"
+          },
+          {
+            "seq": 4,
+            "t": 1250,
+            "physical": "ready",
+            "safe": true,
+            "visible": true,
+            "path_clear": true,
+            "range_m": 3,
+            "home_distance_m": 2,
+            "stamina": 100,
+            "perceived_target": "other.fixture"
+          }
+        ]
+      },
+      "expected": {
+        "intents": [
+          "telegraph",
+          "telegraph",
+          "none",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "other.fixture",
+          "other.fixture",
+          "other.fixture"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no stale target counter"
+      ]
+    },
+    {
+      "id": "rare_seed_yes",
+      "kind": "spawn",
+      "seed": 13,
+      "initial": {
+        "world": "toybox",
+        "cycle": 1,
+        "enabled": true,
+        "rare_enabled": true,
+        "capacity": 3,
+        "mode": "progression"
+      },
+      "expected": {
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound",
+          "toybox.rare_showboat"
+        ],
+        "rare_count": 1,
+        "roll": 1
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "stable IDs",
+        "one rare max"
+      ]
+    },
+    {
+      "id": "rare_seed_no",
+      "kind": "spawn",
+      "seed": 1,
+      "initial": {
+        "world": "toybox",
+        "cycle": 1,
+        "enabled": true,
+        "rare_enabled": true,
+        "capacity": 3,
+        "mode": "progression"
+      },
+      "expected": {
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound"
+        ],
+        "rare_count": 0,
+        "roll": 96
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no forced rare"
+      ]
+    },
+    {
+      "id": "rare_opt_out",
+      "kind": "spawn",
+      "seed": 13,
+      "initial": {
+        "world": "toybox",
+        "cycle": 1,
+        "enabled": true,
+        "rare_enabled": false,
+        "capacity": 3,
+        "mode": "progression"
+      },
+      "expected": {
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound"
+        ],
+        "rare_count": 0
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "explicit opt-out"
+      ]
+    },
+    {
+      "id": "persistent_capacity",
+      "kind": "spawn",
+      "seed": 13,
+      "initial": {
+        "world": "toybox",
+        "cycle": 1,
+        "enabled": true,
+        "rare_enabled": true,
+        "capacity": 2,
+        "mode": "progression"
+      },
+      "expected": {
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound"
+        ],
+        "rare_count": 0
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no exceed SIM-003 slots"
+      ]
+    },
+    {
+      "id": "disabled_arena",
+      "kind": "spawn",
+      "seed": 13,
+      "initial": {
+        "world": "toybox",
+        "cycle": 1,
+        "enabled": false,
+        "rare_enabled": true,
+        "capacity": 3,
+        "mode": "progression"
+      },
+      "expected": {
+        "keys": [],
+        "rare_count": 0
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no unsolicited opponents"
+      ]
+    },
+    {
+      "id": "creative_spawn",
+      "kind": "spawn",
+      "seed": 13,
+      "initial": {
+        "world": "toybox",
+        "cycle": 1,
+        "enabled": true,
+        "rare_enabled": true,
+        "capacity": 3,
+        "mode": "creative"
+      },
+      "expected": {
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound",
+          "toybox.rare_showboat"
+        ],
+        "eligible": false
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "mode separated"
+      ]
+    },
+    {
+      "id": "profile_stability",
+      "kind": "profile",
+      "seed": 42,
+      "initial": {
+        "identity": "fixture.toybox.1.toybox.brace",
+        "archetype": "toybox.brace"
+      },
+      "expected": {
+        "stable": true,
+        "fictional": true,
+        "emotion_changes_only": true
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no personal or loot fields"
+      ]
+    },
+    {
+      "id": "civilian_profile",
+      "kind": "profile",
+      "seed": 43,
+      "initial": {
+        "identity": "civilian.shell.001",
+        "archetype": null
+      },
+      "expected": {
+        "stable": true,
+        "fictional": true,
+        "emotion_changes_only": true
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no opponent archetype"
+      ]
+    },
+    {
+      "id": "speech_cooldown",
+      "kind": "speech",
+      "seed": 5,
+      "initial": {
+        "steps": [
+          {
+            "t": 0,
+            "emotion": "angry",
+            "cue": true
+          },
+          {
+            "t": 1000,
+            "emotion": "determined",
+            "cue": true
+          },
+          {
+            "t": 2400,
+            "emotion": "angry",
+            "cue": true
+          },
+          {
+            "t": 4800,
+            "emotion": "angry",
+            "cue": true
+          }
+        ]
+      },
+      "expected": {
+        "emitted": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "no_repeat": true
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no bubble spam"
+      ]
+    },
+    {
+      "id": "speech_visibility_and_state",
+      "kind": "speech",
+      "seed": 6,
+      "initial": {
+        "steps": [
+          {
+            "t": 0,
+            "emotion": "fearful",
+            "cue": true,
+            "visible": false
+          },
+          {
+            "t": 2500,
+            "emotion": "angry",
+            "cue": true,
+            "physical": "ragdoll"
+          },
+          {
+            "t": 5000,
+            "emotion": "determined",
+            "cue": true,
+            "range": 15
+          },
+          {
+            "t": 7500,
+            "emotion": "relieved",
+            "cue": true
+          },
+          {
+            "t": 10000,
+            "emotion": "neutral",
+            "cue": false
+          },
+          {
+            "t": 12500,
+            "emotion": "neutral",
+            "cue": true,
+            "physical": "terminal"
+          }
+        ]
+      },
+      "expected": {
+        "emitted": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "no speech while down or terminal",
+        "no polling chatter"
+      ]
+    },
+    {
+      "id": "speech_global_cap",
+      "kind": "speech_cap",
+      "seed": 7,
+      "initial": {
+        "candidates": [
+          {
+            "id": "d",
+            "emotion": "neutral"
+          },
+          {
+            "id": "b",
+            "emotion": "angry"
+          },
+          {
+            "id": "c",
+            "emotion": "fearful"
+          },
+          {
+            "id": "a",
+            "emotion": "fearful"
+          },
+          {
+            "id": "e",
+            "emotion": "relieved"
+          }
+        ]
+      },
+      "expected": {
+        "ids": [
+          "a",
+          "c",
+          "b"
+        ]
+      },
+      "bounds": {
+        "counter_intents_per_step": [
+          0,
+          1
+        ],
+        "completion_candidates_per_instance": [
+          0,
+          1
+        ],
+        "rare_count": [
+          0,
+          1
+        ],
+        "max_bubble_chars": [
+          0,
+          56
+        ]
+      },
+      "negative_checks": [
+        "stable cap and priority"
+      ]
+    }
+  ]
+}
