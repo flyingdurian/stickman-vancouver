@@ -32,3 +32,7 @@ Official pinned editor and templates checked against upstream SHA512; imported a
 ## Follow-up Web runtime test
 
 Run [47366931853](https://github.com/flyingdurian/stickman-vancouver/actions/runs/47366931853) at e2769c6df1230589d375492df2d25294f6d9f538: repeated native import/physics and all exports plus Linux executable smoke successfully, then failed in the browser test setup before launch because Python package `playwright==1.51.1` was unavailable. This is a harness failure, not a measured browser engine failure. Corrected pin to listed version 1.58.0 in commit 1a31c3fce37e795e72b690664cbe29d3ca8888b7; retry [47367181122](https://github.com/flyingdurian/stickman-vancouver/actions/runs/47367181122) started. Web launch remains unverified until completed evidence is read.
+
+## Web retry outcome — verified success
+
+Run 47367181122 at 1a31c3fce37e795e72b690664cbe29d3ca8888b7, job 145160033499, completed SUCCESS. Fetched actual logs: WebGL2 compatibility renderer; `PROBE version=4.5.1-stable (official) engine_setting=Jolt Physics imported_rig=true web=true`; actual Space input `PROBE_MANUAL_RESULT finite=true momentum_transfer=true target_peak_mps=2.97871947288513 imported_rig=true web=true pass=true`; `WEB_SMOKE_RESULT keyboard_contact=true imported_rig=true errors=0 renderer=software_WebGL_test`. Linux native peak 2.97859883308411 m/s. These validate the same minimal scene in both targets, not complete gameplay parity, actual backend introspection, hardware GPU performance or hosting. No public binaries distributed.
