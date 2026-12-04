@@ -1,0 +1,62 @@
+{
+  "request_id": "ART-001F",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/world/street_kit.glb",
+  "units": "metres, Y up, +Z forward",
+  "sha256": "916bbac23b45e39ab11e31900c43297d8a45d0abc10994e7d63a08240d672bc7",
+  "bytes": 124448,
+  "status": {
+    "delivered": true,
+    "tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "compatibility": "contracts/interfaces.md v0.3; engine-neutral glTF 2.0",
+  "provenance": {
+    "origin": "Original procedural geometry and authored palette/variant metadata generated specifically for STICKMAN: VANCOUVER for this delivery; no imported models, images, textures, third-party fonts in geometry, logos, recordings or game assets.",
+    "license": "Intended for project use and commercial redistribution subject to the project owner’s applicable rights and terms; no third-party asset-license obligations identified. No external source mesh or texture was used.",
+    "method": "Reproducible Python/NumPy/trimesh primitives and hand-authored geometry, glTF 2.0 serialization. Contact sheets are software-rendered from imported geometry."
+  },
+  "acceptance_evidence": {
+    "path": "assets/art/_delivery/ART-001/validation.json",
+    "request_id": "ART-001F",
+    "passed_checks": 19,
+    "total_checks": 19
+  },
+  "known_limitations": [
+    "Staged modular roots, not city layout. Door motion, socket interaction and collision binding are untested in engine. Water/Cordova sign plates only; no Granville plate in this delivery."
+  ],
+  "technical_sidecar": {
+    "path": "assets/art/world/street_kit.colliders.json",
+    "sha256": "0c37312d461c55ec54dbb2e63043292abaac28e5ac7dd56407eed8005c62012c"
+  },
+  "bounds_m": [
+    [
+      -8.2,
+      0.0,
+      -0.21
+    ],
+    [
+      7.335,
+      4.12,
+      0.49
+    ]
+  ],
+  "triangles": 3996,
+  "materials": [
+    "blackened",
+    "lamp",
+    "bronze",
+    "concrete",
+    "dark_concrete",
+    "steel",
+    "sign",
+    "letter",
+    "brick",
+    "roof",
+    "glass",
+    "door",
+    "brass"
+  ]
+}
