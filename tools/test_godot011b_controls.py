@@ -117,6 +117,40 @@ try:
  report("module_detach",bool(rows("RY04_DETACH")))
  report("single_resolver",len(rows("TOYBOX_CONTACT player->"))==len(rows("RY03_HIT")))
  report("kick_attempt",any("kick=true" in l for l in rows("RY02_SWING")))
+ # ENGINE-011B extra normal-input probes. A failed attempt remains a failed gate.
+ report("cargo_secondary_contact",any("source=CascadeCrate" in l for l in rows("RY04_CARGO_EDGE")))
+ def chain_probe(sequence):
+  baseline=len(rows("RY04_COMBO"))
+  reset();hold(["w"],40);wait_ticks(6);tap("f")
+  for button in sequence:
+   start=len(rows("FEEL_SWING"))
+   tap(button)
+   try:wait_for(lambda:len(rows("FEEL_SWING"))>start,timeout=4)
+   except RuntimeError:return False
+   hold(["w"],16);wait_ticks(3)
+  wait_ticks(50)
+  return any("sequence=" in l for l in rows("RY04_COMBO")[baseline:])
+ report("normal_jjk_chain",chain_probe(["j","j","k"]))
+ report("normal_jl_chain",chain_probe(["j","l"]))
+ reset();hold(["w"],40);wait_ticks(6);tap("f");tap("j");wait_ticks(28)
+ parries=len(rows("RY04_PARRY_SUCCESS"));counters=len(rows("RY04_COUNTER"))
+ for attempt in range(6):
+  n=len(rows("RY03_AI"))
+  def next_cue():
+   for l in rows("RY03_AI")[n:]:
+    m=re.search(r"actor=(\S+).*contact_at=(\d+)",l)
+    if m and int(m[2])>tick()+4:return m[1],int(m[2])
+   return None
+  try:target,at=wait_for(next_cue,timeout=5)
+  except RuntimeError:break
+  if tick()<at-8:wait_for(lambda:tick()>=at-8)
+  hold(["b"],20)
+  if len(rows("RY04_PARRY_SUCCESS"))>parries:
+   hold(["w"],8);tap("j");wait_ticks(45);break
+ report("normal_parry",len(rows("RY04_PARRY_SUCCESS"))>parries)
+ report("normal_counter",len(rows("RY04_COUNTER"))>counters)
+ shot("parry_probe")
+
 except Exception as e:
  print("FEEL_HARNESS_ERROR",repr(e),flush=True);results["harness_completed"]=False
 finally:
