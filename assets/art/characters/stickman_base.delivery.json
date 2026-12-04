@@ -1,0 +1,55 @@
+{
+  "request_id": "ART-001A",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/characters/stickman_base.glb",
+  "units": "metres, Y up, +Z forward",
+  "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "bytes": 175844,
+  "status": {
+    "delivered": true,
+    "tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "compatibility": "contracts/interfaces.md v0.3; engine-neutral glTF 2.0",
+  "provenance": {
+    "origin": "Original procedural geometry and authored palette/variant metadata generated specifically for STICKMAN: VANCOUVER for this delivery; no imported models, images, textures, third-party fonts in geometry, logos, recordings or game assets.",
+    "license": "Intended for project use and commercial redistribution subject to the project owner’s applicable rights and terms; no third-party asset-license obligations identified. No external source mesh or texture was used.",
+    "method": "Reproducible Python/NumPy/trimesh primitives and hand-authored geometry, glTF 2.0 serialization. Contact sheets are software-rendered from imported geometry."
+  },
+  "acceptance_evidence": {
+    "path": "assets/art/_delivery/ART-001/validation.json",
+    "request_id": "ART-001A",
+    "passed_checks": 19,
+    "total_checks": 19
+  },
+  "known_limitations": [
+    "No animation clips or engine physics configuration. Rigid one-joint weights; numerical pose check only. Root is nonphysical."
+  ],
+  "technical_sidecar": {
+    "path": "assets/art/characters/stickman_base.rig.json",
+    "sha256": "36791bea6d45e95af051b03f306f6ff2041561dc658f9d14f92b2110a4e36614"
+  },
+  "bounds_m": [
+    [
+      -0.48056,
+      0.0,
+      -0.23
+    ],
+    [
+      0.48056,
+      1.75,
+      0.23
+    ]
+  ],
+  "triangles": 4544,
+  "materials": [
+    "ink",
+    "body",
+    "accent",
+    "face",
+    "eye",
+    "shoe"
+  ]
+}
