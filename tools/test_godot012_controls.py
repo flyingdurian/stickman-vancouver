@@ -52,9 +52,21 @@ def shot(name):
  except Exception as e:print("SCREENSHOT",e)
 def reset():
  tap("t");wait_ticks(60)
+def set_view(side):
+ names=["chase","front","left","rear","right"]
+ target=names.index(side)
+ for attempt in range(6):
+  current=int(re.search(r"index=(\d+)",rows("RY05_INSPECT_VIEW")[-1])[1])
+  if current==target:return
+  baseline=len(rows("RY05_INSPECT_VIEW"))
+  key("keydown","x")
+  try:wait_for(lambda:len(rows("RY05_INSPECT_VIEW"))>baseline,timeout=3)
+  finally:key("keyup","x")
+  wait_ticks(6)
+ raise RuntimeError("inspection view not acknowledged "+side)
 def inspection_ok(side,baseline):
- records=rows("RY05_INSPECT")[baseline:]
- return any("side="+side+" " in l and "visible=3 total=3" in l for l in records)
+ records=[l for l in rows("RY05_INSPECT ")[baseline:] if "side="+side+" " in l]
+ return bool(records and "visible=3 total=3" in records[-1] and "side="+side+" " in rows("RY05_INSPECT_VIEW")[-1])
 def enter():
  hold(["a"],68);hold(["s"],30);wait_ticks(12)
  before=len(rows("FEEL_ENTER"))
@@ -74,13 +86,13 @@ try:
   end=drive_row()
   report("parked_"+str(trial),dist(start["pos"],end["pos"])<.12 and ang(start["yaw"],end["yaw"])<.06 and end["hp"]==100)
  # Weak barrier: same throttle until breakthrough, then brake. No teleport.
- reset();enter();tap("x");wait_ticks(12);shot("intact");[tap("x") for _ in range(4)]
+ reset();enter();set_view("front");wait_ticks(12);shot("intact");set_view("chase")
  n=len(rows("RY03_BREAKTHROUGH"))
  hold(["w"],186);wait_ticks(12)
  report("weak_breakthrough",len(rows("RY03_BREAKTHROUGH"))>n)
  report("weak_panels",len(rows("RY03_PANEL"))>=4)
  report("weak_approach",bool(rows("RY03_APPROACH hard=false")))
- tap("x");wait_ticks(12);shot("weak_after");[tap("x") for _ in range(4)]
+ set_view("front");wait_ticks(12);shot("weak_after");set_view("chase")
  hold(["space"],90);wait_ticks(150)
  pre=drive_row();exits=len(rows("RY02_EXIT"));damage=len(rows("TOYBOX_CAR_DAMAGE"))
  tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>exits);wait_ticks(150)
@@ -95,10 +107,10 @@ try:
  report("localized_deform",bool(rows("RY03_DEFORM")))
  hp=end["hp"];hold(["w"],90);report("hard_hold_no_repeat_damage",drive_row()["hp"]==hp)
  hold(["space"],45);hold(["s"],85);hold(["space"],45)
- tap("x");wait_ticks(12);shot("hard_after");[tap("x") for _ in range(4)]
+ set_view("front");wait_ticks(12);shot("hard_after");set_view("chase")
  before=len(rows("RY04_DAMAGE region=front"));hold(["w"],140);hold(["space"],60);report("repeat_front",len(rows("RY04_DAMAGE region=front"))>before)
  hold(["s"],240);hold(["space"],60);report("rear_damage",bool(rows("RY04_DAMAGE region=rear")))
- n=len(rows("RY05_INSPECT"));tap("x");tap("x");tap("x");wait_ticks(24);shot("rear_after");report("inspection_rear",inspection_ok("rear",n));tap("x");tap("x")
+ n=len(rows("RY05_INSPECT "));set_view("rear");wait_ticks(24);shot("rear_after");report("inspection_rear",inspection_ok("rear",n));set_view("chase")
  hold(["space"],90);wait_ticks(150)
  exits=len(rows("RY02_EXIT"));damage=len(rows("TOYBOX_CAR_DAMAGE"))
  tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>exits);wait_ticks(150)
@@ -189,8 +201,7 @@ try:
    m=re.search(r"steering_scale=([\d.]+).*steer=(-?[\d.]+).*throttle=(-?[\d.]+)",line)
    if m and float(m[1])<.99 and abs(float(m[2]))>.5 and abs(float(m[3]))>.5:reduced=True
   report("steering_command_reduced_"+region[-1],bool(stage_one and reduced))
-  n=len(rows("RY05_INSPECT"));tap("x");tap("x")
-  if region=="side_R":tap("x");tap("x")
+  n=len(rows("RY05_INSPECT "));set_view("left" if region=="side_L" else "right")
   wait_ticks(24);shot(region+"_after");report("inspection_"+region,inspection_ok("left" if region=="side_L" else "right",n))
  # A parry in empty space must expire, with no counter granted.
  reset()
@@ -257,9 +268,9 @@ try:
  rear_rows=rows("RY04_DAMAGE region=rear ")[start:]
  report("rear_severe_repeat",any("stage=1 " in l for l in rear_rows) and any("stage=2 " in l for l in rear_rows))
  report("rear_hood_bumper_detach",all(any("part="+part+" " in l for l in rows("RY04_DETACH")[parts:]) for part in ["rear_bumper","rear_trunk_lid"]))
- n=len(rows("RY05_INSPECT"));tap("x");tap("x");tap("x");wait_ticks(24)
+ n=len(rows("RY05_INSPECT "));set_view("rear");wait_ticks(24)
  shot("rear_severe");report("inspection_rear_severe",inspection_ok("rear",n))
- tap("x");tap("x")
+ set_view("chase")
  # Negative parry token expiry after an actually earned opening.
  n=len(rows("RY04_COUNTER_EXPIRED"));actor=acquire_parry()
  if actor:wait_ticks(120)
