@@ -1,0 +1,540 @@
+{
+  "task_id": "WORLD-001",
+  "version": "0.1.0-proposal",
+  "status": "synthetic_fixture",
+  "synthetic": true,
+  "attribution": null,
+  "crs": null,
+  "origin_en_m": null,
+  "axes": "geometry [east,north] metres; engine proposal [east,up,-north]",
+  "bounds_m": [
+    0,
+    0,
+    200,
+    200
+  ],
+  "chunk_size_m": 100,
+  "features": [
+    {
+      "id": "synthetic:building:39d20a3ebce65193b806f197",
+      "kind": "building",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25,
+              110
+            ],
+            [
+              75,
+              110
+            ],
+            [
+              75,
+              145
+            ],
+            [
+              25,
+              145
+            ],
+            [
+              25,
+              110
+            ]
+          ]
+        ]
+      },
+      "bbox_m": [
+        25,
+        110,
+        75,
+        145
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "b3",
+        "geometry_sha256": "39d20a3ebce65193b806f197de69d2363d895cd1fab8077df42de9009850eba8"
+      },
+      "height_m": 11,
+      "height_status": "synthetic",
+      "style": "generic_lowrise",
+      "owner_chunk": "c_0_1",
+      "chunk_refs": [
+        "c_0_1"
+      ]
+    },
+    {
+      "id": "synthetic:building:3bc489ba880f491106abae7b",
+      "kind": "building",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145,
+              110
+            ],
+            [
+              185,
+              110
+            ],
+            [
+              185,
+              145
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              145,
+              110
+            ]
+          ]
+        ]
+      },
+      "bbox_m": [
+        145,
+        110,
+        185,
+        145
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "b4",
+        "geometry_sha256": "3bc489ba880f491106abae7b67f1a262e4f5d21ab5d08fd831a4179202a0b566"
+      },
+      "height_m": 33,
+      "height_status": "synthetic",
+      "style": "generic_tall",
+      "owner_chunk": "c_1_1",
+      "chunk_refs": [
+        "c_1_1"
+      ]
+    },
+    {
+      "id": "synthetic:building:422200403ee7014e59467bca",
+      "kind": "building",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75,
+              102
+            ],
+            [
+              110,
+              102
+            ],
+            [
+              110,
+              130
+            ],
+            [
+              75,
+              130
+            ],
+            [
+              75,
+              102
+            ]
+          ]
+        ]
+      },
+      "bbox_m": [
+        75,
+        102,
+        110,
+        130
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "b5",
+        "geometry_sha256": "422200403ee7014e59467bcae94943d8b2f483f03269c347b01708b169d0b09e"
+      },
+      "height_m": 15,
+      "height_status": "synthetic",
+      "style": "generic_midrise",
+      "owner_chunk": "c_0_1",
+      "chunk_refs": [
+        "c_0_1",
+        "c_1_1"
+      ]
+    },
+    {
+      "id": "synthetic:building:b51ab104de835c93c6ef4ace",
+      "kind": "building",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120,
+              180
+            ],
+            [
+              155,
+              180
+            ],
+            [
+              155,
+              195
+            ],
+            [
+              120,
+              195
+            ],
+            [
+              120,
+              180
+            ]
+          ]
+        ]
+      },
+      "bbox_m": [
+        120,
+        180,
+        155,
+        195
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "b6",
+        "geometry_sha256": "b51ab104de835c93c6ef4ace86aa8458dcb271d8a033528213284c78ee7776a8"
+      },
+      "height_m": null,
+      "height_status": "unknown",
+      "style": "generic_unclassified",
+      "owner_chunk": "c_1_1",
+      "chunk_refs": [
+        "c_1_1"
+      ]
+    },
+    {
+      "id": "synthetic:building:ba23062cbc95ddbff3356dc9",
+      "kind": "building",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110,
+              15
+            ],
+            [
+              145,
+              15
+            ],
+            [
+              145,
+              60
+            ],
+            [
+              110,
+              60
+            ],
+            [
+              110,
+              15
+            ]
+          ]
+        ]
+      },
+      "bbox_m": [
+        110,
+        15,
+        145,
+        60
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "b2",
+        "geometry_sha256": "ba23062cbc95ddbff3356dc98a078dc95173c5d70fb3b1827340f9702e69722f"
+      },
+      "height_m": 18,
+      "height_status": "synthetic",
+      "style": "generic_midrise",
+      "owner_chunk": "c_1_0",
+      "chunk_refs": [
+        "c_1_0"
+      ]
+    },
+    {
+      "id": "synthetic:building:fea0ee50268ade153f8339d4",
+      "kind": "building",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15,
+              15
+            ],
+            [
+              45,
+              15
+            ],
+            [
+              45,
+              60
+            ],
+            [
+              15,
+              60
+            ],
+            [
+              15,
+              15
+            ]
+          ]
+        ]
+      },
+      "bbox_m": [
+        15,
+        15,
+        45,
+        60
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "b1",
+        "geometry_sha256": "fea0ee50268ade153f8339d4cfb0cbcfba797b164928c63418c8cb8b12907b69"
+      },
+      "height_m": 9,
+      "height_status": "synthetic",
+      "style": "generic_lowrise",
+      "owner_chunk": "c_0_0",
+      "chunk_refs": [
+        "c_0_0"
+      ]
+    },
+    {
+      "id": "synthetic:road:8e0631b0fa66aff4a97e60a0",
+      "kind": "road",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            95,
+            -10
+          ],
+          [
+            95,
+            210
+          ]
+        ]
+      },
+      "bbox_m": [
+        95,
+        -10,
+        95,
+        210
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "r2",
+        "geometry_sha256": "8e0631b0fa66aff4a97e60a097ef0c2ef33c2fab253fabf608abdbcf83302803"
+      },
+      "height_m": null,
+      "height_status": "unknown",
+      "style": null,
+      "owner_chunk": "c_0_0",
+      "chunk_refs": [
+        "c_0_0",
+        "c_0_1"
+      ]
+    },
+    {
+      "id": "synthetic:road:de389f96db31757a2ae74a0e",
+      "kind": "road",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -15,
+            85
+          ],
+          [
+            100,
+            85
+          ],
+          [
+            215,
+            85
+          ]
+        ]
+      },
+      "bbox_m": [
+        -15,
+        85,
+        215,
+        85
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "r1",
+        "geometry_sha256": "de389f96db31757a2ae74a0ec9628aca1547c9a413250525e5aed555156ab51d"
+      },
+      "height_m": null,
+      "height_status": "unknown",
+      "style": null,
+      "owner_chunk": "c_0_0",
+      "chunk_refs": [
+        "c_0_0",
+        "c_1_0"
+      ]
+    },
+    {
+      "id": "synthetic:road:e4d8d4b4859253458bef51dd",
+      "kind": "road",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0,
+            170
+          ],
+          [
+            200,
+            170
+          ]
+        ]
+      },
+      "bbox_m": [
+        0,
+        170,
+        200,
+        170
+      ],
+      "source": {
+        "dataset": "original_synthetic",
+        "record_id": "r3",
+        "geometry_sha256": "e4d8d4b4859253458bef51dd714fe3bbd3d47edecd2bc0d642c25e3ee5e081ce"
+      },
+      "height_m": null,
+      "height_status": "unknown",
+      "style": null,
+      "owner_chunk": "c_0_1",
+      "chunk_refs": [
+        "c_0_1",
+        "c_1_1"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "id": "c_0_0",
+      "bounds_m": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "feature_ids": [
+        "synthetic:building:fea0ee50268ade153f8339d4",
+        "synthetic:road:8e0631b0fa66aff4a97e60a0",
+        "synthetic:road:de389f96db31757a2ae74a0e"
+      ]
+    },
+    {
+      "id": "c_1_0",
+      "bounds_m": [
+        100,
+        0,
+        200,
+        100
+      ],
+      "feature_ids": [
+        "synthetic:building:ba23062cbc95ddbff3356dc9",
+        "synthetic:road:de389f96db31757a2ae74a0e"
+      ]
+    },
+    {
+      "id": "c_0_1",
+      "bounds_m": [
+        0,
+        100,
+        100,
+        200
+      ],
+      "feature_ids": [
+        "synthetic:building:39d20a3ebce65193b806f197",
+        "synthetic:building:422200403ee7014e59467bca",
+        "synthetic:road:8e0631b0fa66aff4a97e60a0",
+        "synthetic:road:e4d8d4b4859253458bef51dd"
+      ]
+    },
+    {
+      "id": "c_1_1",
+      "bounds_m": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "feature_ids": [
+        "synthetic:building:3bc489ba880f491106abae7b",
+        "synthetic:building:422200403ee7014e59467bca",
+        "synthetic:building:b51ab104de835c93c6ef4ace",
+        "synthetic:road:e4d8d4b4859253458bef51dd"
+      ]
+    }
+  ],
+  "terrain": {
+    "spacing_m": 50,
+    "shape": [
+      5,
+      5
+    ],
+    "order": "south_to_north rows, west_to_east columns",
+    "vertical_datum": "synthetic local",
+    "samples_m": [
+      [
+        0,
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      [
+        0.75,
+        1.25,
+        1.75,
+        2.25,
+        2.75
+      ],
+      [
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5
+      ],
+      [
+        2.25,
+        2.75,
+        3.25,
+        3.75,
+        4.25
+      ],
+      [
+        3,
+        3.5,
+        4,
+        4.5,
+        5
+      ]
+    ]
+  },
+  "counts": {
+    "road": 3,
+    "building": 6
+  },
+  "selected": {
+    "road": 3,
+    "building": 6
+  },
+  "rejected": []
+}

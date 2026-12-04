@@ -1,0 +1,274 @@
+{
+  "road": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "r1",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              -15,
+              85
+            ],
+            [
+              100,
+              85
+            ],
+            [
+              215,
+              85
+            ]
+          ]
+        },
+        "properties": {}
+      },
+      {
+        "type": "Feature",
+        "id": "r2",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              95,
+              -10
+            ],
+            [
+              95,
+              210
+            ]
+          ]
+        },
+        "properties": {}
+      },
+      {
+        "type": "Feature",
+        "id": "r3",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              0,
+              170
+            ],
+            [
+              200,
+              170
+            ]
+          ]
+        },
+        "properties": {}
+      }
+    ]
+  },
+  "building": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "b1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                15,
+                15
+              ],
+              [
+                45,
+                15
+              ],
+              [
+                45,
+                60
+              ],
+              [
+                15,
+                60
+              ],
+              [
+                15,
+                15
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "height_m": 9
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b2",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                110,
+                15
+              ],
+              [
+                145,
+                15
+              ],
+              [
+                145,
+                60
+              ],
+              [
+                110,
+                60
+              ],
+              [
+                110,
+                15
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "height_m": 18
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b3",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                25,
+                110
+              ],
+              [
+                75,
+                110
+              ],
+              [
+                75,
+                145
+              ],
+              [
+                25,
+                145
+              ],
+              [
+                25,
+                110
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "height_m": 11
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                145,
+                110
+              ],
+              [
+                185,
+                110
+              ],
+              [
+                185,
+                145
+              ],
+              [
+                145,
+                145
+              ],
+              [
+                145,
+                110
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "height_m": 33
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b5",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                75,
+                102
+              ],
+              [
+                110,
+                102
+              ],
+              [
+                110,
+                130
+              ],
+              [
+                75,
+                130
+              ],
+              [
+                75,
+                102
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "height_m": 15
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "b6",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                120,
+                180
+              ],
+              [
+                155,
+                180
+              ],
+              [
+                155,
+                195
+              ],
+              [
+                120,
+                195
+              ],
+              [
+                120,
+                180
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "height_m": null
+        }
+      }
+    ]
+  }
+}

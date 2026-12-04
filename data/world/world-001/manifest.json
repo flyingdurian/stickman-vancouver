@@ -1,0 +1,59 @@
+{
+  "id": "WORLD-001",
+  "version": "0.1.0-proposal",
+  "status": {
+    "delivered": "synthetic data and feasibility pipeline",
+    "tested": "synthetic structural checks only",
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "path": "data/world/world-001/",
+  "units": "metres; geometry east/north; elevation explicitly synthetic or null",
+  "provenance": "Original synthetic input and original tooling; no imported geodata. Source metadata references in sources.json.",
+  "license": "Synthetic/code original project contribution; municipal data if acquired subject to Open Government Licence - Vancouver; OSM not imported.",
+  "compatibility": "Engine-neutral proposal; interface v0.3 metre scale, Lead approval pending; no runtime binding.",
+  "limitations": [
+    "No actual real sector, measured heights or terrain",
+    "CLI and live API untested",
+    "simple geometry checks only; no full topology",
+    "no engine or streaming performance tests"
+  ],
+  "files": [
+    {
+      "path": "data/world/world-001/pipeline.mjs",
+      "sha256": "600089dc69638b0e202d275d35b0b56221121d5a40f84e4db453236648cb3cdb",
+      "bytes": 7257
+    },
+    {
+      "path": "data/world/world-001/synthetic-input.json",
+      "sha256": "beff431e3f336ff1a12c663de99f283a18089b98429dbce573a4b648b5719eee",
+      "bytes": 4888
+    },
+    {
+      "path": "data/world/world-001/synthetic-sector.json",
+      "sha256": "e4f850b4abbc347eb10a05e59bdcb5968604e899741914a48e0e569a58699bad",
+      "bytes": 10456
+    },
+    {
+      "path": "data/world/world-001/validation.json",
+      "sha256": "eab667406a0380ee5200dc2aff983d42e131b3f4bae55e523107bf1d5f09cd8d",
+      "bytes": 1585
+    },
+    {
+      "path": "data/world/world-001/fetch-transform.mjs",
+      "sha256": "1659a5dc3f1d1ec4e3ecd95f69f8ce5537dcbcd499dda66d1821319b2ac4c72c",
+      "bytes": 2563
+    },
+    {
+      "path": "data/world/world-001/sources.json",
+      "sha256": "98e5ef17249f8f15ef4e03fa7845565ce2acdedd5e84c517f2afee08d1d4aa01",
+      "bytes": 1697
+    },
+    {
+      "path": "data/world/world-001/README.md",
+      "sha256": "0fd22ff78d88676f8257001dfead0ffb29950deb264d61922f1009bdfd2c040d",
+      "bytes": 5244
+    }
+  ],
+  "manifest_self_hash": "excluded to avoid self-reference"
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "WORLD-001",
+  "review_date": "2026-12-04",
+  "attribution": "Contains information licensed under the Open Government Licence - Vancouver.",
+  "license_url": "https://opendata.vancouver.ca/pages/licence/",
+  "sources": [
+    {
+      "id": "public-streets",
+      "url": "https://opendata.vancouver.ca/explore/assets/public-streets/",
+      "coverage": "City street centrelines and names; excludes non-City streets layer",
+      "currency": "exact current snapshot unverified",
+      "accuracy": "mixed survey and approximate geometry",
+      "status": "catalog only; raw not retrieved"
+    },
+    {
+      "id": "building-footprints-2015",
+      "url": "https://opendata.vancouver.ca/explore/dataset/building-footprints-2015/",
+      "coverage": "generalized main exterior components from 2015 orthophotos; parcel splitting possible",
+      "currency": "2015; not updated",
+      "accuracy": "approximate, comparison use; current completeness unverified",
+      "status": "catalog only; raw not retrieved; heights not presumed"
+    },
+    {
+      "id": "lidar-2022",
+      "url": "https://opendata.vancouver.ca/explore/assets/lidar-2022/",
+      "coverage": "City and UBC Endowment Lands, 134 km2 nominal, tiled LAS",
+      "currency": "2022",
+      "horizontal": "UTM zone 10; verify exact datum from tile metadata",
+      "vertical": "CGVD28GVRD per City catalog",
+      "status": "catalog only; raw tile/datum/accuracy not verified"
+    },
+    {
+      "id": "osm",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "status": "assessed only; not imported; separate database and share-alike review before any future combination"
+    }
+  ]
+}

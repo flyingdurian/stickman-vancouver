@@ -1,0 +1,53 @@
+{
+  "task_id": "WORLD-001",
+  "version": "0.1.0-proposal",
+  "executed": "2026-12-04",
+  "environment": "JavaScript tool isolate, same functions serialized in pipeline.mjs; not Node CLI",
+  "tests": {
+    "nonempty roads and buildings": true,
+    "unique ids": true,
+    "no rejected features": true,
+    "geometry checks": true,
+    "chunk references reciprocal": true,
+    "terrain dimensions": true,
+    "no fabricated real elevations": true,
+    "explicit synthetic marker": true,
+    "deterministic repeat": true,
+    "cross-boundary reference": true,
+    "invalid ring rejected": true,
+    "projection within 0.01m of pyproj reference": true,
+    "real mode ignores unverified heights": true,
+    "sha256 known vector": true
+  },
+  "pass": true,
+  "projection_error_m": 0.0003827214241035312,
+  "synthetic_results": {
+    "checks": {
+      "nonempty roads and buildings": true,
+      "unique ids": true,
+      "no rejected features": true,
+      "geometry checks": true,
+      "chunk references reciprocal": true,
+      "terrain dimensions": true,
+      "no fabricated real elevations": true,
+      "explicit synthetic marker": true
+    },
+    "pass": true,
+    "counts": {
+      "road": 3,
+      "building": 6
+    },
+    "unknown_building_heights": 1,
+    "terrain_valid_samples": 25,
+    "rejections": []
+  },
+  "real_data_ingestion": "BLOCKED: DNS resolution and web raw API access",
+  "not_tested": [
+    "live API retrieval",
+    "full polygon topology / overlaps",
+    "actual municipal coverage",
+    "LiDAR ingestion",
+    "engine runtime",
+    "visual acceptance"
+  ]
+}
