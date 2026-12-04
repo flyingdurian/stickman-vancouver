@@ -51,6 +51,8 @@ var last_hit_positive:=false
 var impact_normal:=Vector3.ZERO
 var input_expiry:=0
 var parry_flash_until:=0
+var cargo_edges:Dictionary={}
+var guard_recoil_clip:="guard_recoil_R"
 
 func _ready() -> void:
 	vehicle_map=read_json("res://assets/sedan_damage_map.json")
@@ -90,6 +92,11 @@ func reset_arena() -> void:
 	impact_normal=Vector3.ZERO
 	input_expiry=0
 	parry_flash_until=0
+	cargo_edges.clear()
+	combo_serial=0
+	parry_count=0
+	last_guard_recoil=0
+	guard_recoil_clip="guard_recoil_R"
 	evasion_clip=""
 	panels.clear()
 	panel_origins.clear()
@@ -145,7 +152,7 @@ func reset_arena() -> void:
 				panel_origins[b.get_instance_id()]=p
 	sign_at(Vector3(7,2.6,8.8),"REINFORCED • STOP" if hard_target else "BREAKAWAY • DRIVE THROUGH",34,Color("#ffdb9b"),true)
 	setup_modular_car()
-	var rear_barrier:=static_box(Vector3(7,1,-15.3),Vector3(4.5,2,.5),Color("#5b656a"))
+	var rear_barrier:=static_box(Vector3(7,1,-15.3),Vector3(8.4,2,.5),Color("#5b656a"))
 	rear_barrier.name="RearTestBarrier"
 	sign_at(Vector3(7,2.5,-15),"REAR TEST",30,Color("#ffe1a0"),true)
 	var corner:=static_box(Vector3(10.6,.8,-1.0),Vector3(.7,1.6,2.8),Color("#78878b"))
@@ -274,8 +281,12 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 	if stage==2 and dv>2:
 		if region=="front":
 			detach_part("front_bumper",dir)
+			if dv>=3.5:
+				detach_part("front_hood",dir)
 		elif region=="rear":
 			detach_part("rear_bumper",dir)
+			if dv>=3.5:
+				detach_part("rear_trunk_lid",dir)
 	print("RY04_DAMAGE region=",region," score=",score," stage=",stage," point=",local," dv=",dv)
 
 func process_impacts() -> void:
@@ -358,7 +369,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 				for label in actor.get("limb_labels",{}).values():
 					if is_instance_valid(label):
 						label.visible=not injury_effects
-		if e.keycode==KEY_B and not seated and not shop_open and tick>=parry_ready and attack_elapsed<0 and actors[0].down<=0 and player_stamina>=12:
+		if e.keycode==KEY_B and not seated and not shop_open and tick>=parry_ready and attack_elapsed<0 and actors[0].down<=0 and actors[0].stagger<=0 and tick>=dodge_until and tick>=int(actors[0].get("guard_open_until",0)) and guard_meter>=25 and player_stamina>=12:
 			parry_until=tick+12
 			parry_ready=tick+40
 			player_stamina-=4
@@ -406,8 +417,10 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 	if a.is_player and a.down<=0 and attack_elapsed<0:
 		if tick<dodge_until and clips.has(evasion_clip):
 			sample_clip(a,evasion_clip,float(tick-evasion_start)/60,1.0)
-		elif tick<last_guard_recoil and clips.has("guard_recoil_R"):
-			sample_clip(a,"guard_recoil_R",.37-float(last_guard_recoil-tick)/60,1.0)
+		elif tick<last_guard_recoil and clips.has(guard_recoil_clip):
+			sample_clip(a,guard_recoil_clip,.37-float(last_guard_recoil-tick)/60,1.0)
+		elif next_left and speed<.15 and Input.is_physical_key_pressed(KEY_B):
+			sample_clip(a,"ready_guard_mirrored",float(a.get("motion_time",0)),1.0)
 
 func attack_step(dt: float) -> void:
 	if attack_buffer>0 and tick>input_expiry:
@@ -424,7 +437,7 @@ func attack_step(dt: float) -> void:
 		kicking=kick_buffer
 		grounded_action=(kicking or attack_heavy) and grounded_nearby()
 		var kind:="grounded" if grounded_action else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
-		var side:=choose_side(actors[0],kind)
+		var side:=choose_side(actors[0],"kick" if kicking else kind)
 		active_side=side
 		var cost:=float(gp3.actions[kind].cost)
 		if kind=="heavy" and equipped.tool==gp3.tool.id and side=="R":
@@ -437,15 +450,8 @@ func attack_step(dt: float) -> void:
 			notify("Recover stamina or change damaged limb")
 			return
 		player_stamina-=cost
-		var suffix:="_L" if side=="L" else ""
-		if grounded_action:
-			active_clip=("grounded_kick" if kicking else "grounded_strike")+suffix
-		elif kicking:
-			active_clip="standing_kick"+suffix
-		elif attack_heavy:
-			active_clip="heavy_swing"+suffix
-		else:
-			active_clip="punch_"+side+("_body" if aim_body else "_head")
+		var binding:Dictionary=action_map.actions[kind+"_"+side]
+		active_clip=str(binding["foot" if kicking else "hand"] if grounded_action else (binding["torso" if aim_body else "head"] if kind=="light" else binding["default"]))
 		print("RY04_ACTION kind=",kind," side=",side," clip=",active_clip," stamina=",player_stamina)
 		kick_buffer=false
 		attack_buffer=0
@@ -541,7 +547,7 @@ func _physics_process(dt:float) -> void:
 			print("RY03_PANEL moved=",panel_moved.size()," body=",b.name," velocity=",b.linear_velocity)
 	if trace_mode and tick%30==0:
 		print("RY03_STATUS hard=",hard_target," panels_moved=",panel_moved.size()," car=",car.position," speed=",planar(car.linear_velocity).length()," integrity=",car_hp)
-	toast.text="Panels %d/12 • Cargo %d/6 • Combo %d" % [panel_moved.size(),cascade_count,combo_serial]
+	toast.text="Panels %d/12 • Cargo %d/6 (%d contacts) • Combo %d" % [panel_moved.size(),cascade_count,cargo_edges.size(),combo_serial]
 	top_line.text+="  •  STAMINA "+str(roundi(player_stamina))+"  •  GUARD "+str(roundi(guard_meter))
 	if tick<counter_until:
 		toast.text+=" • COUNTER READY"
@@ -552,7 +558,7 @@ func _physics_process(dt:float) -> void:
 	if seated:
 		bottom_line.text="%.0f km/h  •  %d%% integrity  •  X rotates inspection  •  C target  •  Brake + E" % [planar(car.linear_velocity).length()*3.6,car_hp]
 	elif message_time<=0:
-		bottom_line.text="F focus • Q evade • R aim high/body • J/K/L attacks • C compare • T reset"
+		bottom_line.text="F focus • Q evade • R aim • J/K/L attacks • B parry/hold guard • C compare • T reset"
 
 # Posed anatomical segments, evaluated in world coordinates. Actor contact has one authority.
 func posed_region(a:Dictionary,tip:Vector3,radius:float) -> Dictionary:
@@ -640,15 +646,15 @@ func resolve_contact(tip:Vector3) -> bool:
 	var profile: Dictionary = combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
 	var affinity := int(profile.affinity.get(kind,1000))
 	var ticket := critical_roll(a.id)
-	var bonus:=3000 if tick<=counter_until and counter_target==a.id and not grounded else 0
+	var immune: bool = kind in profile.immune
+	var guard: bool = tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and float(a.get("guard_meter",100))>=25 and Vector3(a.facing).dot(-dir)>.45
+	var bonus:=3000 if tick<=counter_until and counter_target==a.id and not grounded and not guard and not immune else 0
 	if bonus>0:
 		counter_until=0
 		counter_target=""
 		print("RY04_COUNTER target=",a.id," bonus_bp=",bonus," ticket=",ticket)
-	var crit := ticket<mini(8500,int(rule.critical_bp)+bonus)
-	var immune: bool = kind in profile.immune
-	var outcome := "immune" if immune else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit")))
-	var guard: bool = tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and Vector3(a.facing).dot(-dir)>.45
+	var crit := not guard and not immune and ticket<mini(8500,int(rule.critical_bp)+bonus)
+	var outcome := "immune" if immune else ("resisted" if guard else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit"))))
 	if guard:
 		region="arm_L" if Vector3(a.facing).cross(dir).y>0 else "arm_R"
 		a.guard_meter=maxf(0,float(a.get("guard_meter",100))-float(gp3.actions[kind].wear))
@@ -687,6 +693,7 @@ func resolve_contact(tip:Vector3) -> bool:
 					a.stagger=0
 					a.knock=Vector3(a.knock)*recoil
 				elif not down:
+					a.npc_clip=""
 					a.stagger=float(combat_rules.poise.stagger_ms)/1000
 					a.protected_tick=tick+ceili(float(combat_rules.poise.stagger_ms+combat_rules.poise.protected_after_ms)*.06)
 		var points: Dictionary=a.get("injury_points",{})
@@ -715,6 +722,8 @@ func resolve_contact(tip:Vector3) -> bool:
 	elif crit and affinity>1000:
 		schedule_layer("effective",-10,3,2)
 	damage_fx(tip,actual,outcome)
+	if crit and affinity!=1000:
+		preset_fx(tip+Vector3.UP*.13,"effective" if affinity>1000 else "resisted")
 	if protected and actual>0:
 		preset_fx(tip,"stagger_resisted")
 	notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
@@ -883,7 +892,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	var p:Dictionary=actors[0]
 	var dir:=planar(player.position-Vector3(a.body.position)).normalized()
 	var front:bool=Vector3(p.facing).dot(-dir)>.45
-	if front and tick<=parry_until and tick>=int(p.get("guard_open_until",0)) and player_stamina>=8 and attack_elapsed<0 and not p.terminal:
+	if front and parry_until>0 and tick<=parry_until and tick>=int(p.get("guard_open_until",0)) and guard_meter>=25 and player_stamina>=8 and attack_elapsed<0 and p.stagger<=0 and tick>=dodge_until and not p.terminal:
 		parry_until=0
 		player_stamina-=8
 		a.npc_clip=""
@@ -898,6 +907,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		parry_count+=1
 		parry_flash_until=tick+30
 		last_guard_recoil=tick+22
+		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
 		play_sound("guard",-1)
 		schedule_layer("critical",-8,2,2)
 		preset_fx(point,"effective")
@@ -916,7 +926,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		notify("PARRY! Counter opening • +30% critical chance")
 		print("RY04_PARRY_SUCCESS tick=",tick," actor=",a.id," count=",parry_count)
 		return
-	var guard:bool=Input.is_physical_key_pressed(KEY_B) and front and player_stamina>=8 and tick>=int(p.get("guard_open_until",0))
+	var guard:bool=Input.is_physical_key_pressed(KEY_B) and front and guard_meter>=25 and player_stamina>=8 and tick>=int(p.get("guard_open_until",0)) and attack_elapsed<0 and tick>=dodge_until
 	var rule:Dictionary=combat_rules.actions.heavy if heavy else combat_rules.actions.light
 	var side:="L" if str(a.npc_clip).contains("_L") else "R"
 	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,"arm_"+side)*(.28 if guard else 1.0)-float(stats.armor)*.1))
@@ -925,6 +935,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		player_stamina=maxf(0,player_stamina-8)
 		guard_meter=maxf(0,guard_meter-(32 if heavy else 14))
 		last_guard_recoil=tick+22
+		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
 		if guard_meter<=0:
 			p.guard_open_until=tick+42
 			print("RY04_GUARD_BREAK actor=player")
@@ -939,6 +950,12 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		add_injury(p,region)
 		update_limb_indicator(p,region,int(points[region]))
 	damage_actor(p,amount,dir,false)
+	if not guard:
+		attack_elapsed=-1
+		attack_buffer=0
+		combo_hits.clear()
+		parry_until=0
+		active_clip=""
 	if guard and not p.terminal:
 		p.stagger=0
 		p.knock=Vector3(p.knock)*.25
@@ -958,6 +975,13 @@ func step_core(dt: float) -> void:
 	car_pre_velocity = car.linear_velocity
 	message_time = maxf(0,message_time-dt)
 	player_stamina=minf(100,player_stamina+dt*(0.0 if attack_elapsed>=0 else float(gp3.resources.staminaRegen)))
+	if parry_until>0 and tick>parry_until:
+		print("RY04_PARRY_EXPIRED tick=",tick)
+		parry_until=0
+	if counter_until>0 and tick>counter_until:
+		print("RY04_COUNTER_EXPIRED target=",counter_target," tick=",tick)
+		counter_until=0
+		counter_target=""
 	if not Input.is_physical_key_pressed(KEY_B):
 		guard_meter=minf(100,guard_meter+dt*float(gp3.resources.guardRegen))
 	var move := Vector3(float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D)),0,float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S)))
@@ -1074,6 +1098,24 @@ func step_ry03(dt: float) -> void:
 	if trace_mode and tick%30==0:
 		print("YARD_TRACE tick=",tick," player=",player.position," ball=",ball.position," ball_speed=",ball.linear_velocity.length()," pins=",pin_count," fps=",Engine.get_frames_per_second())
 
+
+func crate_contact(other:Node,crate:RigidBody3D) -> void:
+	super.crate_contact(other,crate)
+	if not is_instance_valid(other) or not is_instance_valid(crate) or not cascade_props.has(crate):
+		return
+	if not other is RigidBody3D or other==car or other==crate:
+		return
+	if not (other.has_meta("cascade") or other.has_meta("weak_panel")):
+		return
+	var source:=other as RigidBody3D
+	var rel:float=(source.linear_velocity-crate.linear_velocity).length()
+	if rel<.65 and maxf(source.linear_velocity.length(),crate.linear_velocity.length())<1.1:
+		return
+	var edge:=str(mini(source.get_instance_id(),crate.get_instance_id()))+":"+str(maxi(source.get_instance_id(),crate.get_instance_id()))
+	if cargo_edges.has(edge):
+		return
+	cargo_edges[edge]=true
+	print("RY04_CARGO_EDGE source=",source.name," target=",crate.name," relative_speed=",rel," count=",cargo_edges.size())
 
 func rebuild_player_gear() -> void:
 	var a: Dictionary = actors[0]
