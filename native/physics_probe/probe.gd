@@ -6,6 +6,7 @@ var linked: RigidBody3D
 var headless_test := false
 var ticks := 0
 var peak_target_speed := 0.0
+var manual_start_tick := -1
 var camera: Camera3D
 var label: Label
 var rig_instance: Node3D
@@ -73,6 +74,11 @@ func _physics_process(_delta: float) -> void:
 	if headless_test and ticks == 30:
 		ball_body.apply_central_impulse(Vector3(9,0,0))
 	peak_target_speed = maxf(peak_target_speed,target.linear_velocity.length())
+	if manual_start_tick >= 0 and ticks - manual_start_tick >= 180:
+		var finite_manual := ball_body.position.is_finite() and target.position.is_finite() and linked.position.is_finite()
+		var moved_manual := target.position.x > 0.15 and peak_target_speed > 0.2
+		print("PROBE_MANUAL_RESULT finite=",finite_manual," momentum_transfer=",moved_manual," target_peak_mps=",peak_target_speed," imported_rig=",rig_instance != null," web=",OS.has_feature("web")," pass=",finite_manual and moved_manual and rig_instance != null)
+		manual_start_tick = -1
 	if headless_test and ticks >= 180:
 		var finite := ball_body.position.is_finite() and target.position.is_finite() and linked.position.is_finite()
 		var moved := target.position.x > 0.15 and peak_target_speed > 0.2
@@ -83,6 +89,8 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE:
+			manual_start_tick = ticks
+			peak_target_speed = 0.0
 			ball_body.apply_central_impulse(Vector3(9,0,0))
 		if event.keycode == KEY_R:
 			get_tree().reload_current_scene()
