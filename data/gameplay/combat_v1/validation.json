@@ -1,8 +1,9 @@
 {
   "status": "offline_passed",
-  "runner": "V8; loaded pinned GAMEPLAY-001 actual evaluator and catalog; executed same functions as delivered; Node CLI not run",
+  "runner": "V8; fetched committed reference and pinned GAMEPLAY-001 actual evaluator/catalog; executed complete revised CommonJS test source using require/console adapters, Node CLI not run",
   "upstream": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
-  "passed": 41,
+  "prior_issue": "First serialized test readback had an out-of-scope clone helper; corrected to JSON roundtrip and reran full source.",
+  "passed": 44,
   "tests": [
     "upstream catalogue and mappings",
     "reject contact",
@@ -44,6 +45,9 @@
     "reset epoch cannot be reused immediately",
     "GP001 actual equip, loot and reset continuity",
     "creative does not transfer combat or economy",
+    "QA-shaped 82HP eight-light sequence opens counter windows",
+    "armor reduces positive damage",
+    "damage cap and remaining HP",
     "critical sample distribution"
   ],
   "checks": {
@@ -128,6 +132,72 @@
         "damage": 19,
         "reaction": "stagger_resisted",
         "interrupted": false
+      }
+    ],
+    "qa_shaped_82hp": [
+      {
+        "at": 0,
+        "damage": 10,
+        "hp": 72,
+        "reaction": "stagger",
+        "can_act": false,
+        "protected_until": 760
+      },
+      {
+        "at": 260,
+        "damage": 10,
+        "hp": 62,
+        "reaction": "stagger_resisted",
+        "can_act": true,
+        "protected_until": 760
+      },
+      {
+        "at": 520,
+        "damage": 10,
+        "hp": 52,
+        "reaction": "stagger_resisted",
+        "can_act": true,
+        "protected_until": 760
+      },
+      {
+        "at": 780,
+        "damage": 10,
+        "hp": 42,
+        "reaction": "stagger",
+        "can_act": false,
+        "protected_until": 1540
+      },
+      {
+        "at": 1040,
+        "damage": 10,
+        "hp": 32,
+        "reaction": "stagger_resisted",
+        "can_act": true,
+        "protected_until": 1540
+      },
+      {
+        "at": 1300,
+        "damage": 10,
+        "hp": 22,
+        "reaction": "stagger_resisted",
+        "can_act": true,
+        "protected_until": 1540
+      },
+      {
+        "at": 1560,
+        "damage": 10,
+        "hp": 12,
+        "reaction": "stagger",
+        "can_act": false,
+        "protected_until": 2320
+      },
+      {
+        "at": 1820,
+        "damage": 10,
+        "hp": 1,
+        "reaction": "stagger_resisted",
+        "can_act": true,
+        "protected_until": 2320
       }
     ],
     "heavy_critical": {

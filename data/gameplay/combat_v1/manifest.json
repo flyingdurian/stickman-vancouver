@@ -32,18 +32,18 @@
     },
     {
       "path": "data/gameplay/combat_v1/tests.cjs",
-      "sha256": "4f9293d9229a9f0c04e1fc6ef71f2dedcb58079292d2963d3e3faf5f793b0af6",
-      "bytes": 10218
+      "sha256": "e17b5a66b9b48167bedafe47778a5697897cc3f675824c4de46301a477dcee2a",
+      "bytes": 11406
     },
     {
       "path": "data/gameplay/combat_v1/validation.json",
-      "sha256": "02a78ddee42050032035bc3070797f73a8485d40aac286b6bcbffb27f232d085",
-      "bytes": 3705
+      "sha256": "5016c4832261bf33e36dc0e5be4d601f99830a84aa9a8beafb0d413ad9e05c00",
+      "bytes": 5428
     },
     {
       "path": "data/gameplay/combat_v1/README.md",
-      "sha256": "04b52d600e96630f472bd39d21abf9969534a3aac45d54148ddd5060deac5ca3",
-      "bytes": 6997
+      "sha256": "d66bb55c9c8f05bdb153b8e30e6781b5c2d93c422980d3277d7245b3dc090e1b",
+      "bytes": 7140
     }
   ]
 }
