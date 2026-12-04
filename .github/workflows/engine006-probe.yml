@@ -24,7 +24,7 @@ jobs:
           timeout 45 builds/engine006-probe/Linux/toybox.x86_64 --headless -- --probe-test
       - name: Launch same scene in local Web export
         run: |
-          python3 -m pip install --break-system-packages playwright==1.51.1
+          python3 -m pip install --break-system-packages playwright==1.58.0
           python3 tools/test_godot006_web.py
       - name: Report output checksums (no public build upload)
         run: cat builds/engine006-probe/SHA256SUMS
