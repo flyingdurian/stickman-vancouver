@@ -1,0 +1,111 @@
+{
+  "punch_L_head": {
+    "frames": 19,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.6659299123266518,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 45.01583866051675
+  },
+  "punch_L_body": {
+    "frames": 20,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 36.351481701252
+  },
+  "punch_R_head": {
+    "frames": 19,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.665835689951332,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 45.06054871914345
+  },
+  "punch_R_body": {
+    "frames": 20,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.657728561331451,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 37.085028498060126
+  },
+  "guard_recoil_L": {
+    "frames": 15,
+    "min_key_skin_y_m": -3.3306690738754696e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 25.49332343875824
+  },
+  "guard_recoil_R": {
+    "frames": 15,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 37.702866659207146
+  },
+  "bob": {
+    "frames": 15,
+    "min_key_skin_y_m": -3.608224830031759e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 13.944687483761607
+  },
+  "weave_L": {
+    "frames": 17,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 16.48851972646262
+  },
+  "weave_R": {
+    "frames": 17,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 17.46131094196993
+  },
+  "sidestep_L": {
+    "frames": 25,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 17.058532766757438
+  },
+  "sidestep_R": {
+    "frames": 25,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 15.44102188523577
+  },
+  "evade_back": {
+    "frames": 25,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_key_skin_y_m": 1.6577119805566287,
+    "max_ik_clamp_m": 0,
+    "max_local_key_step_deg": 15.319078961129383
+  },
+  "ready_guard_mirrored": {
+    "frames": 49,
+    "derived_mirror_of": "ready_guard",
+    "mirrored_guard_required": true
+  },
+  "heavy_swing_L": {
+    "frames": 25,
+    "derived_mirror_of": "heavy_swing",
+    "mirrored_guard_required": true
+  },
+  "standing_kick_L": {
+    "frames": 29,
+    "derived_mirror_of": "standing_kick",
+    "mirrored_guard_required": true
+  },
+  "grounded_kick_L": {
+    "frames": 32,
+    "derived_mirror_of": "grounded_kick",
+    "mirrored_guard_required": true
+  },
+  "grounded_strike_L": {
+    "frames": 30,
+    "derived_mirror_of": "grounded_strike",
+    "mirrored_guard_required": true
+  }
+}

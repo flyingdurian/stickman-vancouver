@@ -1,0 +1,65 @@
+{
+  "request_id": "ART-007D",
+  "version": "0.3",
+  "id_status": "proposed visual mapping for existing confirmed GP001 ID",
+  "catalog_id": "gp.tool.puff",
+  "visual_ref": "toybox.puff",
+  "path": "assets/art/characters/equipment/ART-007/puff_paddle.glb",
+  "sha256": "e77e560c42c9ada8ebe2e41c14968230a8f9bbc6cdb4f7113be55049775d5042",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "attachment": {
+    "joint": "hand_R",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "inherit_uniform_actor_scale": true
+  },
+  "bounds_m": [
+    [
+      -0.235,
+      -0.175,
+      -0.035
+    ],
+    [
+      0.235,
+      0.175,
+      0.485
+    ]
+  ],
+  "sweep_reference": {
+    "joint": "hand_R",
+    "center_joint_local_m": [
+      0,
+      0,
+      0.41
+    ],
+    "tip_joint_local_m": [
+      0,
+      0.015,
+      0.485
+    ],
+    "shape_hint": "ellipsoid broad visual pad, local radii [0.235,0.175,0.071]; lead owns actual shape, swept samples and confirmed contact"
+  },
+  "provenance": "Original fictional padded toy, no external or licensed weapon assets; commercial project use.",
+  "binding": "Use existing GP001 tool ID. Remove placeholder when equipped; use right-hand compatible ART-005 clip and actual paddle center/shape instead of nominal .27m tip. No new item, stats, price or damage logic.",
+  "status": "delivered_offline_tested_pending_integration",
+  "bytes": 16028,
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending.",
+    "Actual collision and equipment clearance not tested; toy art only."
+  ]
+}

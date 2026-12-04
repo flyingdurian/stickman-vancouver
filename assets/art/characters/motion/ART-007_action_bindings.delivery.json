@@ -1,0 +1,18 @@
+{
+  "request_id": "ART-007B-map",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/motion/ART-007_action_bindings.json",
+  "sha256": "1cb34b103f17f36b1a9bc13ef42ce1fc365f4866a2ae14e5b958859176daaf1f",
+  "bytes": 13621,
+  "units": "seconds and metres",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Local action/clip bindings and marker table for GP003",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending."
+  ],
+  "source_gp003_commit": "495603bf6235a733bbd23d4e29d39f250baf4c68"
+}

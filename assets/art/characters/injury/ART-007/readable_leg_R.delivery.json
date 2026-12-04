@@ -1,0 +1,33 @@
+{
+  "request_id": "ART-007C",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/injury/ART-007/readable_leg_R.glb",
+  "sha256": "0639b3006fa7c40a6fcea443b86528e813c745778851d38f8810668a2d68b2f8",
+  "bytes": 5624,
+  "units": "metres; +Y up, +Z forward",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Readable region leg_R marks",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending.",
+    "Non-gory graphic scuffs; intentionally broad palette, can look like bands on narrow limbs. Gear and unusual posed clipping not tested."
+  ],
+  "attachment_joint": "shin_R",
+  "bounds_m": [
+    [
+      -0.04452052916278981,
+      -0.2654942241031887,
+      -0.04483723625015755
+    ],
+    [
+      0.04119207536609527,
+      -0.08942301129765846,
+      0.04483723625015755
+    ]
+  ],
+  "triangles": 120,
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31"
+}
