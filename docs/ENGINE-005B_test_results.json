@@ -1,0 +1,424 @@
+{
+  "initial": {
+    "crowd": 250,
+    "tiers": {
+      "persistent": 20,
+      "reactive": 55,
+      "ambient": 175
+    },
+    "ragdolls": 0,
+    "peakDolls": 0,
+    "physicsContacts": 0,
+    "entry": null,
+    "vehicles": [
+      {
+        "id": 0,
+        "model": "sedan",
+        "x": 5.165552048943937,
+        "z": 69.9,
+        "vx": -5.025978310965002,
+        "vz": 3.077524125553655e-16,
+        "heading": -1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 1,
+        "model": "hatchback",
+        "x": 74.1,
+        "z": 72.71179204434156,
+        "vx": 0,
+        "vz": 6.663061757804826,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 2,
+        "model": "sedan",
+        "x": 37.1511668683961,
+        "z": -2.1,
+        "vx": -6.631888861302286,
+        "vz": 4.060860733147415e-16,
+        "heading": -1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 3,
+        "model": "sedan",
+        "x": -74.1,
+        "z": 21.417820198461413,
+        "vx": 6.970888532811412e-16,
+        "vz": -5.6921624566894025,
+        "heading": 3.141592653589793,
+        "damage": 0
+      },
+      {
+        "id": 4,
+        "model": "hatchback",
+        "x": 30.3195175928995,
+        "z": 74.1,
+        "vx": 6.881690861657262,
+        "vz": 4.2138203432250785e-16,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 5,
+        "model": "police_cruiser",
+        "x": -2.1,
+        "z": -58.745512526482344,
+        "vx": 5.760278376046051e-16,
+        "vz": -4.703624245012179,
+        "heading": 3.141592653589793,
+        "damage": 0
+      },
+      {
+        "id": 6,
+        "model": "sedan",
+        "x": 76.24140202347189,
+        "z": -69.9,
+        "vx": 6.817879294510931,
+        "vz": 4.1747470274979133e-16,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 7,
+        "model": "hatchback",
+        "x": 2.1,
+        "z": 26.538167098537087,
+        "vx": 0,
+        "vz": 6.488774927100167,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 8,
+        "model": "sedan",
+        "x": 5.432059756480157,
+        "z": 38.1,
+        "vx": 6.963322286494076,
+        "vz": 4.2638051747931996e-16,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 9,
+        "model": "sedan",
+        "x": -38.1,
+        "z": -3.708633854985237,
+        "vx": 6.71339916512503e-16,
+        "vz": -5.481906431959942,
+        "heading": 3.141592653589793,
+        "damage": 0
+      },
+      {
+        "id": 10,
+        "model": "hatchback",
+        "x": -66.72946288716048,
+        "z": -69.9,
+        "vx": 4.684891403187066,
+        "vz": 2.8686686306329963e-16,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 11,
+        "model": "sedan",
+        "x": 2.1,
+        "z": 42.853038942441344,
+        "vx": 0,
+        "vz": 4.105235979659483,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 12,
+        "model": "sedan",
+        "x": -51.06929021794349,
+        "z": -2.1,
+        "vx": -6.317818872630596,
+        "vz": 3.8685483299798997e-16,
+        "heading": -1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 13,
+        "model": "hatchback",
+        "x": -69.9,
+        "z": 46.44806797429919,
+        "vx": 0,
+        "vz": 4.330221617827192,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 14,
+        "model": "police_cruiser",
+        "x": -24,
+        "z": -68.45,
+        "vx": 0,
+        "vz": 0,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 15,
+        "model": "sedan",
+        "x": -32.45,
+        "z": -60,
+        "vx": 0,
+        "vz": 0,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 16,
+        "model": "hatchback",
+        "x": 48,
+        "z": 3.55,
+        "vx": 0,
+        "vz": 0,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 17,
+        "model": "sedan",
+        "x": 39.55,
+        "z": -60,
+        "vx": 0,
+        "vz": 0,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 18,
+        "model": "sedan",
+        "x": 48,
+        "z": 75.55,
+        "vx": 0,
+        "vz": 0,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 19,
+        "model": "hatchback",
+        "x": -68.45,
+        "z": -24,
+        "vx": 0,
+        "vz": 0,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 20,
+        "model": "sedan",
+        "x": 12,
+        "z": -32.45,
+        "vx": 0,
+        "vz": 0,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 21,
+        "model": "sedan",
+        "x": 3.55,
+        "z": -24,
+        "vx": 0,
+        "vz": 0,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 22,
+        "model": "hatchback",
+        "x": 12,
+        "z": 39.55,
+        "vx": 0,
+        "vz": 0,
+        "heading": 1.5707963267948966,
+        "damage": 0
+      },
+      {
+        "id": 23,
+        "model": "police_cruiser",
+        "x": 75.55,
+        "z": 12,
+        "vx": 0,
+        "vz": 0,
+        "heading": 0,
+        "damage": 0
+      },
+      {
+        "id": 24,
+        "model": "sedan",
+        "x": -2.8,
+        "z": -54,
+        "vx": 0,
+        "vz": -0.0,
+        "heading": 3.141592653589793,
+        "damage": 0
+      }
+    ],
+    "audio": {
+      "bank": 61,
+      "context": "running",
+      "decoded": 3,
+      "starts": 3,
+      "loops": 3,
+      "failures": []
+    },
+    "profiles": 12,
+    "festival": true,
+    "renderer": "CPU depth buffer"
+  },
+  "decode": {
+    "decoded": 61,
+    "failures": []
+  },
+  "audio_playback": {
+    "bank": 61,
+    "context": "running",
+    "decoded": 61,
+    "starts": 4,
+    "loops": 3,
+    "failures": []
+  },
+  "rig contact + expressive knockdown": {
+    "pass": true,
+    "health": 81,
+    "rag": 1,
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "start",
+        "sim_time_s": 10,
+        "actor": "player",
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 2,
+        "kind": "hit",
+        "sim_time_s": 10.166666666666657,
+        "actor": "player",
+        "target": 0,
+        "part": "torso",
+        "damage": 19
+      }
+    ]
+  },
+  "out of range miss": {
+    "pass": true,
+    "hp": 100
+  },
+  "wall obstructed miss": {
+    "pass": true,
+    "hp": 100
+  },
+  "front guard before damage": {
+    "pass": true,
+    "hp": 97
+  },
+  "NPC contact uses shared path": {
+    "pass": true,
+    "hp": 81
+  },
+  "player guard before damage": {
+    "pass": true,
+    "hp": 97
+  },
+  "safe ragdoll recovery": {
+    "pass": true,
+    "down": true,
+    "recovered": true,
+    "x": -0.08258255559074228,
+    "z": 4.835807941105642
+  },
+  "vehicle transfers momentum and damage": {
+    "pass": true,
+    "a": {
+      "x": 0.07983554635982405,
+      "z": 2.4912622097583705,
+      "vz": 3.3118679430324875,
+      "yaw": 0.22428608297049493,
+      "damage": 8.51150168424165
+    },
+    "b": {
+      "x": 0.7983860853561121,
+      "z": 7.4278474364297145,
+      "vz": 4.017723404079039,
+      "yaw": 0.37254329348277354,
+      "damage": 8.51150168424165
+    }
+  },
+  "moving occupied vehicle transaction": {
+    "pass": true,
+    "occupied": true,
+    "car": true,
+    "drivers": 1,
+    "speed": 1.663497757596924
+  },
+  "locked parked vehicle interaction": {
+    "pass": true,
+    "entered": true
+  },
+  "blocked exit preserves occupancy": {
+    "pass": true,
+    "stillInCar": true
+  },
+  "sprint contact crowd chain": {
+    "pass": true,
+    "hits": 3,
+    "rag": 5
+  },
+  "crowd contact cap + finite ragdolls": {
+    "pass": true,
+    "active": 24,
+    "peak": 24
+  },
+  "save restores ownership, wanted, cash (storage substitute)": {
+    "pass": true,
+    "cash": 432,
+    "wanted": 2,
+    "ownership": true,
+    "vz": 3,
+    "memory": 9
+  },
+  "page_errors": [],
+  "manual_frame_ms": [
+    198.69999999995343,
+    108.20000000006985,
+    75,
+    104.29999999993015,
+    63.5,
+    73.20000000006985,
+    66.40000000002328,
+    71
+  ],
+  "real_time_12s": {
+    "frames": 229,
+    "median_ms": 33.400000000001455,
+    "p95_ms": 100,
+    "sim_s": 12.550000000000203,
+    "renderer": "CPU depth buffer",
+    "crowd": 250,
+    "audio": {
+      "bank": 61,
+      "context": "running",
+      "decoded": 6,
+      "starts": 12,
+      "loops": 3,
+      "failures": []
+    },
+    "pos": {
+      "x": 2.8,
+      "z": -84.92999999999884
+    }
+  },
+  "passed": 14,
+  "total": 14
+}

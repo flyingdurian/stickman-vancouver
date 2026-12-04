@@ -1,0 +1,823 @@
+{
+  "rig_type": "glTF skin; 100% one-joint weights per vertex (rigid segments)",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "nominal_height_m": 1.75,
+  "origin": "ground between feet",
+  "rest_pose": "A-pose, all local joint rotations identity, consistent axis basis; limb angles defined by child translation",
+  "joint_transforms": [
+    {
+      "name": "root",
+      "parent": null,
+      "local_translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "joint_index": 0
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "local_translation_m": [
+        0.0,
+        0.87,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0,
+        0.87,
+        0
+      ],
+      "joint_index": 1
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "local_translation_m": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0,
+        1.04,
+        0
+      ],
+      "joint_index": 2
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "local_translation_m": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0,
+        1.21,
+        0
+      ],
+      "joint_index": 3
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "local_translation_m": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0,
+        1.32,
+        0
+      ],
+      "joint_index": 4
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "local_translation_m": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0,
+        1.52,
+        0
+      ],
+      "joint_index": 5
+    },
+    {
+      "name": "upper_arm_L",
+      "parent": "chest",
+      "local_translation_m": [
+        0.145,
+        0.005,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0.145,
+        1.215,
+        0
+      ],
+      "joint_index": 6
+    },
+    {
+      "name": "forearm_L",
+      "parent": "upper_arm_L",
+      "local_translation_m": [
+        0.165,
+        -0.2,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0.31,
+        1.015,
+        0
+      ],
+      "joint_index": 7
+    },
+    {
+      "name": "hand_L",
+      "parent": "forearm_L",
+      "local_translation_m": [
+        0.13,
+        -0.2,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0.44,
+        0.815,
+        0
+      ],
+      "joint_index": 8
+    },
+    {
+      "name": "upper_arm_R",
+      "parent": "chest",
+      "local_translation_m": [
+        -0.145,
+        0.005,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        -0.145,
+        1.215,
+        0
+      ],
+      "joint_index": 9
+    },
+    {
+      "name": "forearm_R",
+      "parent": "upper_arm_R",
+      "local_translation_m": [
+        -0.165,
+        -0.2,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        -0.31,
+        1.015,
+        0
+      ],
+      "joint_index": 10
+    },
+    {
+      "name": "hand_R",
+      "parent": "forearm_R",
+      "local_translation_m": [
+        -0.13,
+        -0.2,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        -0.44,
+        0.815,
+        0
+      ],
+      "joint_index": 11
+    },
+    {
+      "name": "thigh_L",
+      "parent": "pelvis",
+      "local_translation_m": [
+        0.105,
+        -0.01,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0.105,
+        0.86,
+        0
+      ],
+      "joint_index": 12
+    },
+    {
+      "name": "shin_L",
+      "parent": "thigh_L",
+      "local_translation_m": [
+        0.015,
+        -0.4,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0.12,
+        0.46,
+        0
+      ],
+      "joint_index": 13
+    },
+    {
+      "name": "foot_L",
+      "parent": "shin_L",
+      "local_translation_m": [
+        0.005,
+        -0.365,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        0.125,
+        0.095,
+        0
+      ],
+      "joint_index": 14
+    },
+    {
+      "name": "thigh_R",
+      "parent": "pelvis",
+      "local_translation_m": [
+        -0.105,
+        -0.01,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        -0.105,
+        0.86,
+        0
+      ],
+      "joint_index": 15
+    },
+    {
+      "name": "shin_R",
+      "parent": "thigh_R",
+      "local_translation_m": [
+        -0.015,
+        -0.4,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        -0.12,
+        0.46,
+        0
+      ],
+      "joint_index": 16
+    },
+    {
+      "name": "foot_R",
+      "parent": "shin_R",
+      "local_translation_m": [
+        -0.005,
+        -0.365,
+        0.0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "rest_world_translation_m": [
+        -0.125,
+        0.095,
+        0
+      ],
+      "joint_index": 17
+    }
+  ],
+  "collision_proxies": [
+    {
+      "node": "pelvis",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        0.27,
+        0.13,
+        0.17
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "spine",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.0,
+          0.17,
+          0.0
+        ]
+      ],
+      "radius_m": 0.066,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "pelvis",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.0,
+          0.17,
+          0.0
+        ]
+      ],
+      "radius_m": 0.066,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "chest",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        0.32,
+        0.16,
+        0.15
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "neck",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.0,
+          0.2,
+          0.0
+        ]
+      ],
+      "radius_m": 0.04,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "chest",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.0,
+          0.11,
+          0.0
+        ]
+      ],
+      "radius_m": 0.045,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "head",
+      "shape": "sphere",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "radius_m": 0.23
+    },
+    {
+      "node": "upper_arm_L",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.165,
+          -0.2,
+          0.0
+        ]
+      ],
+      "radius_m": 0.043,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "forearm_L",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.13,
+          -0.2,
+          0.0
+        ]
+      ],
+      "radius_m": 0.037,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "hand_L",
+      "shape": "sphere",
+      "center_m": [
+        0,
+        -0.027,
+        0
+      ],
+      "radius_m": 0.052
+    },
+    {
+      "node": "thigh_L",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.015,
+          -0.4,
+          0.0
+        ]
+      ],
+      "radius_m": 0.052,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "shin_L",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.005,
+          -0.365,
+          0.0
+        ]
+      ],
+      "radius_m": 0.042,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "foot_L",
+      "shape": "box",
+      "center_m": [
+        0,
+        -0.047,
+        0.062
+      ],
+      "size_m": [
+        0.105,
+        0.096,
+        0.235
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "upper_arm_R",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -0.165,
+          -0.2,
+          0.0
+        ]
+      ],
+      "radius_m": 0.043,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "forearm_R",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -0.13,
+          -0.2,
+          0.0
+        ]
+      ],
+      "radius_m": 0.037,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "hand_R",
+      "shape": "sphere",
+      "center_m": [
+        0,
+        -0.027,
+        0
+      ],
+      "radius_m": 0.052
+    },
+    {
+      "node": "thigh_R",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -0.015,
+          -0.4,
+          0.0
+        ]
+      ],
+      "radius_m": 0.052,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "shin_R",
+      "shape": "capsule",
+      "endpoint_centers_m": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -0.005,
+          -0.365,
+          0.0
+        ]
+      ],
+      "radius_m": 0.042,
+      "definition": "hemisphere centers; total length = endpoint distance + 2r"
+    },
+    {
+      "node": "foot_R",
+      "shape": "box",
+      "center_m": [
+        0,
+        -0.047,
+        0.062
+      ],
+      "size_m": [
+        0.105,
+        0.096,
+        0.235
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "root_proxy": null,
+  "root_proxy_reason": "nonphysical locomotion/reference root; pelvis and 16 other named physical joints carry proxies",
+  "collision_space": "named joint local coordinates; proxies only, not embedded collision meshes; gameplay owns masses, joints, constraints, layers",
+  "materials": [
+    "ink",
+    "body",
+    "accent",
+    "face",
+    "eye",
+    "shoe"
+  ],
+  "lod_intent": "LOD0 only, reuse one skin; later lower head tessellation and consolidate materials for distant crowds",
+  "limitations": [
+    "No animation clips, no engine-specific physics resources; runtime integration owned by lead.",
+    "Rig has rigid articulated geometry, not deforming clothing."
+  ]
+}

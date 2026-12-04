@@ -1,0 +1,122 @@
+{
+  "task": "QA-002",
+  "version": "0.1",
+  "baseline_commit": "a7550506272e7e741097cbbc7035e418fdd14596",
+  "source_blobs": {
+    "builds/stickman_sandbox_03.html": "6d8302f0ff64c38f71ec4724e0c26654124ad757",
+    "engine/waterfront04.js": "0833cc06cf9c4a4d8d5fe224ed6e3a16f3ba1d65"
+  },
+  "execution": "V8 JavaScript isolated fixtures, exact extracted definitions from GitHub; deterministic rand=.99; stubs for incident, audio, notification, storage and world. Windup advanced manually; full game loop not executed.",
+  "results": [
+    {
+      "id": "B01-wall-contact",
+      "observed": {
+        "hp": 76,
+        "playerBlocked": false,
+        "targetBlocked": false
+      },
+      "expectedBaseline": {
+        "hp": 76,
+        "playerBlocked": false,
+        "targetBlocked": false
+      },
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B02-auto-facing",
+      "observed": {
+        "hp": 76,
+        "heading": 3.141592653589793
+      },
+      "expectedBaseline": {
+        "hp": 76,
+        "heading": 3.141592653589793
+      },
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B03-outside-legacy-radius",
+      "observed": 100,
+      "expectedBaseline": 100,
+      "matched": true,
+      "kind": "control"
+    },
+    {
+      "id": "B04-rear-guard-refund",
+      "observed": {
+        "hp": 98.2,
+        "stamina": 94
+      },
+      "expectedBaseline": {
+        "hp": 98.2,
+        "stamina": 94
+      },
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B05-lethal-before-refund",
+      "observed": {
+        "hp": 100,
+        "x": 3,
+        "z": 10,
+        "stamina": 100
+      },
+      "expectedBaseline": {
+        "hp": 100,
+        "x": 3,
+        "z": 10,
+        "stamina": 100
+      },
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B06-timer-only-dodge",
+      "observed": 100,
+      "expectedBaseline": 100,
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B07-both-exits-blocked",
+      "observed": {
+        "inCar": false,
+        "x": 0,
+        "z": 0
+      },
+      "expectedBaseline": {
+        "inCar": false,
+        "x": 0,
+        "z": 0
+      },
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B08-save-scope",
+      "observed": {
+        "cash": 321,
+        "wanted": 0,
+        "police": 0
+      },
+      "expectedBaseline": {
+        "cash": 321,
+        "wanted": 0,
+        "police": 0
+      },
+      "matched": true,
+      "kind": "defect reproduced in isolation"
+    },
+    {
+      "id": "B09-camera-boom-obstacle",
+      "observed": true,
+      "expectedBaseline": true,
+      "matched": true,
+      "kind": "control"
+    }
+  ],
+  "full_runtime": "BLOCKED: container cannot resolve github.com; build output not checked into baseline tree; no integrated browser, renderer, measured FPS, real audio or persistence evidence."
+}
