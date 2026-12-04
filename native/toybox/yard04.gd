@@ -48,6 +48,9 @@ var evasion_start:=0
 var chain_target:=""
 var last_hit_target:=""
 var last_hit_positive:=false
+var impact_normal:=Vector3.ZERO
+var input_expiry:=0
+var parry_flash_until:=0
 
 func _ready() -> void:
 	vehicle_map=read_json("res://assets/sedan_damage_map.json")
@@ -84,6 +87,9 @@ func reset_arena() -> void:
 	chain_target=""
 	last_hit_target=""
 	last_hit_positive=false
+	impact_normal=Vector3.ZERO
+	input_expiry=0
+	parry_flash_until=0
 	evasion_clip=""
 	panels.clear()
 	panel_origins.clear()
@@ -243,8 +249,12 @@ func detach_part(part:String,dir:Vector3) -> void:
 
 func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 	var local:=car.to_local(point)
-	var region: String="front" if local.z>1.25 else ("rear" if local.z< -1.25 else ("side_L" if local.x>0 else "side_R"))
+	var local_n:=car.global_basis.inverse()*impact_normal
+	var side_contact:=absf(local_n.x)>absf(local_n.z)*1.15 and absf(local.x)>.70
+	var region: String=("side_L" if local.x>0 else "side_R") if side_contact else ("front" if local.z>1.25 else ("rear" if local.z< -1.25 else ("side_L" if local.x>0 else "side_R")))
 	var amount:=clampf(dv*(.078 if hard else .047),.008,.85)
+	if side_contact and hard:
+		amount=clampf(dv*.20,.008,.72)
 	stage_points[region]=minf(1,float(stage_points[region])+amount)
 	var score:=float(stage_points[region])
 	var stage:=2 if score>=.82 else (1 if score>=.24 else 0)
@@ -254,7 +264,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 		print("RY04_STAGE region=",region," stage=",stage," score=",score)
 		print("RY03_DEFORM region=",region," stage=",stage," amount=",score)
 	var dir:=planar(point-car.position).normalized()
-	if stage>=1 and dv>2:
+	if stage>=1 and dv>(1.1 if side_contact else 2.0):
 		if region=="front":
 			detach_part("headlamp_L" if local.x>0 else "headlamp_R",dir)
 		elif region=="rear":
@@ -302,6 +312,7 @@ func process_impacts() -> void:
 		# reject an implausible point instead of deforming the wrong end.
 		if point.distance_to(car.global_position)>4:
 			point=car.global_position-Vector3(e.normal)*1.8
+		impact_normal=Vector3(e.normal)
 		region_deform(point,dv,hard)
 		print("RY03_IMPACT body=",body.name," weak=",weak," hard=",hard," dv=",dv," impulse=",impulse," speed=",planar(car.linear_velocity).length()," hp=",car_hp)
 		print("TOYBOX_CAR_DAMAGE hp=",car_hp," pre_speed=",absf(Vector3(e.relative).dot(Vector3(e.normal)))," body=",body.name)
@@ -342,6 +353,11 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			combat_focus=not combat_focus
 			notify("Combat focus "+("ON" if combat_focus else "OFF"))
 			return
+		if e.keycode==KEY_H:
+			for actor in actors:
+				for label in actor.get("limb_labels",{}).values():
+					if is_instance_valid(label):
+						label.visible=not injury_effects
 		if e.keycode==KEY_B and not seated and not shop_open and tick>=parry_ready and attack_elapsed<0 and actors[0].down<=0 and player_stamina>=12:
 			parry_until=tick+12
 			parry_ready=tick+40
@@ -394,6 +410,8 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 			sample_clip(a,"guard_recoil_R",.37-float(last_guard_recoil-tick)/60,1.0)
 
 func attack_step(dt: float) -> void:
+	if attack_buffer>0 and tick>input_expiry:
+		attack_buffer=0
 	if seated or shop_open or player_hp<=0 or actors[0].down>0:
 		kicking=false
 		attack_elapsed=-1.0
@@ -411,7 +429,7 @@ func attack_step(dt: float) -> void:
 		var cost:=float(gp3.actions[kind].cost)
 		if kind=="heavy" and equipped.tool==gp3.tool.id and side=="R":
 			cost+=float(gp3.tool.costExtra)
-		if not combo_hits.is_empty() and tick<=combo_deadline and kind in ["light","kick","heavy"]:
+		if tick<=combo_deadline and ((combo_hits==["light"] and kind in ["light","kick"]) or (combo_hits==["light","light"] and kind=="heavy")):
 			cost=maxf(0,cost-float(gp3.combo.discount))
 		if player_stamina<cost or limb_power(actors[0],("leg_" if kicking else "arm_")+side)<.5:
 			attack_elapsed=-1
@@ -471,6 +489,18 @@ func attack_step(dt: float) -> void:
 		cooldown=.025+extra
 		actors[0].attack_pose=0.0
 
+func strike(heavy:bool) -> void:
+	if player_hp<=0 or seated or shop_open or actors[0].down>0 or tick<dodge_until:
+		return
+	# Keep a finite input buffer; accept only near the current clip recovery.
+	if attack_elapsed>=0 and clips.has(active_clip):
+		var duration:=float(clips[active_clip].duration_s)*100/float(stats.attack_rate)
+		if duration-attack_elapsed>float(gp3.combo.buffer)/1000+.03:
+			return
+	attack_buffer=.23
+	buffered_heavy=heavy
+	input_expiry=tick+ceili((float(gp3.combo.buffer)+float(gp3.combo.grace))*.06)
+
 func choose_side(a:Dictionary,kind:String) -> String:
 	if kind=="heavy" and a.is_player and equipped.tool==gp3.tool.id:
 		return "R"
@@ -515,10 +545,12 @@ func _physics_process(dt:float) -> void:
 	top_line.text+="  •  STAMINA "+str(roundi(player_stamina))+"  •  GUARD "+str(roundi(guard_meter))
 	if tick<counter_until:
 		toast.text+=" • COUNTER READY"
+	if tick<parry_flash_until:
+		bottom_line.text="PARRY!  Strike during the opening."
 	if seated:
 		toast.text="FRONT %d  REAR %d  LEFT %d  RIGHT %d" % [last_stage.get("front",0),last_stage.get("rear",0),last_stage.get("side_L",0),last_stage.get("side_R",0)]
 	if seated:
-		bottom_line.text="%.0f km/h  •  %d%% integrity  •  C compares target  •  Brake + E exit" % [planar(car.linear_velocity).length()*3.6,car_hp]
+		bottom_line.text="%.0f km/h  •  %d%% integrity  •  X rotates inspection  •  C target  •  Brake + E" % [planar(car.linear_velocity).length()*3.6,car_hp]
 	elif message_time<=0:
 		bottom_line.text="F focus • Q evade • R aim high/body • J/K/L attacks • C compare • T reset"
 
@@ -714,6 +746,8 @@ func prop_contact(tip:Vector3,radius:float) -> bool:
 		play_sound("toy",-4)
 		impact_mark(tip,attack_heavy)
 		print("RY03_PROP body=",b.name," tool=",equipped.tool," impulse=",force)
+		if equipped.tool==gp3.tool.id and active_clip=="heavy_swing":
+			print("RY04_PADDLE prop_contact=true body=",b.name)
 		return true
 	return false
 
@@ -793,6 +827,8 @@ func step_npc(a:Dictionary,dt:float) -> void:
 			state="COMMITTED"
 			a.npc_time=float(a.npc_time)+dt
 			var clip:Dictionary=clips[a.npc_clip]
+			if float(a.npc_time)<float(clip.markers_s.contact_start):
+				state="WINDUP • "+("HEAVY" if a.npc_clip.begins_with("heavy") else "STRIKE")
 			pose(a,0,0)
 			var tip:=npc_tip(a)
 			if not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end):
@@ -823,12 +859,13 @@ func step_npc(a:Dictionary,dt:float) -> void:
 				else:
 					a.npc_serial=int(a.get("npc_serial",0))+1
 					a.npc_clip="heavy_swing" if heavy else ("punch_R_head" if int(a.npc_serial)%2==0 else "punch_L_body")
-					a.npc_time=0.0
+					var timing:Dictionary=clips[a.npc_clip].markers_s
+					a.npc_time=-maxf(0,float(policy.telegraph_ms)/1000-float(timing.contact_start))
 					a.npc_hit=false
 					a.npc_prev=npc_tip(a)
 					a.telegraph=float(clips[a.npc_clip].markers_s.contact_start)
 					state="WINDUP"
-					print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist)
+					print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist," tick=",tick," contact_at=",tick+ceili(maxf(float(policy.telegraph_ms)/1000,float(timing.contact_start))*60))
 			elif tier=="duelist" and a.cd>0:
 				var side:=1.0 if int(tick/90)%2==0 else -1.0
 				vel=Vector3(direction.z,0,-direction.x)*side*1.15*leg_mobility(a)
@@ -859,16 +896,30 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		counter_target=a.id
 		counter_until=tick+90
 		parry_count+=1
+		parry_flash_until=tick+30
 		last_guard_recoil=tick+22
 		play_sound("guard",-1)
 		schedule_layer("critical",-8,2,2)
 		preset_fx(point,"effective")
+		var burst:=Label3D.new()
+		arena.add_child(burst)
+		burst.global_position=point+Vector3.UP*.50
+		burst.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		burst.text="PARRY!"
+		burst.font_size=60
+		burst.outline_size=12
+		burst.modulate=Color("#8ff5ff")
+		var tw:=burst.create_tween()
+		tw.tween_property(burst,"position",burst.position+Vector3.UP*.55,.65)
+		tw.parallel().tween_property(burst,"modulate:a",0.0,.65)
+		tw.tween_callback(burst.queue_free)
 		notify("PARRY! Counter opening • +30% critical chance")
 		print("RY04_PARRY_SUCCESS tick=",tick," actor=",a.id," count=",parry_count)
 		return
 	var guard:bool=Input.is_physical_key_pressed(KEY_B) and front and player_stamina>=8 and tick>=int(p.get("guard_open_until",0))
 	var rule:Dictionary=combat_rules.actions.heavy if heavy else combat_rules.actions.light
-	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,"arm_R")*(.28 if guard else 1.0)-float(stats.armor)*.1))
+	var side:="L" if str(a.npc_clip).contains("_L") else "R"
+	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,"arm_"+side)*(.28 if guard else 1.0)-float(stats.armor)*.1))
 	amount=mini(player_hp,amount)
 	if guard:
 		player_stamina=maxf(0,player_stamina-8)
@@ -948,7 +999,7 @@ func step_core(dt: float) -> void:
 	var focus := car.position if seated else player.position
 	camera_kick = move_toward(camera_kick,0,dt*.8)
 	var shake := Vector3(sin(tick*2.1),cos(tick*1.6),0)*camera_kick
-	var offset := Vector3(0,5.0,-8.0) if seated else Vector3(0,3.7,-5.8)
+	var offset := Vector3(0,5.0,-8.0) if seated else (Vector3(0,2.7,-4.25) if combat_focus else Vector3(0,3.7,-5.8))
 	camera.position = camera.position.lerp(focus+offset,minf(1,dt*8))+shake
 	camera.look_at(focus+Vector3(0,1,1.25))
 	if inspect_car:
