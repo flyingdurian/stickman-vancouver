@@ -60,6 +60,8 @@ var trace_mode := false
 var car_pre_velocity := Vector3.ZERO
 var camera_kick := 0.0
 var crash_count := 0
+var seat_transition_cd := 0.0
+var quitting := false
 var attack_buffer := 0.0
 var buffered_heavy := false
 var attack_heavy := false
@@ -73,6 +75,7 @@ func read_json(path: String) -> Dictionary:
 	return v if v is Dictionary else {}
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	test_mode = "--toybox-test" in OS.get_cmdline_user_args()
 	trace_mode = "--feel-trace" in OS.get_cmdline_user_args()
 	catalog = read_json("res://assets/catalog.json")
@@ -292,6 +295,7 @@ func reset_arena() -> void:
 	attack_buffer = 0.0
 	car_pre_velocity = Vector3.ZERO
 	car_contact_cd = 0.0
+	seat_transition_cd = 0.0
 	static_box(Vector3(0,-.25,0),Vector3(30,.5,30),Color("#52666b")).set_meta("ground",true)
 	# Art-directed test court, not surveyed Vancouver.
 	for x in [-12,12]:
@@ -801,7 +805,7 @@ func fracture_wall() -> void:
 func car_collision(body: Node) -> void:
 	if not is_instance_valid(car) or car_contact_cd > 0 or not is_instance_valid(body):
 		return
-	if body.has_meta("ground"):
+	if body.has_meta("ground") or (body == player and (seated or seat_transition_cd > 0)):
 		return
 	var speed := planar(car_pre_velocity).length()
 	if speed < 2.8:
@@ -851,6 +855,7 @@ func interact() -> void:
 			if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
 				continue
 			seated = false
+			seat_transition_cd = .35
 			player.position = p
 			player.velocity = Vector3.ZERO
 			actors[0].rig.show()
@@ -862,6 +867,8 @@ func interact() -> void:
 		print("FEEL_EXIT_BLOCKED")
 	elif player.position.distance_to(car.position)<3.2:
 		seated = true
+		seat_transition_cd = .35
+		player.velocity = Vector3.ZERO
 		actors[0].rig.hide()
 		actors[0].collision.set_deferred("disabled",true)
 		print("FEEL_ENTER pos=",car.position," heading=",car.rotation.y)
@@ -893,7 +900,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	if not e is InputEventKey or not e.pressed or e.echo:
 		return
 	match e.keycode:
-		KEY_ESCAPE: get_tree().quit()
+		KEY_ESCAPE: shutdown()
 		KEY_I: toggle_shop()
 		KEY_T: reset_arena()
 		KEY_J: strike(false)
@@ -901,12 +908,29 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_E: interact()
 		KEY_V: play_sound("punch",-5)
 
+func shutdown() -> void:
+	if quitting:
+		return
+	quitting = true
+	for v in voices:
+		v.stop()
+		v.stream = null
+	audio.clear()
+	await get_tree().create_timer(.18).timeout
+	get_tree().quit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		shutdown()
+
 func _physics_process(dt: float) -> void:
-	if actors.is_empty():
+	if quitting or actors.is_empty():
 		return
 	tick += 1
 	cooldown = maxf(0,cooldown-dt)
 	car_contact_cd = maxf(0,car_contact_cd-dt)
+	seat_transition_cd = maxf(0,seat_transition_cd-dt)
+	car_pre_velocity = car.linear_velocity
 	message_time = maxf(0,message_time-dt)
 	var move := Vector3(float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D)),0,float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S)))
 	var p: Dictionary = actors[0]
@@ -995,6 +1019,8 @@ func _physics_process(dt: float) -> void:
 	camera.look_at(focus+Vector3(0,1,1.25))
 	hud.text = "STICKMAN: VANCOUVER   /   0.6C PHYSICS FEEL\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E collect/drive • I shop • T reset" % [player_hp,int(stats.health),cash,items[equipped.tool].name]
 	status_line.text = message if message_time>0 else ("Wall: %d   Vehicle: %d%%   Drops: %d" % [maxi(0,wall_hp),car_hp,drops.size()])
+	if seated:
+		status_line.text = "%s   |   Speed %.1f m/s   |   Integrity %d%%" % [message if message_time>0 else "Driving",planar(car.linear_velocity).length(),car_hp]
 	if player_hp <= 0:
 		status_line.text = "Knocked out — T resets the arena"
 	if trace_mode and tick%30==0 and not seated:
