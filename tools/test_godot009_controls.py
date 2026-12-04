@@ -108,6 +108,10 @@ try:
  report("bumper_detach",len(rows("FEEL_BUMPER"))>0)
  report("crash_fracture",len(rows("TOYBOX_FRACTURE"))>0)
  shot("crash")
+ hold(["space"],60);wait_ticks(60)
+ hp_before=drive_row()["hp"]
+ tap("e");wait_ticks(120)
+ report("post_crash_exit_no_secondary_damage",len(rows("FEEL_EXIT side="))>0 and not any(float(re.search(r"hp=(\d+)",v).group(1))<hp_before for v in rows("TOYBOX_CAR_DAMAGE")[-2:]))
  reset()
  tap("j");wait_ticks(45)
  report("far_whiff",len(rows("FEEL_WHIFF"))>0)

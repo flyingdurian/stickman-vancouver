@@ -26,6 +26,7 @@ var previous_camera_pos := Vector3.ZERO
 var presentation_ready := false
 var launch_count := 0
 var chain_records := 0
+var separated_fragments: Array[RigidBody3D] = []
 
 func _ready() -> void:
 	if FileAccess.file_exists("res://assets/motion_pack.json"):
@@ -104,6 +105,7 @@ func warehouse(x: float, z: float, width: float, color: String, words: String) -
 
 func build_yard() -> void:
 	pins.clear()
+	separated_fragments.clear()
 	pin_hits.clear()
 	pin_count = 0
 	chain_live = false
@@ -371,6 +373,8 @@ func pose(a: Dictionary, dt: float, speed: float) -> void:
 		var base := sk.get_bone_rest(pelvis).origin
 		base.y += (.012+.027*moving)*sin(phase*2.0)
 		sk.set_bone_pose_position(pelvis,base)
+	if chest>=0:
+		sk.set_bone_pose_rotation(chest,sk.get_bone_rest(chest).basis.get_rotation_quaternion())
 	if chest>=0 and a.is_player and attack_elapsed>=0:
 		var wind := .16 if attack_heavy else .085
 		var turn := sin(clampf(attack_elapsed/(wind+.18),0,1)*PI)*(.38 if attack_heavy else .18)
@@ -403,6 +407,13 @@ func _physics_process(dt: float) -> void:
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
 		return
+	for b in separated_fragments.duplicate():
+		if not is_instance_valid(b):
+			separated_fragments.erase(b)
+		elif b.position.distance_to(car.position)>3.5:
+			b.remove_collision_exception_with(car)
+			car.remove_collision_exception_with(b)
+			separated_fragments.erase(b)
 	var count := 0
 	if chain_live:
 		chain_time = maxf(0,chain_time-dt)
@@ -473,7 +484,7 @@ func reset_arena() -> void:
 	wl.text = "BREAKABLE WALL"
 	wl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	wl.font_size = 30
-		build_chain_lane()
+	build_chain_lane()
 	car = RigidBody3D.new()
 	arena.add_child(car)
 	car.position = Vector3(7,.57,-6)
@@ -509,4 +520,65 @@ func reset_arena() -> void:
 	camera.position = player.position + Vector3(0,3.2,-4.8)
 	camera.look_at(player.position+Vector3(0,1,1.4))
 	notify("Three ways to play: spar, bowl, or crash.")
+
+
+func fracture_wall() -> void:
+	var pos := wall.position
+	wall.queue_free()
+	wall = null
+	var f := FRAG.instantiate() as Node3D
+	arena.add_child(f)
+	f.position = pos
+	var meshes: Array[MeshInstance3D] = []
+	fragment_meshes(f,meshes)
+	for v in meshes:
+		var b := RigidBody3D.new()
+		arena.add_child(b)
+		b.mass = 2.0
+		if is_instance_valid(car) and v.global_position.distance_to(car.position)<3.5:
+			b.add_collision_exception_with(car)
+			car.add_collision_exception_with(b)
+			separated_fragments.append(b)
+		b.global_transform = v.global_transform
+		var visual := MeshInstance3D.new()
+		visual.mesh = v.mesh
+		b.add_child(visual)
+		var c := CollisionShape3D.new()
+		c.shape = v.mesh.create_convex_shape()
+		b.add_child(c)
+		b.apply_central_impulse(Vector3(1.6,2.4,3.4)+Vector3(seed_rng.randf_range(-1,1),0,0))
+		chunks.append(b)
+	f.queue_free()
+	notify("Wall fractured into %d physical chunks" % chunks.size())
+	print("TOYBOX_FRACTURE chunks=",chunks.size())
+
+
+func apply_car_damage(body: Node,speed: float) -> void:
+	if not is_instance_valid(car) or not is_instance_valid(body):
+		return
+	car_hp = maxi(0,car_hp-int(speed*5))
+	crash_count += 1
+	camera_kick = .18
+	play_sound("car_heavy",-7)
+	if car_hp < 80 and is_instance_valid(bumper):
+		var pose_world := bumper.global_transform
+		var b := RigidBody3D.new()
+		arena.add_child(b)
+		b.global_transform = pose_world
+		b.mass = 3.0
+		# Detached own bumper must not overlap-collide with its source chassis.
+		b.add_collision_exception_with(car)
+		car.add_collision_exception_with(b)
+		b.set_meta("own_bumper",true)
+		shape_box(b,Vector3(1.7,.22,.23),Vector3(0,.35,2.3))
+		bumper.reparent(b,true)
+		b.linear_velocity = car.linear_velocity + car.global_basis.z*2.0 + Vector3.UP*1.4
+		bumper = null
+		notify("Bumper detached • vehicle damage %d" % (100-car_hp))
+		print("FEEL_BUMPER detached=true")
+	if is_instance_valid(wall) and body == wall and wall_hp > 0:
+		wall_hp = maxi(0,wall_hp-65)
+		if wall_hp == 0:
+			fracture_wall()
+	print("TOYBOX_CAR_DAMAGE hp=",car_hp," pre_speed=",speed," body=",body.name)
 
