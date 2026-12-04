@@ -41,6 +41,8 @@ var kick_buffer := false
 var kicking := false
 var injury_effects := true
 var hit_serial := 0
+var combat_rules: Dictionary = {}
+var combat_epoch := 0
 var cascade_props: Array[RigidBody3D] = []
 var cascade_seen: Dictionary = {}
 var cascade_count := 0
@@ -57,6 +59,7 @@ var chain_records := 0
 var separated_fragments: Array[RigidBody3D] = []
 
 func _ready() -> void:
+	combat_rules=read_json("res://assets/combat_rules.json")
 	if FileAccess.file_exists("res://assets/motion_pack.json"):
 		motion = read_json("res://assets/motion_pack.json")
 		for clip in motion.get("clips",[]):
@@ -84,7 +87,7 @@ func _ready() -> void:
 	status_line.hide()
 	setup_yard_audio()
 	presentation_ready = true
-	print("YARD_READY stage=rainline_v1 motion=",motion_label)
+	print("YARD_READY stage=rainline_v2 motion=",motion_label," rules=",combat_rules.get("version","missing"))
 
 func setup_yard_audio() -> void:
 	for n in ["step1","step2"]:
@@ -598,6 +601,7 @@ func attack_step(dt: float) -> void:
 		strike_done=false
 		previous_tip=attack_tip(actors[0])
 		print("FEEL_SWING start=",tick," heavy=",attack_heavy)
+		print("RY02_SWING tick=",tick," kick=",kicking)
 	attack_buffer=maxf(0,attack_buffer-dt)
 	if attack_elapsed<0:
 		return
@@ -643,6 +647,7 @@ func impact_mark(p: Vector3, heavy: bool) -> void:
 
 func _physics_process(dt: float) -> void:
 	if not actors.is_empty() and not quitting:
+		advance_injuries()
 		seat_transaction()
 		process_impacts()
 		track_cascade()
@@ -706,6 +711,7 @@ func reset_arena() -> void:
 	arena = Node3D.new()
 	add_child(arena)
 	seated = false
+	combat_epoch+=1
 	seat_phase = 0
 	seat_delay = 0
 	seat_request = false
@@ -1040,6 +1046,7 @@ func region_for(a: Dictionary,point: Vector3,body: Node3D) -> String:
 
 func start_doll(a: Dictionary,dir: Vector3) -> void:
 	super.start_doll(a,dir)
+	a.interruptions=0
 	var regions:=["torso","head","arm_L","arm_R","leg_L","leg_R"]
 	for i in range(a.dolls.size()):
 		a.dolls[i].set_meta("actor_id",a.id)
@@ -1068,41 +1075,59 @@ func resolve_contact(tip: Vector3) -> bool:
 				continue
 			var region:=region_for(a,tip,target)
 			var dir:=planar(target.global_position-player.position).normalized()
-			var outcome: String = "hit"
-			var amount:=int((25 if kicking else (28 if attack_heavy else 17))*float(stats.strength)/100)
-			var crit:=region=="head" and attack_heavy
-			var resist: bool = a.id=="toybox.brace" and a.telegraph>0 and not attack_heavy
-			if crit:
-				amount=roundi(amount*1.4)
-				outcome="critical"
-			elif kicking and region.begins_with("leg"):
-				amount=roundi(amount*1.2)
-				outcome="effective"
-			elif resist:
-				amount=maxi(1,roundi(amount*.6))
-				outcome="resisted"
+			var kind := "grounded" if grounded and kicking else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
+			if grounded and not kicking:
+				continue
+			var rule: Dictionary = combat_rules.actions[kind]
+			var profile: Dictionary = combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
+			var affinity := int(profile.affinity.get(kind,1000))
+			var ticket := critical_roll(a.id)
+			var crit := ticket<int(rule.critical_bp)
+			var immune: bool = kind in profile.immune
+			var outcome := "immune" if immune else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit")))
+			var guard: bool = a.id=="toybox.brace" and a.telegraph>0 and not attack_heavy and Vector3(a.facing).dot(-dir)>.5
+			var raw := float(rule.hp)*float(stats.strength)/100*float(affinity)/1000*(1.5 if crit else 1.0)*(.35 if guard else 1.0)
+			var actual := 0 if immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
+			var poise := roundi(float(rule.poise)*float(stats.power)/100*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
+			var protected: bool = tick<int(a.get("protected_tick",0)) or a.stagger>0 or guard
+			var recoil := .22 if protected else 1.0
 			a.aggressive=true
 			a.expiry=float(archetypes[a.id].retaliation_ms)/1000
-			var actual:=mini(amount,int(a.hp))
-			var old_telegraph: float = a.telegraph
-			if grounded:
-				a.hp=maxi(0,int(a.hp)-actual)
-				(target as RigidBody3D).apply_central_impulse(dir*3+Vector3.DOWN*2)
-				a.down=minf(1.7,maxf(.25,float(a.down))+.28)
-				if a.hp==0:
-					a.terminal=true
-					a.aggressive=false
-					award_drop(a)
-			else:
-				damage_actor(a,actual,dir,attack_heavy and not resist)
-				if resist and not a.terminal:
-					a.telegraph=old_telegraph
-					a.stagger=0
-					a.knock=Vector3(a.knock)*.20
-			if region.begins_with("leg"):
-				a.leg_damage=minf(100,float(a.get("leg_damage",0))+actual)
-				a.injury_leg=region
-			add_injury(a,region)
+			var old_telegraph: float=a.telegraph
+			if actual>0:
+				if grounded:
+					a.hp=maxi(0,int(a.hp)-actual)
+					(target as RigidBody3D).apply_central_impulse(dir*3+Vector3.DOWN*2)
+					if int(a.get("interruptions",0))<int(combat_rules.poise.max_interruptions):
+						a.down+=float(combat_rules.poise.recovery_extension_ms)/1000
+						a.interruptions=int(a.get("interruptions",0))+1
+					if a.hp==0:
+						a.terminal=true
+						a.aggressive=false
+						award_drop(a)
+				else:
+					var down: bool=rule.can_down and poise>=int(combat_rules.poise.down_threshold) and not protected
+					damage_actor(a,actual,dir,down)
+					if not a.terminal:
+						if protected:
+							a.telegraph=old_telegraph
+							a.stagger=0
+							a.knock=Vector3(a.knock)*recoil
+						elif not down:
+							a.stagger=float(combat_rules.poise.stagger_ms)/1000
+							a.protected_tick=tick+ceili(float(combat_rules.poise.stagger_ms+combat_rules.poise.protected_after_ms)*.06)
+				var points: Dictionary=a.get("injury_points",{})
+				points[region]=mini(100,int(points.get(region,0))+maxi(1,roundi(float(rule.injury)*float(affinity)/1000*(.25 if guard else 1.0))))
+				a.injury_points=points
+				if region.begins_with("leg"):
+					a.leg_damage=int(points[region])
+					a.injury_leg=region
+				if int(points[region])>=20:
+					add_injury(a,region)
+				if not guard and int(points[region])>=45 and int(a.get("bleed_left",0))==0 and int(a.get("bleed_spent",0))<6 and not a.terminal:
+					a.bleed_left=mini(3,6-int(a.get("bleed_spent",0)))
+					a.bleed_tick=tick+45
+			var resist: bool = protected or affinity<1000
 			hit_count+=1
 			hit_serial+=1
 			camera_kick=.18 if crit else (.13 if attack_heavy else .065)
@@ -1110,7 +1135,7 @@ func resolve_contact(tip: Vector3) -> bool:
 			damage_fx(tip,actual,outcome)
 			notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
 			print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
-			print("RY02_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded)
+			print("RY02_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected)
 			return true
 	return super.try_contact(tip)
 
@@ -1142,3 +1167,30 @@ func damage_fx(p: Vector3,amount: int,outcome: String) -> void:
 	tw.tween_callback(func():
 		if is_instance_valid(l):
 			l.queue_free())
+
+func critical_roll(target: String) -> int:
+	var key:=JSON.stringify([707,"arena."+str(combat_epoch),target,"player",str(attack_count)])
+	var h:int=2166136261
+	for ch in key.to_utf8_buffer():
+		h=((h^int(ch))*16777619)&0xffffffff
+	h=h^(h>>16)
+	h=(h*0x7feb352d)&0xffffffff
+	h=h^(h>>15)
+	h=(h*0x846ca68b)&0xffffffff
+	h=h^(h>>16)
+	return h%10000
+
+func advance_injuries() -> void:
+	for a in actors:
+		if a.is_player or a.terminal or int(a.get("bleed_left",0))<=0 or tick<int(a.get("bleed_tick",0)):
+			continue
+		a.hp=maxi(0,int(a.hp)-1)
+		a.bleed_left=int(a.bleed_left)-1
+		a.bleed_spent=int(a.get("bleed_spent",0))+1
+		a.bleed_tick=tick+45
+		print("RY02_BLEED actor=",a.id," hp=",a.hp," spent=",a.bleed_spent)
+		if a.hp==0:
+			a.terminal=true
+			a.aggressive=false
+			start_doll(a,Vector3.ZERO)
+			award_drop(a)

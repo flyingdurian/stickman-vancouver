@@ -154,7 +154,7 @@ try:
  report("retaliation",any("->player" in l for l in rows("TOYBOX_CONTACT")))
  report("localized_hit",bool(rows("RY02_HIT")))
  hold(["w"],18);tap("l");wait_ticks(60)
- report("kick_attempt",len(rows("FEEL_SWING"))>0)
+ report("kick_attempt",any("kick=true" in l for l in rows("RY02_SWING")))
  print("KICK_CONTACT_COUNT",len([l for l in rows("RY02_HIT") if "kick=true" in l]),flush=True)
  tap("i");wait_ticks(30);shot("shop");tap("i")
  tap("t");wait_ticks(30)
