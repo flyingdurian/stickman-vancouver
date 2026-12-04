@@ -1,0 +1,64 @@
+{
+  "task_id": "QA-004",
+  "request": "GitHub #33",
+  "version": "0.1",
+  "contract_version": "0.3",
+  "status": "delivered",
+  "integration": "candidate acceptance blocked; no runtime changes",
+  "compatibility": "QA-only engine-neutral matrix; dual native/web ENGINE-006; Node18+ offline checker; no shared contract revisions",
+  "units": "metres, m/s, kg m/s, HP, seconds, milliseconds, FPS, sample counts, linear gain, SHA256",
+  "provenance": "Original independent QA material; approved #28/#29/#33 and historical PR #22 evidence; no external assets",
+  "license": "Repository project terms; no independent license grant",
+  "limitations": "No actual Generation II build run, toolchain, access or listening; synthetic checker self-tests executed in V8, not local Node CLI",
+  "evidence": "reports/qa004-checker-selftest.json, reports/qa004-preparation-check.json, reports/qa004-gate.md",
+  "files": [
+    {
+      "path": "tests/qa004_cases.json",
+      "sha256": "5e0c3ec3c7aa59abbdb1e128d8804d70ee4e76e5773064e39e57ac7b157d753d",
+      "git_blob": "fa8275c2a167d0e219314bf4cdbd9922021e232d",
+      "status": "delivered"
+    },
+    {
+      "path": "tests/qa004_gate.cjs",
+      "sha256": "e3abfa5b98d5492243ff72b9478d900ebd477b8525f1fdea8cf33782080345f8",
+      "git_blob": "5c4a02f5c61d286e4a0889d832f7cd87b9f15f88",
+      "status": "tested in synthetic scope"
+    },
+    {
+      "path": "tests/qa004_runbook.md",
+      "sha256": "d425fb7ec93c128484cdf78d61f3e7d044e610dbe60fc3b73b384a80d3ced2f2",
+      "git_blob": "1c03286a9d75ee415834bd22cb9bde67eb29d8fa",
+      "status": "delivered"
+    },
+    {
+      "path": "reports/qa004-checker-selftest.json",
+      "sha256": "f471b3b2a1a4c78657602b5543d9369349d8d5140e9baa7a6211d4b31e7cc725",
+      "git_blob": "a20e4169006a3f6381d9cd644d80aaa510123e6d",
+      "status": "tested in synthetic scope"
+    },
+    {
+      "path": "reports/qa004-candidate-template.json",
+      "sha256": "582dd8f2608f0f7ebc9b4f18361da39cfb03ec8443244ebd4185a9fce6d5c163",
+      "git_blob": "00482174c6ec79397509eac15e64955cbfe2462e",
+      "status": "delivered"
+    },
+    {
+      "path": "reports/qa004-director-playtest.md",
+      "sha256": "8b45fa80ffeb05679fc4e7d9fa1c39b8f460e6df6d98c1d0d6a8f120cbc0e090",
+      "git_blob": "3cef67fab80b5883fc27c66ba16ec7da9e5e36b0",
+      "status": "delivered"
+    },
+    {
+      "path": "reports/qa004-preparation-check.json",
+      "sha256": "3656cbd4c3a1f1074677ebef7d3461af9de0c2251c1840170efaf30075f79a4a",
+      "git_blob": "fa1e927d342c019c701a490f66b41b5f6bc3d769",
+      "status": "tested in synthetic scope"
+    },
+    {
+      "path": "reports/qa004-gate.md",
+      "sha256": "7668e53e7e57075c2b9b4fa161613835dab44624a11994120ec1b9699cf89ddb",
+      "git_blob": "3090a493db8f59e4e99d03ebcd1df6332f2966da",
+      "status": "delivered"
+    }
+  ]
+}
