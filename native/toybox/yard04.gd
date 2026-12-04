@@ -50,6 +50,8 @@ var last_hit_target:=""
 var last_hit_positive:=false
 var impact_normal:=Vector3.ZERO
 var input_expiry:=0
+var queued_kick:=false
+var queued_combo:=false
 var parry_flash_until:=0
 var cargo_edges:Dictionary={}
 var guard_recoil_clip:="guard_recoil_R"
@@ -91,6 +93,8 @@ func reset_arena() -> void:
 	last_hit_positive=false
 	impact_normal=Vector3.ZERO
 	input_expiry=0
+	queued_kick=false
+	queued_combo=false
 	parry_flash_until=0
 	cargo_edges.clear()
 	combo_serial=0
@@ -434,7 +438,7 @@ func attack_step(dt: float) -> void:
 	if attack_elapsed<0 and attack_buffer>0 and cooldown<=0:
 		attack_elapsed=0
 		attack_heavy=buffered_heavy
-		kicking=kick_buffer
+		kicking=queued_kick
 		grounded_action=(kicking or attack_heavy) and grounded_nearby()
 		var kind:="grounded" if grounded_action else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
 		var side:=choose_side(actors[0],"kick" if kicking else kind)
@@ -442,7 +446,7 @@ func attack_step(dt: float) -> void:
 		var cost:=float(gp3.actions[kind].cost)
 		if kind=="heavy" and equipped.tool==gp3.tool.id and side=="R":
 			cost+=float(gp3.tool.costExtra)
-		if tick<=combo_deadline and ((combo_hits==["light"] and kind in ["light","kick"]) or (combo_hits==["light","light"] and kind=="heavy")):
+		if queued_combo and valid_combo_followup(kind):
 			cost=maxf(0,cost-float(gp3.combo.discount))
 		if player_stamina<cost or limb_power(actors[0],("leg_" if kicking else "arm_")+side)<.5:
 			attack_elapsed=-1
@@ -454,6 +458,8 @@ func attack_step(dt: float) -> void:
 		active_clip=str(binding["foot" if kicking else "hand"] if grounded_action else (binding["torso" if aim_body else "head"] if kind=="light" else binding["default"]))
 		print("RY04_ACTION kind=",kind," side=",side," clip=",active_clip," stamina=",player_stamina)
 		kick_buffer=false
+		queued_kick=false
+		queued_combo=false
 		attack_buffer=0
 		attack_count+=1
 		strike_done=false
@@ -480,7 +486,12 @@ func attack_step(dt: float) -> void:
 					record_combo()
 				break
 	previous_tip=tip
-	if phase>=float(clip.duration_s):
+	var next_kind:="kick" if queued_kick else ("heavy" if buffered_heavy else "light")
+	var cut:float=maxf(float(clip.markers_s.contact_end)+float(gp3.combo.minRecovery)/1000,float(clip.duration_s)-float(gp3.combo.maxCut)/1000)
+	var can_chain:=attack_buffer>0 and queued_combo and strike_done and last_hit_positive and valid_combo_followup(next_kind) and phase>=cut and phase<float(clip.duration_s)
+	if phase>=float(clip.duration_s) or can_chain:
+		if can_chain:
+			print("RY04_CHAIN_TRANSITION tick=",tick," clip=",active_clip," cut_ms=",roundi((float(clip.duration_s)-phase)*1000)," next=",next_kind)
 		if not strike_done or not last_hit_positive:
 			combo_hits.clear()
 		var extra:=float(gp3.tool.recoveryExtra)/1000 if active_clip=="heavy_swing" and equipped.tool==gp3.tool.id else 0.0
@@ -492,20 +503,32 @@ func attack_step(dt: float) -> void:
 		kicking=false
 		grounded_action=false
 		active_clip=""
-		cooldown=.025+extra
+		cooldown=(0.0 if can_chain else .025)+extra
 		actors[0].attack_pose=0.0
 
+func valid_combo_followup(kind:String) -> bool:
+	return tick<=combo_deadline and ((combo_hits==["light"] and kind in ["light","kick"]) or (combo_hits==["light","light"] and kind=="heavy"))
+
 func strike(heavy:bool) -> void:
-	if player_hp<=0 or seated or shop_open or actors[0].down>0 or tick<dodge_until:
+	if player_hp<=0 or seated or shop_open or actors[0].down>0 or tick<dodge_until or actors[0].stagger>0 or Input.is_physical_key_pressed(KEY_B):
 		return
-	# Keep a finite input buffer; accept only near the current clip recovery.
+	var kind:="kick" if kick_buffer else ("heavy" if heavy else "light")
+	var chained:=valid_combo_followup(kind)
 	if attack_elapsed>=0 and clips.has(active_clip):
-		var duration:=float(clips[active_clip].duration_s)*100/float(stats.attack_rate)
-		if duration-attack_elapsed>float(gp3.combo.buffer)/1000+.03:
+		if attack_buffer>0:
+			return
+		var clip:Dictionary=clips[active_clip]
+		var phase:=attack_elapsed*float(stats.attack_rate)/100
+		var cut:=maxf(float(clip.markers_s.contact_end)+float(gp3.combo.minRecovery)/1000,float(clip.duration_s)-float(gp3.combo.maxCut)/1000)
+		var open_at:=maxf(float(clip.markers_s.contact_end),cut-float(gp3.combo.buffer)/1000) if chained else float(clip.duration_s)-float(gp3.combo.buffer)/1000
+		if phase<open_at:
 			return
 	attack_buffer=.23
 	buffered_heavy=heavy
+	queued_kick=kick_buffer
+	queued_combo=chained
 	input_expiry=tick+ceili((float(gp3.combo.buffer)+float(gp3.combo.grace))*.06)
+	print("RY04_BUFFER tick=",tick," kind=",kind," chain=",chained," expires=",input_expiry)
 
 func choose_side(a:Dictionary,kind:String) -> String:
 	if kind=="heavy" and a.is_player and equipped.tool==gp3.tool.id:
@@ -954,8 +977,13 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		attack_elapsed=-1
 		attack_buffer=0
 		combo_hits.clear()
+		queued_combo=false
+		queued_kick=false
 		parry_until=0
 		active_clip=""
+		kicking=false
+		grounded_action=false
+		print("RY04_CHAIN_INTERRUPT tick=",tick," actor=",a.id)
 	if guard and not p.terminal:
 		p.stagger=0
 		p.knock=Vector3(p.knock)*.25
