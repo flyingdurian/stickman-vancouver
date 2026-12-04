@@ -1446,7 +1446,8 @@ func update_inspection_camera() -> void:
 		var basis:=car.global_basis.orthonormalized()
 		var face:=dir*extent
 		var anchors:Array[Vector3]=[]
-		for offset in [Vector3(0,.47,0),Vector3(0,.23,0)+perpendicular*width,Vector3(0,.23,0)-perpendicular*width]:
+		# Upper body, low door/bumper and both ends. A roof-only view does not pass.
+		for offset in [Vector3(0,.40,0),Vector3(0,-.12,0),Vector3(0,.05,0)+perpendicular*width,Vector3(0,.05,0)-perpendicular*width,Vector3(0,-.16,0)+perpendicular*width,Vector3(0,-.16,0)-perpendicular*width]:
 			anchors.append(car.global_position+basis*(face+Vector3(offset)))
 		var excluded:Array[RID]=[car.get_rid(),player.get_rid()]
 		var state:=get_world_3d().direct_space_state
@@ -1458,12 +1459,13 @@ func update_inspection_camera() -> void:
 		var chosen_yaw:=0.0
 		var chosen_height:=0.0
 		var complete:=false
+		var near_radius:=2.45 if side==1 or side==3 else 1.30
 		for height in [2.7,3.8,5.0,6.5,8.0]:
 			if complete:
 				break
 			for degrees in [0.0,25.0,-25.0,43.0,-43.0]:
 				var orbit:=dir.rotated(Vector3.UP,deg_to_rad(degrees))
-				for radius in [5.8,4.1,2.8]:
+				for radius in [5.8,4.1,2.8,near_radius]:
 					var candidate:=car.global_position+basis*(orbit*float(radius)+Vector3.UP*float(height))
 					var clearance:=PhysicsShapeQueryParameters3D.new()
 					clearance.shape=probe
@@ -1491,7 +1493,7 @@ func update_inspection_camera() -> void:
 				if complete:
 					break
 		inspection_cached=best_position
-		inspection_aim=car.global_position+basis*(dir*.35+Vector3.UP*.25)
+		inspection_aim=car.global_position+basis*(dir*.25+Vector3.UP*.12)
 		if trace_mode and (changed_view or inspection_last_visible!=best_visible or tick%30==0):
 			print("RY05_INSPECT tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," height=",chosen_height," yaw_offset=",chosen_yaw," pos=",best_position)
 		inspection_last_visible=best_visible
