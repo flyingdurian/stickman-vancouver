@@ -366,7 +366,7 @@ func pose(a: Dictionary, dt: float, speed: float) -> void:
 	var spine := sk.find_bone("spine")
 	var pelvis := sk.find_bone("pelvis")
 	var chest := sk.find_bone("chest")
-	var guard := a.is_player and Input.is_physical_key_pressed(KEY_B)
+	var guard: bool = bool(a.is_player) and Input.is_physical_key_pressed(KEY_B)
 	if spine>=0:
 		sk.set_bone_pose_rotation(spine,sk.get_bone_rest(spine).basis.get_rotation_quaternion()*Quaternion.from_euler(Vector3(-.09*moving, sin(phase)*.10*moving,cos(phase)*.035*moving)))
 	if pelvis>=0:
