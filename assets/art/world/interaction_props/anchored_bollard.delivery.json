@@ -1,0 +1,102 @@
+{
+  "request_id": "ART-003B",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/interaction_props/anchored_bollard.glb",
+  "sha256": "76d543e508418e9b2fe5f28820fd2318245c161cbd86ce1fde0726dd8aceba23",
+  "description": "Rounded capped steel waterfront bollard, bolted base",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.145,
+      0.0,
+      -0.145
+    ],
+    [
+      0.145,
+      0.985,
+      0.145
+    ]
+  ],
+  "triangles": 288,
+  "materials": [
+    "dark_steel",
+    "reflective_cream",
+    "steel"
+  ],
+  "root_node": "asset_root",
+  "pivot": {
+    "node": "asset_root",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion_class_suggestion": "static",
+  "mass_class_suggestion": "anchored",
+  "colliders": [
+    {
+      "id": "base",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.0225,
+        0
+      ],
+      "size_m": [
+        0.29,
+        0.045,
+        0.29
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "post",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.51,
+        0
+      ],
+      "size_m": [
+        0.18,
+        0.93,
+        0.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sockets": [],
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+  "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+  "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+  "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+  "known_limitations": [
+    "Anchored prop suggestion; no movable variant or replacement of ART-001 bollard.",
+    "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+  ]
+}

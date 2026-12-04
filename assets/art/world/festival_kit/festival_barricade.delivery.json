@@ -1,0 +1,183 @@
+{
+  "request_id": "ART-003H",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/festival_kit/festival_barricade.glb",
+  "sha256": "816165e167ec92bdf07da1128110ad2d952f3f08a744273c0e63500e6b7cfe48",
+  "description": "Silver tubular crowd-control barricade with broad removable feet",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.92,
+      0.0,
+      -0.27
+    ],
+    [
+      0.92,
+      1.081,
+      0.27
+    ]
+  ],
+  "triangles": 440,
+  "materials": [
+    "dark_steel",
+    "steel"
+  ],
+  "root_node": "asset_root",
+  "pivot": {
+    "node": "asset_root",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion_class_suggestion": "movable",
+  "mass_class_suggestion": "medium",
+  "colliders": [
+    {
+      "id": "panel",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.65,
+        0
+      ],
+      "size_m": [
+        1.73,
+        0.87,
+        0.08
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "foot_-0.83",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -0.83,
+        0.03,
+        0
+      ],
+      "size_m": [
+        0.18,
+        0.06,
+        0.54
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "foot_0.83",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0.83,
+        0.03,
+        0
+      ],
+      "size_m": [
+        0.18,
+        0.06,
+        0.54
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "node": "grip_socket",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        1.08,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "node": "link_L",
+      "parent": "asset_root",
+      "translation_m": [
+        0.863,
+        0.85,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "link_R",
+      "parent": "asset_root",
+      "translation_m": [
+        -0.863,
+        0.85,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        -1,
+        0,
+        0
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+  "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+  "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+  "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+  "known_limitations": [
+    "Link sockets are alignment markers, not physics constraints; panel proxy closes bar gaps.",
+    "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+  ]
+}

@@ -1,0 +1,3174 @@
+{
+  "request_id": "ART-003I",
+  "version": "0.3",
+  "id_status": "proposed for lead approval",
+  "purpose": "Independent numeric reference poses, not a runtime action timeline or permission logic. All door poses show all four doors for test only.",
+  "convention": "local parent asset_root; xyzw unit quaternion; right-handed; front wheel Qy(steer) * Qx(spin), rear Qx(spin); +X spin for +Z translation; entry direction points out; seat direction +Z. Socket transforms unchanged in all poses.",
+  "reference_commit": "2b6cee4da1f1ebefa9fecd57d52901e5fc66eb09",
+  "vehicles": [
+    {
+      "asset": "assets/art/vehicles/sedan.glb",
+      "asset_sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+      "source_sidecar_sha256": "319c01a68426af4ca892bd1415914a2a126eb8e3378bb311cefd6a08267b1bab",
+      "wheel_radius_m": 0.33,
+      "socket_expectations": [
+        {
+          "node": "entry_front_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.32,
+            0,
+            0.42000000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.32,
+            0,
+            -0.875
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_front_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.32,
+            0,
+            0.42000000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.32,
+            0,
+            -0.875
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "driver_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "passenger_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "id": "rest",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "door_half_open",
+          "door_open_deg_unsigned": 30,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.258819,
+                -0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                1.22,
+                0.7925,
+                0.5057437
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.258819,
+                -0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                1.2025,
+                0.7925,
+                -0.7939454
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.258819,
+                0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                -1.22,
+                0.7925,
+                0.5057437
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.258819,
+                0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                -1.2025,
+                0.7925,
+                -0.7939454
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "door_open",
+          "door_open_deg_unsigned": 60,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.5,
+                -0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                1.4542563,
+                0.7925,
+                0.74
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.5,
+                -0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                1.4239454,
+                0.7925,
+                -0.5725
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.5,
+                0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                -1.4542563,
+                0.7925,
+                0.74
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.5,
+                0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                -1.4239454,
+                0.7925,
+                -0.5725
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rolling_left",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 25,
+          "reference_travel_m": 1.0,
+          "wheel_spin_deg": 173.6235743,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                0.0120375,
+                -0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                -0.4226183
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                0.0120375,
+                -0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                -0.4226183
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rolling_right",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": -25,
+          "reference_travel_m": 1.0,
+          "wheel_spin_deg": 173.6235743,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                -0.0120375,
+                0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                0.4226183
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                -0.0120375,
+                0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                0.4226183
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "return_rest",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                1.06
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                0.42
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.9,
+                0.91,
+                -0.26999999999999996
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.9,
+                0.7925,
+                -0.875
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.77,
+                0.33,
+                -1.35
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "asset": "assets/art/vehicles/hatchback.glb",
+      "asset_sha256": "47db558e4ece8ce2e2f30e77c79c9edaabc0c1360033471a9fc27bd1098fcbbc",
+      "source_sidecar_sha256": "812179dfd9f750887ecc64342539bea07f2788b96696681cc79903e37d9353e5",
+      "wheel_radius_m": 0.3,
+      "socket_expectations": [
+        {
+          "node": "entry_front_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.28,
+            0,
+            0.28965
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.28,
+            0,
+            -1.0403499999999999
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_front_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.28,
+            0,
+            0.28965
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.28,
+            0,
+            -1.0403499999999999
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "driver_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "passenger_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "id": "rest",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "door_half_open",
+          "door_open_deg_unsigned": 30,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.258819,
+                -0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                1.220175,
+                0.7375,
+                0.3861586
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.258819,
+                -0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                1.139825,
+                0.7375,
+                -0.9653711
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.258819,
+                0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                -1.220175,
+                0.7375,
+                0.3861586
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.258819,
+                0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                -1.139825,
+                0.7375,
+                -0.9653711
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "door_open",
+          "door_open_deg_unsigned": 60,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.5,
+                -0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                1.4838414,
+                0.7375,
+                0.649825
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.5,
+                -0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                1.3446711,
+                0.7375,
+                -0.760525
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.5,
+                0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                -1.4838414,
+                0.7375,
+                0.649825
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.5,
+                0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                -1.3446711,
+                0.7375,
+                -0.760525
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rolling_left",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 25,
+          "reference_travel_m": 1.0,
+          "wheel_spin_deg": 190.9859317,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.9718128,
+                -0.0207184,
+                -0.2154457,
+                -0.0934545
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                -0.4226183
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.995408,
+                0.0,
+                0.0,
+                -0.0957235
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.9718128,
+                -0.0207184,
+                -0.2154457,
+                -0.0934545
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                -0.4226183
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.995408,
+                0.0,
+                0.0,
+                -0.0957235
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rolling_right",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": -25,
+          "reference_travel_m": 1.0,
+          "wheel_spin_deg": 190.9859317,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.9718128,
+                0.0207184,
+                0.2154457,
+                -0.0934545
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                0.4226183
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.995408,
+                0.0,
+                0.0,
+                -0.0957235
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.9718128,
+                0.0207184,
+                0.2154457,
+                -0.0934545
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                0.4226183
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.995408,
+                0.0,
+                0.0,
+                -0.0957235
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "return_rest",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                1.01
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                0.28965
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.86,
+                0.86,
+                -0.4807
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.86,
+                0.7375,
+                -1.04035
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.73,
+                0.3,
+                -1.24
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "asset": "assets/art/vehicles/police_cruiser.glb",
+      "asset_sha256": "3e6e5c3f60961b29a1889fb912007ff1f8f19282d03721caca624103d0a89134",
+      "source_sidecar_sha256": "ecf4c5e1e4a417e9a7ec61165079e7138903f78bf4fafaf19453e95a487da369",
+      "wheel_radius_m": 0.33,
+      "socket_expectations": [
+        {
+          "node": "entry_front_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.3599999999999999,
+            0,
+            0.43510000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.3599999999999999,
+            0,
+            -0.9099
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_front_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.3599999999999999,
+            0,
+            0.43510000000000004
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "entry_rear_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.3599999999999999,
+            0,
+            -0.9099
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "driver_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "passenger_seat",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.38,
+            0.69,
+            0.13
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "lightbar_emitter",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            1.65,
+            -0.05
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "id": "rest",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "door_half_open",
+          "door_open_deg_unsigned": 30,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.258819,
+                -0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                1.27245,
+                0.7925,
+                0.5241797
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.258819,
+                -0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                1.25505,
+                0.7925,
+                -0.8254826
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.258819,
+                0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                -1.27245,
+                0.7925,
+                0.5241797
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.258819,
+                0.0,
+                0.9659258
+              ],
+              "expected_proxy_center_root_m": [
+                -1.25505,
+                0.7925,
+                -0.8254826
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "door_open",
+          "door_open_deg_unsigned": 60,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.5,
+                -0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                1.5158203,
+                0.7925,
+                0.76755
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                -0.0,
+                -0.5,
+                -0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                1.4856826,
+                0.7925,
+                -0.59485
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.5,
+                0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                -1.5158203,
+                0.7925,
+                0.76755
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.5,
+                0.0,
+                0.8660254
+              ],
+              "expected_proxy_center_root_m": [
+                -1.4856826,
+                0.7925,
+                -0.59485
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rolling_left",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 25,
+          "reference_travel_m": 1.0,
+          "wheel_spin_deg": 173.6235743,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                0.0120375,
+                -0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                -0.4226183
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                0.0120375,
+                -0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                -0.4226183
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "rolling_right",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": -25,
+          "reference_travel_m": 1.0,
+          "wheel_spin_deg": 173.6235743,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                -0.0120375,
+                0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                0.4226183
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.9747849,
+                -0.0120375,
+                0.2161046,
+                0.0542978
+              ],
+              "expected_axle_root": [
+                0.9063078,
+                0.0,
+                0.4226183
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.9984522,
+                0.0,
+                0.0,
+                0.0556161
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "return_rest",
+          "door_open_deg_unsigned": 0,
+          "front_steer_deg": 0,
+          "reference_travel_m": 0,
+          "wheel_spin_deg": 0.0,
+          "nodes": {
+            "door_front_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_L_pivot": {
+              "translation_m": [
+                0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "door_front_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                1.1
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                0.4351
+              ]
+            },
+            "door_rear_R_pivot": {
+              "translation_m": [
+                -0.94,
+                0.91,
+                -0.27980000000000005
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_proxy_center_root_m": [
+                -0.94,
+                0.7925,
+                -0.9099
+              ]
+            },
+            "wheel_front_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_L_pivot": {
+              "translation_m": [
+                0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_front_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wheel_rear_R_pivot": {
+              "translation_m": [
+                -0.8099999999999999,
+                0.33,
+                -1.42
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "expected_axle_root": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

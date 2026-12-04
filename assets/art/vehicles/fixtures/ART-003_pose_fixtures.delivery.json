@@ -1,0 +1,16 @@
+{
+  "request_id": "ART-003I",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "path": "assets/art/vehicles/fixtures/ART-003_pose_fixtures.json",
+  "sha256": "20b86d8f27bb94086f226dc8b8a33a13714b7a6dca6d4b7a17836b538ded7e51",
+  "status": "delivered_offline_tested_pending_integration",
+  "units": "metres, degrees, normalized quaternion xyzw",
+  "provenance": "Original numeric fixtures derived from verified ART-002 sidecars; no external assets.",
+  "license": "Original project contribution intended for project commercial redistribution.",
+  "compatibility": "ART-002 PR #16 exact vehicle assets and pivots, contract 0.3; not an engine format",
+  "known_limitations": [
+    "No animation clips, actor path, timing, IK, obstruction, seat transfer or runtime physics semantics."
+  ]
+}

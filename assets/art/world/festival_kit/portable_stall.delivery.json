@@ -1,0 +1,230 @@
+{
+  "request_id": "ART-003G",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/festival_kit/portable_stall.glb",
+  "sha256": "8fdb04fe4550001d15db7f0ee93767c689cf47080184822790a0bc0c8f65301f",
+  "description": "Compact portable festival stall with striped fabric canopy and counter",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -1.0,
+      0.0,
+      -0.76
+    ],
+    [
+      1.0,
+      2.411556,
+      0.76
+    ]
+  ],
+  "triangles": 348,
+  "materials": [
+    "canvas",
+    "coral",
+    "dark_steel",
+    "dark_teal",
+    "steel",
+    "teal",
+    "wood"
+  ],
+  "root_node": "asset_root",
+  "pivot": {
+    "node": "asset_root",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion_class_suggestion": "movable",
+  "mass_class_suggestion": "heavy",
+  "colliders": [
+    {
+      "id": "pole_-0.88_-0.6",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -0.88,
+        1.09,
+        -0.6
+      ],
+      "size_m": [
+        0.09,
+        2.18,
+        0.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "pole_-0.88_0.6",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        -0.88,
+        1.09,
+        0.6
+      ],
+      "size_m": [
+        0.09,
+        2.18,
+        0.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "pole_0.88_-0.6",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0.88,
+        1.09,
+        -0.6
+      ],
+      "size_m": [
+        0.09,
+        2.18,
+        0.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "pole_0.88_0.6",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0.88,
+        1.09,
+        0.6
+      ],
+      "size_m": [
+        0.09,
+        2.18,
+        0.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "counter",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.51,
+        0.48
+      ],
+      "size_m": [
+        1.84,
+        1.02,
+        0.43
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "node": "service_socket",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0,
+        0.99
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "carry_socket_L",
+      "parent": "asset_root",
+      "translation_m": [
+        0.88,
+        1.1,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "carry_socket_R",
+      "parent": "asset_root",
+      "translation_m": [
+        -0.88,
+        1.1,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        -1,
+        0,
+        0
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+  "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+  "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+  "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+  "known_limitations": [
+    "Canopy decorative/non-colliding; stall movement as one compound body only, suggested heavy; no vendor behavior.",
+    "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+  ]
+}

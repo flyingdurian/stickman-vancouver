@@ -1,0 +1,1505 @@
+{
+  "delivery_id": "ART-003",
+  "version": "0.3",
+  "repository": "flyingdurian/stickman-vancouver",
+  "work_order": 18,
+  "milestone": 17,
+  "status": "delivered_offline_tested_pending_integration",
+  "reference_pr": 16,
+  "reference_commit": "2b6cee4da1f1ebefa9fecd57d52901e5fc66eb09",
+  "assets": [
+    {
+      "request_id": "ART-003A",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/interaction_props/traffic_cone.glb",
+      "sha256": "b0b2103d557b5b8e1cf0896df8361b6616033b8e1d38fe5c397c9973e9f129c5",
+      "description": "Tapered orange rubber cone with reflective band and square weighted base",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.18,
+          0.0,
+          -0.18
+        ],
+        [
+          0.18,
+          0.556,
+          0.18
+        ]
+      ],
+      "triangles": 204,
+      "materials": [
+        "cone_orange",
+        "reflective_cream",
+        "rubber"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "movable",
+      "mass_class_suggestion": "very_light",
+      "colliders": [
+        {
+          "id": "base",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.0225,
+            0
+          ],
+          "size_m": [
+            0.36,
+            0.045,
+            0.36
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "cone_lower",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.145,
+            0
+          ],
+          "size_m": [
+            0.28,
+            0.2,
+            0.28
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "cone_upper",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.395,
+            0
+          ],
+          "size_m": [
+            0.14,
+            0.3,
+            0.14
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "grip_socket",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            0.48,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Box compound deliberately avoids a mesh collider; no soft rubber deformation.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003B",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/interaction_props/anchored_bollard.glb",
+      "sha256": "76d543e508418e9b2fe5f28820fd2318245c161cbd86ce1fde0726dd8aceba23",
+      "description": "Rounded capped steel waterfront bollard, bolted base",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.145,
+          0.0,
+          -0.145
+        ],
+        [
+          0.145,
+          0.985,
+          0.145
+        ]
+      ],
+      "triangles": 288,
+      "materials": [
+        "dark_steel",
+        "reflective_cream",
+        "steel"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "static",
+      "mass_class_suggestion": "anchored",
+      "colliders": [
+        {
+          "id": "base",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.0225,
+            0
+          ],
+          "size_m": [
+            0.29,
+            0.045,
+            0.29
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "post",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.51,
+            0
+          ],
+          "size_m": [
+            0.18,
+            0.93,
+            0.18
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Anchored prop suggestion; no movable variant or replacement of ART-001 bollard.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003C",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/interaction_props/movable_bin.glb",
+      "sha256": "ba1876f4360579f00f40f57386ad5c92bc2abf3f7dc586d87abf517a3070b82f",
+      "description": "Freestanding wheeled teal bin with lid, handle and axle details",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.301,
+          0.0,
+          -0.305
+        ],
+        [
+          0.301,
+          0.85,
+          0.3005
+        ]
+      ],
+      "triangles": 252,
+      "materials": [
+        "dark_steel",
+        "dark_teal",
+        "rubber",
+        "steel",
+        "teal"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "movable",
+      "mass_class_suggestion": "light",
+      "colliders": [
+        {
+          "id": "body",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.425,
+            0.015
+          ],
+          "size_m": [
+            0.5,
+            0.73,
+            0.49
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "lid",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.8125,
+            0.015
+          ],
+          "size_m": [
+            0.56,
+            0.075,
+            0.55
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "feet_wheels",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.095,
+            0
+          ],
+          "size_m": [
+            0.59,
+            0.19,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "grip_socket",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            0.73,
+            -0.28
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Wheels and lid are cosmetic fixed parts; whole bin may move.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003D",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/interaction_props/lightweight_barrier.glb",
+      "sha256": "3d896799b22ee84b958cfd2b05811575e40c291e5ad3a89d11ad3979f55e52e6",
+      "description": "Orange plastic temporary street divider with feet and contrasting panel",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.79,
+          0.0,
+          -0.26
+        ],
+        [
+          0.79,
+          0.855,
+          0.26
+        ]
+      ],
+      "triangles": 132,
+      "materials": [
+        "cone_orange",
+        "reflective_cream",
+        "rubber"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "movable",
+      "mass_class_suggestion": "light",
+      "colliders": [
+        {
+          "id": "panel",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.525,
+            0
+          ],
+          "size_m": [
+            1.42,
+            0.68,
+            0.15
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "foot_-0.62",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.62,
+            0.04,
+            0
+          ],
+          "size_m": [
+            0.34,
+            0.08,
+            0.52
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "foot_0.62",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0.62,
+            0.04,
+            0
+          ],
+          "size_m": [
+            0.34,
+            0.08,
+            0.52
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "grip_socket",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            0.855,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Panel proxy closes decorative gaps; no deformable plastic.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003E",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/interaction_props/freestanding_bench.glb",
+      "sha256": "c338a14edacb0327e8975386c738decc73ead80e4b794fdebabe56a221bdcc3c",
+      "description": "Unbolted slatted bench, freestanding steel feet and wood seat",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.81,
+          0.0,
+          -0.325
+        ],
+        [
+          0.81,
+          0.9225,
+          0.325
+        ]
+      ],
+      "triangles": 156,
+      "materials": [
+        "dark_steel",
+        "steel",
+        "wood"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "movable",
+      "mass_class_suggestion": "medium",
+      "colliders": [
+        {
+          "id": "leg_-0.65",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.65,
+            0.25,
+            0
+          ],
+          "size_m": [
+            0.17,
+            0.5,
+            0.65
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "leg_0.65",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0.65,
+            0.25,
+            0
+          ],
+          "size_m": [
+            0.17,
+            0.5,
+            0.65
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "seat",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.48,
+            0
+          ],
+          "size_m": [
+            1.62,
+            0.065,
+            0.48
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "back",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.75,
+            -0.25
+          ],
+          "size_m": [
+            1.62,
+            0.35,
+            0.08
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "seat_L",
+          "parent": "asset_root",
+          "translation_m": [
+            0.43,
+            0.5125,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "seat_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.43,
+            0.5125,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Seat sockets are geometric markers only; no sit action or anchoring decision.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003F",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/festival_kit/festival_banner.glb",
+      "sha256": "be44303d47ba9908ef26f0694cac60c541d99a0dbed24906f97306d3fd9b6490",
+      "description": "Fictional festival entry banner on two slim anchored posts, with pennants",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.73,
+          0.0,
+          -0.18
+        ],
+        [
+          1.73,
+          2.76,
+          0.18
+        ]
+      ],
+      "triangles": 316,
+      "materials": [
+        "coral",
+        "dark_steel",
+        "navy",
+        "ochre",
+        "steel",
+        "teal"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "static",
+      "mass_class_suggestion": "anchored",
+      "colliders": [
+        {
+          "id": "base_-1.55",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -1.55,
+            0.0375,
+            0
+          ],
+          "size_m": [
+            0.36,
+            0.075,
+            0.36
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "post_-1.55",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -1.55,
+            1.39,
+            0
+          ],
+          "size_m": [
+            0.1,
+            2.63,
+            0.1
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "base_1.55",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            1.55,
+            0.0375,
+            0
+          ],
+          "size_m": [
+            0.36,
+            0.075,
+            0.36
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "post_1.55",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            1.55,
+            1.39,
+            0
+          ],
+          "size_m": [
+            0.1,
+            2.63,
+            0.1
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "anchor_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -1.55,
+            0,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "node": "anchor_L",
+          "parent": "asset_root",
+          "translation_m": [
+            1.55,
+            0,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "node": "banner_attach",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            2.63,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Decorative cloth, pennants and high crossbar deliberately non-colliding; clear pedestrian opening; static suggested for posts.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003G",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/festival_kit/portable_stall.glb",
+      "sha256": "8fdb04fe4550001d15db7f0ee93767c689cf47080184822790a0bc0c8f65301f",
+      "description": "Compact portable festival stall with striped fabric canopy and counter",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -0.76
+        ],
+        [
+          1.0,
+          2.411556,
+          0.76
+        ]
+      ],
+      "triangles": 348,
+      "materials": [
+        "canvas",
+        "coral",
+        "dark_steel",
+        "dark_teal",
+        "steel",
+        "teal",
+        "wood"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "movable",
+      "mass_class_suggestion": "heavy",
+      "colliders": [
+        {
+          "id": "pole_-0.88_-0.6",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.88,
+            1.09,
+            -0.6
+          ],
+          "size_m": [
+            0.09,
+            2.18,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "pole_-0.88_0.6",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.88,
+            1.09,
+            0.6
+          ],
+          "size_m": [
+            0.09,
+            2.18,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "pole_0.88_-0.6",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0.88,
+            1.09,
+            -0.6
+          ],
+          "size_m": [
+            0.09,
+            2.18,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "pole_0.88_0.6",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0.88,
+            1.09,
+            0.6
+          ],
+          "size_m": [
+            0.09,
+            2.18,
+            0.09
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "counter",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.51,
+            0.48
+          ],
+          "size_m": [
+            1.84,
+            1.02,
+            0.43
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "service_socket",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            0,
+            0.99
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "node": "carry_socket_L",
+          "parent": "asset_root",
+          "translation_m": [
+            0.88,
+            1.1,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "carry_socket_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.88,
+            1.1,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Canopy decorative/non-colliding; stall movement as one compound body only, suggested heavy; no vendor behavior.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003H",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "status": "delivered_offline_tested_pending_integration",
+      "path": "assets/art/world/festival_kit/festival_barricade.glb",
+      "sha256": "816165e167ec92bdf07da1128110ad2d952f3f08a744273c0e63500e6b7cfe48",
+      "description": "Silver tubular crowd-control barricade with broad removable feet",
+      "units": "metre",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "origin": "ground center",
+      "bounds_m": [
+        [
+          -0.92,
+          0.0,
+          -0.27
+        ],
+        [
+          0.92,
+          1.081,
+          0.27
+        ]
+      ],
+      "triangles": 440,
+      "materials": [
+        "dark_steel",
+        "steel"
+      ],
+      "root_node": "asset_root",
+      "pivot": {
+        "node": "asset_root",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "motion_class_suggestion": "movable",
+      "mass_class_suggestion": "medium",
+      "colliders": [
+        {
+          "id": "panel",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0,
+            0.65,
+            0
+          ],
+          "size_m": [
+            1.73,
+            0.87,
+            0.08
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "foot_-0.83",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            -0.83,
+            0.03,
+            0
+          ],
+          "size_m": [
+            0.18,
+            0.06,
+            0.54
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "foot_0.83",
+          "node": "asset_root",
+          "shape": "box",
+          "center_m": [
+            0.83,
+            0.03,
+            0
+          ],
+          "size_m": [
+            0.18,
+            0.06,
+            0.54
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "sockets": [
+        {
+          "node": "grip_socket",
+          "parent": "asset_root",
+          "translation_m": [
+            0,
+            1.08,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "node": "link_L",
+          "parent": "asset_root",
+          "translation_m": [
+            0.863,
+            0.85,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "node": "link_R",
+          "parent": "asset_root",
+          "translation_m": [
+            -0.863,
+            0.85,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "direction_local": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no external assets, logos or textures.",
+      "license": "Original project contribution intended for project commercial redistribution; no third-party restrictions.",
+      "compatibility": "GLB/glTF 2.0 contract v0.3; sidecar conventions proposed; physics mass, impulses and constraints lead-owned",
+      "lod_intent": "Single lightweight LOD0; instance repeated copies, optional runtime distance culling lead-owned",
+      "known_limitations": [
+        "Link sockets are alignment markers, not physics constraints; panel proxy closes bar gaps.",
+        "Collider proxies approximate visual geometry; no runtime physics or interaction testing."
+      ]
+    },
+    {
+      "request_id": "ART-003I",
+      "id_status": "proposed for lead approval",
+      "version": "0.3",
+      "owner": "art",
+      "path": "assets/art/vehicles/fixtures/ART-003_pose_fixtures.json",
+      "sha256": "20b86d8f27bb94086f226dc8b8a33a13714b7a6dca6d4b7a17836b538ded7e51",
+      "status": "delivered_offline_tested_pending_integration",
+      "units": "metres, degrees, normalized quaternion xyzw",
+      "provenance": "Original numeric fixtures derived from verified ART-002 sidecars; no external assets.",
+      "license": "Original project contribution intended for project commercial redistribution.",
+      "compatibility": "ART-002 PR #16 exact vehicle assets and pivots, contract 0.3; not an engine format",
+      "known_limitations": [
+        "No animation clips, actor path, timing, IK, obstruction, seat transfer or runtime physics semantics."
+      ]
+    }
+  ],
+  "offline_validation": {
+    "passed": 569,
+    "total": 569,
+    "evidence": "assets/art/_delivery/ART-003/validation.json"
+  },
+  "files": [
+    {
+      "path": "assets/art/_delivery/ART-003/README.md",
+      "bytes": 4690,
+      "sha256": "120aa23f7ce4925c0e7a12910e6b92889e91ff97d6b1d1abce32721b714afd7c"
+    },
+    {
+      "path": "assets/art/_delivery/ART-003/build.py",
+      "bytes": 15092,
+      "sha256": "6e397f949a5847240a08cef2f566831bb3f5e868659d007df9e2e6e12bd7eae7"
+    },
+    {
+      "path": "assets/art/_delivery/ART-003/preview.py",
+      "bytes": 2273,
+      "sha256": "a7517ad88a680847094ce72e81596ad2d865a528168f845d44c23e08899f4b66"
+    },
+    {
+      "path": "assets/art/_delivery/ART-003/prop_contact.jpg",
+      "bytes": 121423,
+      "sha256": "753f9635699447dcb1c85fb218af8a31fe682775c7dc5542fbb10c4bcaeffa1c"
+    },
+    {
+      "path": "assets/art/_delivery/ART-003/validate.py",
+      "bytes": 6580,
+      "sha256": "a15ad8fdd0bedb978c13966ead446c39dd8375080c9bac9f6a895e5f0ba91af1"
+    },
+    {
+      "path": "assets/art/_delivery/ART-003/validation.json",
+      "bytes": 35290,
+      "sha256": "a3d90e38ceaf27b121aebe84caf7bc41e6f9e8ad859602c88ec874d53b99f102"
+    },
+    {
+      "path": "assets/art/vehicles/fixtures/ART-003_pose_fixtures.delivery.json",
+      "bytes": 822,
+      "sha256": "a9a552d1cf04345273b79229b95c6da4f6b4942bd5e4867ae0bb66acccdc2990"
+    },
+    {
+      "path": "assets/art/vehicles/fixtures/ART-003_pose_fixtures.json",
+      "bytes": 75736,
+      "sha256": "20b86d8f27bb94086f226dc8b8a33a13714b7a6dca6d4b7a17836b538ded7e51"
+    },
+    {
+      "path": "assets/art/world/festival_kit/festival_banner.delivery.json",
+      "bytes": 3846,
+      "sha256": "917797cea9b8a9d511acc03eaf9387c0857ff7dafefe90b0a66d2abfe4b20451"
+    },
+    {
+      "path": "assets/art/world/festival_kit/festival_banner.glb",
+      "bytes": 11112,
+      "sha256": "be44303d47ba9908ef26f0694cac60c541d99a0dbed24906f97306d3fd9b6490"
+    },
+    {
+      "path": "assets/art/world/festival_kit/festival_barricade.delivery.json",
+      "bytes": 3446,
+      "sha256": "988289ea5e432fa489feb6429df6934ed1eec6a09b4b19575627ae69d0e8a7d9"
+    },
+    {
+      "path": "assets/art/world/festival_kit/festival_barricade.glb",
+      "bytes": 6944,
+      "sha256": "816165e167ec92bdf07da1128110ad2d952f3f08a744273c0e63500e6b7cfe48"
+    },
+    {
+      "path": "assets/art/world/festival_kit/portable_stall.delivery.json",
+      "bytes": 4186,
+      "sha256": "12b0011db52bc8cb67514e89f2ea2fe8e8d0d12ad31953cd0d274eb9efa90da6"
+    },
+    {
+      "path": "assets/art/world/festival_kit/portable_stall.glb",
+      "bytes": 13640,
+      "sha256": "8fdb04fe4550001d15db7f0ee93767c689cf47080184822790a0bc0c8f65301f"
+    },
+    {
+      "path": "assets/art/world/interaction_props/anchored_bollard.delivery.json",
+      "bytes": 2292,
+      "sha256": "f4cd791219fb21f91251a865cf5f63f095d42d6ccda246dadfc0399b41b6e2f9"
+    },
+    {
+      "path": "assets/art/world/interaction_props/anchored_bollard.glb",
+      "bytes": 6532,
+      "sha256": "76d543e508418e9b2fe5f28820fd2318245c161cbd86ce1fde0726dd8aceba23"
+    },
+    {
+      "path": "assets/art/world/interaction_props/freestanding_bench.delivery.json",
+      "bytes": 3458,
+      "sha256": "6862e4db8dd161b0645f94528a0662f88af8a9edee8230f07c3e0dce5969f116"
+    },
+    {
+      "path": "assets/art/world/interaction_props/freestanding_bench.glb",
+      "bytes": 6948,
+      "sha256": "c338a14edacb0327e8975386c738decc73ead80e4b794fdebabe56a221bdcc3c"
+    },
+    {
+      "path": "assets/art/world/interaction_props/lightweight_barrier.delivery.json",
+      "bytes": 2885,
+      "sha256": "14411b048eb388c182e737ad495da958f9c29118e8b6432e42df43d8388f73fc"
+    },
+    {
+      "path": "assets/art/world/interaction_props/lightweight_barrier.glb",
+      "bytes": 5880,
+      "sha256": "3d896799b22ee84b958cfd2b05811575e40c291e5ad3a89d11ad3979f55e52e6"
+    },
+    {
+      "path": "assets/art/world/interaction_props/movable_bin.delivery.json",
+      "bytes": 2894,
+      "sha256": "1f062d05afcf6be6ccca19f230ac439360b11c86fa5144c2017af2cc49179a94"
+    },
+    {
+      "path": "assets/art/world/interaction_props/movable_bin.glb",
+      "bytes": 8528,
+      "sha256": "ba1876f4360579f00f40f57386ad5c92bc2abf3f7dc586d87abf517a3070b82f"
+    },
+    {
+      "path": "assets/art/world/interaction_props/traffic_cone.delivery.json",
+      "bytes": 2897,
+      "sha256": "1919e35fd3b656f7a87508c46e2f5903b44172b56e0fe7bdc66928de82adeedc"
+    },
+    {
+      "path": "assets/art/world/interaction_props/traffic_cone.glb",
+      "bytes": 5760,
+      "sha256": "b0b2103d557b5b8e1cf0896df8361b6616033b8e1d38fe5c397c9973e9f129c5"
+    }
+  ],
+  "known_blockers": [
+    "production engine import and frame-time benchmark",
+    "physics contacts, impulses, tunneling, mass/constraint tuning",
+    "crowd navigation and festival layout",
+    "actual door/wheel animation, seat IK, entry abort and runtime ownership",
+    "creative approval"
+  ],
+  "contract_changes": "none; asset IDs, paths and metadata proposed for lead approval"
+}
