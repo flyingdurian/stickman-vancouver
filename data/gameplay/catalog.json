@@ -1,0 +1,386 @@
+{
+  "delivery_id": "GAMEPLAY-001",
+  "version": "1.0.0",
+  "status": "proposed_engine_neutral",
+  "compatible_with": "interfaces v0.3 canonical rig; DESIGN-004 and ENGINE-006; no shared contract extension",
+  "currency": {
+    "id": "toybox_credit",
+    "unit": "integer fictional credits",
+    "starting_balance": 60,
+    "max_balance": 999999
+  },
+  "rarity": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary",
+    "unique"
+  ],
+  "units": {
+    "health": "game points",
+    "strength": "relative index, base 100",
+    "move_speed": "relative index, base 100",
+    "attack_rate": "relative index, base 100",
+    "armor": "game points of abstract mitigation budget",
+    "power": "relative knockback index, base 100"
+  },
+  "stats": {
+    "health": {
+      "base": 100,
+      "min": 60,
+      "max": 140
+    },
+    "strength": {
+      "base": 100,
+      "min": 70,
+      "max": 135
+    },
+    "move_speed": {
+      "base": 100,
+      "min": 75,
+      "max": 125
+    },
+    "attack_rate": {
+      "base": 100,
+      "min": 75,
+      "max": 125
+    },
+    "armor": {
+      "base": 0,
+      "min": 0,
+      "max": 35
+    },
+    "power": {
+      "base": 100,
+      "min": 70,
+      "max": 145
+    }
+  },
+  "inventory": {
+    "max_copies_per_item": 9,
+    "slots": [
+      "head",
+      "chest",
+      "feet",
+      "tool"
+    ],
+    "wearable_slots": [
+      "head",
+      "chest",
+      "feet"
+    ],
+    "starting_items": [
+      "gp.cap.canvas",
+      "gp.tool.bopper"
+    ],
+    "starting_equipped": {
+      "head": "gp.cap.canvas",
+      "chest": null,
+      "feet": null,
+      "tool": "gp.tool.bopper"
+    },
+    "overflow": "convert to duplicate_salvage, capped wallet",
+    "vehicles": "collection unlock only; no runtime spawn in evaluator"
+  },
+  "visuals": {
+    "toybox.cap": {
+      "bones": [
+        "head"
+      ],
+      "status": "proposed_ART_004_mapping"
+    },
+    "toybox.vest": {
+      "bones": [
+        "chest"
+      ],
+      "status": "proposed_ART_004_mapping"
+    },
+    "toybox.boots": {
+      "bones": [
+        "foot_L",
+        "foot_R"
+      ],
+      "status": "proposed_ART_004_mapping"
+    },
+    "toybox.bopper": {
+      "bones": [
+        "hand_R"
+      ],
+      "status": "unresolved_tool_reference"
+    },
+    "toybox.puff": {
+      "bones": [
+        "hand_R"
+      ],
+      "status": "unresolved_tool_reference"
+    },
+    "toybox.spring": {
+      "bones": [
+        "hand_R"
+      ],
+      "status": "unresolved_tool_reference"
+    },
+    "toybox.runabout": {
+      "bones": [],
+      "status": "unresolved_vehicle_reference"
+    }
+  },
+  "items": [
+    {
+      "id": "gp.cap.canvas",
+      "name": "Canvas Cap",
+      "rarity": "common",
+      "kind": "wearable",
+      "slot": "head",
+      "visual_ref": "toybox.cap",
+      "buy_price": 25,
+      "duplicate_salvage": 7,
+      "modifiers": {
+        "health": 5
+      },
+      "effect": "starter comfort"
+    },
+    {
+      "id": "gp.cap.showboat",
+      "name": "Showboat Crown Cap",
+      "rarity": "unique",
+      "kind": "wearable",
+      "slot": "head",
+      "visual_ref": "toybox.cap",
+      "buy_price": null,
+      "duplicate_salvage": 100,
+      "modifiers": {
+        "health": 15,
+        "attack_rate": 12,
+        "armor": 5
+      },
+      "effect": "rare encounter trophy, lively counter build"
+    },
+    {
+      "id": "gp.vest.padded",
+      "name": "Padded Vest",
+      "rarity": "common",
+      "kind": "wearable",
+      "slot": "chest",
+      "visual_ref": "toybox.vest",
+      "buy_price": 45,
+      "duplicate_salvage": 12,
+      "modifiers": {
+        "health": 10,
+        "armor": 12,
+        "move_speed": -5
+      },
+      "effect": "steady defense"
+    },
+    {
+      "id": "gp.vest.breakwater",
+      "name": "Breakwater Vest",
+      "rarity": "epic",
+      "kind": "wearable",
+      "slot": "chest",
+      "visual_ref": "toybox.vest",
+      "buy_price": 140,
+      "duplicate_salvage": 38,
+      "modifiers": {
+        "health": 25,
+        "armor": 30,
+        "move_speed": -12
+      },
+      "effect": "heavy defensive tradeoff"
+    },
+    {
+      "id": "gp.boots.grip",
+      "name": "Grip Boots",
+      "rarity": "uncommon",
+      "kind": "wearable",
+      "slot": "feet",
+      "visual_ref": "toybox.boots",
+      "buy_price": 55,
+      "duplicate_salvage": 15,
+      "modifiers": {
+        "move_speed": 8,
+        "power": 5
+      },
+      "effect": "mobile starter upgrade"
+    },
+    {
+      "id": "gp.boots.rebound",
+      "name": "Rebound Boots",
+      "rarity": "rare",
+      "kind": "wearable",
+      "slot": "feet",
+      "visual_ref": "toybox.boots",
+      "buy_price": 100,
+      "duplicate_salvage": 28,
+      "modifiers": {
+        "move_speed": 18,
+        "power": 20,
+        "armor": -5
+      },
+      "effect": "mobility and comic rebound"
+    },
+    {
+      "id": "gp.tool.bopper",
+      "name": "Foam Bopper",
+      "rarity": "common",
+      "kind": "tool",
+      "slot": "tool",
+      "visual_ref": "toybox.bopper",
+      "buy_price": 30,
+      "duplicate_salvage": 8,
+      "modifiers": {
+        "strength": 5,
+        "power": 10
+      },
+      "effect": "short-range comic contact intent"
+    },
+    {
+      "id": "gp.tool.puff",
+      "name": "Puff Paddle",
+      "rarity": "rare",
+      "kind": "tool",
+      "slot": "tool",
+      "visual_ref": "toybox.puff",
+      "buy_price": 95,
+      "duplicate_salvage": 26,
+      "modifiers": {
+        "power": 30,
+        "attack_rate": -8
+      },
+      "effect": "push-focused toy intent"
+    },
+    {
+      "id": "gp.tool.spring",
+      "name": "Spring Slapper",
+      "rarity": "legendary",
+      "kind": "tool",
+      "slot": "tool",
+      "visual_ref": "toybox.spring",
+      "buy_price": 220,
+      "duplicate_salvage": 60,
+      "modifiers": {
+        "strength": 30,
+        "power": 35,
+        "attack_rate": -12
+      },
+      "effect": "stronger comic impulse intent, slower recovery"
+    },
+    {
+      "id": "gp.vehicle.runabout",
+      "name": "Pocket Runabout",
+      "rarity": "uncommon",
+      "kind": "vehicle",
+      "slot": null,
+      "visual_ref": "toybox.runabout",
+      "buy_price": 160,
+      "duplicate_salvage": 40,
+      "modifiers": {},
+      "effect": "vehicle collection unlock, not a physics specification"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "toybox.brace",
+      "sim_mapping": "confirmed_exact_key_SIM_004",
+      "tier": "core",
+      "equipped": [
+        "gp.vest.padded",
+        "gp.tool.bopper"
+      ],
+      "credits": 35,
+      "loot": [
+        {
+          "item": null,
+          "weight": 2500
+        },
+        {
+          "item": "gp.vest.padded",
+          "weight": 3500
+        },
+        {
+          "item": "gp.boots.grip",
+          "weight": 3000
+        },
+        {
+          "item": "gp.vest.breakwater",
+          "weight": 1000
+        }
+      ]
+    },
+    {
+      "id": "toybox.rebound",
+      "sim_mapping": "confirmed_exact_key_SIM_004",
+      "tier": "core",
+      "equipped": [
+        "gp.boots.rebound",
+        "gp.tool.bopper"
+      ],
+      "credits": 45,
+      "loot": [
+        {
+          "item": null,
+          "weight": 2000
+        },
+        {
+          "item": "gp.boots.grip",
+          "weight": 3000
+        },
+        {
+          "item": "gp.boots.rebound",
+          "weight": 3000
+        },
+        {
+          "item": "gp.tool.puff",
+          "weight": 1500
+        },
+        {
+          "item": "gp.tool.spring",
+          "weight": 500
+        }
+      ]
+    },
+    {
+      "id": "toybox.rare_showboat",
+      "sim_mapping": "confirmed_exact_key_SIM_004",
+      "tier": "rare_optional",
+      "equipped": [
+        "gp.cap.showboat",
+        "gp.vest.breakwater",
+        "gp.tool.spring"
+      ],
+      "credits": 85,
+      "loot": [
+        {
+          "item": null,
+          "weight": 500
+        },
+        {
+          "item": "gp.boots.rebound",
+          "weight": 3500
+        },
+        {
+          "item": "gp.vest.breakwater",
+          "weight": 3500
+        },
+        {
+          "item": "gp.tool.spring",
+          "weight": 2300
+        },
+        {
+          "item": "gp.cap.showboat",
+          "weight": 200
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "ordinary_bystander_reward": "none",
+    "loot_weight_total": 10000,
+    "eligibility": "trusted simulation/lead adapter must attest fictional eligible encounter completion; no reward for ordinary down/recovery; stable unique instance ID across resets",
+    "progression": "collection and loadout choices only; no XP, level gates, real money or mandatory quests",
+    "reset": "progression balance, collection, loadout, claims and transaction ledger survive; engine resets physical transients; creative reset clears creative inventory/loadout only",
+    "creative": "isolated free grant of catalog references; no purchases, salvage or encounter rewards; never exported in progression save",
+    "duplicate_salvage": "one copy per accepted transaction, retain at least one copy; cannot exceed wallet cap; no resale of sole item"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "offline_reference_passed",
+  "runner": "V8 JavaScript execution; same function sources serialized into reference.cjs and tests.cjs; Node CLI not executed",
+  "passed": 32,
+  "distributions": {
+    "toybox.brace": {
+      "samples": 20000,
+      "counts": {
+        "none": 5001,
+        "gp.vest.padded": 6980,
+        "gp.boots.grip": 5954,
+        "gp.vest.breakwater": 2065
+      },
+      "exact_tickets": {
+        "none": 2500,
+        "gp.vest.padded": 3500,
+        "gp.boots.grip": 3000,
+        "gp.vest.breakwater": 1000
+      }
+    },
+    "toybox.rebound": {
+      "samples": 20000,
+      "counts": {
+        "none": 3918,
+        "gp.boots.grip": 5958,
+        "gp.boots.rebound": 6030,
+        "gp.tool.puff": 3058,
+        "gp.tool.spring": 1036
+      },
+      "exact_tickets": {
+        "none": 2000,
+        "gp.boots.grip": 3000,
+        "gp.boots.rebound": 3000,
+        "gp.tool.puff": 1500,
+        "gp.tool.spring": 500
+      }
+    },
+    "toybox.rare_showboat": {
+      "samples": 20000,
+      "counts": {
+        "none": 1001,
+        "gp.boots.rebound": 7058,
+        "gp.vest.breakwater": 6902,
+        "gp.tool.spring": 4646,
+        "gp.cap.showboat": 393
+      },
+      "exact_tickets": {
+        "none": 500,
+        "gp.boots.rebound": 3500,
+        "gp.vest.breakwater": 3500,
+        "gp.tool.spring": 2300,
+        "gp.cap.showboat": 200
+      }
+    }
+  }
+}
