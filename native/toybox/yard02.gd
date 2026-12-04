@@ -770,7 +770,7 @@ func reset_arena() -> void:
 	bumper = BUMPER.instantiate() as Node3D
 	car_vis.add_child(bumper)
 	active_car_visual = car_vis
-	car.impact.connect(queue_impact)
+	car.connect("impact",queue_impact)
 	for x in [6.1,7.1,8.1]:
 		for z in [11.4,12.5]:
 			var prop := rigid_box(Vector3(x,.46,z),Vector3(.84,.84,.84),Color("#bd8c55"),5.0 if z<12 else 9.0)
@@ -1087,7 +1087,7 @@ func resolve_contact(tip: Vector3) -> bool:
 			var old_telegraph: float = a.telegraph
 			if grounded:
 				a.hp=maxi(0,int(a.hp)-actual)
-				target.apply_central_impulse(dir*3+Vector3.DOWN*2)
+				(target as RigidBody3D).apply_central_impulse(dir*3+Vector3.DOWN*2)
 				a.down=minf(1.7,maxf(.25,float(a.down))+.28)
 				if a.hp==0:
 					a.terminal=true
@@ -1119,7 +1119,7 @@ func add_injury(a: Dictionary,region: String) -> void:
 	if marks.has(region):
 		return
 	var map:={"head":"head","torso":"chest","arm_L":"upper_arm_L","arm_R":"upper_arm_R","leg_L":"thigh_L","leg_R":"thigh_R"}
-	var mark:=primitive_attachment(a.sk,map[region],Vector3(.11,.045,.025),Color("#a34f54"),Vector3(0,.02,.16 if region=="head" else .07))
+	var mark: Node3D = primitive_attachment(a.sk,map[region],Vector3(.11,.045,.025),Color("#a34f54"),Vector3(0,.02,.16 if region=="head" else .07))
 	if mark!=null:
 		marks[region]=mark
 		mark.visible=injury_effects
@@ -1139,4 +1139,6 @@ func damage_fx(p: Vector3,amount: int,outcome: String) -> void:
 	var tw:=l.create_tween()
 	tw.tween_property(l,"position",l.position+Vector3(0,.8,0),.48)
 	tw.parallel().tween_property(l,"modulate:a",0.0,.48)
-	tw.tween_callback(l.queue_free)
+	tw.tween_callback(func():
+		if is_instance_valid(l):
+			l.queue_free())
