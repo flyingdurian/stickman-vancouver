@@ -1,0 +1,42 @@
+{
+  "id": "GAMEPLAY-001",
+  "version": "1.0.0",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original project-authored data, logic and documentation; commercial redistribution and modification permitted; no third-party content",
+  "compatibility": "Engine-neutral; current interfaces v0.3 rig names; proposed SIM/ART mapping only",
+  "units": "integer fictional credits, stat indices/points, uint32 seeds, basis-point weights",
+  "limitations": [
+    "No runtime or creative acceptance",
+    "SIM/ART actual mappings pending",
+    "Node CLI not executed; V8 function tests executed",
+    "No save migration or long-run ledger compaction"
+  ],
+  "evidence": "data/gameplay/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/catalog.json",
+      "sha256": "c4f5c4a1d99b8e5ce208fd7c1b3efaaf9906579dc2a34dd442fcdcfc1e4dc383",
+      "bytes": 8981
+    },
+    {
+      "path": "data/gameplay/reference.cjs",
+      "sha256": "034b4654fea90abeadcc0cf64ca264b4440ffe56b8489845aeb9923ecafec692",
+      "bytes": 7672
+    },
+    {
+      "path": "data/gameplay/tests.cjs",
+      "sha256": "8ff953e0067ae23835d2d5391439af1272aac3bf06229e5298e8b48af57cc2e9",
+      "bytes": 6455
+    },
+    {
+      "path": "data/gameplay/README.md",
+      "sha256": "8c2d5001e914463d22b848b6002f0f5da821716be489b9670dd6ea2116409fa2",
+      "bytes": 4702
+    },
+    {
+      "path": "data/gameplay/validation.json",
+      "sha256": "fff8f226bc438176830b1124c6146306e2dad91ba828d6d3fc4c4b70c3cd97ce",
+      "bytes": 1406
+    }
+  ]
+}
