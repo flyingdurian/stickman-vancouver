@@ -28,3 +28,7 @@ Official pinned editor and templates checked against upstream SHA512; imported a
 2026-12-04T15:35:28.0758967Z 82ba69bec6f6628e9ec995c3c5abd13566eadffe4468e20ba0ccda24e40481f1  ./Windows/export.log
 2026-12-04T15:35:28.0759560Z ee0e626c9051ccc87a012f360eabb667a8f49ca7d4b281a36fb0c88cf72d6db4  ./Windows/toybox.exe
 ```
+
+## Follow-up Web runtime test
+
+Run [47366931853](https://github.com/flyingdurian/stickman-vancouver/actions/runs/47366931853) at e2769c6df1230589d375492df2d25294f6d9f538: repeated native import/physics and all exports plus Linux executable smoke successfully, then failed in the browser test setup before launch because Python package `playwright==1.51.1` was unavailable. This is a harness failure, not a measured browser engine failure. Corrected pin to listed version 1.58.0 in commit 1a31c3fce37e795e72b690664cbe29d3ca8888b7; retry [47367181122](https://github.com/flyingdurian/stickman-vancouver/actions/runs/47367181122) started. Web launch remains unverified until completed evidence is read.
