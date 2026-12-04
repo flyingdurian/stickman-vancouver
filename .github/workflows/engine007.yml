@@ -1,0 +1,46 @@
+name: ENGINE-007 Native Toybox (private encrypted transfer)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/engine-007-native-toybox]
+    paths:
+      - 'native/toybox/**'
+      - 'tools/build_godot007.sh'
+      - 'tools/test_godot007_web.py'
+      - '.github/workflows/engine007.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Native scene import, runtime tests and exports
+        run: bash tools/build_godot007.sh
+      - name: Test packaged Linux build
+        run: |
+          chmod +x builds/engine007/Linux/stickman_toybox_06b.x86_64
+          timeout 60 builds/engine007/Linux/stickman_toybox_06b.x86_64 --headless -- --toybox-test
+      - name: Launch Web scene with normal controls
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.58.0
+          python3 tools/test_godot007_web.py
+      - name: Encrypt exact export bundle for private director handoff
+        run: |
+          mkdir -p transfer
+          cd builds/engine007
+          zip -q -r "$RUNNER_TEMP/06b.zip" Linux Windows Web SHA256SUMS Web-playtest.png
+          cd ../..
+          sha256sum "$RUNNER_TEMP/06b.zip" | cut -d' ' -f1 > transfer/plain_sha256.txt
+          openssl rand -hex 32 > "$RUNNER_TEMP/transfer_key"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -pass file:"$RUNNER_TEMP/transfer_key" -in "$RUNNER_TEMP/06b.zip" -out transfer/06b.zip.enc
+          openssl pkeyutl -encrypt -pubin -inkey native/toybox/transfer_pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$RUNNER_TEMP/transfer_key" -out transfer/key.enc
+          rm -f "$RUNNER_TEMP/transfer_key" "$RUNNER_TEMP/06b.zip"
+          cat transfer/plain_sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: encrypted-06b-director-transfer
+          path: transfer/
+          retention-days: 1
+          compression-level: 0
