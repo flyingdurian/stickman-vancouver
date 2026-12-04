@@ -1,0 +1,120 @@
+"""Drive exact exported Linux build through ordinary X11 keyboard events; no state mutation."""
+from pathlib import Path
+import os,subprocess,time,re,math,json,sys
+from PIL import ImageGrab
+root=Path("builds/engine008").resolve()
+log=root/"controls.log"; exe=root/"Linux/stickman_toybox_06c.x86_64"
+f=log.open("w")
+p=subprocess.Popen([str(exe),"--resolution","960x540","--position","0,0","--max-fps","60","--audio-driver","Dummy","--","--feel-trace"],stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,LIBGL_ALWAYS_SOFTWARE="1"))
+results={}
+def read():return log.read_text(errors="replace")
+def key(*a):subprocess.run(["xdotool",*a],check=True,stdout=subprocess.DEVNULL)
+def wait_for(fn,timeout=30):
+ end=time.monotonic()+timeout
+ while time.monotonic()<end:
+  if p.poll() is not None:raise RuntimeError("game exited "+str(p.returncode))
+  v=fn()
+  if v:return v
+  time.sleep(.1)
+ raise RuntimeError("timeout")
+def rows(tag):
+ return [l for l in read().splitlines() if l.startswith(tag)]
+def tick():
+ rr=re.findall(r"FEEL_(?:DRIVE|WALK) tick=(\d+)",read())
+ return int(rr[-1]) if rr else 0
+def hold(keys,ticks):
+ t=tick()
+ try:
+  for k in keys:key("keydown",k)
+  wait_for(lambda:tick()>=t+ticks)
+ finally:
+  for k in keys:key("keyup",k)
+def tap(k):key("key",k)
+def wait_ticks(n):
+ t=tick();wait_for(lambda:tick()>=t+n)
+def report(k,v):
+ results[k]=bool(v);print("FEEL_TEST",k,bool(v),flush=True)
+def drive_row():
+ l=rows("FEEL_DRIVE")[-1]
+ xyz=tuple(map(float,re.search(r"pos=\(([^)]+)\)",l).group(1).split(",")))
+ def val(k):return float(re.search(k+r"=(-?[\d.eE+\-]+)",l).group(1))
+ return dict(pos=xyz,yaw=val("yaw"),speed=val("speed"),hp=val("hp"))
+def walk_row():
+ l=rows("FEEL_WALK")[-1]
+ return tuple(map(float,re.search(r"pos=\(([^)]+)\)",l).group(1).split(",")))
+def dist(a,b):return math.hypot(a[0]-b[0],a[2]-b[2])
+def ang(a,b):return abs(math.atan2(math.sin(a-b),math.cos(a-b)))
+def shot(name):
+ try:ImageGrab.grab().save(root/(name+".png"))
+ except Exception as e:print("SCREENSHOT",e)
+def reset():
+ tap("t");wait_ticks(60)
+def enter():
+ hold(["a"],75);hold(["s"],30);wait_ticks(30)
+ before=len(rows("FEEL_ENTER"))
+ tap("e");wait_for(lambda:len(rows("FEEL_ENTER"))>before)
+ wait_ticks(30)
+try:
+ wait_for(lambda:rows("TOYBOX_READY"))
+ window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
+ key("windowfocus",window)
+ wait_ticks(30)
+ shot("initial")
+ enter()
+ a=drive_row()
+ hold(["a"],60);b=drive_row()
+ report("idle_no_spin",ang(a["yaw"],b["yaw"])<.15 and dist(a["pos"],b["pos"])<.5)
+ hold(["w"],75);c=drive_row()
+ report("forward_straight",dist(b["pos"],c["pos"])>1.5 and ang(b["yaw"],c["yaw"])<.25 and c["speed"]>1)
+ hold(["w","d"],45);d=drive_row()
+ report("turn_under_throttle",ang(c["yaw"],d["yaw"])>.10)
+ hold(["space"],60);e=drive_row()
+ report("braking",abs(e["speed"])<max(1.0,abs(d["speed"])*.6))
+ hold(["s"],60);g=drive_row()
+ report("reverse",g["speed"]<-.5)
+ hold(["space"],30);tap("e");wait_ticks(30)
+ report("exit",len(rows("FEEL_EXIT side="))>0)
+ print("DRIVE_SAMPLES",json.dumps(dict(initial=a,idle=b,forward=c,turn=d,brake=e,reverse=g)),flush=True)
+ reset();enter()
+ before=len(rows("TOYBOX_CAR_DAMAGE"))
+ hold(["w"],180);wait_ticks(30)
+ report("collision_damage",len(rows("TOYBOX_CAR_DAMAGE"))>before)
+ report("bumper_detach",len(rows("FEEL_BUMPER"))>0)
+ report("crash_fracture",len(rows("TOYBOX_FRACTURE"))>0)
+ shot("crash")
+ reset()
+ tap("j");wait_ticks(45)
+ report("far_whiff",len(rows("FEEL_WHIFF"))>0)
+ hold(["w"],45);wait_ticks(30)
+ before=len(rows("TOYBOX_CONTACT player->"))
+ tap("j");wait_ticks(30)
+ if len(rows("TOYBOX_CONTACT player->"))==before:
+  hold(["w"],30);tap("j");wait_ticks(45)
+ report("light_contact",len(rows("TOYBOX_CONTACT player->"))>before)
+ # walk into range again after persistent knockback, then heavy swing.
+ hold(["w"],30);tap("k");wait_ticks(60)
+ if not rows("FEEL_FALL"):
+  hold(["w"],30);tap("k");wait_ticks(60)
+ report("heavy_same_rig_fall",any("rig_visible=true" in x for x in rows("FEEL_FALL")))
+ shot("combat")
+ wait_ticks(150)
+ report("recovery",any("same_rig=true" in x for x in rows("TOYBOX_RECOVERY")))
+ report("retaliation",any("->player" in l for l in rows("TOYBOX_CONTACT")))
+ tap("i");wait_ticks(30);shot("shop");tap("i")
+ tap("t");wait_ticks(30)
+ report("reset",any("wall=65 car=100" in l for l in rows("FEEL_WALK")[-3:]))
+except Exception as e:
+ print("FEEL_HARNESS_ERROR",repr(e),flush=True);results["harness_completed"]=False
+finally:
+ try:
+  tap("Escape");p.wait(timeout=10)
+ except Exception:
+  p.terminate();p.wait(timeout=10)
+ f.close()
+ text=read()
+ print(text,flush=True)
+ report("no_script_errors","SCRIPT ERROR" not in text and "Parse Error" not in text)
+ report("no_shutdown_leak","instances leaked" not in text and "resources still in use" not in text)
+ (root/"controls-results.json").write_text(json.dumps(results,indent=2))
+ print("FEEL_CONTROL_RESULT",json.dumps(results),flush=True)
+sys.exit(0 if all(results.values()) else 1)
