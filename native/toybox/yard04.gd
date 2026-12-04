@@ -172,7 +172,7 @@ func reset_arena() -> void:
 	var corner:=static_box(Vector3(10.6,.8,-1.0),Vector3(.7,1.6,2.8),Color("#78878b"))
 	corner.name="SideTestCorner"
 	# Symmetric side test fixture, separate from the entry and forward routes.
-	var opposite:=static_box(Vector3(3.4,.8,-1.0),Vector3(.7,1.6,2.8),Color("#78878b"))
+	var opposite:=static_box(Vector3(4.0,.8,2.0),Vector3(.7,1.6,1.2),Color("#78878b"))
 	opposite.name="SideTestCornerRight"
 	if archetypes.has("toybox.rare_showboat"):
 		var rare:=make_actor(Vector3(3.1,0,3.7),"toybox.rare_showboat",false)
@@ -848,7 +848,8 @@ func update_limb_indicator(a:Dictionary,region:String,points:int) -> void:
 		l.text+=" • MOVE "+str(roundi(leg_mobility(a)*100))+"%"
 	elif region.begins_with("arm"):
 		l.text+=" • POWER "+str(roundi(limb_power(a,region)*100))+"%"
-	print("RY04_LIMB_FUNCTION actor=",a.id," region=",region," points=",points," power=",limb_power(a,region)," poise=",limb_poise(a,region)," mobility=",leg_mobility(a))
+	if region.begins_with("arm") or region.begins_with("leg"):
+		print("RY04_LIMB_FUNCTION actor=",a.id," region=",region," points=",points," power=",limb_power(a,region)," poise=",limb_poise(a,region)," mobility=",leg_mobility(a))
 	l.modulate=Color("#ff997e") if points>=45 else Color("#e9c17d")
 	l.visible=injury_effects
 
@@ -872,7 +873,7 @@ func npc_tip(a:Dictionary) -> Vector3:
 func observe_npc_cues(a:Dictionary,policy:Dictionary,dist:float,direction:Vector3) -> void:
 	var limits:Dictionary=sim5.limits
 	var delay:=ceili(float(policy.reaction_ms)*.06)
-	var visible:=dist<=float(limits.max_cue_range_m) and Vector3(a.facing).dot(direction)>=float(limits.front_dot) and clear_strike(a,actors[0],player.position+Vector3.UP*.85)
+	var visible:=dist<=float(limits.max_cue_range_m) and planar(a.rig.global_basis.z).normalized().dot(direction)>=float(limits.front_dot) and clear_strike(a,actors[0],player.position+Vector3.UP*.85)
 	if visible and attack_elapsed>=0 and clips.has(active_clip) and int(a.get("seen_cue",-1))!=attack_count:
 		var motion:Dictionary=clips[active_clip]
 		var phase:=attack_elapsed*float(stats.attack_rate)/100
