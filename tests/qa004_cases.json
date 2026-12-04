@@ -1,0 +1,273 @@
+{
+  "version": "0.1",
+  "task": "QA-004",
+  "issues": [
+    28,
+    29,
+    33
+  ],
+  "scope": "ENGINE-006 vertical slice only; no citywide acceptance",
+  "status": "prepared",
+  "cases": [
+    {
+      "id": "T01",
+      "priority": "P0",
+      "area": "toolchain",
+      "procedure": "Record exact engine version, physics backend, export template version/hash and build command; clean build native and web from same pinned project tree and scene/settings.",
+      "expected": "Both build and launch; exact toolchain and artifacts recorded; deviations explicitly approved. A browser fallback is not native parity.",
+      "evidence": "build logs, engine version, template hashes, project tree hash, scene fingerprint",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "T02",
+      "priority": "P0",
+      "area": "delivery",
+      "procedure": "On a clean intended director device without Godot/editor/toolchain, open versioned restricted HTTPS link using authorized account; alternatively download packaged native build, extract if necessary, launch directly.",
+      "expected": "Playable scene starts; no editor/import/compile/install of developer dependencies. No manual security bypass. Record actions and elapsed click-to-control time; no arbitrary numeric SLA.",
+      "evidence": "screen recording, platform, build ID, link access or package hash, action count and elapsed seconds",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "T03",
+      "priority": "P0",
+      "area": "delivery",
+      "procedure": "For hosted path, use authorized account and separate fresh signed-out/unauthorized context; request direct HTML, asset and prior-build URLs as applicable without attempting bypass.",
+      "expected": "Authorized launch works and unauthorized access denied; prior artifacts remain protected and immutable. If native package only, verify intended recipient access and package integrity instead; hosted gate N/A with lead disposition.",
+      "evidence": "status/access results without tokens or account data, artifact hashes, versioned URL or package reference",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "T04",
+      "priority": "P0",
+      "area": "delivery",
+      "procedure": "Compare published artifact SHA256 to actual downloaded bytes, verify commit/build ID in game and artifact manifest; open previous immutable build without overwriting save.",
+      "expected": "Exact candidate and prior version identifiable; native and web individually hashed, same source/scene. Wrong/missing hash blocks testing; stale cache detectable.",
+      "evidence": "sha256 output, manifest, displayed build IDs and source commit",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "T05",
+      "priority": "P0",
+      "area": "input",
+      "procedure": "Fresh launch, follow only bundled controls; first gesture, walk/run/jump/orbit, contextual interact, guard, attack; pause/focus loss/resume; repeat keyboard and advertised controller mapping.",
+      "expected": "No hidden setup or debug console required; input responds, release/blur clears held input, camera stable; audio unlocked through normal start; unsupported controller explicitly disclosed.",
+      "evidence": "recording, input log, launch seconds, audio state",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "T06",
+      "priority": "P0",
+      "area": "parity",
+      "procedure": "Execute same fixed seed and matched starting state on native and web using equivalent normal inputs; repeat contact, guard, recovery, breakable, vehicle, loot/shop/equip/reset/save and audio. Record known platform differences.",
+      "expected": "Both implement same gameplay invariants and visible/audio features; numerical differences within lead-declared tolerance, no requirement for bit-identical physics. Missing required feature or unapproved divergence fails; fallback separately labeled.",
+      "evidence": "paired recordings and traces, version/scene hash, backend, parity matrix",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "area": "combat",
+      "procedure": "On collision-clear ground, normal punch/kick/push at reachable moving and standing opponents, compare intentional outside reach and legal wall-separated placements with no-wall positive control; 10 attempts per type/side, 3 seeds.",
+      "expected": "At least one reliable positive contact per setup, no damage/impulse through wall or outside reachable sweep; one result per action/target; measure hit/miss by intended range, not aggregate skill estimate.",
+      "evidence": "input timings, poses, range, wall bounds, action IDs, HP, reaction and contact traces",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "area": "combat",
+      "procedure": "For player and opponent, face front/rear/side, guard before/late, exhausted guard, HP 8 then HP 2 or exact chip-lethal boundary, use normal B or documented control; fixture only to arrange HP.",
+      "expected": "Pre-damage decision; legal zero HP transitions to down/recovery or documented terminal/reset; no inert zero-HP nonterminal state. Check next 10 s and return to controllable state.",
+      "evidence": "guard decision order, HP, state, controls, recovery trace; A07 historical regression",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "area": "combat",
+      "procedure": "Two distinct fictional retaliating opponent archetypes, no vulnerable bystander targets. Normal contact, let each react, fall, recover, observe before/after; repeat 10 per archetype with valid opportunity and a separate blocked-line-of-sight trial.",
+      "expected": "Both have distinguishable choices; hostile intent not automatically cleared by ragdoll; recovery can lead to readable retaliation when conditions allow, not every opponent guaranteed to attack. Record decision/perception and elapsed opportunity; no fabricated attack by debug.",
+      "evidence": "normal-input recording, actor IDs, archetype, intent/recovery/attack events, HP; QA003-B01",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "C04",
+      "priority": "P0",
+      "area": "combat",
+      "procedure": "Single action intersects across multiple ticks, cancel/interrupt before contact, dodge inside/outside documented window and repeat at frame stall.",
+      "expected": "No duplicate damage, ghost hit or invalid timing; readably different reaction on light/strong contact; documented guard/dodge policy.",
+      "evidence": "tick trace, per-action damage, input and recovery video",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "P01",
+      "priority": "P0",
+      "area": "physics",
+      "procedure": "Test recovery and expressive balance at floor, corner, wall and curb, light/strong impact, 18 joints across fixed ticks, repeat after ragdoll and during recovery.",
+      "expected": "Finite joints/velocities, bounded impulses, angular/penetration limits per approved tuning; no solid teleport or perpetual stuck state; active control only claimed with evidence.",
+      "evidence": "fixed tick samples, joint/constraint and recovery traces, visual playback",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "P02",
+      "priority": "P0",
+      "area": "physics",
+      "procedure": "Cycle fictional modular structure and props intact->damaged->fractured->reset; normal inputs, repeat 10 cycles and trigger multiple objects, at declared cap plus overflow; static boundaries untouched.",
+      "expected": "Visible state changes and valid colliders; pooled/sleeping debris bounded; cap/fallback obeyed, no spawn leak; reset removes transient debris and restores intended geometry. No real-world demolition modeling.",
+      "evidence": "per-tick body/active/debris counts, declared caps, collision geometry, reset state, frame times",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "P03",
+      "priority": "P0",
+      "area": "physics",
+      "procedure": "Repeat movable prop and car contacts with varied fictional masses, isolated pair without unmeasured forces, glancing and head-on; induced frame stalls and maximum allowed simulated speed.",
+      "expected": "Both movable bodies respond; isolated contact impulses equal/opposite within declared tolerance; bounded speed/yaw and separation, no tunneling or NaN; static objects remain fixed.",
+      "evidence": "pre/post linear/angular velocities, masses, external impulses, penetration samples; V01",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "V01",
+      "priority": "P0",
+      "area": "vehicle",
+      "procedure": "Approach, enter, drive, steer, brake, exit; obstruct one then both exit sockets; try moving exit, cancel during allowed entry if supported.",
+      "expected": "Unique seat/ownership, no unsafe chassis/solid overlap; both exits blocked => remain seated or safe exit; abort clears locks; collision causes readable visible damage, reset restores intended state.",
+      "evidence": "normal-input video and seat/damage trace; V02",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "V02",
+      "priority": "P1",
+      "area": "vehicle",
+      "procedure": "Repeat damage stages and detachable pieces if implemented, contacts with props and another vehicle; return/reset.",
+      "expected": "Visible change, bounded pieces, valid collision and steering; unsupported deferred features disclosed, no full city-scale requirement.",
+      "evidence": "damage/debris trace and video",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "G01",
+      "priority": "P0",
+      "area": "progression",
+      "procedure": "In progression mode engage curated fictional challenge, recover loot once, sell/salvage duplicate, buy available item, equip visible slot; attempt purchase with insufficient funds, repeated click/replayed grant.",
+      "expected": "Atomic transaction, no negative balance, no double grant, independent equipped gear vs loot, valid slot/visible gear, capped modifiers, fictional ordinary bystanders low/no valuable drops.",
+      "evidence": "catalog/version, transaction IDs, balances/inventory/equip before/after, video",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "G02",
+      "priority": "P0",
+      "area": "progression",
+      "procedure": "Reset damaged arena while inventory/currency/gear changed; repeat reset and reload/restart; inspect declared state policy.",
+      "expected": "World reset restores intended transient damage and debris; acquired progression retained and no duplicate loot/currency; same save version validated.",
+      "evidence": "reset snapshots and persisted before/after; real normal origin or desktop profile",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "G03",
+      "priority": "P0",
+      "area": "progression",
+      "procedure": "In creative/unlimited mode spawn approved items/vehicles, reset and switch to progression, restart. Test duplicate events and invalid slot.",
+      "expected": "No free creative grants leak into earned progression; clear mode indication and safe policy; no real money or mandatory mission. Exact reset/mode policy documented.",
+      "evidence": "both mode save snapshots, source of grant, UI",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "G04",
+      "priority": "P1",
+      "area": "progression",
+      "procedure": "Exercise 2-3 curated fictional elite sets if supplied, ordinary bystander table via data-only tests, sample seeds and compare with approved rarity/stat limits.",
+      "expected": "Deterministic reference roll matches approved data when specified; rarity distribution within sampling uncertainty, no reward based on real vulnerability; no new catalog beyond slice.",
+      "evidence": "catalog hashes, seeds, counts and distribution analysis",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "S01",
+      "priority": "P0",
+      "area": "save",
+      "procedure": "Fresh normal-origin web and native profile; earn/buy/equip and move, save; close process/browser fully, relaunch same artifact/profile; load; repeat reset then relaunch.",
+      "expected": "Consequential inventory, currency, mode/gear and declared fields restored; valid documented transient resets; no opaque-origin substitution or debug storage stub.",
+      "evidence": "save file or redacted snapshot hashes, before/after, restart evidence",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "S02",
+      "priority": "P1",
+      "area": "save",
+      "procedure": "Corrupt a copy of test save, try older supported version, load in entry/physical transition.",
+      "expected": "Safe refusal/migration, last good save intact; no seat or body duplication.",
+      "evidence": "logs and backed-up test profile",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "A01",
+      "priority": "P0",
+      "area": "audio",
+      "procedure": "Fresh launch with normal first interaction, verify mute/device/volume, trigger near punch, miss, guard, fall, collision, destruction, shop and ambient cues; use default mix before adjustments.",
+      "expected": "Real decoded assets and actual output for each required event; cue timing and salience verified by listening, not source count or nonzero ambience alone.",
+      "evidence": "asset hash/path, event/voice, bus/master levels, output capture and human headphone/speaker notes",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "area": "audio",
+      "procedure": "Compare same local impact with/without ambience and simultaneous distant debris/vehicle sounds; test near/far, mute/unmute, pause/focus, declared voice limit plus overflow.",
+      "expected": "Local combat remains audible at default volume over mix, no harsh clipping or starvation; zero-gain sources do not steal required local cues; voice budget bounded; no arbitrary dB gate without approval.",
+      "evidence": "event-aligned output RMS/peak, clip counts, source counts, cue priority, listener notes",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "F01",
+      "priority": "P0",
+      "area": "performance",
+      "procedure": "Same scene/seed and route on native and web, actual reference hardware, 10 s warmup, 60 s measurement windows empty/active/debris stress; log frame and physics tick timings separately.",
+      "expected": "Report actual renderer/backend, resolution, p50/p95/p99/max frame ms, mean FPS, >33.3ms and >50ms, tick overruns, body counts; compare against approved budget, missing budget blocks performance signoff.",
+      "evidence": "raw cadence/tick samples, hardware and workload metadata, caps, no injected fixed step as realtime",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "area": "freeplay",
+      "procedure": "15-20 minutes actual foreground normal controls: movement/opponents, physics/destruction, car, loot/shop/equip, reset/save, repeat preferred activity; log route and deviations; run native and web if claimed.",
+      "expected": "At least 15 minutes continuous actual interactive session per supported path, target 20; no crash/softlock, loss of progress or critical defect; not idle automation; separate QA from director enjoyment.",
+      "evidence": "wall clock duration, foreground/input log, screenshots/video, error logs, frame times",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "area": "creative",
+      "procedure": "Director opens intended access path with bundled one-screen controls, tests same scene for 15-20 min target, rates contact/retaliation/physics/sound/loot and chooses repeat activities; ask if wants to continue.",
+      "expected": "Explicit director signoff for identified artifact; record friction, dissatisfaction and improvement requests. Fixtures, QA automation and launch success cannot grant creative approval.",
+      "evidence": "director response tied to commit/build hash, device and route; no fabricated signoff",
+      "status": "BLOCKED",
+      "reason": "No exact Generation II candidate posted at preparation."
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "task": "QA-004",
+  "scope": "Executed blank template against committed case matrix in V8; not candidate evidence",
+  "result": {
+    "recommendation": "HOLD",
+    "checks": [
+      {
+        "id": "build_identity",
+        "status": "BLOCKED",
+        "detail": "Pinned build, project, scene, template, toolchain and build logs required."
+      },
+      {
+        "id": "dual_export",
+        "status": "BLOCKED",
+        "detail": "Both native and web exports must identify same source, build and scene; fallback-only is not parity."
+      },
+      {
+        "id": "launch:native",
+        "status": "BLOCKED",
+        "detail": "Actual clean-device launch, controls and friction record. No editor or developer setup."
+      },
+      {
+        "id": "launch:web",
+        "status": "BLOCKED",
+        "detail": "Actual clean-device launch, controls and friction record. No editor or developer setup."
+      },
+      {
+        "id": "director_route",
+        "status": "BLOCKED",
+        "detail": "Director route verified; hosted link requires restricted HTTPS and authorized/unauthorized/direct-asset checks. No public or paid deployment authorization inferred."
+      },
+      {
+        "id": "feature_parity",
+        "status": "BLOCKED",
+        "detail": "Paired actual feature evidence; a reported PASS still needs independent human review of the cited artifacts."
+      },
+      {
+        "id": "benchmark_coverage:native",
+        "status": "BLOCKED",
+        "detail": "Actual separate real-time frame and physics measurements per workload, 60 seconds after warmup."
+      },
+      {
+        "id": "benchmark_coverage:web",
+        "status": "BLOCKED",
+        "detail": "Actual separate real-time frame and physics measurements per workload, 60 seconds after warmup."
+      },
+      {
+        "id": "performance_budget:native",
+        "status": "BLOCKED",
+        "detail": "Lead-approved platform/workload budget, not an invented FPS threshold."
+      },
+      {
+        "id": "performance_budget:web",
+        "status": "BLOCKED",
+        "detail": "Lead-approved platform/workload budget, not an invented FPS threshold."
+      },
+      {
+        "id": "audio_signal:native",
+        "status": "BLOCKED",
+        "detail": "Output capture aligned to required cues; source starts/ambient nonzero alone insufficient."
+      },
+      {
+        "id": "audio_listening:native",
+        "status": "BLOCKED",
+        "detail": "Actual human audition on default mix. No inferred speaker audibility from signal."
+      },
+      {
+        "id": "audio_signal:web",
+        "status": "BLOCKED",
+        "detail": "Output capture aligned to required cues; source starts/ambient nonzero alone insufficient."
+      },
+      {
+        "id": "audio_listening:web",
+        "status": "BLOCKED",
+        "detail": "Actual human audition on default mix. No inferred speaker audibility from signal."
+      },
+      {
+        "id": "freeplay:native",
+        "status": "BLOCKED",
+        "detail": "At least 15 minutes actual interactive foreground run, target 20. No idle automation."
+      },
+      {
+        "id": "freeplay:web",
+        "status": "BLOCKED",
+        "detail": "At least 15 minutes actual interactive foreground run, target 20. No idle automation."
+      },
+      {
+        "id": "case_ids",
+        "status": "PASS",
+        "detail": "No duplicate/unknown case IDs."
+      },
+      {
+        "id": "case:T01",
+        "status": "BLOCKED",
+        "detail": "P0 toolchain; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:T02",
+        "status": "BLOCKED",
+        "detail": "P0 delivery; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:T03",
+        "status": "BLOCKED",
+        "detail": "P0 delivery; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:T04",
+        "status": "BLOCKED",
+        "detail": "P0 delivery; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:T05",
+        "status": "BLOCKED",
+        "detail": "P0 input; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:T06",
+        "status": "BLOCKED",
+        "detail": "P0 parity; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:C01",
+        "status": "BLOCKED",
+        "detail": "P0 combat; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:C02",
+        "status": "BLOCKED",
+        "detail": "P0 combat; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:C03",
+        "status": "BLOCKED",
+        "detail": "P0 combat; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:C04",
+        "status": "BLOCKED",
+        "detail": "P0 combat; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:P01",
+        "status": "BLOCKED",
+        "detail": "P0 physics; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:P02",
+        "status": "BLOCKED",
+        "detail": "P0 physics; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:P03",
+        "status": "BLOCKED",
+        "detail": "P0 physics; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:V01",
+        "status": "BLOCKED",
+        "detail": "P0 vehicle; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:V02",
+        "status": "BLOCKED",
+        "detail": "P1 vehicle; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:G01",
+        "status": "BLOCKED",
+        "detail": "P0 progression; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:G02",
+        "status": "BLOCKED",
+        "detail": "P0 progression; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:G03",
+        "status": "BLOCKED",
+        "detail": "P0 progression; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:G04",
+        "status": "BLOCKED",
+        "detail": "P1 progression; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:S01",
+        "status": "BLOCKED",
+        "detail": "P0 save; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:S02",
+        "status": "BLOCKED",
+        "detail": "P1 save; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:A01",
+        "status": "BLOCKED",
+        "detail": "P0 audio; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:A02",
+        "status": "BLOCKED",
+        "detail": "P0 audio; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:F01",
+        "status": "BLOCKED",
+        "detail": "P0 performance; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:F02",
+        "status": "BLOCKED",
+        "detail": "P0 freeplay; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "case:D01",
+        "status": "BLOCKED",
+        "detail": "P0 creative; Exact ENGINE-006 candidate not posted."
+      },
+      {
+        "id": "creative_signoff",
+        "status": "BLOCKED",
+        "detail": "Actual director approval tied to tested artifact. Checker does not confer creative approval."
+      }
+    ],
+    "note": "Offline evidence consistency only. Actual independent review remains required."
+  }
+}

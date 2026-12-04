@@ -1,0 +1,158 @@
+{
+  "task": "QA-004",
+  "version": "0.1",
+  "build": null,
+  "artifacts": [],
+  "directorRoute": null,
+  "launches": {
+    "native": null,
+    "web": null
+  },
+  "parity": null,
+  "benchmarks": {
+    "native": null,
+    "web": null
+  },
+  "performanceBudget": null,
+  "audio": {
+    "native": null,
+    "web": null
+  },
+  "sessions": {
+    "native": null,
+    "web": null
+  },
+  "director": null,
+  "cases": [
+    {
+      "id": "T01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "T02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "T03",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "T04",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "T05",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "T06",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "C01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "C02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "C03",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "C04",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "P01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "P02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "P03",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "V01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "V02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "G01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "G02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "G03",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "G04",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "S01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "S02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "A01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "A02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "F01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "F02",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    },
+    {
+      "id": "D01",
+      "status": "BLOCKED",
+      "reason": "Exact ENGINE-006 candidate not posted."
+    }
+  ]
+}

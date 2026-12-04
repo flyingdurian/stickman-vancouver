@@ -1,0 +1,105 @@
+{
+  "task": "QA-004",
+  "version": "0.1",
+  "execution": "V8 JavaScript selfTest() invoked directly; synthetic evidence only, CLI/local hash adapter not executed",
+  "results": [
+    {
+      "name": "same scene",
+      "id": "dual_export",
+      "expected": "PASS",
+      "observed": "PASS",
+      "matched": true
+    },
+    {
+      "name": "mismatched scene",
+      "id": "dual_export",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "independent hash",
+      "id": "artifact:web",
+      "expected": "PASS",
+      "observed": "PASS",
+      "matched": true
+    },
+    {
+      "name": "bad bytes",
+      "id": "artifact:web",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "missing local file",
+      "id": "artifact:web",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "matched": true
+    },
+    {
+      "name": "editor friction",
+      "id": "launch:native",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "public access leak",
+      "id": "director_route",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "fixture cannot pass normal play",
+      "id": "case:C01",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "missing listening",
+      "id": "audio_listening:web",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "matched": true
+    },
+    {
+      "name": "missing performance budget",
+      "id": "performance_budget:web",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "matched": true
+    },
+    {
+      "name": "short soak",
+      "id": "freeplay:web",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "missing director approval",
+      "id": "creative_signoff",
+      "expected": "BLOCKED",
+      "observed": "BLOCKED",
+      "matched": true
+    },
+    {
+      "name": "incomplete must hold",
+      "id": "recommendation",
+      "expected": "HOLD",
+      "observed": "HOLD",
+      "matched": true
+    },
+    {
+      "name": "source starts not output",
+      "id": "audio_signal:web",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "matched": true
+    }
+  ]
+}
