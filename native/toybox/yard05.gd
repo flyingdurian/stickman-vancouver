@@ -101,6 +101,7 @@ func reset_arena() -> void:
 	stage_points={"front":0.0,"rear":0.0,"side_L":0.0,"side_R":0.0}
 	last_impact_seen.clear()
 	inspection_side=0
+	print("RY05_INSPECT_VIEW index=0 side=chase tick=",tick)
 	inspection_cached_side=-1
 	inspection_last_tick=-999
 	inspection_last_visible=-1
@@ -399,6 +400,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 		if e.keycode==KEY_X:
 			inspection_side=(inspection_side+1)%5
 			inspect_car=inspection_side!=0
+			print("RY05_INSPECT_VIEW index=",inspection_side," side=",["chase","front","left","rear","right"][inspection_side]," tick=",tick)
 			return
 		if e.keycode==KEY_C:
 			hard_target=not hard_target
@@ -1432,7 +1434,8 @@ func update_inspection_camera() -> void:
 	var side:=inspection_side
 	if side<1 or side>4:
 		return
-	if inspection_cached_side!=side or tick-inspection_last_tick>=10:
+	var changed_view:=inspection_cached_side!=side
+	if changed_view or tick-inspection_last_tick>=10:
 		inspection_last_tick=tick
 		inspection_cached_side=side
 		var directions:Array[Vector3]=[Vector3.ZERO,Vector3.FORWARD*-1,Vector3.RIGHT,Vector3.FORWARD,Vector3.LEFT]
@@ -1489,7 +1492,7 @@ func update_inspection_camera() -> void:
 					break
 		inspection_cached=best_position
 		inspection_aim=car.global_position+basis*(dir*.35+Vector3.UP*.25)
-		if trace_mode and (inspection_last_visible!=best_visible or tick%30==0):
+		if trace_mode and (changed_view or inspection_last_visible!=best_visible or tick%30==0):
 			print("RY05_INSPECT tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," height=",chosen_height," yaw_offset=",chosen_yaw," pos=",best_position)
 		inspection_last_visible=best_visible
 	camera.global_position=inspection_cached
