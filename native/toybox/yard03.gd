@@ -18,6 +18,9 @@ var prev_attack_count := 0
 var dodge_until := 0
 var dodge_ready := 0
 var combat_focus := false
+var player_stamina := 100.0
+var aim_body := false
+var last_contact_guard := false
 
 func reset_arena() -> void:
 	panels.clear()
@@ -36,6 +39,8 @@ func reset_arena() -> void:
 	dodge_until=0
 	dodge_ready=0
 	combat_focus=false
+	player_stamina=100.0
+	aim_body=false
 	super.reset_arena()
 	# Remove original static wall from tree BEFORE adding real dynamic target.
 	if is_instance_valid(wall):
@@ -191,13 +196,18 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			combat_focus=not combat_focus
 			notify("Combat focus "+("ON" if combat_focus else "OFF"))
 			return
-		if e.keycode==KEY_Q and not seated and not shop_open and tick>=dodge_ready and attack_elapsed<0 and actors[0].down<=0:
+		if e.keycode==KEY_R and not seated:
+			aim_body=not aim_body
+			notify("Aim: "+("BODY" if aim_body else "HIGH"))
+			return
+		if e.keycode==KEY_Q and player_stamina>=20 and not seated and not shop_open and tick>=dodge_ready and attack_elapsed<0 and actors[0].down<=0:
 			var side:=float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D))
 			var f:Vector3=actors[0].facing
 			var direction:=Vector3(f.z,0,-f.x)*side if absf(side)>.1 else -f
 			actors[0].knock=direction*4.8
 			dodge_until=tick+12
 			dodge_ready=tick+42
+			player_stamina-=20
 			print("RY03_EVADE dir=",direction," tick=",tick)
 			return
 	super._unhandled_key_input(e)
@@ -216,6 +226,14 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 		if not target.is_empty():
 			a.facing=planar(Vector3(target.body.position)-player.position).normalized()
 	super.pose(a,dt,speed)
+	if not a.is_player and not str(a.get("npc_clip","")).is_empty() and a.down<=0:
+		sample_clip(a,str(a.npc_clip),float(a.npc_time),1.0)
+	if a.is_player and aim_body and attack_elapsed>=0 and not kicking and not grounded_action:
+		var sk:Skeleton3D=a.sk
+		var id:=sk.find_bone("chest")
+		if id>=0:
+			sk.set_bone_pose_rotation(id,sk.get_bone_pose_rotation(id)*Quaternion(Vector3.RIGHT,.27))
+			sk.force_update_all_bone_transforms()
 	if a.is_player and tick<dodge_until and a.down<=0:
 		var sk:Skeleton3D=a.sk
 		var id:=sk.find_bone("spine")
@@ -232,7 +250,9 @@ func attack_step(dt:float) -> void:
 		combo_hits.clear()
 	if attack_count>prior:
 		print("RY03_COMMIT clip=",active_clip," buffered_chain=",combo_hits)
-	if hit_count>prev:
+	if hit_count>prev and last_contact_guard:
+		combo_hits.clear()
+	elif hit_count>prev:
 		var kind:="kick" if kicking else ("heavy" if attack_heavy else "light")
 		combo_hits.append(kind)
 		combo_deadline=tick+65
@@ -247,7 +267,7 @@ func attack_step(dt:float) -> void:
 		combo_hits.clear()
 
 func _physics_process(dt:float) -> void:
-	super._physics_process(dt)
+	step_ry03(dt)
 	if not presentation_ready or quitting:
 		return
 	for b in panels:
@@ -257,7 +277,448 @@ func _physics_process(dt:float) -> void:
 	if trace_mode and tick%30==0:
 		print("RY03_STATUS hard=",hard_target," panels_moved=",panel_moved.size()," car=",car.position," speed=",planar(car.linear_velocity).length()," integrity=",car_hp)
 	toast.text="Panels %d/12 • Cargo %d/6 • Combo %d" % [panel_moved.size(),cascade_count,combo_serial]
+	top_line.text+="  •  STAMINA "+str(roundi(player_stamina))
 	if seated:
 		bottom_line.text="%.0f km/h  •  %d%% integrity  •  C compares target  •  Brake + E exit" % [planar(car.linear_velocity).length()*3.6,car_hp]
 	elif message_time<=0:
-		bottom_line.text="F combat focus  •  Q evade  •  J/K/L attacks  •  C compare crash targets  •  T reset"
+		bottom_line.text="F focus • Q evade • R aim high/body • J/K/L attacks • C compare • T reset"
+
+# Posed anatomical segments, evaluated in world coordinates. Actor contact has one authority.
+func posed_region(a:Dictionary,tip:Vector3,radius:float) -> Dictionary:
+	var sk:Skeleton3D=a.sk
+	if sk==null:
+		return {}
+	var parts:=[["head","head","head",.22],["torso","pelvis","neck",.14],["arm_L","upper_arm_L","forearm_L",.09],["arm_L","forearm_L","hand_L",.09],["arm_R","upper_arm_R","forearm_R",.09],["arm_R","forearm_R","hand_R",.09],["leg_L","thigh_L","shin_L",.10],["leg_L","shin_L","foot_L",.10],["leg_R","thigh_R","shin_R",.10],["leg_R","shin_R","foot_R",.10]]
+	var best:Dictionary={}
+	var distance:=INF
+	for row in parts:
+		var i:=sk.find_bone(row[1])
+		var j:=sk.find_bone(row[2])
+		if i<0 or j<0:
+			continue
+		var p:=sk.global_transform*sk.get_bone_global_pose(i).origin
+		var q:=sk.global_transform*sk.get_bone_global_pose(j).origin
+		if row[0]=="head":
+			p+=Vector3.UP*.09
+			q=p
+		var nearest:=p if p.distance_squared_to(q)<.00001 else Geometry3D.get_closest_point_to_segment(tip,p,q)
+		var gap:=tip.distance_to(nearest)-float(row[3])
+		if gap<=radius and gap<distance:
+			distance=gap
+			best={"region":row[0],"gap":gap,"point":nearest}
+	return best
+
+func clear_strike(source:Dictionary,target:Dictionary,tip:Vector3) -> bool:
+	var ray:=PhysicsRayQueryParameters3D.create(Vector3(source.body.position)+Vector3(0,.85,0),tip,3)
+	ray.exclude=[source.body.get_rid(),target.body.get_rid()]
+	for b in target.dolls:
+		if is_instance_valid(b):
+			ray.exclude.append(b.get_rid())
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+func resolve_contact(tip:Vector3) -> bool:
+	var radius:=.30 if attack_heavy else .25
+	if equipped.tool=="gp.tool.puff" and not kicking:
+		radius+=.065
+	var selected:Dictionary={}
+	var target:Node3D
+	var region: String=""
+	var grounded:=false
+	var best:=INF
+	for candidate in actors:
+		if candidate.is_player or candidate.terminal or not clear_strike(actors[0],candidate,tip):
+			continue
+		if candidate.down>0:
+			if not grounded_action:
+				continue
+			var query:=PhysicsShapeQueryParameters3D.new()
+			var sphere:=SphereShape3D.new()
+			sphere.radius=radius
+			query.shape=sphere
+			query.transform=Transform3D(Basis.IDENTITY,tip)
+			query.collision_mask=2
+			for h in get_world_3d().direct_space_state.intersect_shape(query,24):
+				if candidate.dolls.has(h.collider):
+					var d:float=tip.distance_to(h.collider.global_position)
+					if d<best:
+						best=d
+						selected=candidate
+						target=h.collider
+						region=str(target.get_meta("region","torso"))
+						grounded=true
+		else:
+			if grounded_action and candidate.blend<=0:
+				continue
+			var hit:=posed_region(candidate,tip,radius)
+			if not hit.is_empty() and float(hit.gap)<best:
+				best=float(hit.gap)
+				selected=candidate
+				target=candidate.body
+				region=hit.region
+				grounded=false
+	if selected.is_empty():
+		return prop_contact(tip,radius)
+	var a:=selected
+	var dir:=planar(target.global_position-player.position).normalized()
+	var kind := "grounded" if grounded_action else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
+	if (grounded and not grounded_action) or (grounded_action and not grounded and a.blend<=0):
+		continue
+	var rule: Dictionary = combat_rules.actions[kind]
+	var profile: Dictionary = combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
+	var affinity := int(profile.affinity.get(kind,1000))
+	var ticket := critical_roll(a.id)
+	var crit := ticket<int(rule.critical_bp)
+	var immune: bool = kind in profile.immune
+	var outcome := "immune" if immune else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit")))
+	var guard: bool = tick<int(a.get("guard_until",0)) and Vector3(a.facing).dot(-dir)>.45
+	last_contact_guard=guard
+	var raw := float(rule.hp)*float(stats.strength)/100*limb_power(actors[0],"leg_R" if kicking else "arm_R")*float(affinity)/1000*(1.5 if crit else 1.0)*(.35 if guard else 1.0)
+	var actual := 0 if immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
+	var poise := roundi(float(rule.poise)*float(stats.power)/100*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
+	var protected: bool = tick<int(a.get("protected_tick",0)) or a.stagger>0 or guard
+	var recoil := .22 if protected else 1.0
+	a.aggressive=true
+	a.expiry=float(archetypes[a.id].retaliation_ms)/1000
+	var old_telegraph: float=a.telegraph
+	if actual>0:
+		if grounded:
+			a.hp=maxi(0,int(a.hp)-actual)
+			(target as RigidBody3D).apply_central_impulse(dir*3+Vector3.DOWN*2)
+			if int(a.get("interruptions",0))<int(combat_rules.poise.max_interruptions):
+				a.down+=float(combat_rules.poise.recovery_extension_ms)/1000
+				a.interruptions=int(a.get("interruptions",0))+1
+			if a.hp==0:
+				a.terminal=true
+				a.aggressive=false
+				award_drop(a)
+		else:
+			var down: bool=rule.can_down and poise>=int(combat_rules.poise.down_threshold) and not protected
+			damage_actor(a,actual,dir,down)
+			if not a.terminal:
+				if protected:
+					a.telegraph=old_telegraph
+					a.stagger=0
+					a.knock=Vector3(a.knock)*recoil
+				elif not down:
+					a.stagger=float(combat_rules.poise.stagger_ms)/1000
+					a.protected_tick=tick+ceili(float(combat_rules.poise.stagger_ms+combat_rules.poise.protected_after_ms)*.06)
+		var points: Dictionary=a.get("injury_points",{})
+		points[region]=mini(100,int(points.get(region,0))+maxi(1,roundi(float(rule.injury)*float(affinity)/1000*(.25 if guard else 1.0))))
+		a.injury_points=points
+		if region.begins_with("leg"):
+			a.leg_damage=int(points[region])
+			a.injury_leg=region
+		if int(points[region])>=20:
+			add_injury(a,region)
+			update_limb_indicator(a,region,int(points[region]))
+		if rule.detach and not guard and poise>=int(combat_rules.detach.min_poise) and int(points[region])>=45:
+			detach_wearable(a,region,dir)
+		if not guard and int(points[region])>=45 and int(a.get("bleed_left",0))==0 and int(a.get("bleed_spent",0))<6 and not a.terminal:
+			a.bleed_left=mini(3,6-int(a.get("bleed_spent",0)))
+			a.bleed_tick=tick+45
+	var resist: bool = protected or affinity<1000
+	hit_count+=1
+	hit_serial+=1
+	camera_kick=.18 if crit else (.13 if attack_heavy else .065)
+	combat_audio(outcome,guard,grounded,kicking,crit,affinity,actual)
+	if crit and affinity<1000:
+		schedule_layer("critical",-8,1,2)
+	elif crit and affinity>1000:
+		schedule_layer("effective",-10,3,2)
+	damage_fx(tip,actual,outcome)
+	if protected and actual>0:
+		preset_fx(tip,"stagger_resisted")
+	notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
+	print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
+	print("RY03_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected," clip=",active_clip)
+	return true
+	return false
+
+func prop_contact(tip:Vector3,radius:float) -> bool:
+	var q:=PhysicsShapeQueryParameters3D.new()
+	var sp:=SphereShape3D.new()
+	sp.radius=radius
+	q.shape=sp
+	q.transform=Transform3D(Basis.IDENTITY,tip)
+	q.collision_mask=1
+	q.exclude=[player.get_rid()]
+	for h in get_world_3d().direct_space_state.intersect_shape(q,24):
+		var b:=h.collider as RigidBody3D
+		if not is_instance_valid(b) or b==car:
+			continue
+		var ray:=PhysicsRayQueryParameters3D.create(player.position+Vector3(0,.85,0),tip,1)
+		ray.exclude=[player.get_rid()]
+		var obs:=get_world_3d().direct_space_state.intersect_ray(ray)
+		if not obs.is_empty() and obs.collider!=b:
+			continue
+		var force:=float(stats.power)*(.15 if equipped.tool=="gp.tool.puff" else .085)
+		b.apply_central_impulse(Vector3(actors[0].facing)*force+Vector3.UP*1.4)
+		play_sound("toy",-4)
+		impact_mark(tip,attack_heavy)
+		print("RY03_PROP body=",b.name," tool=",equipped.tool," impulse=",force)
+		return true
+	return false
+
+func limb_power(a:Dictionary,region:String) -> float:
+	return clampf(1-float(a.get("injury_points",{}).get(region,0))*.007,.30,1.0)
+
+func leg_mobility(a:Dictionary) -> float:
+	var p:Dictionary=a.get("injury_points",{})
+	return clampf(1-maxf(float(p.get("leg_L",0)),float(p.get("leg_R",0)))*.006,.40,1.0)
+
+func update_limb_indicator(a:Dictionary,region:String,points:int) -> void:
+	var labels:Dictionary=a.get("limb_labels",{})
+	var l:Label3D
+	if labels.has(region):
+		l=labels[region]
+	else:
+		var joint:Dictionary={"head":"head","torso":"chest","arm_L":"forearm_L","arm_R":"forearm_R","leg_L":"shin_L","leg_R":"shin_R"}
+		var sk:Skeleton3D=a.sk
+		var node:=BoneAttachment3D.new()
+		node.bone_name=joint[region]
+		sk.add_child(node)
+		l=Label3D.new()
+		node.add_child(l)
+		l.position=Vector3(.17,0,0)
+		l.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		l.font_size=24
+		l.outline_size=8
+		labels[region]=l
+		a.limb_labels=labels
+	l.text=region.replace("_"," ").to_upper()+" "+str(points)
+	l.modulate=Color("#ff997e") if points>=45 else Color("#e9c17d")
+	l.visible=injury_effects
+
+func attack_tip(a:Dictionary) -> Vector3:
+	var tip:=super.attack_tip(a)
+	if a.is_player and equipped.tool=="gp.tool.puff" and not kicking and not grounded_action:
+		tip+=Vector3(a.facing)*.20
+	return tip
+
+func npc_tip(a:Dictionary) -> Vector3:
+	var sk:Skeleton3D=a.sk
+	var id:=sk.find_bone("hand_R")
+	return sk.global_transform*sk.get_bone_global_pose(id)*Vector3(0,0,.12)
+
+func step_npc(a:Dictionary,dt:float) -> void:
+	var b:CharacterBody3D=a.body
+	a.cd=maxf(0,float(a.cd)-dt)
+	a.stagger=maxf(0,float(a.stagger)-dt)
+	a.expiry=maxf(0,float(a.expiry)-dt)
+	if a.terminal or a.down>0:
+		a.npc_clip=""
+		a.label.text="DEFEATED" if a.terminal else "Recovering..."
+		return
+	var cfg:Dictionary=archetypes[a.id]
+	var delta:=planar(player.position-b.position)
+	var dist:=delta.length()
+	var direction:=delta.normalized()
+	var heavy:bool=a.id=="toybox.brace"
+	var vel:=Vector3.ZERO
+	var state: String="READY"
+	if a.aggressive and a.expiry>0 and dist<float(cfg.pursuit_m) and player_hp>0 and not seated:
+		a.facing=direction
+		if tick>=int(a.get("sense_at",0)):
+			a.sense_at=tick+12
+			a.sensed_attack=attack_elapsed>=0
+		if not str(a.get("npc_clip","")).is_empty():
+			state="COMMITTED"
+			a.npc_time=float(a.npc_time)+dt
+			var clip:Dictionary=clips[a.npc_clip]
+			pose(a,0,0)
+			var tip:=npc_tip(a)
+			if not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end):
+				for n in range(5):
+					var sample:=Vector3(a.npc_prev).lerp(tip,float(n)/4)
+					var hit:=posed_region(actors[0],sample,.27)
+					if not hit.is_empty() and clear_strike(a,actors[0],sample) and actors[0].down<=0 and not shop_open:
+						npc_damage(a,hit.region,sample,heavy)
+						a.npc_hit=true
+						break
+			a.npc_prev=tip
+			if a.npc_time>=float(clip.duration_s):
+				a.npc_clip=""
+				a.cd=.85 if heavy else .52
+				a.telegraph=0.0
+				state="RECOVER"
+		elif a.stagger<=0:
+			if dist>1.34:
+				vel=direction*(2.1 if heavy else 3.1)*leg_mobility(a)
+				state="APPROACH"
+			elif a.cd<=0 and tick>=int(a.get("guard_until",0)):
+				if not heavy and bool(a.get("sensed_attack",false)) and tick>=int(a.get("defense_ready",0)):
+					a.guard_until=tick+19
+					a.defense_ready=tick+100
+					a.cd=.38
+					state="GUARD"
+					print("RY03_AI actor=",a.id," decision=guard")
+				else:
+					a.npc_clip="heavy_swing" if heavy else "light_swing"
+					a.npc_time=0.0
+					a.npc_hit=false
+					a.npc_prev=npc_tip(a)
+					a.telegraph=float(clips[a.npc_clip].markers_s.contact_start)
+					state="WINDUP"
+					print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist)
+			elif not heavy and a.cd>0:
+				var side:=1.0 if int(tick/90)%2==0 else -1.0
+				vel=Vector3(direction.z,0,-direction.x)*side*1.15*leg_mobility(a)
+				state="CIRCLE"
+	else:
+		a.aggressive=false
+		a.npc_clip=""
+	a.knock=Vector3(a.knock).move_toward(Vector3.ZERO,dt*6)
+	b.velocity=Vector3(vel.x+Vector3(a.knock).x,b.velocity.y-18*dt if not b.is_on_floor() else 0,vel.z+Vector3(a.knock).z)
+	b.move_and_slide()
+	pose(a,dt,vel.length())
+	a.label.text="%s  %d HP • %s" % [cfg.label,a.hp,state]
+
+func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
+	var p:Dictionary=actors[0]
+	var dir:=planar(player.position-Vector3(a.body.position)).normalized()
+	var guard:bool=Input.is_physical_key_pressed(KEY_B) and Vector3(p.facing).dot(-dir)>.45 and player_stamina>=8
+	var rule:Dictionary=combat_rules.actions.heavy if heavy else combat_rules.actions.light
+	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,"arm_R")*(.28 if guard else 1.0)-float(stats.armor)*.1))
+	amount=mini(player_hp,amount)
+	if guard:
+		player_stamina=maxf(0,player_stamina-8)
+		region="arm_L" if p.facing.cross(dir).y>0 else "arm_R"
+	var points:Dictionary=p.get("injury_points",{})
+	points[region]=mini(100,int(points.get(region,0))+roundi(float(rule.injury)*(.4 if guard else .8)))
+	p.injury_points=points
+	if region.begins_with("leg"):
+		p.leg_damage=int(points[region])
+		p.injury_leg=region
+	if int(points[region])>=20:
+		add_injury(p,region)
+		update_limb_indicator(p,region,int(points[region]))
+	damage_actor(p,amount,dir,false)
+	if guard and not p.terminal:
+		p.stagger=0
+		p.knock=Vector3(p.knock)*.25
+	enemy_hits+=1
+	play_sound("guard" if guard else "punch",-4)
+	damage_fx(point,amount,"resisted" if guard else "hit")
+	print("TOYBOX_CONTACT ",a.id,"->player hp=",player_hp)
+	print("RY03_NPC_HIT actor=",a.id," region=",region," damage=",amount," guard=",guard," actual_pose=true")
+
+func step_core(dt: float) -> void:
+	if quitting or actors.is_empty():
+		return
+	tick += 1
+	cooldown = maxf(0,cooldown-dt)
+	car_contact_cd = maxf(0,car_contact_cd-dt)
+	seat_transition_cd = maxf(0,seat_transition_cd-dt)
+	car_pre_velocity = car.linear_velocity
+	message_time = maxf(0,message_time-dt)
+	player_stamina=minf(100,player_stamina+dt*(7.0 if attack_elapsed>=0 else 18.0))
+	var move := Vector3(float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D)),0,float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S)))
+	var p: Dictionary = actors[0]
+	if seated:
+		drive(dt,move)
+	elif not p.terminal and p.down <= 0:
+		var speed := (6.2 if Input.is_physical_key_pressed(KEY_SHIFT) else 4.0)*float(stats.move_speed)/100*leg_mobility(p)
+		var horizontal := move.normalized()*speed if not shop_open else Vector3.ZERO
+		if attack_elapsed >= 0:
+			horizontal *= .45
+		p.knock = Vector3(p.knock).move_toward(Vector3.ZERO,dt*7)
+		player.velocity.x = horizontal.x+Vector3(p.knock).x
+		player.velocity.z = horizontal.z+Vector3(p.knock).z
+		if not player.is_on_floor():
+			player.velocity.y -= 18*dt
+		else:
+			player.velocity.y = 0
+			if Input.is_physical_key_pressed(KEY_SPACE) and not shop_open:
+				player.velocity.y = 5
+		if move.length()>.1 and attack_elapsed<0:
+			p.facing = move.normalized()
+		player.move_and_slide()
+		pose(p,dt,horizontal.length())
+		attack_step(dt)
+	for a in actors:
+		if a.down > 0:
+			sync_doll(a)
+			a.down = maxf(0,float(a.down)-dt)
+			if a.down <= 0 and not a.terminal:
+				recover(a)
+			if a.terminal:
+				a.down = .01
+		if a.is_player:
+			continue
+		step_npc(a,dt)
+	for d in drops:
+		d.node.rotate_y(dt*1.6)
+	var focus := car.position if seated else player.position
+	camera_kick = move_toward(camera_kick,0,dt*.8)
+	var shake := Vector3(sin(tick*2.1),cos(tick*1.6),0)*camera_kick
+	var offset := Vector3(0,5.0,-8.0) if seated else Vector3(0,3.7,-5.8)
+	camera.position = camera.position.lerp(focus+offset,minf(1,dt*8))+shake
+	camera.look_at(focus+Vector3(0,1,1.25))
+	hud.text = "STICKMAN: VANCOUVER   /   0.6C PHYSICS FEEL\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E collect/drive • I shop • T reset" % [player_hp,int(stats.health),cash,items[equipped.tool].name]
+	status_line.text = message if message_time>0 else ("Wall: %d   Vehicle: %d%%   Drops: %d" % [maxi(0,wall_hp),car_hp,drops.size()])
+	if seated:
+		status_line.text = "%s   |   Speed %.1f m/s   |   Integrity %d%%" % [message if message_time>0 else "Driving",planar(car.linear_velocity).length(),car_hp]
+	if player_hp <= 0:
+		status_line.text = "Knocked out — T resets the arena"
+	if trace_mode and tick%6==0 and not seated:
+		print("FEEL_WALK tick=",tick," pos=",player.position," hp=",player_hp," brace=",actors[1].body.position," brace_hp=",actors[1].hp," wall=",wall_hp," car=",car_hp," hits=",hit_count)
+	if tick % 180 == 0:
+		print("TOYBOX_METRICS attacks=",attack_count," hits=",hit_count," npc_hits=",enemy_hits," cash=",cash," drops=",drops.size()," wall=",wall_hp," car=",car_hp," audio=",audio_starts," fps=",Engine.get_frames_per_second())
+	if test_mode:
+		run_test()
+
+func step_ry03(dt: float) -> void:
+	if not actors.is_empty() and not quitting:
+		advance_injuries()
+		update_layers()
+		seat_transaction()
+		process_impacts()
+		track_cascade()
+	if not actors.is_empty():
+		actors[0].stagger = maxf(0,float(actors[0].stagger)-dt)
+	step_core(dt)
+	if not presentation_ready or quitting or actors.is_empty():
+		return
+	update_yard_audio(dt)
+	for b in separated_fragments.duplicate():
+		if not is_instance_valid(b):
+			separated_fragments.erase(b)
+		elif fragment_clear(b):
+			b.remove_collision_exception_with(car)
+			car.remove_collision_exception_with(b)
+			separated_fragments.erase(b)
+	var count := 0
+	if chain_live:
+		chain_time = maxf(0,chain_time-dt)
+		for b in pins:
+			if not is_instance_valid(b):
+				continue
+			if absf(b.global_basis.y.normalized().dot(Vector3.UP))<.62:
+				if not pin_hits.has(b.get_instance_id()):
+					pin_hits[b.get_instance_id()] = true
+					total_pins += 1
+			if pin_hits.has(b.get_instance_id()):
+				count += 1
+		if count>pin_count:
+			pin_count = count
+			best_pins = maxi(best_pins,pin_count)
+			notify("%d / 10 pins knocked down" % count)
+			print("YARD_CHAIN pins=",count," tick=",tick," ball_pos=",ball.position)
+		if chain_time<=0:
+			chain_live = false
+			chain_records += 1
+			print("YARD_CHAIN_END pins=",pin_count)
+	health_bar.max_value = float(stats.health)
+	health_bar.value = float(player_hp)
+	top_line.text = "%d HP    •    %d credits   /   %s" % [player_hp,cash,items[equipped.tool].name]
+	help_line.text = "01  SPAR  •  centre ring\n02  BOWL  •  right lane    %d/10\n03  CRASH •  left lane     %d%%" % [pin_count,car_hp]
+	toast.text = "Pins: %d  •  Best: %d  •  Crates: %d/6" % [total_pins,best_pins,cascade_count]
+	bottom_line.text = message if message_time>0 else ("Heavy swing the gold ball • knock over the pins" if player.position.x < -3.4 else ("W/S throttle • A/D steer • Space brake • E exit" if seated else "Choose a toy. No missions. T restores the yard."))
+	if seated:
+		bottom_line.text = "SEDAN   /   %.0f km/h    •    %d%% integrity    •    E exit" % [planar(car.linear_velocity).length()*3.6,car_hp]
+	# Real render/physics trace for measuring the sequence; no state injection.
+	if trace_mode and tick%180==0:
+		print("YARD_MOTION ",motion_frames_used)
+	if trace_mode and tick%30==0:
+		print("YARD_TRACE tick=",tick," player=",player.position," ball=",ball.position," ball_speed=",ball.linear_velocity.length()," pins=",pin_count," fps=",Engine.get_frames_per_second())
+
