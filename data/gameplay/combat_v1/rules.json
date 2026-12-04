@@ -1,0 +1,241 @@
+{
+  "id": "GAMEPLAY-002",
+  "version": "1.0.0",
+  "status": "offline_reference",
+  "upstream": {
+    "id": "GAMEPLAY-001",
+    "version": "1.0.0",
+    "pr": 37,
+    "commit": "c52670ab87c7d7b7d504c4718d49954b846ecf17"
+  },
+  "units": {
+    "time": "integer simulation milliseconds",
+    "hp": "abstract integer game points",
+    "multipliers": "per mille",
+    "probability": "basis points",
+    "poise": "abstract reaction points; not physical impulse",
+    "injury": "abstract points 0..100"
+  },
+  "regions": {
+    "head": {
+      "bones": [
+        "head"
+      ],
+      "slot": "head"
+    },
+    "torso": {
+      "bones": [
+        "pelvis",
+        "spine",
+        "chest",
+        "neck"
+      ],
+      "slot": "chest"
+    },
+    "arm_L": {
+      "bones": [
+        "upper_arm_L",
+        "forearm_L",
+        "hand_L"
+      ],
+      "slot": null
+    },
+    "arm_R": {
+      "bones": [
+        "upper_arm_R",
+        "forearm_R",
+        "hand_R"
+      ],
+      "slot": null
+    },
+    "leg_L": {
+      "bones": [
+        "thigh_L",
+        "shin_L",
+        "foot_L"
+      ],
+      "slot": "feet"
+    },
+    "leg_R": {
+      "bones": [
+        "thigh_R",
+        "shin_R",
+        "foot_R"
+      ],
+      "slot": "feet"
+    }
+  },
+  "aliases": {
+    "arms": [
+      "arm_L",
+      "arm_R"
+    ],
+    "legs": [
+      "leg_L",
+      "leg_R"
+    ]
+  },
+  "effects": [
+    "hit",
+    "critical",
+    "effective",
+    "resisted",
+    "immune",
+    "stagger_resisted",
+    "bleed",
+    "gear_detached"
+  ],
+  "actions": {
+    "light": {
+      "hp": 11,
+      "poise": 30,
+      "injury": 12,
+      "critical_bp": 500,
+      "targets": [
+        "ready",
+        "stagger",
+        "recovering"
+      ],
+      "can_down": false,
+      "detach": false
+    },
+    "heavy": {
+      "hp": 24,
+      "poise": 65,
+      "injury": 34,
+      "critical_bp": 1200,
+      "targets": [
+        "ready",
+        "stagger",
+        "recovering"
+      ],
+      "can_down": true,
+      "detach": true
+    },
+    "kick": {
+      "hp": 18,
+      "poise": 48,
+      "injury": 26,
+      "critical_bp": 800,
+      "targets": [
+        "ready",
+        "stagger",
+        "recovering"
+      ],
+      "can_down": false,
+      "detach": true
+    },
+    "grounded": {
+      "hp": 15,
+      "poise": 40,
+      "injury": 24,
+      "critical_bp": 800,
+      "targets": [
+        "grounded",
+        "recovering"
+      ],
+      "can_down": false,
+      "detach": true
+    }
+  },
+  "profiles": {
+    "neutral": {
+      "affinity": {},
+      "poise_permille": 1000,
+      "immune": []
+    },
+    "toybox.brace": {
+      "affinity": {
+        "light": 850,
+        "kick": 1250
+      },
+      "poise_permille": 1000,
+      "immune": []
+    },
+    "toybox.rebound": {
+      "affinity": {
+        "heavy": 800,
+        "light": 1150
+      },
+      "poise_permille": 850,
+      "immune": []
+    },
+    "toybox.rare_showboat": {
+      "affinity": {
+        "grounded": 850
+      },
+      "poise_permille": 800,
+      "immune": []
+    },
+    "training_immune": {
+      "fixture_only": true,
+      "affinity": {},
+      "poise_permille": 1000,
+      "immune": [
+        "light"
+      ]
+    }
+  },
+  "damage": {
+    "critical_permille": 1500,
+    "min_positive": 1,
+    "max_per_hit": 45,
+    "armor_scale_per_point": 10,
+    "armor_min_permille": 650,
+    "guard_front_dot_permille": 500,
+    "guard_damage_permille": 350,
+    "guard_poise_permille": 200
+  },
+  "poise": {
+    "threshold": 30,
+    "max": 100,
+    "decay_per_ms_permille": 100,
+    "stagger_ms": 110,
+    "protected_after_ms": 650,
+    "down_threshold": 58,
+    "down_ms": 850,
+    "recovery_ms": 650,
+    "recovery_extension_ms": 180,
+    "max_interruptions": 1,
+    "recoil_normal_permille": 1000,
+    "recoil_resisted_permille": 220,
+    "recoil_guard_permille": 200,
+    "counter_startup_budget_ms": 220
+  },
+  "injury": {
+    "max": 100,
+    "thresholds": [
+      20,
+      45,
+      75
+    ],
+    "guard_permille": 250,
+    "leg_speed_penalty_per_level": 5,
+    "leg_speed_penalty_cap": 25,
+    "bleed_level": 2,
+    "bleed_interval_ms": 750,
+    "bleed_ticks_per_episode": 3,
+    "bleed_max_total_hp": 6,
+    "bleed_hp_per_tick": 1
+  },
+  "detach": {
+    "min_injury_level": 2,
+    "min_poise": 40,
+    "slots": [
+      "head",
+      "chest",
+      "feet"
+    ],
+    "policy": "encounter-local suppression of owned equipped slot; non-collectible visual proxy; no inventory mutation; restore on explicit reset"
+  },
+  "reset": {
+    "preserve_progression": true,
+    "new_epoch_required": true,
+    "retain_claim_ledger": true
+  },
+  "reward": {
+    "combat_never_grants": true,
+    "terminal_is_not_completion": true,
+    "explicit_pickup_and_GP001_claim_dedupe_required": true
+  }
+}

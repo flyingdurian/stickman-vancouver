@@ -1,0 +1,49 @@
+{
+  "id": "GAMEPLAY-002",
+  "version": "1.0.0",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original project-authored fictional data and code; project commercial redistribution and modification permitted",
+  "compatibility": "GP001 pinned PR37; canonical v0.3 rig; ART-006 proposed keys; no shared contract change",
+  "units": {
+    "time": "integer simulation milliseconds",
+    "hp": "abstract integer game points",
+    "multipliers": "per mille",
+    "probability": "basis points",
+    "poise": "abstract reaction points; not physical impulse",
+    "injury": "abstract points 0..100"
+  },
+  "limitations": [
+    "GP001 unmerged dependency",
+    "ART asset mapping pending",
+    "No runtime/Node CLI/creative acceptance",
+    "Engine owns authoritative contacts and epoch IDs; no AI or physics"
+  ],
+  "evidence": "data/gameplay/combat_v1/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v1/rules.json",
+      "sha256": "3fab3179c363a40a9434d4f4f4f036eda07ce286f0054735aa66f421b92d8260",
+      "bytes": 4721
+    },
+    {
+      "path": "data/gameplay/combat_v1/reference.cjs",
+      "sha256": "6b3d841557431fd4821ed7a546389bafff6d820f439a6bdaa6041fa383cc31f9",
+      "bytes": 9127
+    },
+    {
+      "path": "data/gameplay/combat_v1/tests.cjs",
+      "sha256": "e17b5a66b9b48167bedafe47778a5697897cc3f675824c4de46301a477dcee2a",
+      "bytes": 11406
+    },
+    {
+      "path": "data/gameplay/combat_v1/validation.json",
+      "sha256": "5016c4832261bf33e36dc0e5be4d601f99830a84aa9a8beafb0d413ad9e05c00",
+      "bytes": 5428
+    },
+    {
+      "path": "data/gameplay/combat_v1/README.md",
+      "sha256": "d66bb55c9c8f05bdb153b8e30e6781b5c2d93c422980d3277d7245b3dc090e1b",
+      "bytes": 7140
+    }
+  ]
+}
