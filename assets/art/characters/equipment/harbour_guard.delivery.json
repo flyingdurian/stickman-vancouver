@@ -1,0 +1,156 @@
+{
+  "request_id": "ART-004E-harbour_guard",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/characters/equipment/harbour_guard.glb",
+  "description": "harbour guard",
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "sha256": "26753cda54aaf89ee6be891667f6766fa22c16f141f92a022cd2e3038a32d615",
+  "bytes": 2956,
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "attachment-local pivot (not ground asset)",
+  "bounds_m": [
+    [
+      -0.125,
+      -0.065,
+      0.07150000000000001
+    ],
+    [
+      0.125,
+      0.0775,
+      0.1295
+    ]
+  ],
+  "triangles": 36,
+  "materials": [
+    "gear_gold",
+    "gear_light",
+    "gear_teal"
+  ],
+  "node_transforms": {
+    "chest_plate": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.094
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "gear_teal",
+      "local_bounds_m": [
+        [
+          -0.125,
+          -0.065,
+          -0.0225
+        ],
+        [
+          0.125,
+          0.065,
+          0.0225
+        ]
+      ],
+      "triangles": 12
+    },
+    "center_badge": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.122
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "gear_gold",
+      "local_bounds_m": [
+        [
+          -0.0325,
+          -0.036,
+          -0.0075
+        ],
+        [
+          0.0325,
+          0.036,
+          0.0075
+        ]
+      ],
+      "triangles": 12
+    },
+    "upper_trim": {
+      "translation_m": [
+        0.0,
+        0.065,
+        0.113
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "gear_light",
+      "local_bounds_m": [
+        [
+          -0.125,
+          -0.0125,
+          -0.0075
+        ],
+        [
+          0.125,
+          0.0125,
+          0.0075
+        ]
+      ],
+      "triangles": 12
+    }
+  },
+  "sockets": [],
+  "colliders": [],
+  "lod_intent": "Single lightweight LOD0; runtime LOD and physics policy lead-owned",
+  "compatibility": "glTF 2.0 / contract v0.3; art-side proposal only",
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no third-party geometry, images, logos or textures. Intended for project use and commercial redistribution subject to owner rights.",
+  "known_limitations": [
+    "Front-only plate avoids shoulder articulation; rest-fit against chest proxy, verify dynamic arm clipping.",
+    "Visual equipment only; no stats, loot values, armor physics or runtime compatibility claims."
+  ],
+  "attachment": {
+    "joint": "chest",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "inherit_uniform_scale": true
+  },
+  "rig": {
+    "path": "assets/art/characters/stickman_base.glb",
+    "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+    "source_pr": 4,
+    "source_commit": "74e5200beb6c5e73ab0badddc733eefb21b7fdf1"
+  },
+  "proposed_slot": "torso",
+  "acceptance_evidence": "assets/art/_delivery/ART-004/validation.json"
+}

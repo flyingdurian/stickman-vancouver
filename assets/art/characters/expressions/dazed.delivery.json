@@ -1,0 +1,239 @@
+{
+  "request_id": "ART-004D-dazed",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/characters/expressions/dazed.glb",
+  "description": "Head-local dazed expression overlay",
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "sha256": "c3d72ceaeb6fcd8317579d7e4f643516c5a67ffcea87ed0f0ec98a56c4987056",
+  "bytes": 12400,
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "attachment-local pivot (not ground asset)",
+  "bounds_m": [
+    [
+      -0.17800000000000002,
+      -0.17800000000000002,
+      0.14565713164826494
+    ],
+    [
+      0.17800000000000002,
+      0.17800000000000002,
+      0.25011132002022185
+    ]
+  ],
+  "triangles": 464,
+  "materials": [
+    "face",
+    "ink"
+  ],
+  "node_transforms": {
+    "face_cover": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "face",
+      "local_bounds_m": [
+        [
+          -0.17800000000000002,
+          -0.17800000000000002,
+          0.14565713164826494
+        ],
+        [
+          0.17800000000000002,
+          0.17800000000000002,
+          0.248
+        ]
+      ],
+      "triangles": 440
+    },
+    "eye_R": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "ink",
+      "local_bounds_m": [
+        [
+          -0.09618198051533947,
+          0.010818019484660536,
+          0.2321676713018894
+        ],
+        [
+          -0.05181801948466053,
+          0.055181980515339464,
+          0.25011132002022185
+        ]
+      ],
+      "triangles": 4
+    },
+    "brow_R": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "ink",
+      "local_bounds_m": [
+        [
+          -0.10852978307173104,
+          0.0689044338258273,
+          0.20229942840524037
+        ],
+        [
+          -0.04292992624174234,
+          0.09547442507455414,
+          0.24201774140656376
+        ]
+      ],
+      "triangles": 4
+    },
+    "eye_L": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "ink",
+      "local_bounds_m": [
+        [
+          0.05181801948466053,
+          0.010818019484660536,
+          0.2321676713018894
+        ],
+        [
+          0.09618198051533947,
+          0.055181980515339464,
+          0.25011132002022185
+        ]
+      ],
+      "triangles": 4
+    },
+    "brow_L": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "ink",
+      "local_bounds_m": [
+        [
+          0.04292992624174234,
+          0.0689044338258273,
+          0.20229942840524037
+        ],
+        [
+          0.10852978307173104,
+          0.09547442507455414,
+          0.24201774140656376
+        ]
+      ],
+      "triangles": 4
+    },
+    "mouth": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "ink",
+      "local_bounds_m": [
+        [
+          -0.05032820117735137,
+          -0.08993171302403767,
+          0.23620933279001985
+        ],
+        [
+          0.049857698891244515,
+          -0.05703366652092533,
+          0.24856177294473747
+        ]
+      ],
+      "triangles": 8
+    }
+  },
+  "sockets": [],
+  "colliders": [],
+  "lod_intent": "Single lightweight LOD0; runtime LOD and physics policy lead-owned",
+  "compatibility": "glTF 2.0 / contract v0.3; art-side proposal only",
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no third-party geometry, images, logos or textures. Intended for project use and commercial redistribution subject to owner rights.",
+  "known_limitations": [
+    "No facial bones, morph targets, speech animation or blink; head-local swap. Variant skin matching and posed clipping runtime pending."
+  ],
+  "attachment": {
+    "joint": "head",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "inherit_uniform_scale": true
+  },
+  "rig": {
+    "path": "assets/art/characters/stickman_base.glb",
+    "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+    "source_pr": 4,
+    "source_commit": "74e5200beb6c5e73ab0badddc733eefb21b7fdf1"
+  },
+  "state": "dazed",
+  "face_material_binding": "Match existing variant face material override on face_cover; opaque patch masks original eye geometry. One state instance only; swap, no simultaneous overlays.",
+  "acceptance_evidence": "assets/art/_delivery/ART-004/validation.json"
+}

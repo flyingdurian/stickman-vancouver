@@ -1,0 +1,232 @@
+{
+  "request_id": "ART-004C",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/vehicles/damage/front_bumper_fixture.glb",
+  "description": "Removable front bumper replacement, nominal sedan local origin",
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "sha256": "f589540a61efbe757d929e11aee136662aeefc8be6aef2647c82ec664e80dfe7",
+  "bytes": 1320,
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "attachment-local pivot (not ground asset)",
+  "bounds_m": [
+    [
+      -0.765,
+      -0.06,
+      -0.06
+    ],
+    [
+      0.765,
+      0.06,
+      0.06
+    ]
+  ],
+  "triangles": 12,
+  "materials": [
+    "trim"
+  ],
+  "node_transforms": {
+    "detachable_bumper": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "trim",
+      "local_bounds_m": [
+        [
+          -0.765,
+          -0.06,
+          -0.06
+        ],
+        [
+          0.765,
+          0.06,
+          0.06
+        ]
+      ],
+      "triangles": 12
+    }
+  },
+  "sockets": [
+    {
+      "node": "bumper_mount",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "node": "detachable_bumper",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        1.53,
+        0.12,
+        0.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "lod_intent": "Single lightweight LOD0; runtime LOD and physics policy lead-owned",
+  "compatibility": "glTF 2.0 / contract v0.3; art-side proposal only",
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no third-party geometry, images, logos or textures. Intended for project use and commercial redistribution subject to owner rights.",
+  "known_limitations": [
+    "Bumper-only appearance swap; underlying chassis proxy unchanged; no damage model, break impulse or deformation. Nonuniform scaling must be baked into detached collider by lead."
+  ],
+  "fleet": {
+    "sedan": {
+      "path": "assets/art/vehicles/sedan.glb",
+      "sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+      "source_node": "front_bumper",
+      "parent": "asset_root",
+      "translation_m": [
+        0.0,
+        0.42,
+        2.31
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original_bounds_local_m": [
+        [
+          -0.7649999856948853,
+          -0.05999999865889549,
+          -0.05999999865889549
+        ],
+        [
+          0.7649999856948853,
+          0.05999999865889549,
+          0.05999999865889549
+        ]
+      ],
+      "scale": [
+        0.9999999813005036,
+        0.9999999776482582,
+        0.9999999776482582
+      ],
+      "hide_source_node_only_while_fixture_active": true
+    },
+    "hatchback": {
+      "path": "assets/art/vehicles/hatchback.glb",
+      "sha256": "47db558e4ece8ce2e2f30e77c79c9edaabc0c1360033471a9fc27bd1098fcbbc",
+      "source_node": "front_bumper",
+      "parent": "asset_root",
+      "translation_m": [
+        0.0,
+        0.42,
+        1.96
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original_bounds_local_m": [
+        [
+          -0.7310000061988831,
+          -0.05999999865889549,
+          -0.05999999865889549
+        ],
+        [
+          0.7310000061988831,
+          0.05999999865889549,
+          0.05999999865889549
+        ]
+      ],
+      "scale": [
+        0.9555555636586707,
+        0.9999999776482582,
+        0.9999999776482582
+      ],
+      "hide_source_node_only_while_fixture_active": true
+    },
+    "police_cruiser": {
+      "path": "assets/art/vehicles/police_cruiser.glb",
+      "sha256": "3e6e5c3f60961b29a1889fb912007ff1f8f19282d03721caca624103d0a89134",
+      "source_node": "front_bumper",
+      "parent": "asset_root",
+      "translation_m": [
+        0.0,
+        0.42,
+        2.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original_bounds_local_m": [
+        [
+          -0.7990000247955322,
+          -0.05999999865889549,
+          -0.05999999865889549
+        ],
+        [
+          0.7990000247955322,
+          0.05999999865889549,
+          0.05999999865889549
+        ]
+      ],
+      "scale": [
+        1.0444444768569048,
+        0.9999999776482582,
+        0.9999999776482582
+      ],
+      "hide_source_node_only_while_fixture_active": true
+    }
+  },
+  "source_pr": 16,
+  "source_commit": "2b6cee4da1f1ebefa9fecd57d52901e5fc66eb09",
+  "states": {
+    "intact": "original front_bumper visible; fixture absent",
+    "damaged": "hide original front_bumper, show attached fixture; optional visual offset lead-owned",
+    "fractured": "detach fixture preserving world transform, original hidden",
+    "reset": "remove fixture and restore original front_bumper"
+  },
+  "acceptance_evidence": "assets/art/_delivery/ART-004/validation.json"
+}

@@ -1,0 +1,127 @@
+{
+  "request_id": "ART-004E-pulse_cuff_L",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/characters/equipment/pulse_cuff_L.glb",
+  "description": "pulse cuff L",
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "sha256": "10635cbeb2ead48bc125b87ef4ae4a65f7827f0b71f5646163e2b897889314e8",
+  "bytes": 4628,
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "attachment-local pivot (not ground asset)",
+  "bounds_m": [
+    [
+      -0.039197239062054794,
+      -0.13913971812509074,
+      -0.063
+    ],
+    [
+      0.1209454916513669,
+      0.013373175679995172,
+      0.076
+    ]
+  ],
+  "triangles": 140,
+  "materials": [
+    "gear_dark",
+    "gear_gold"
+  ],
+  "node_transforms": {
+    "cuff_ring": {
+      "translation_m": [
+        0.04087412629465605,
+        -0.06288327122254778,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "gear_dark",
+      "local_bounds_m": [
+        [
+          -0.08007136535671085,
+          -0.07625644690254295,
+          -0.063
+        ],
+        [
+          0.08007136535671085,
+          0.07625644690254295,
+          0.063
+        ]
+      ],
+      "triangles": 128
+    },
+    "cuff_emblem": {
+      "translation_m": [
+        0.04087412629465605,
+        -0.06288327122254778,
+        0.065
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "gear_gold",
+      "local_bounds_m": [
+        [
+          -0.0325,
+          -0.0215,
+          -0.011
+        ],
+        [
+          0.0325,
+          0.0215,
+          0.011
+        ]
+      ],
+      "triangles": 12
+    }
+  },
+  "sockets": [],
+  "colliders": [],
+  "lod_intent": "Single lightweight LOD0; runtime LOD and physics policy lead-owned",
+  "compatibility": "glTF 2.0 / contract v0.3; art-side proposal only",
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no third-party geometry, images, logos or textures. Intended for project use and commercial redistribution subject to owner rights.",
+  "known_limitations": [
+    "One left forearm visual cuff; annular bore clears nominal proxy radius; verify wrist motion.",
+    "Visual equipment only; no stats, loot values, armor physics or runtime compatibility claims."
+  ],
+  "attachment": {
+    "joint": "forearm_L",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "inherit_uniform_scale": true
+  },
+  "rig": {
+    "path": "assets/art/characters/stickman_base.glb",
+    "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+    "source_pr": 4,
+    "source_commit": "74e5200beb6c5e73ab0badddc733eefb21b7fdf1"
+  },
+  "proposed_slot": "forearm_L",
+  "acceptance_evidence": "assets/art/_delivery/ART-004/validation.json"
+}

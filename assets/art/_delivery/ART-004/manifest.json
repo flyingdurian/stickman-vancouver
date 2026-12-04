@@ -1,0 +1,346 @@
+{
+  "delivery_id": "ART-004",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "source_issues": [
+    28,
+    29,
+    30
+  ],
+  "assets": [
+    {
+      "request_id": "ART-004A",
+      "path": "assets/art/world/destruction/toy_wall_intact.glb",
+      "sha256": "60e689fdea47909799ba66d9ced754327233e980c3448f57d455930a063f1fae",
+      "bytes": 2996,
+      "triangles": 64,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "toy_wall intact",
+      "sidecar": "assets/art/world/destruction/toy_wall_intact.delivery.json"
+    },
+    {
+      "request_id": "ART-004A-fragments",
+      "path": "assets/art/world/destruction/toy_wall_fragments.glb",
+      "sha256": "32111056eb5c94256e6d6c5cb1c10788a4bf256b8683f2da446bfe5b46f8a6f0",
+      "bytes": 5620,
+      "triangles": 64,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "toy_wall fracture assembly",
+      "sidecar": "assets/art/world/destruction/toy_wall_fragments.delivery.json"
+    },
+    {
+      "request_id": "ART-004B",
+      "path": "assets/art/world/destruction/toy_window_intact.glb",
+      "sha256": "54b973f0259b27e69fb8f594532edd9eb105d97a3e4a55f6d41bdd564966d744",
+      "bytes": 3900,
+      "triangles": 80,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "toy_window intact",
+      "sidecar": "assets/art/world/destruction/toy_window_intact.delivery.json"
+    },
+    {
+      "request_id": "ART-004B-fragments",
+      "path": "assets/art/world/destruction/toy_window_fragments.glb",
+      "sha256": "413a6a230c057a152207ed0df1d974c01f48b53fcc14268eecb86af53faedb64",
+      "bytes": 5308,
+      "triangles": 80,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "toy_window fracture assembly",
+      "sidecar": "assets/art/world/destruction/toy_window_fragments.delivery.json"
+    },
+    {
+      "request_id": "ART-004C",
+      "path": "assets/art/vehicles/damage/front_bumper_fixture.glb",
+      "sha256": "f589540a61efbe757d929e11aee136662aeefc8be6aef2647c82ec664e80dfe7",
+      "bytes": 1320,
+      "triangles": 12,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Removable front bumper replacement, nominal sedan local origin",
+      "sidecar": "assets/art/vehicles/damage/front_bumper_fixture.delivery.json"
+    },
+    {
+      "request_id": "ART-004D-neutral",
+      "path": "assets/art/characters/expressions/neutral.glb",
+      "sha256": "f2c98e609d7cfa4d2b979cf47cd0c2f0cdb7a7f199c451c54b4fdfe994390c12",
+      "bytes": 14372,
+      "triangles": 548,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Head-local neutral expression overlay",
+      "sidecar": "assets/art/characters/expressions/neutral.delivery.json"
+    },
+    {
+      "request_id": "ART-004D-happy",
+      "path": "assets/art/characters/expressions/happy.glb",
+      "sha256": "92c94f361fbdd2d6d023a2abb5ae21e37d4d2b50dfe4710d2c9c2df6ec5588ea",
+      "bytes": 12176,
+      "triangles": 464,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Head-local happy expression overlay",
+      "sidecar": "assets/art/characters/expressions/happy.delivery.json"
+    },
+    {
+      "request_id": "ART-004D-angry",
+      "path": "assets/art/characters/expressions/angry.glb",
+      "sha256": "22c51c0e214a753f47ee4c26d7aeb60d9c59e762ffb78eab5c191721b717b6df",
+      "bytes": 14656,
+      "triangles": 552,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Head-local angry expression overlay",
+      "sidecar": "assets/art/characters/expressions/angry.delivery.json"
+    },
+    {
+      "request_id": "ART-004D-surprised",
+      "path": "assets/art/characters/expressions/surprised.glb",
+      "sha256": "4d8839c9da6e69a3f8b2ae05f839080c555e02e2521bd213dd77ab1ff549d4ae",
+      "bytes": 14608,
+      "triangles": 568,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Head-local surprised expression overlay",
+      "sidecar": "assets/art/characters/expressions/surprised.delivery.json"
+    },
+    {
+      "request_id": "ART-004D-worried",
+      "path": "assets/art/characters/expressions/worried.glb",
+      "sha256": "eeffa83b4d8d0e820f6174f08da0ba33720be7ac19350465a45f7abcc0e486b6",
+      "bytes": 14656,
+      "triangles": 552,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Head-local worried expression overlay",
+      "sidecar": "assets/art/characters/expressions/worried.delivery.json"
+    },
+    {
+      "request_id": "ART-004D-dazed",
+      "path": "assets/art/characters/expressions/dazed.glb",
+      "sha256": "c3d72ceaeb6fcd8317579d7e4f643516c5a67ffcea87ed0f0ec98a56c4987056",
+      "bytes": 12400,
+      "triangles": 464,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "Head-local dazed expression overlay",
+      "sidecar": "assets/art/characters/expressions/dazed.delivery.json"
+    },
+    {
+      "request_id": "ART-004E-ridge_helmet",
+      "path": "assets/art/characters/equipment/ridge_helmet.glb",
+      "sha256": "b24eef0746e7fb99d7a5c9cbe2e12009fff0b71f4956c49da8d32f96e8605f8a",
+      "bytes": 6148,
+      "triangles": 228,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "ridge helmet",
+      "sidecar": "assets/art/characters/equipment/ridge_helmet.delivery.json"
+    },
+    {
+      "request_id": "ART-004E-harbour_guard",
+      "path": "assets/art/characters/equipment/harbour_guard.glb",
+      "sha256": "26753cda54aaf89ee6be891667f6766fa22c16f141f92a022cd2e3038a32d615",
+      "bytes": 2956,
+      "triangles": 36,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "harbour guard",
+      "sidecar": "assets/art/characters/equipment/harbour_guard.delivery.json"
+    },
+    {
+      "request_id": "ART-004E-pulse_cuff_L",
+      "path": "assets/art/characters/equipment/pulse_cuff_L.glb",
+      "sha256": "10635cbeb2ead48bc125b87ef4ae4a65f7827f0b71f5646163e2b897889314e8",
+      "bytes": 4628,
+      "triangles": 140,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "description": "pulse cuff L",
+      "sidecar": "assets/art/characters/equipment/pulse_cuff_L.delivery.json"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "assets/art/characters/stickman_base.glb",
+      "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "source_pr": 4,
+      "source_commit": "74e5200beb6c5e73ab0badddc733eefb21b7fdf1"
+    },
+    {
+      "source_pr": 16,
+      "fleet": {
+        "sedan": {
+          "path": "assets/art/vehicles/sedan.glb",
+          "sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+          "source_node": "front_bumper",
+          "parent": "asset_root",
+          "translation_m": [
+            0.0,
+            0.42,
+            2.31
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "original_bounds_local_m": [
+            [
+              -0.7649999856948853,
+              -0.05999999865889549,
+              -0.05999999865889549
+            ],
+            [
+              0.7649999856948853,
+              0.05999999865889549,
+              0.05999999865889549
+            ]
+          ],
+          "scale": [
+            0.9999999813005036,
+            0.9999999776482582,
+            0.9999999776482582
+          ],
+          "hide_source_node_only_while_fixture_active": true
+        },
+        "hatchback": {
+          "path": "assets/art/vehicles/hatchback.glb",
+          "sha256": "47db558e4ece8ce2e2f30e77c79c9edaabc0c1360033471a9fc27bd1098fcbbc",
+          "source_node": "front_bumper",
+          "parent": "asset_root",
+          "translation_m": [
+            0.0,
+            0.42,
+            1.96
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "original_bounds_local_m": [
+            [
+              -0.7310000061988831,
+              -0.05999999865889549,
+              -0.05999999865889549
+            ],
+            [
+              0.7310000061988831,
+              0.05999999865889549,
+              0.05999999865889549
+            ]
+          ],
+          "scale": [
+            0.9555555636586707,
+            0.9999999776482582,
+            0.9999999776482582
+          ],
+          "hide_source_node_only_while_fixture_active": true
+        },
+        "police_cruiser": {
+          "path": "assets/art/vehicles/police_cruiser.glb",
+          "sha256": "3e6e5c3f60961b29a1889fb912007ff1f8f19282d03721caca624103d0a89134",
+          "source_node": "front_bumper",
+          "parent": "asset_root",
+          "translation_m": [
+            0.0,
+            0.42,
+            2.41
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "original_bounds_local_m": [
+            [
+              -0.7990000247955322,
+              -0.05999999865889549,
+              -0.05999999865889549
+            ],
+            [
+              0.7990000247955322,
+              0.05999999865889549,
+              0.05999999865889549
+            ]
+          ],
+          "scale": [
+            1.0444444768569048,
+            0.9999999776482582,
+            0.9999999776482582
+          ],
+          "hide_source_node_only_while_fixture_active": true
+        }
+      }
+    }
+  ],
+  "proposals": "All new paths, IDs, states and slots are art-side proposals; no shared contract changes. Generic fictional facade category only.",
+  "validation": {
+    "total": 954,
+    "passed": 954,
+    "path": "assets/art/_delivery/ART-004/validation.json"
+  }
+}

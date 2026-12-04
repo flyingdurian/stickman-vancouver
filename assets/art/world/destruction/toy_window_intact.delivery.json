@@ -1,0 +1,457 @@
+{
+  "request_id": "ART-004B",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/world/destruction/toy_window_intact.glb",
+  "description": "toy_window intact",
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "sha256": "54b973f0259b27e69fb8f594532edd9eb105d97a3e4a55f6d41bdd564966d744",
+  "bytes": 3900,
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.75,
+      0.0,
+      -0.07
+    ],
+    [
+      0.75,
+      1.54,
+      0.07
+    ]
+  ],
+  "triangles": 80,
+  "materials": [
+    "frame",
+    "glass"
+  ],
+  "node_transforms": {
+    "intact_glass": {
+      "translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "glass",
+      "local_bounds_m": [
+        [
+          -0.65,
+          0.12,
+          -0.0175
+        ],
+        [
+          0.65,
+          1.42,
+          0.0175
+        ]
+      ],
+      "triangles": 32
+    },
+    "frame_bottom": {
+      "translation_m": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "frame",
+      "local_bounds_m": [
+        [
+          -0.75,
+          -0.06,
+          -0.07
+        ],
+        [
+          0.75,
+          0.06,
+          0.07
+        ]
+      ],
+      "triangles": 12
+    },
+    "frame_top": {
+      "translation_m": [
+        0.0,
+        1.48,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "frame",
+      "local_bounds_m": [
+        [
+          -0.75,
+          -0.06,
+          -0.07
+        ],
+        [
+          0.75,
+          0.06,
+          0.07
+        ]
+      ],
+      "triangles": 12
+    },
+    "frame_left": {
+      "translation_m": [
+        -0.7,
+        0.77,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "frame",
+      "local_bounds_m": [
+        [
+          -0.05,
+          -0.65,
+          -0.07
+        ],
+        [
+          0.05,
+          0.65,
+          0.07
+        ]
+      ],
+      "triangles": 12
+    },
+    "frame_right": {
+      "translation_m": [
+        0.7,
+        0.77,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "frame",
+      "local_bounds_m": [
+        [
+          -0.05,
+          -0.65,
+          -0.07
+        ],
+        [
+          0.05,
+          0.65,
+          0.07
+        ]
+      ],
+      "triangles": 12
+    }
+  },
+  "sockets": [
+    {
+      "node": "module_anchor",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "node": "frame_bottom",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        1.5,
+        0.12,
+        0.14
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "frame_top",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        1.5,
+        0.12,
+        0.14
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "frame_left",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        0.1,
+        1.3,
+        0.14
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "frame_right",
+      "shape": "box",
+      "center_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        0.1,
+        1.3,
+        0.14
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "intact_glass",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.77,
+        0
+      ],
+      "size_m": [
+        1.3,
+        1.3,
+        0.035
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "lod_intent": "Single lightweight LOD0; runtime LOD and physics policy lead-owned",
+  "compatibility": "glTF 2.0 / contract v0.3; art-side proposal only",
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no third-party geometry, images, logos or textures. Intended for project use and commercial redistribution subject to owner rights.",
+  "known_limitations": [
+    "Opaque stylized glass if applicable; seams authored, no dynamic fracture; runtime not tested."
+  ],
+  "pairing": {
+    "intact_path": "assets/art/world/destruction/toy_window_intact.glb",
+    "fragment_path": "assets/art/world/destruction/toy_window_fragments.glb",
+    "fragments": [
+      {
+        "node": "fragment_01",
+        "translation_m": [
+          0.043333333333333335,
+          0.3433333333333333,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.6933333333333334,
+            -0.22333333333333333,
+            -0.0175
+          ],
+          [
+            0.6066666666666667,
+            0.4466666666666667,
+            0.0175
+          ]
+        ],
+        "collider_node": "fragment_01"
+      },
+      {
+        "node": "fragment_02",
+        "translation_m": [
+          0.47666666666666674,
+          0.7766666666666667,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.34666666666666673,
+            -0.6566666666666667,
+            -0.0175
+          ],
+          [
+            0.17333333333333328,
+            0.6433333333333332,
+            0.0175
+          ]
+        ],
+        "collider_node": "fragment_02"
+      },
+      {
+        "node": "fragment_03",
+        "translation_m": [
+          0.043333333333333335,
+          1.21,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.6933333333333334,
+            -0.41999999999999993,
+            -0.0175
+          ],
+          [
+            0.6066666666666667,
+            0.20999999999999996,
+            0.0175
+          ]
+        ],
+        "collider_node": "fragment_03"
+      },
+      {
+        "node": "fragment_04",
+        "translation_m": [
+          -0.38999999999999996,
+          0.7766666666666667,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.26000000000000006,
+            -0.6566666666666667,
+            -0.0175
+          ],
+          [
+            0.52,
+            0.6433333333333332,
+            0.0175
+          ]
+        ],
+        "collider_node": "fragment_04"
+      }
+    ],
+    "retained_static_nodes": [
+      "frame_bottom",
+      "frame_top",
+      "frame_left",
+      "frame_right"
+    ],
+    "states": {
+      "intact": {
+        "asset": "assets/art/world/destruction/toy_window_intact.glb"
+      },
+      "damaged": {
+        "asset": "assets/art/world/destruction/toy_window_fragments.glb",
+        "hidden_or_detached_nodes": [
+          "fragment_01"
+        ],
+        "retain_other_fragments": true
+      },
+      "fractured": {
+        "asset": "assets/art/world/destruction/toy_window_fragments.glb",
+        "detach_nodes": [
+          "fragment_01",
+          "fragment_02",
+          "fragment_03",
+          "fragment_04"
+        ]
+      },
+      "reset": {
+        "asset": "assets/art/world/destruction/toy_window_intact.glb",
+        "remove_all_spawned_fragments": true
+      }
+    },
+    "note": "Fictional decorative non-load-bearing toy module; authored chunk swaps only; no structural simulation, fracture forces or thresholds. Lead owns pooling, reset, masses and activation."
+  },
+  "facade_category": "generic fictional window insert",
+  "acceptance_evidence": "assets/art/_delivery/ART-004/validation.json"
+}
