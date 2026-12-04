@@ -56,6 +56,10 @@ var seed_rng := RandomNumberGenerator.new()
 var stats: Dictionary = {}
 var last_metrics_tick := 0
 var shop_open := false
+var trace_mode := false
+var car_pre_velocity := Vector3.ZERO
+var camera_kick := 0.0
+var crash_count := 0
 
 func read_json(path: String) -> Dictionary:
 	var v = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -63,6 +67,7 @@ func read_json(path: String) -> Dictionary:
 
 func _ready() -> void:
 	test_mode = "--toybox-test" in OS.get_cmdline_user_args()
+	trace_mode = "--feel-trace" in OS.get_cmdline_user_args()
 	catalog = read_json("res://assets/catalog.json")
 	var sim := read_json("res://assets/opponent_archetypes.json")
 	for row in catalog.get("items", []):
@@ -272,7 +277,9 @@ func reset_arena() -> void:
 	car_hp = 100
 	player_hp = int(stats.health)
 	cooldown = 0.0
-	static_box(Vector3(0,-.25,0),Vector3(30,.5,30),Color("#52666b"))
+	car_pre_velocity = Vector3.ZERO
+	car_contact_cd = 0.0
+	static_box(Vector3(0,-.25,0),Vector3(30,.5,30),Color("#52666b")).set_meta("ground",true)
 	# Art-directed test court, not surveyed Vancouver.
 	for x in [-12,12]:
 		static_box(Vector3(x,.55,0),Vector3(.35,1.1,28),Color("#9baaa9"))
@@ -291,7 +298,7 @@ func reset_arena() -> void:
 	rebuild_player_gear()
 	wall = StaticBody3D.new()
 	arena.add_child(wall)
-	wall.position = Vector3(5,0,1)
+	wall.position = Vector3(7,0,5)
 	shape_box(wall,Vector3(3,2,.24),Vector3(0,1,0))
 	wall.add_child(WALL.instantiate())
 	var wl := Label3D.new()
@@ -304,12 +311,19 @@ func reset_arena() -> void:
 		rigid_box(p,Vector3(.75,.75,.75),Color("#b08c54"),2.0)
 	car = RigidBody3D.new()
 	arena.add_child(car)
-	car.position = Vector3(7,.65,-5)
+	car.position = Vector3(7,.57,-6)
 	car.mass = 150
 	car.continuous_cd = true
 	car.contact_monitor = true
 	car.max_contacts_reported = 8
-	car.linear_damp = 0.7
+	car.linear_damp = 0.2
+	car.angular_damp = 3.0
+	car.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+	car.center_of_mass = Vector3(0,-.24,0)
+	var tire := PhysicsMaterial.new()
+	tire.friction = .08
+	tire.bounce = .04
+	car.physics_material_override = tire
 	car.axis_lock_angular_x = true
 	car.axis_lock_angular_z = true
 	shape_box(car,Vector3(1.9,1.1,4.4))
@@ -319,6 +333,12 @@ func reset_arena() -> void:
 	bumper = BUMPER.instantiate() as Node3D
 	car_vis.add_child(bumper)
 	car.body_entered.connect(car_collision)
+	var sign_label := Label3D.new()
+	car.add_child(sign_label)
+	sign_label.position.y = 1.6
+	sign_label.text = "SEDAN • E to drive"
+	sign_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sign_label.font_size = 34
 	for claim in pending.values():
 		spawn_drop(claim,Vector3(0,0,-1.8))
 	camera.position = player.position + Vector3(0,5.7,-8)
@@ -654,46 +674,95 @@ func fracture_wall() -> void:
 	print("TOYBOX_FRACTURE chunks=",chunks.size())
 
 func car_collision(body: Node) -> void:
-	if not is_instance_valid(car) or car_contact_cd > 0 or car.linear_velocity.length() < 2.4:
+	if not is_instance_valid(car) or car_contact_cd > 0 or not is_instance_valid(body):
+		return
+	if body.has_meta("ground"):
+		return
+	var speed := planar(car_pre_velocity).length()
+	if speed < 2.8:
 		return
 	car_contact_cd = .35
-	car_hp = maxi(0,car_hp-int(car.linear_velocity.length()*5))
-	play_sound("car_heavy",-8)
+	call_deferred("apply_car_damage",body,speed)
+
+func apply_car_damage(body: Node,speed: float) -> void:
+	if not is_instance_valid(car) or not is_instance_valid(body):
+		return
+	car_hp = maxi(0,car_hp-int(speed*5))
+	crash_count += 1
+	camera_kick = .18
+	play_sound("car_heavy",-7)
 	if car_hp < 80 and is_instance_valid(bumper):
-		bumper.queue_free()
-		bumper = null
-		var b := rigid_box(car.position+car.global_basis.z*2.5,Vector3(1.7,.22,.23),Color("#8e9ba4"),3)
+		var pose_world := bumper.global_transform
+		var b := RigidBody3D.new()
+		arena.add_child(b)
+		b.global_transform = pose_world
+		b.mass = 3.0
+		shape_box(b,Vector3(1.7,.22,.23),Vector3(0,.35,2.3))
+		bumper.reparent(b,true)
 		b.apply_central_impulse(car.global_basis.z*5+Vector3.UP*2)
+		bumper = null
 		notify("Bumper detached • vehicle damage %d" % (100-car_hp))
-	if body == wall and wall_hp > 0:
-		wall_hp = maxi(0,wall_hp-45)
+		print("FEEL_BUMPER detached=true")
+	if is_instance_valid(wall) and body == wall and wall_hp > 0:
+		wall_hp = maxi(0,wall_hp-65)
 		if wall_hp == 0:
-			call_deferred("fracture_wall")
-	print("TOYBOX_CAR_DAMAGE hp=",car_hp)
+			fracture_wall()
+	print("TOYBOX_CAR_DAMAGE hp=",car_hp," pre_speed=",speed," body=",body.name)
 
 func interact() -> void:
 	if not seated and collect():
 		return
 	if seated:
-		var p := car.position+car.global_basis.x*1.9
-		var query := PhysicsShapeQueryParameters3D.new()
-		var sphere := SphereShape3D.new()
-		sphere.radius = .45
-		query.shape = sphere
-		query.transform.origin = p+Vector3(0,.45,0)
-		query.exclude = [car.get_rid(),player.get_rid()]
-		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
-			notify("Exit blocked")
+		for side in [1.0,-1.0]:
+			var p := car.position+car.global_basis.x*2.0*float(side)
+			p.y = 0
+			var query := PhysicsShapeQueryParameters3D.new()
+			var capsule := CapsuleShape3D.new()
+			capsule.radius = .32
+			capsule.height = 1.55
+			query.shape = capsule
+			query.transform = Transform3D(Basis.IDENTITY,p+Vector3(0,.84,0))
+			query.exclude = [car.get_rid(),player.get_rid()]
+			if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
+				continue
+			seated = false
+			player.position = p
+			player.velocity = Vector3.ZERO
+			actors[0].rig.show()
+			actors[0].collision.set_deferred("disabled",false)
+			print("FEEL_EXIT side=",side," pos=",p)
+			notify("Exited vehicle")
 			return
-		seated = false
-		player.position = Vector3(p.x,0,p.z)
-		actors[0].rig.show()
-		actors[0].collision.set_deferred("disabled",false)
-	elif player.position.distance_to(car.position)<3:
+		notify("Exit blocked on both sides")
+		print("FEEL_EXIT_BLOCKED")
+	elif player.position.distance_to(car.position)<3.2:
 		seated = true
 		actors[0].rig.hide()
 		actors[0].collision.set_deferred("disabled",true)
+		print("FEEL_ENTER pos=",car.position," heading=",car.rotation.y)
 		notify("Driving • W/S throttle • A/D steer • E exit")
+
+func drive(dt: float,move: Vector3) -> void:
+	car_pre_velocity = car.linear_velocity
+	var forward := planar(car.global_basis.z).normalized()
+	var right := planar(car.global_basis.x).normalized()
+	var longitudinal := car.linear_velocity.dot(forward)
+	var lateral := car.linear_velocity.dot(right)
+	var throttle := move.z
+	var brake := Input.is_physical_key_pressed(KEY_SPACE)
+	var max_speed := 12.0*maxf(.35,float(car_hp)/100)
+	var thrust := 0.0
+	if absf(throttle)>.01:
+		thrust = throttle*car.mass*5.8*clampf(1-absf(longitudinal)/max_speed,.12,1)
+	car.apply_central_force(forward*(thrust-longitudinal*car.mass*(5.5 if brake else (.9 if absf(throttle)<.1 else .22))))
+	car.apply_central_force(-right*lateral*car.mass*7.5)
+	var desired_yaw := move.x*clampf(longitudinal*.17,-1.35,1.35)
+	car.apply_torque(Vector3.UP*(desired_yaw-car.angular_velocity.y)*car.mass*5.5)
+	if absf(longitudinal)<.20 and absf(throttle)<.1:
+		car.angular_velocity.y = move_toward(car.angular_velocity.y,0,dt*4)
+	player.position = car.position
+	if trace_mode and tick%15==0:
+		print("FEEL_DRIVE tick=",tick," pos=",car.position," yaw=",car.rotation.y," speed=",longitudinal," lateral=",lateral," steer=",move.x," throttle=",move.z," brake=",brake," hp=",car_hp)
 
 func _unhandled_key_input(e: InputEvent) -> void:
 	if not e is InputEventKey or not e.pressed or e.echo:
@@ -716,11 +785,7 @@ func _physics_process(dt: float) -> void:
 	var move := Vector3(float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D)),0,float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S)))
 	var p: Dictionary = actors[0]
 	if seated:
-		car.apply_central_force(car.global_basis.z*move.z*1700.0*maxf(.3,float(car_hp)/100))
-		car.apply_torque(Vector3.UP*move.x*650)
-		if Input.is_physical_key_pressed(KEY_SPACE):
-			car.linear_velocity *= .90
-		player.position = car.position
+		drive(dt,move)
 	elif not p.terminal and p.down <= 0:
 		var speed := (6.2 if Input.is_physical_key_pressed(KEY_SHIFT) else 4.0)*float(stats.move_speed)/100
 		var horizontal := move.normalized()*speed if not shop_open else Vector3.ZERO
@@ -791,12 +856,17 @@ func _physics_process(dt: float) -> void:
 	for d in drops:
 		d.node.rotate_y(dt*1.6)
 	var focus := car.position if seated else player.position
-	camera.position = camera.position.lerp(focus+Vector3(0,5.7,-8.4),minf(1,dt*8))
+	camera_kick = move_toward(camera_kick,0,dt*.8)
+	var shake := Vector3(sin(tick*2.1),cos(tick*1.6),0)*camera_kick
+	var offset := Vector3(0,5.0,-8.0) if seated else Vector3(0,3.7,-5.8)
+	camera.position = camera.position.lerp(focus+offset,minf(1,dt*8))+shake
 	camera.look_at(focus+Vector3(0,1,1.25))
-	hud.text = "STICKMAN: VANCOUVER   /   0.6B NATIVE TOYBOX\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E collect/drive • I shop • T reset" % [player_hp,int(stats.health),cash,items[equipped.tool].name]
+	hud.text = "STICKMAN: VANCOUVER   /   0.6C PHYSICS FEEL\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E collect/drive • I shop • T reset" % [player_hp,int(stats.health),cash,items[equipped.tool].name]
 	status_line.text = message if message_time>0 else ("Wall: %d   Vehicle: %d%%   Drops: %d" % [maxi(0,wall_hp),car_hp,drops.size()])
 	if player_hp <= 0:
 		status_line.text = "Knocked out — T resets the arena"
+	if trace_mode and tick%30==0 and not seated:
+		print("FEEL_WALK tick=",tick," pos=",player.position," hp=",player_hp," brace=",actors[1].body.position," brace_hp=",actors[1].hp," wall=",wall_hp," car=",car_hp," hits=",hit_count)
 	if tick % 180 == 0:
 		print("TOYBOX_METRICS attacks=",attack_count," hits=",hit_count," npc_hits=",enemy_hits," cash=",cash," drops=",drops.size()," wall=",wall_hp," car=",car_hp," audio=",audio_starts," fps=",Engine.get_frames_per_second())
 	if test_mode:
