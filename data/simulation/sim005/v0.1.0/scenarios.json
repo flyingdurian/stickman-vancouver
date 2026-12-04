@@ -1,0 +1,6359 @@
+{
+  "task_id": "SIM-005",
+  "version": "0.1.0",
+  "format": "local reference snapshots; synthetic authorized options, not shared runtime schema",
+  "cases": [
+    {
+      "id": "brawler_approach",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 4,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "approach"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no attack outside preferred range"
+      ]
+    },
+    {
+      "id": "brawler_close_retreat",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 0.5,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "retreat"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no forced transform"
+      ]
+    },
+    {
+      "id": "duelist_circle_without_slot",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "circle"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no dogpile"
+      ]
+    },
+    {
+      "id": "duelist_blocked_circle",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no movement through obstacle"
+      ]
+    },
+    {
+      "id": "heavy_long_tell",
+      "kind": "policy",
+      "tier": "heavy",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 679,
+          "seq": 680,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 680,
+          "seq": 681,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 900,
+          "seq": 901,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack",
+          "hold"
+        ],
+        "actions": [
+          "heavy",
+          null,
+          "heavy",
+          null
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no cancel during recovery"
+      ]
+    },
+    {
+      "id": "brawler_tell",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 339,
+          "seq": 340,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 600,
+          "seq": 601,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack",
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no early attack"
+      ]
+    },
+    {
+      "id": "duelist_tell",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 239,
+          "seq": 240,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 240,
+          "seq": 241,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "readable startup"
+      ]
+    },
+    {
+      "id": "delayed_visible_threat",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 259,
+          "seq": 260,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 260,
+          "seq": 261,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 399,
+          "seq": 400,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold",
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "defenses": 1
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no reaction before delay",
+        "decision cadence delays eligible cue until next tick"
+      ]
+    },
+    {
+      "id": "occluded_threat",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": false,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "defenses": 0
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no omniscient defense"
+      ]
+    },
+    {
+      "id": "future_cue",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 100,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "defenses": 0
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no future observation"
+      ]
+    },
+    {
+      "id": "rear_guard_veto",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": -1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "defenses": 0
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no rear guard"
+      ]
+    },
+    {
+      "id": "one_cue_one_attempt",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 1300,
+          "seq": 1301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "guard",
+          "hold"
+        ],
+        "defenses": 1
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no repeated guard"
+      ]
+    },
+    {
+      "id": "pattern_memory_dedup",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "l1",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            },
+            {
+              "id": "l1",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "l2",
+              "t": 300,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 600,
+          "seq": 601,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "l3",
+              "t": 600,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 900,
+          "seq": 901,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "patterns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no input count",
+        "duplicate ignored"
+      ]
+    },
+    {
+      "id": "pattern_expiry",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "l1",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            },
+            {
+              "id": "l2",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            },
+            {
+              "id": "l3",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 5000,
+          "seq": 5001,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "patterns": [
+          3,
+          0
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no indefinite learning"
+      ]
+    },
+    {
+      "id": "unfair_input_fields_ignored",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "x",
+              "t": 0,
+              "kind": "input",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "player_input": "heavy",
+          "future_action": "kick",
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ],
+        "patterns": [
+          0
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no raw input"
+      ]
+    },
+    {
+      "id": "injured_arm_option",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {
+            "arm_L": 3,
+            "arm_R": 0
+          },
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "attack"
+        ],
+        "limbs": [
+          "arm_R",
+          "arm_R"
+        ],
+        "action_ids": [
+          "light_R",
+          "light_R"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "prefer viable less injured arm"
+      ]
+    },
+    {
+      "id": "leg_dodge_disabled",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": false,
+          "guard_allowed": false,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ],
+        "defenses": 0
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no dodge against authoritative impairment gate"
+      ]
+    },
+    {
+      "id": "option_removed_during_tell",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no limb substitution mid commitment"
+      ]
+    },
+    {
+      "id": "low_stamina",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 5,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no stamina spend"
+      ]
+    },
+    {
+      "id": "wall_cancels",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": false,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no through-wall attack"
+      ]
+    },
+    {
+      "id": "terminal_precedence",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": true,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 1000,
+          "seq": 1001,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "hold"
+        ],
+        "terminal": [
+          false,
+          true,
+          true
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no terminal revive"
+      ]
+    },
+    {
+      "id": "ragdoll_continuity",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 100,
+          "seq": 101,
+          "physical": "ragdoll",
+          "safe": true,
+          "can_act": false,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 500,
+          "seq": 501,
+          "physical": "recovering",
+          "safe": true,
+          "can_act": false,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 800,
+          "seq": 801,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 1140,
+          "seq": 1141,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "hold",
+          "telegraph",
+          "attack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no action while down",
+        "grievance survives"
+      ]
+    },
+    {
+      "id": "expired_grievance",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 100,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 100,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "disengage"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no endless aggression"
+      ]
+    },
+    {
+      "id": "protected_counter_fits",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "r",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "protected_remaining": 220,
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "attack"
+        ],
+        "actions": [
+          "light"
+        ],
+        "counter": [
+          true
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no invulnerability"
+      ]
+    },
+    {
+      "id": "protected_counter_too_slow",
+      "kind": "policy",
+      "tier": "heavy",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "protected_remaining": 220,
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph"
+        ],
+        "counter": [
+          false
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no claimed protected heavy"
+      ]
+    },
+    {
+      "id": "visible_recovery_counter",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "r",
+              "t": 0,
+              "kind": "recovery",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph"
+        ],
+        "counter": [
+          true
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no instantaneous authored hit"
+      ]
+    },
+    {
+      "id": "stale_step",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 200,
+          "seq": 201,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "rejected": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "duplicate no action"
+      ]
+    },
+    {
+      "id": "no_target",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": null,
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no civilian auto hostility"
+      ]
+    },
+    {
+      "id": "slot_lost_mid_tell",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no simultaneous attack"
+      ]
+    },
+    {
+      "id": "target_switch",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "other.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no stale target attack"
+      ]
+    },
+    {
+      "id": "hidden_target",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": false,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no tracking through occlusion"
+      ]
+    },
+    {
+      "id": "retreat_blocked",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 0.5,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "retreat_clear": false,
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "no retreat into blocked space"
+      ]
+    },
+    {
+      "id": "explicit_disengage",
+      "kind": "policy",
+      "tier": "brawler",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 340,
+          "seq": 341,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "disengage": true,
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "disengage"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "SIM004 disengage cancels plan"
+      ]
+    },
+    {
+      "id": "pattern_bonus_bounded",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "l1",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            },
+            {
+              "id": "l2",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            },
+            {
+              "id": "l3",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            },
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "patterns": [
+          3
+        ],
+        "defense_chance": [
+          65
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "observed completed attacks only",
+        "cap 65%"
+      ]
+    },
+    {
+      "id": "pattern_no_bonus_without_cues",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "baseline defense chance"
+      ]
+    },
+    {
+      "id": "heavy_recovery_opportunity",
+      "kind": "policy",
+      "tier": "heavy",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 680,
+          "seq": 681,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 2279,
+          "seq": 2280,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 2280,
+          "seq": 2281,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "telegraph",
+          "attack",
+          "hold",
+          "telegraph"
+        ]
+      },
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      },
+      "negative_checks": [
+        "mandatory recovery exposure"
+      ]
+    },
+    {
+      "id": "group_rotation",
+      "kind": "group",
+      "seed": 1,
+      "expected": {
+        "owners": [
+          "a",
+          "b",
+          "c"
+        ],
+        "max_concurrent": 1
+      },
+      "negative_checks": [
+        "stable tie order",
+        "no dogpile"
+      ],
+      "bounds": {
+        "max_attackers": 1
+      },
+      "steps": [
+        {
+          "t": 0,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 100,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 2600,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 3050,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 3150,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 5650,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 6100,
+          "eligible": [
+            "c",
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group_release_ineligible",
+      "kind": "group",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "eligible": [
+            "b",
+            "a"
+          ]
+        },
+        {
+          "t": 100,
+          "eligible": [
+            "b"
+          ]
+        },
+        {
+          "t": 549,
+          "eligible": [
+            "b"
+          ]
+        },
+        {
+          "t": 550,
+          "eligible": [
+            "b"
+          ]
+        }
+      ],
+      "expected": {
+        "owners": [
+          "a",
+          "b"
+        ],
+        "max_concurrent": 1
+      },
+      "negative_checks": [
+        "released reservation on ineligibility",
+        "rest before replacement"
+      ]
+    },
+    {
+      "id": "defense_budget",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "b0",
+              "t": 40,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 1200,
+          "seq": 1201,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "b1",
+              "t": 940,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 2100,
+          "seq": 2101,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "b2",
+              "t": 1840,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 3100,
+          "seq": 3101,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "b3",
+              "t": 2840,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 4100,
+          "seq": 4101,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "b4",
+              "t": 3840,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "guard",
+          "guard",
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "defenses": 3,
+        "defense_tokens_used": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      "negative_checks": [
+        "finite rolling defense budget",
+        "exposure between defenses"
+      ]
+    },
+    {
+      "id": "duelist_feint_lock",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 1,
+      "steps": [
+        {
+          "t": 0,
+          "seq": 1,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        },
+        {
+          "t": 880,
+          "seq": 881,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": true,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "feint",
+          "hold",
+          "telegraph"
+        ],
+        "actions": [
+          null,
+          null,
+          "light"
+        ]
+      },
+      "negative_checks": [
+        "feint does not attack",
+        "bounded noncontact commitment"
+      ]
+    },
+    {
+      "id": "gp003_guard_side",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {
+            "arm_L": 3,
+            "arm_R": 0
+          },
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "guard"
+        ],
+        "action_ids": [
+          "guard_R"
+        ]
+      },
+      "negative_checks": [
+        "choose eligible less impaired side"
+      ],
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      }
+    },
+    {
+      "id": "gp003_defense_unavailable",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": []
+        }
+      ],
+      "expected": {
+        "intents": [
+          "hold"
+        ],
+        "defenses": 0
+      },
+      "negative_checks": [
+        "no unauthorized guard or evade"
+      ],
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      }
+    },
+    {
+      "id": "gp003_dodge_side",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 300,
+          "seq": 301,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": true,
+          "dodge_allowed": true,
+          "guard_allowed": false,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "evade_R"
+          ]
+        }
+      ],
+      "expected": {
+        "intents": [
+          "dodge"
+        ],
+        "action_ids": [
+          "evade_R"
+        ]
+      },
+      "negative_checks": [
+        "only authorized side"
+      ],
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      }
+    },
+    {
+      "id": "mixed_pattern_breaks",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 600,
+          "seq": 601,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light_L"
+            },
+            {
+              "id": "b",
+              "t": 100,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light_R"
+            },
+            {
+              "id": "c",
+              "t": 200,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "heavy_R"
+            },
+            {
+              "id": "d",
+              "t": 300,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light_L"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "patterns": [
+          1
+        ]
+      },
+      "negative_checks": [
+        "mixed pattern breaks light streak"
+      ],
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      }
+    },
+    {
+      "id": "side_specific_patterns",
+      "kind": "policy",
+      "tier": "duelist",
+      "seed": 13,
+      "steps": [
+        {
+          "t": 600,
+          "seq": 601,
+          "physical": "ready",
+          "safe": true,
+          "can_act": true,
+          "health_zero": false,
+          "target": "player.fixture",
+          "grievance_until": 20000,
+          "visible": true,
+          "distance": 1.8,
+          "facing": 1,
+          "path": true,
+          "lateral": false,
+          "dodge_allowed": true,
+          "guard_allowed": true,
+          "slot": false,
+          "stamina": 100,
+          "options": [
+            {
+              "key": "light",
+              "limb": "arm_L",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "light",
+              "limb": "arm_R",
+              "startup": 180,
+              "recovery": 400,
+              "reach": 2.4,
+              "cost": 12
+            },
+            {
+              "key": "heavy",
+              "limb": "arm_R",
+              "startup": 450,
+              "recovery": 800,
+              "reach": 2.4,
+              "cost": 25
+            },
+            {
+              "key": "kick",
+              "limb": "leg_R",
+              "startup": 320,
+              "recovery": 500,
+              "reach": 2.5,
+              "cost": 20
+            }
+          ],
+          "injury": {},
+          "observations": [
+            {
+              "id": "a",
+              "t": 0,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light_L"
+            },
+            {
+              "id": "b",
+              "t": 100,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light_R"
+            },
+            {
+              "id": "c",
+              "t": 200,
+              "kind": "completed",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light_L"
+            },
+            {
+              "id": "t",
+              "t": 300,
+              "kind": "threat",
+              "target": "player.fixture",
+              "visible": true,
+              "range": 2,
+              "action": "light"
+            }
+          ],
+          "defense_options": [
+            "guard_L",
+            "guard_R",
+            "evade_L",
+            "evade_R",
+            "evade_back"
+          ]
+        }
+      ],
+      "expected": {
+        "patterns": [
+          3
+        ],
+        "defense_chance": [
+          65
+        ]
+      },
+      "negative_checks": [
+        "side keys normalize to light class"
+      ],
+      "bounds": {
+        "max_defenses_per_cue": 1,
+        "max_attackers": 1
+      }
+    },
+    {
+      "id": "fairness_sweep",
+      "kind": "sweep",
+      "seed": 0,
+      "expected": {
+        "trials": 1000,
+        "perfect_defense": false,
+        "all_tiers_have_misses": true
+      },
+      "negative_checks": [
+        "nonzero vulnerability",
+        "no guaranteed defense"
+      ],
+      "bounds": {
+        "defense_pct": [
+          0,
+          65
+        ]
+      }
+    }
+  ]
+}
