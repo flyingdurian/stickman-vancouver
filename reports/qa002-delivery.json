@@ -1,0 +1,46 @@
+{
+  "task_id": "QA-002",
+  "request_id": "QA-001A",
+  "requested_version": "0.3",
+  "delivery_version": "0.1",
+  "contract_version": "0.3",
+  "status": "delivered",
+  "compatibility": "Engine-neutral acceptance matrix; baseline runner pinned to ENGINE-004; browser collector for HTML candidate only. No engine or contract changes.",
+  "units": "metres, seconds, milliseconds, HP/stamina points, FPS; no binary assets",
+  "provenance": "Original QA work authored for STICKMAN: VANCOUVER; baseline definitions read from repository at pinned commit; no external assets or redistributed libraries.",
+  "license": "Repository project terms; no independent license grant asserted.",
+  "limitations": "Isolated source reproduction only; complete gameplay and candidate gate blocked; browser collector full execution not verified.",
+  "evidence": "reports/qa002-baseline.json; reports/qa002-gate.md",
+  "files": [
+    {
+      "path": "tests/acceptance_cases.md",
+      "sha256": "6e62639c7a2f21ab2dbcba4bb393bc2cca8f35d2df38dbc261c625ce0fe2712b",
+      "git_blob": "1404f6ae5b31f0cd78d3e004439efca44abae3ea",
+      "status": "delivered"
+    },
+    {
+      "path": "tests/qa002_baseline.cjs",
+      "sha256": "ef6f5f536710077a84fda76551a7e709704efc5d69e0870dc35579d5ba7cdfcf",
+      "git_blob": "34eb37586b61046ef07fa108cb75c457bb372bfc",
+      "status": "tested in isolation"
+    },
+    {
+      "path": "tests/qa002_browser.py",
+      "sha256": "5db90897b9e1d74189a4b62855f24fa1a6a4ca4e3b8510b99a08404bf5a75ac0",
+      "git_blob": "ca1b03c7e588e788c1de048cfcd2814eeb0487a5",
+      "status": "delivered"
+    },
+    {
+      "path": "reports/qa002-baseline.json",
+      "sha256": "b5d96fc5f877208081dc05562dea8d8c3a6879b19fe3e63ed730fe481c1cb8e0",
+      "git_blob": "ada16353cb2ce5803148c8142c891700b77fc6c6",
+      "status": "tested in isolation"
+    },
+    {
+      "path": "reports/qa002-gate.md",
+      "sha256": "70f94fae4ef78a6f3df14d97ad4eec341c3baacdd376a84744d6fc550ad19e6e",
+      "git_blob": "504a3fc16793600ce1be48aafc30de25dd0229fc",
+      "status": "delivered"
+    }
+  ]
+}

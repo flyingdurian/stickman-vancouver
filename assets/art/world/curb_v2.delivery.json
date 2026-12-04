@@ -1,0 +1,60 @@
+{
+  "request_id": "ART-002F-curb_v2",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/curb_v2.glb",
+  "sha256": "16724fb4783970a8f312e890f7d061cdbb348ba86c2bcb25482159f57ed885f1",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -1.0,
+      -7.450580430390374e-11,
+      -0.14000000059604645
+    ],
+    [
+      1.0,
+      0.15999999821186067,
+      0.355
+    ]
+  ],
+  "triangles": 24,
+  "materials": [
+    "metal",
+    "stone"
+  ],
+  "node_transforms": {},
+  "sockets": [],
+  "colliders": [
+    {
+      "id": "curb",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.08,
+        0
+      ],
+      "size_m": [
+        2,
+        0.16,
+        0.28
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Independent module; runtime placement and collision pending."
+  ]
+}

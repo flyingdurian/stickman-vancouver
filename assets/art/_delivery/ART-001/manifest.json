@@ -1,0 +1,193 @@
+{
+  "delivery_id": "ART-001",
+  "contract_version": "0.3",
+  "repository": "flyingdurian/stickman-vancouver",
+  "target_branch": "main",
+  "delivery_method": "ZIP fallback; no PR created",
+  "provenance": {
+    "origin": "Original procedural geometry and authored palette/variant metadata generated specifically for STICKMAN: VANCOUVER for this delivery; no imported models, images, textures, third-party fonts in geometry, logos, recordings or game assets.",
+    "license": "Intended for project use and commercial redistribution subject to the project owner’s applicable rights and terms; no third-party asset-license obligations identified. No external source mesh or texture was used.",
+    "method": "Reproducible Python/NumPy/trimesh primitives and hand-authored geometry, glTF 2.0 serialization. Contact sheets are software-rendered from imported geometry."
+  },
+  "requests": {
+    "ART-001A": {
+      "asset": "assets/art/characters/stickman_base.glb",
+      "delivery_sidecar": "assets/art/characters/stickman_base.delivery.json",
+      "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "status": "delivered; tested (offline); not integrated or approved"
+    },
+    "ART-001B": {
+      "asset": "assets/art/characters/variants.json",
+      "delivery_sidecar": "assets/art/characters/variants.delivery.json",
+      "sha256": "62b128da43a15cee1b1182d93635a9ffff2f745981587ca4b8a3d8a9d9b448a7",
+      "status": "delivered; tested (offline); not integrated or approved"
+    },
+    "ART-001C": {
+      "asset": "assets/art/world/canada_place.glb",
+      "delivery_sidecar": "assets/art/world/canada_place.delivery.json",
+      "sha256": "f8c2cdcf0d0153951baa4191323058155dc7861b71205f4debfe248a3767a136",
+      "status": "delivered; tested (offline); not integrated or approved"
+    },
+    "ART-001D": {
+      "asset": "assets/art/world/harbour_centre.glb",
+      "delivery_sidecar": "assets/art/world/harbour_centre.delivery.json",
+      "sha256": "ba195347a653884efafb4a44c0b5d4f9e3d459e173d742965140e2374341a938",
+      "status": "delivered; tested (offline); not integrated or approved"
+    },
+    "ART-001E": {
+      "asset": "assets/art/world/steam_clock.glb",
+      "delivery_sidecar": "assets/art/world/steam_clock.delivery.json",
+      "sha256": "692e599ca94fbf599d987135ebf3a15e56be7e52df63bfb54e542f526cb1aea7",
+      "status": "delivered; tested (offline); not integrated or approved"
+    },
+    "ART-001F": {
+      "asset": "assets/art/world/street_kit.glb",
+      "delivery_sidecar": "assets/art/world/street_kit.delivery.json",
+      "sha256": "916bbac23b45e39ab11e31900c43297d8a45d0abc10994e7d63a08240d672bc7",
+      "status": "delivered; tested (offline); not integrated or approved"
+    }
+  },
+  "validation": {
+    "checks_passed": 74,
+    "checks_total": 74,
+    "failures": []
+  },
+  "files": [
+    {
+      "path": "assets/art/_delivery/ART-001/README.md",
+      "bytes": 3546,
+      "sha256": "b5d6a579ec926df343e9c1fd122c50c7ed7c9c70902d3d03c66529a9a854c462"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/SHA256SUMS",
+      "bytes": 2846,
+      "sha256": "cb5e236ab1180e4ce21c1b7acf3691e08f59c68294b79f0420f0d02dcfad53ad"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/characters_contact.png",
+      "bytes": 96421,
+      "sha256": "8e9032a5fa8a00e77a8b10216529a4a57ad884783f5ae0a13db4dd7d3a6e952e"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/proposed_contract_changes.md",
+      "bytes": 1066,
+      "sha256": "afee84378415b20203ebc14a205c948d1d2aa2a84a16959daf3d9788615ce3b9"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/source/build.py",
+      "bytes": 23873,
+      "sha256": "2e63a65ba1cc11fa8439d591e53c23c1f84c29a136a36731e7631a635452d83f"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/source/preview.py",
+      "bytes": 5751,
+      "sha256": "c41a0aee86c4f52570b4a2a5f4307ce24553709311739a74276cadb228968d92"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/source/validate.py",
+      "bytes": 10772,
+      "sha256": "4d71f78c75c8659cbb4a53dc1ff50465cd53b2ad4fe4026b6a87fa6721ae6dc9"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/style_sheet.md",
+      "bytes": 2641,
+      "sha256": "773918157c02ee160e46f6a8fec80a635ab46f712fb37e4cd12c4f84d2aa1c43"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/validation.json",
+      "bytes": 8155,
+      "sha256": "fe8195fd03dc8406edc2f0edd837600b7604a3342ea9fa764da21b899df75842"
+    },
+    {
+      "path": "assets/art/_delivery/ART-001/world_contact.png",
+      "bytes": 79242,
+      "sha256": "89a9438e69cc6e675c0123902d33ac9f779e12153680047bcdabbfffe41bb549"
+    },
+    {
+      "path": "assets/art/characters/stickman_base.delivery.json",
+      "bytes": 1884,
+      "sha256": "707980470893c3c34c96672968bd2c2994c0f69a7a25e0499b5d1dc6604c86da"
+    },
+    {
+      "path": "assets/art/characters/stickman_base.glb",
+      "bytes": 175844,
+      "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31"
+    },
+    {
+      "path": "assets/art/characters/stickman_base.rig.json",
+      "bytes": 13788,
+      "sha256": "36791bea6d45e95af051b03f306f6ff2041561dc658f9d14f92b2110a4e36614"
+    },
+    {
+      "path": "assets/art/characters/variants.delivery.json",
+      "bytes": 1628,
+      "sha256": "5ebb722907b8e3a8b595e8a8fd596716fb9ff7f4b6b3e9f3cbd83da41cb5316a"
+    },
+    {
+      "path": "assets/art/characters/variants.json",
+      "bytes": 5361,
+      "sha256": "62b128da43a15cee1b1182d93635a9ffff2f745981587ca4b8a3d8a9d9b448a7"
+    },
+    {
+      "path": "assets/art/world/canada_place.colliders.json",
+      "bytes": 1129,
+      "sha256": "71a11bcae51d61d32fb91087640e48b4d56952d2510d169496806252d3915723"
+    },
+    {
+      "path": "assets/art/world/canada_place.delivery.json",
+      "bytes": 1884,
+      "sha256": "174075221a753ee4a62a1e94d0db8123d110c085131e7fb3739414b6fd67d106"
+    },
+    {
+      "path": "assets/art/world/canada_place.glb",
+      "bytes": 63036,
+      "sha256": "f8c2cdcf0d0153951baa4191323058155dc7861b71205f4debfe248a3767a136"
+    },
+    {
+      "path": "assets/art/world/harbour_centre.colliders.json",
+      "bytes": 1482,
+      "sha256": "9bf2883d1b3d5327106c44c74df77084b97aefcbdd03ca2ac524c3b767514ac3"
+    },
+    {
+      "path": "assets/art/world/harbour_centre.delivery.json",
+      "bytes": 1848,
+      "sha256": "20cb9b4a0368d26593df3a6f131028b00826d2fac5c0749ed0a6485b9014c586"
+    },
+    {
+      "path": "assets/art/world/harbour_centre.glb",
+      "bytes": 59144,
+      "sha256": "ba195347a653884efafb4a44c0b5d4f9e3d459e173d742965140e2374341a938"
+    },
+    {
+      "path": "assets/art/world/steam_clock.colliders.json",
+      "bytes": 1607,
+      "sha256": "8da063ae9f99f12e1c625718b11c9b42885a45b43b0c79995a23169e58252dcc"
+    },
+    {
+      "path": "assets/art/world/steam_clock.delivery.json",
+      "bytes": 1828,
+      "sha256": "6ed0f7bcdfd82ae9f3bb1c06c5ac1186c4d4bd3229e43d7ccf5d6f6b982713d3"
+    },
+    {
+      "path": "assets/art/world/steam_clock.glb",
+      "bytes": 92820,
+      "sha256": "692e599ca94fbf599d987135ebf3a15e56be7e52df63bfb54e542f526cb1aea7"
+    },
+    {
+      "path": "assets/art/world/street_kit.colliders.json",
+      "bytes": 7154,
+      "sha256": "0c37312d461c55ec54dbb2e63043292abaac28e5ac7dd56407eed8005c62012c"
+    },
+    {
+      "path": "assets/art/world/street_kit.delivery.json",
+      "bytes": 2039,
+      "sha256": "c6f352bb26cba85b5ae8cb1412af104a11a3d154d6207ba0d5c3ea4c109b65e3"
+    },
+    {
+      "path": "assets/art/world/street_kit.glb",
+      "bytes": 124448,
+      "sha256": "916bbac23b45e39ab11e31900c43297d8a45d0abc10994e7d63a08240d672bc7"
+    }
+  ],
+  "manifest_self_hash": "Excluded to avoid recursive hash; verify entire ZIP using external checksum."
+}
