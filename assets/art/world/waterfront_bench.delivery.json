@@ -1,0 +1,96 @@
+{
+  "request_id": "ART-002F-waterfront_bench",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/waterfront_bench.glb",
+  "sha256": "dad44d18630a6ef899ba4c24be97a14e289cda115f767cbb89b6d8d1cbbd24bb",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -0.824999988079071,
+      1.1920928966180355e-09,
+      -0.23500000014901162
+    ],
+    [
+      0.824999988079071,
+      0.9399999904632569,
+      0.21500000074505807
+    ]
+  ],
+  "triangles": 132,
+  "materials": [
+    "metal",
+    "wood"
+  ],
+  "node_transforms": {
+    "sit_reference": {
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0.48,
+        0.03
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "sockets": [
+    {
+      "node": "sit_reference",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0.48,
+        0.03
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "id": "bench",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.45,
+        0
+      ],
+      "size_m": [
+        1.7,
+        0.9,
+        0.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Independent module; runtime placement and collision pending."
+  ]
+}

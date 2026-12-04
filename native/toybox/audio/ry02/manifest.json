@@ -1,0 +1,98 @@
+{
+  "source_archive_sha256": "65c8c97e1beab8e1673178643e53e5a07fd7c0e4bee754cc14a452d8a3889c2d",
+  "source_commit": "bca9c3bff93eb01c935a64925feb886db642998d",
+  "provenance": "Original AUDIO-005 verified PCM16 runtime, transcoded to Ogg Vorbis q4; selected variant 01 only",
+  "files": [
+    {
+      "path": "native/toybox/audio/ry02/body_light.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/body_light/body_light_01.wav",
+      "source_sha256": "fb7e9e014b15c9d377ba0802f8e854f7dfc73b37b8c1df7dfca92d0441325e94",
+      "sha256": "da7a775467c91eb72cf729625489ae4c45b9ea032c76b92294f63362f7260abc",
+      "length": 6228
+    },
+    {
+      "path": "native/toybox/audio/ry02/body_heavy.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/body_heavy/body_heavy_01.wav",
+      "source_sha256": "4b96529e599caabeb8ab2316442326106ed954dd893f2a09a4b5f012069654ab",
+      "sha256": "d9ecc3a7ef2e0947a3975053e74f70ea4e5fac31a77220beedd3c85228555b46",
+      "length": 8635
+    },
+    {
+      "path": "native/toybox/audio/ry02/metal_light.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/metal_light/metal_light_01.wav",
+      "source_sha256": "04510be9f6ba41f75d7b25b2cf2ccda109ed0e6be14960c5655bf9a9c6dece75",
+      "sha256": "2873e63873a21f29276be691500853f448c0c99fb44a9ff805fe077c79dd30e7",
+      "length": 6098
+    },
+    {
+      "path": "native/toybox/audio/ry02/metal_heavy.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/metal_heavy/metal_heavy_01.wav",
+      "source_sha256": "e8ebc319919a2b17753c89a8013236509f61cf00c0ca0522ce843ceb133ab611",
+      "sha256": "6ef10ec62a46bbfb487a8b80df4084a81b662a7e84548152a7d5527879c6e586",
+      "length": 8300
+    },
+    {
+      "path": "native/toybox/audio/ry02/debris_tail.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/debris_tail/debris_tail_01.wav",
+      "source_sha256": "e342f0933ae0cc80bad2e034a62704d30d89ae05ec21497b2af2983f3c0afda4",
+      "sha256": "b899b840fc1c713ed39a2b5e26c6ca97fd1f21bf92a2981aa6feb0df8e6eb299",
+      "length": 11637
+    },
+    {
+      "path": "native/toybox/audio/ry02/pin_tap.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/pin_tap/pin_tap_01.wav",
+      "source_sha256": "5bb845645bbe775544133e69496ebdd0cc39cc9761b61121fb929dad8d10eb28",
+      "sha256": "cb2b2697ea513d72ada9e9c684bbe1d871d28659b9bed1361228c42c7df961b3",
+      "length": 5330
+    },
+    {
+      "path": "native/toybox/audio/ry02/wood_cascade.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/wood_cascade/wood_cascade_01.wav",
+      "source_sha256": "71e7c6d41918de809a5a39354cf211f747f70b744161b4a990345a3f198165ca",
+      "sha256": "95ae4e353ff17216f2ba41ff03ecf495cae463f62fe2052e03bb6cd53f5192c8",
+      "length": 8362
+    },
+    {
+      "path": "native/toybox/audio/ry02/kick.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/kick/kick_01.wav",
+      "source_sha256": "f64a0537e4de423e107262e6cd9757107dcb966fe381a11ceef3ea876b20ca8d",
+      "sha256": "70059634bc4276208e6c8b7c533fa63ab3f461e58ce7b0cc1e92e69f3498e017",
+      "length": 6417
+    },
+    {
+      "path": "native/toybox/audio/ry02/grounded.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/grounded/grounded_01.wav",
+      "source_sha256": "9fbd4bf73cf6cb32b9472e054f646fa586e1e541947c6bd0d82b6e9909798c61",
+      "sha256": "8d078666eac73f059acbed104639137dad5f3be8a42b39c7f0f895c02b51dca9",
+      "length": 6776
+    },
+    {
+      "path": "native/toybox/audio/ry02/critical.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/critical/critical_01.wav",
+      "source_sha256": "ff3c6ba0bd604f5bea059466330fadb4f4629a36a679c22f82e6778a01035b0f",
+      "sha256": "64a9e97126f51078c621f1fd0f1e9b4d756e3f8c35ed72a2fb4a0a5e785d9105",
+      "length": 5672
+    },
+    {
+      "path": "native/toybox/audio/ry02/effective.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/effective/effective_01.wav",
+      "source_sha256": "1b8b3a5c7fa90e727987dcc04c2d4307743740708f19b17136acac84e34d4722",
+      "sha256": "741c47fd51b773ebf5609d8a0641cc7ce65f98b5bf88da50ce50135776d9cbb8",
+      "length": 5163
+    },
+    {
+      "path": "native/toybox/audio/ry02/resisted.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/resisted/resisted_01.wav",
+      "source_sha256": "b6926435948e1845524e4d03cbbb68b08ac335267cfc6a59f0c0f5eb0b1f111d",
+      "sha256": "0bebdee7b877000a0be790ad26a58d1b2765f5d5c035a892843c4d92075fb0d2",
+      "length": 5227
+    },
+    {
+      "path": "native/toybox/audio/ry02/immune.ogg",
+      "source_path": "assets/audio/runtime/v0.3/audio005/immune/immune_01.wav",
+      "source_sha256": "18eb2628ed5424c57cf74268c67560c8b2fc8fcf728299c23d920e5eb4f391c9",
+      "sha256": "c6b11aeb78497d15ceb9b1f1754502ae76a199838ec5a3532cb69d3ec97adfc3",
+      "length": 4960
+    }
+  ]
+}

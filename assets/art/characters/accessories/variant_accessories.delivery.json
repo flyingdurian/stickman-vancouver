@@ -1,0 +1,14 @@
+{
+  "request_id": "ART-002D",
+  "version": "0.3",
+  "status": "proposed_additive_adapter",
+  "path": "assets/art/characters/accessories/variant_accessories.json",
+  "sha256": "d4ce948dc8da81cbc67dd0e396f283eb2f4f845f1238609156e80cdf4e9f11c5",
+  "units": "metre",
+  "provenance": "Original art-side attachment mapping authored for STICKMAN: VANCOUVER; intended for commercial project use",
+  "compatibility": "ART-001 rig and six variant IDs, contract 0.3",
+  "known_limitations": [
+    "Runtime adapter not tested"
+  ],
+  "evidence": "assets/art/_delivery/ART-002/validation.json"
+}

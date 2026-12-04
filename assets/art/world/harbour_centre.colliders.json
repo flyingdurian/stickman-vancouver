@@ -1,0 +1,83 @@
+{
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground-level asset root",
+  "collider_space": "named node local coordinates",
+  "collision_proxies": [
+    {
+      "node": "office_podium",
+      "shape": "box",
+      "center_m": [
+        0,
+        43,
+        0
+      ],
+      "size_m": [
+        30.4,
+        86,
+        27.4
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "office_podium",
+      "shape": "box",
+      "center_m": [
+        0,
+        1.3,
+        0
+      ],
+      "size_m": [
+        42,
+        2.6,
+        37
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "node": "tower_shaft",
+      "shape": "cylinder",
+      "center_m": [
+        0,
+        109,
+        0
+      ],
+      "radius_m": 3.6,
+      "height_m": 42,
+      "axis": "+Y"
+    },
+    {
+      "node": "observation_deck",
+      "shape": "cylinder",
+      "center_m": [
+        0,
+        120.5,
+        0
+      ],
+      "radius_m": 14.5,
+      "height_m": 15,
+      "axis": "+Y"
+    }
+  ],
+  "materials": [
+    "concrete",
+    "glass",
+    "dark_concrete",
+    "steel",
+    "roof",
+    "lamp"
+  ],
+  "lod_intent": "LOD0 only; preserve saucer/antenna silhouette, remove individual mullions/floor bands at distance.",
+  "scale_note": "Fictionalized approximately 146 m high; no surveyed reconstruction; observation deck not an accessible interior."
+}
