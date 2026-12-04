@@ -1,0 +1,133 @@
+{
+  "request_id": "ART-005B",
+  "id_status": "proposed for lead approval; issue #47",
+  "version": "0.3",
+  "path": "assets/art/characters/motion/ART-005_animated_reference.glb",
+  "sha256": "2bd897059bbe1718b679b96ed340e8e9df7625023ad87cdbada5802de303e806",
+  "bytes": 291520,
+  "status": "delivered_offline_tested_pending_integration",
+  "description": "animated exact-source rig reference, eight standard glTF animations",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "units": "metres and seconds",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "provenance": "Original authored pose targets and deterministic bake for STICKMAN: VANCOUVER; original ART-001 geometry preserved in reference; no external clips or models. Intended project commercial redistribution.",
+  "compatibility": "18 exact ART-001 joint names and rest transform conventions; no other rig, engine or contract edits; lead approves adapter",
+  "clips": [
+    {
+      "id": "ready_guard",
+      "duration_s": 1.6,
+      "loop": true,
+      "frames": 49,
+      "markers_s": {
+        "loop_start": 0,
+        "weight_transfer": 0.8,
+        "loop_end": 1.6
+      }
+    },
+    {
+      "id": "ready_loose",
+      "duration_s": 1.8,
+      "loop": true,
+      "frames": 55,
+      "markers_s": {
+        "loop_start": 0,
+        "weight_transfer": 0.9,
+        "loop_end": 1.8
+      }
+    },
+    {
+      "id": "walk",
+      "duration_s": 0.9,
+      "loop": true,
+      "frames": 31,
+      "markers_s": {
+        "left_plant": 0,
+        "right_plant": 0.45,
+        "left_liftoff": 0.504,
+        "right_liftoff": 0.054,
+        "loop_end": 0.9
+      }
+    },
+    {
+      "id": "run",
+      "duration_s": 0.64,
+      "loop": true,
+      "frames": 24,
+      "markers_s": {
+        "left_plant": 0,
+        "right_plant": 0.32,
+        "left_liftoff": 0.256,
+        "right_liftoff": 0.576,
+        "loop_end": 0.64
+      }
+    },
+    {
+      "id": "light_swing",
+      "duration_s": 0.385,
+      "loop": false,
+      "frames": 18,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.085,
+        "forward_stroke_start": 0.085,
+        "contact_start": 0.12,
+        "contact_peak": 0.145,
+        "contact_end": 0.205,
+        "follow_through": 0.205,
+        "recovery_start": 0.225,
+        "ready": 0.385
+      }
+    },
+    {
+      "id": "heavy_swing",
+      "duration_s": 0.62,
+      "loop": false,
+      "frames": 25,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.16,
+        "forward_stroke_start": 0.16,
+        "contact_start": 0.22,
+        "contact_peak": 0.25,
+        "contact_end": 0.31,
+        "follow_through": 0.34,
+        "recovery_start": 0.34,
+        "ready": 0.62
+      }
+    },
+    {
+      "id": "stagger",
+      "duration_s": 0.56,
+      "loop": false,
+      "frames": 20,
+      "markers_s": {
+        "impact_reaction": 0,
+        "recoil_peak": 0.055,
+        "catch_step": 0.28,
+        "recovery_step": 0.4,
+        "ready": 0.56
+      }
+    },
+    {
+      "id": "get_up_back",
+      "duration_s": 1.14,
+      "loop": false,
+      "frames": 40,
+      "markers_s": {
+        "physics_blend_target": 0,
+        "roll_up": 0.18,
+        "seated_brace": 0.38,
+        "crouch": 0.58,
+        "rise": 0.83,
+        "ready": 1.14
+      }
+    }
+  ],
+  "validation": "assets/art/_delivery/ART-005/validation.json",
+  "known_limitations": [
+    "Offline verification only; production Godot animation import, attachment clipping, live collision/pose blending and feel not tested.",
+    "In-place reference-speed locomotion; one canonical back-down recovery; no physics/engine rules.",
+    "Nominal hand-local tool tip, not an actual tool collision shape."
+  ]
+}
