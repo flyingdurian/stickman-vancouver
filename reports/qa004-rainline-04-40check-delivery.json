@@ -1,0 +1,68 @@
+{
+  "id": "QA-004",
+  "version": "0.7",
+  "candidate": "Rainline Yard 04 / 40CHECK",
+  "source": "8cc139f3bc35ef780d7b33061e7554bb3b27f2dc",
+  "gameplay_source": "0864e30d83ffcd903a2e11e9f4fceef830028b9e",
+  "disposition": "ENGINEERING HOLD",
+  "status": "delivered; independent tested scope only",
+  "report": "reports/qa004-rainline-04-40check-review.md",
+  "archive": {
+    "library_path": "/STICKMAN VANCOUVER Builds/QA004_Rainline_Yard_04_40CHECK_evidence.zip",
+    "bytes": 9126120,
+    "entries": 107,
+    "sha256": "f4974efc36376fc208265bd66f6ecfcc6d5f61f600fd9b0ef73bb1c2640fde1e",
+    "crc_pass": true,
+    "script_path": "evidence/qa40.py",
+    "script_sha256": "52530dcc118d166a874f390f3b243ef0839140e4096cb95b0ad4af8fafd2213a",
+    "screenshots": 50
+  },
+  "packages": {
+    "windows_sha256": "5eae90622e2bee43b2dc63fbe426ae1509f74d3ebecbc302f5941b26aa0df0d2",
+    "qa_internal_sha256": "d461f441c7a13501218d9a3186684d543a21bcfa0a0474eecc3550fc2cf1094b",
+    "manifest_entries_verified": 22
+  },
+  "independent": {
+    "graphical_sessions": 13,
+    "clean_exits": 13,
+    "headless_smoke": "5/5",
+    "actual_player_contacts": 40,
+    "adjacent_resolver_records": 40,
+    "npc_contacts": 44,
+    "parries": 5,
+    "consumed_counters": 4,
+    "expired_counters": 1,
+    "combos": 2,
+    "grounded_variants": 4,
+    "parked_cycles": 2,
+    "confirmed_detachable_ids": 9,
+    "healthy_mps": 3.999996,
+    "injured_mps": 2.559986,
+    "peak_dbfs": -13.6884536743164
+  },
+  "provenance": "Original independent QA scripts/logs/screenshots; lead-derived sheets identified separately",
+  "license": "Repository project terms; no separate license grant",
+  "units": [
+    "m",
+    "m/s",
+    "radians",
+    "degrees",
+    "ticks",
+    "HP",
+    "credits",
+    "dBFS",
+    "FPS"
+  ],
+  "compatibility": "Exact Linux 40CHECK; X11/XTEST; Dummy audio; no Windows run",
+  "limitations": [
+    "Independent targeted diagnostic, not full 40 assertions",
+    "No physical audio listening, GPU, full soak or creative approval",
+    "No right taillamp, severe sides, full matched limb/weapon comparison, active-window wrong-facing matrix or terminal A07",
+    "Grounded focus comparison differs by 2 movement ticks",
+    "No exact full SIM005/GP003 reference parity"
+  ],
+  "proposed_defects": [
+    "QA004-RY04-V01",
+    "QA004-RY04-C01"
+  ]
+}
