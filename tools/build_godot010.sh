@@ -47,6 +47,8 @@ shutil.copy(p,dest/"combat_rules.json");print("COMBAT_RULES_VERIFIED",sha(p))
 expected={'punch':'c320dd30d4a9e70056d34366f5e53ece7cfa4611a92c38004092285970ff4dd8','guard':'87436ba17b055cb58a62bc2456a7b8f704b04ab0d7066f060680bad55ff79a64','fall':'c9c04d6b6028be1d5187c458882fd2b39a8257d5aa50909609325284be41ae9c','wood':'141f35a3166d5e22d09e8340a9f8ef99ad9f8f1d3db9e20a657223bd804863e0','pickup':'953b28b1e00d6d868618a6c1ec24caa200986b612a6ee39d8e591b3a27c8677a','shop':'67f051bfae3c51db7aea70472b4898dc3d161466191e46ad4b4a12d661863a8c','toy':'8ed8730ec867b010e3624c409033849e242cf29e039c8c60ecf444510f52b383','car_heavy':'2f4a71ff6b3d67a20a59d326abfdb3fd80ea784d85137ca1b13c9009ca4506fc'}
 for a in json.loads((w/"project/audio/yard_audio_manifest.json").read_text()):
  p=w/"project/audio"/Path(a["path"]).name;assert sha(p)==a["sha256"];print("YARD_AUDIO_VERIFIED",p.name,sha(p))
+for a in json.loads((w/"project/audio/ry02/manifest.json").read_text())["files"]:
+ p=w/"project/audio/ry02"/Path(a["path"]).name;assert sha(p)==a["sha256"] and len(p.read_bytes())==a["length"];print("AUDIO005_VERIFIED",p.name,sha(p))
 for name,h in expected.items():
  p=w/'project/audio'/(name+'.wav'); assert sha(p)==h;print('AUDIO_VERIFIED',name,h)
 PY

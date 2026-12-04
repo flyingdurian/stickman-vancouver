@@ -46,6 +46,10 @@ var combat_epoch := 0
 var cascade_props: Array[RigidBody3D] = []
 var cascade_seen: Dictionary = {}
 var cascade_count := 0
+var layer_queue: Array[Dictionary] = []
+var voice_priorities: Dictionary = {}
+var last_chain_audio := -999
+var layered_starts := 0
 var ambience_voice: AudioStreamPlayer
 var motor_voice: AudioStreamPlayer
 var foot_voice: AudioStreamPlayer
@@ -86,6 +90,7 @@ func _ready() -> void:
 	hud.hide()
 	status_line.hide()
 	setup_yard_audio()
+	setup_impact_audio()
 	presentation_ready = true
 	print("YARD_READY stage=rainline_v2 motion=",motion_label," rules=",combat_rules.get("version","missing"))
 
@@ -145,6 +150,7 @@ func update_yard_audio(dt: float) -> void:
 			mix_peak=-200.0
 
 func shutdown() -> void:
+	layer_queue.clear()
 	for v in [ambience_voice,motor_voice,foot_voice]:
 		if is_instance_valid(v):
 			v.stop()
@@ -393,7 +399,9 @@ func ball_contact(body: Node) -> void:
 		return
 	if body.has_meta("yard_pin"):
 		print("YARD_BALL_CONTACT pin=",body.get_instance_id()," speed=",ball.linear_velocity.length())
-		play_sound("wood",-11)
+		if tick-last_chain_audio>=5:
+			last_chain_audio=tick
+			play_sound("pin_tap",-8)
 
 func try_contact(tip: Vector3) -> bool:
 	if is_instance_valid(ball):
@@ -648,6 +656,7 @@ func impact_mark(p: Vector3, heavy: bool) -> void:
 func _physics_process(dt: float) -> void:
 	if not actors.is_empty() and not quitting:
 		advance_injuries()
+		update_layers()
 		seat_transaction()
 		process_impacts()
 		track_cascade()
@@ -674,7 +683,6 @@ func _physics_process(dt: float) -> void:
 				if not pin_hits.has(b.get_instance_id()):
 					pin_hits[b.get_instance_id()] = true
 					total_pins += 1
-					play_sound("wood",-13)
 			if pin_hits.has(b.get_instance_id()):
 				count += 1
 		if count>pin_count:
@@ -717,6 +725,7 @@ func reset_arena() -> void:
 	seat_request = false
 	last_contact_tick.clear()
 	impact_queue.clear()
+	layer_queue.clear()
 	cascade_props.clear()
 	cascade_seen.clear()
 	cascade_count = 0
@@ -782,6 +791,9 @@ func reset_arena() -> void:
 			var prop := rigid_box(Vector3(x,.46,z),Vector3(.84,.84,.84),Color("#bd8c55"),5.0 if z<12 else 9.0)
 			prop.name = "CascadeCrate"+str(cascade_props.size())
 			prop.set_meta("cascade",true)
+			prop.contact_monitor=true
+			prop.max_contacts_reported=4
+			prop.body_entered.connect(crate_contact.bind(prop))
 			cascade_props.append(prop)
 	var sign_label := Label3D.new()
 	car.add_child(sign_label)
@@ -852,9 +864,7 @@ func process_impacts() -> void:
 		car_hp=maxi(0,car_hp-loss)
 		crash_count+=1
 		camera_kick=clampf(strength*.035,.08,.38)
-		play_sound("car_heavy",clampf(-12+strength,-10,-3))
-		if strength>3:
-			play_sound("wood",-11)
+		crash_audio(strength)
 		impact_mark(event.point,strength>3)
 		print("RY02_IMPACT body=",body.name," id=",id," impulse=",j," normal=",n," relative=",relative," dv=",strength," normal_speed=",normal_speed," hp=",car_hp)
 		print("TOYBOX_CAR_DAMAGE hp=",car_hp," pre_speed=",normal_speed," body=",body.name)
@@ -866,6 +876,7 @@ func process_impacts() -> void:
 			wall_hp=maxi(0,wall_hp-roundi(strength*14))
 			if wall_hp<=0:
 				fracture_wall()
+				schedule_layer("debris_tail",-10,5,1)
 	impact_queue.clear()
 
 func detach_bumper() -> void:
@@ -1131,7 +1142,7 @@ func resolve_contact(tip: Vector3) -> bool:
 			hit_count+=1
 			hit_serial+=1
 			camera_kick=.18 if crit else (.13 if attack_heavy else .065)
-			play_sound("guard" if resist else ("toy" if attack_heavy else "punch"),-5)
+			combat_audio(outcome,guard,grounded,kicking,crit,affinity,actual)
 			damage_fx(tip,actual,outcome)
 			notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
 			print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
@@ -1194,3 +1205,100 @@ func advance_injuries() -> void:
 			a.aggressive=false
 			start_doll(a,Vector3.ZERO)
 			award_drop(a)
+
+func setup_impact_audio() -> void:
+	for n in ["body_light","body_heavy","metal_light","metal_heavy","debris_tail","pin_tap","wood_cascade","kick","grounded","critical","effective","resisted","immune"]:
+		audio[n]=load("res://audio/ry02/"+n+".ogg")
+	for i in range(4):
+		var voice:=AudioStreamPlayer.new()
+		add_child(voice)
+		voices.append(voice)
+	AudioServer.set_bus_volume_db(0,-3)
+	print("RY02_AUDIO loaded=",audio.size()," voices=",voices.size())
+
+func play_sound(id: String,gain: float) -> void:
+	var priority:=3 if id in ["body_heavy","body_light","punch","kick","grounded","guard","resisted","immune","toy"] else (1 if id in ["metal_heavy","metal_light","debris_tail","pin_tap","wood_cascade"] else 2)
+	play_layer(id,gain,priority)
+
+func play_layer(id: String,gain: float,priority: int) -> void:
+	if not audio.has(id) or audio[id]==null:
+		return
+	var chosen: AudioStreamPlayer
+	for v in voices:
+		if not v.playing:
+			chosen=v
+			break
+	if chosen==null and priority>=3:
+		for v in voices:
+			if int(voice_priorities.get(v.get_instance_id(),0))<priority:
+				chosen=v
+				break
+	if chosen==null:
+		return
+	chosen.stop()
+	chosen.stream=audio[id]
+	chosen.volume_db=gain
+	chosen.play()
+	voice_priorities[chosen.get_instance_id()]=priority
+	audio_starts+=1
+	if id in ["body_heavy","body_light","metal_heavy","metal_light","debris_tail","pin_tap","wood_cascade","kick","grounded","critical","effective","resisted","immune"]:
+		layered_starts+=1
+		if trace_mode:
+			print("RY02_SOUND cue=",id," gain=",gain," priority=",priority," tick=",tick)
+
+func schedule_layer(id:String,gain:float,delay:int,priority:int) -> void:
+	if layer_queue.size()<12:
+		layer_queue.append({"id":id,"gain":gain,"at":tick+delay,"priority":priority})
+
+func update_layers() -> void:
+	for i in range(layer_queue.size()-1,-1,-1):
+		var item:Dictionary=layer_queue[i]
+		if tick>=int(item.at):
+			play_layer(item.id,item.gain,item.priority)
+			layer_queue.remove_at(i)
+
+func crash_audio(dv: float) -> void:
+	var intensity:=clampf(dv/7.0,0,1)
+	if intensity<.08:
+		return
+	if intensity<.35:
+		play_layer("body_light",-5,3)
+		schedule_layer("metal_light",-11,1,1)
+	elif intensity<.70:
+		play_layer("body_heavy",-7,3)
+		schedule_layer("metal_light",-9,1,1)
+	else:
+		play_layer("body_heavy",-3,3)
+		schedule_layer("metal_heavy",-8,1,1)
+	print("RY02_CRASH_AUDIO intensity=",intensity," delta_v=",dv)
+
+func crate_contact(other: Node, crate: RigidBody3D) -> void:
+	if not is_instance_valid(other) or other.has_meta("ground") or not is_instance_valid(crate):
+		return
+	if tick-last_chain_audio>=5 and crate.linear_velocity.length()>.65:
+		last_chain_audio=tick
+		play_layer("wood_cascade",-9,1)
+
+func combat_audio(outcome:String,guard:bool,grounded:bool,kick:bool,crit:bool,affinity:int,actual:int) -> void:
+	if outcome=="immune" and actual==0:
+		play_sound("immune",-6)
+	elif guard:
+		play_sound("guard",-3)
+	elif affinity<1000:
+		play_sound("resisted",-4)
+	elif actual>0:
+		play_sound("grounded" if grounded else ("kick" if kick else "punch"),-3 if crit or affinity>1000 else -2)
+		if crit:
+			schedule_layer("critical",-7,1,2)
+		elif affinity>1000:
+			schedule_layer("effective",-8,1,2)
+
+func run_test() -> void:
+	if tick==60:
+		check(actors[0].sk!=null and actors[0].sk.get_bone_count()>=18,"rig_import")
+		check(audio.size()==21 and audio.values().all(func(v):return v!=null),"audio_loaded")
+		check(items.size()==10 and archetypes.size()==3,"authored_catalog")
+		check(combat_rules.get("version","")=="1.0.0","combat_rules")
+		check(player.position.is_finite() and car.position.is_finite(),"finite_start")
+		print("TOYBOX_RESULT pass=",test_fail.is_empty()," failures=",test_fail)
+		get_tree().quit(0 if test_fail.is_empty() else 1)
