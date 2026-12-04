@@ -14,12 +14,16 @@ art=5d50b449b4a85f4f58ad4a101c3e3febe7545f19
 game=c52670ab87c7d7b7d504c4718d49954b846ecf17
 sim=b146a7dee7fe3da55b1525120c56f8ae66873802
 motion=d21c1befc75cc5bec7937eacf60605d7059b93c3
-combat=95d36082db351120b0a08de2ecff07455bd50192
+combat=365370afe523c475620e1acc484d294a56c5171f
 for ref in "$art" "$game" "$sim" "$motion" "$combat"; do git fetch --no-tags origin "$ref"; done
 git archive "$art" assets/art/characters/equipment assets/art/characters/expressions assets/art/vehicles/damage assets/art/world/destruction | tar -x -C "$work/source"
 git archive "$motion" assets/art/characters/motion | tar -x -C "$work/source"
 git archive "$game" data/gameplay | tar -x -C "$work/source"
 git archive "$combat" data/gameplay/combat_v1 | tar -x -C "$work/source"
+# Read exact pinned blob (no archive substitution or text conversion).
+git cat-file blob "$combat:data/gameplay/combat_v1/rules.json" > "$work/source/data/gameplay/combat_v1/rules.json"
+sha256sum "$work/source/data/gameplay/combat_v1/rules.json"
+node "$work/source/data/gameplay/combat_v1/tests.cjs"
 git archive "$sim" data/simulation/sim004 | tar -x -C "$work/source"
 python3 - "$work" "$root" <<'PY'
 import json,hashlib,sys,shutil
@@ -38,7 +42,7 @@ assert sha(p)=="ef49f676ff6c691228596c232888d7384b39f8c1ae08dc7286d6e65b5be6792a
 assert json.loads(p.read_text())["source_rig"]["sha256"]==sha(dest/"stickman_base.glb")
 shutil.copy(p,dest/"motion_pack.json");print("MOTION_VERIFIED",sha(p))
 p=w/"source/data/gameplay/combat_v1/rules.json"
-assert sha(p)=="3fab3179c363a40a9434d4f4f036eda07ce286f0054735aa66f421b92d8260"
+assert sha(p)=="3fab3179c363a40a9434d4f4f036eda07ce286f0054735aa66f421b92d8260", (str(p),len(p.read_bytes()),sha(p))
 shutil.copy(p,dest/"combat_rules.json");print("COMBAT_RULES_VERIFIED",sha(p))
 expected={'punch':'c320dd30d4a9e70056d34366f5e53ece7cfa4611a92c38004092285970ff4dd8','guard':'87436ba17b055cb58a62bc2456a7b8f704b04ab0d7066f060680bad55ff79a64','fall':'c9c04d6b6028be1d5187c458882fd2b39a8257d5aa50909609325284be41ae9c','wood':'141f35a3166d5e22d09e8340a9f8ef99ad9f8f1d3db9e20a657223bd804863e0','pickup':'953b28b1e00d6d868618a6c1ec24caa200986b612a6ee39d8e591b3a27c8677a','shop':'67f051bfae3c51db7aea70472b4898dc3d161466191e46ad4b4a12d661863a8c','toy':'8ed8730ec867b010e3624c409033849e242cf29e039c8c60ecf444510f52b383','car_heavy':'2f4a71ff6b3d67a20a59d326abfdb3fd80ea784d85137ca1b13c9009ca4506fc'}
 for a in json.loads((w/"project/audio/yard_audio_manifest.json").read_text()):
