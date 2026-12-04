@@ -197,6 +197,33 @@ try:
  wait_ticks(48)
  tap("b");wait_ticks(18)
  report("parry_rearms_after_cooldown",len(rows("RY04_PARRY_OPEN"))==opened+2)
+ # Visit each opponent through normal movement; require actual outgoing and incoming contacts.
+ def encounter_probe(actor,route):
+  reset()
+  outgoing=len(rows("TOYBOX_CONTACT player->"+actor+" "))
+  incoming=len(rows("RY03_NPC_HIT actor="+actor+" "))
+  parries=len([l for l in rows("RY04_PARRY_SUCCESS") if "actor="+actor+" " in l])
+  decisions=len(rows("RY03_AI actor="+actor+" "))
+  for key_name,duration in route:hold([key_name],duration)
+  tap("f");wait_ticks(6)
+  for attempt in range(3):
+   tap("j");wait_ticks(40)
+   if len(rows("TOYBOX_CONTACT player->"+actor+" "))>outgoing:break
+  hold(["b"],180)
+  wait_ticks(45)
+  actual_response=len(rows("RY03_NPC_HIT actor="+actor+" "))>incoming or len([l for l in rows("RY04_PARRY_SUCCESS") if "actor="+actor+" " in l])>parries
+  shot(actor.split(".")[-1]+"_exchange")
+  return len(rows("TOYBOX_CONTACT player->"+actor+" "))>outgoing and len(rows("RY03_AI actor="+actor+" "))>decisions and actual_response
+ report("npc_brawler",encounter_probe("toybox.brace",[("w",40)]))
+ report("npc_duelist",encounter_probe("toybox.rebound",[("d",36),("w",102)]))
+ report("npc_heavy",encounter_probe("toybox.rare_showboat",[("a",24),("w",102),("a",24)]))
+ cues=rows("RY04_AI_CUE")
+ delay={"toybox.brace":26,"toybox.rebound":16,"toybox.rare_showboat":32}
+ def correct_delay(line):
+  m=re.search(r"actor=(\S+) serial=(\d+) visible_tick=(\d+) ready_tick=(\d+)",line)
+  return bool(m and int(m[4])-int(m[3])>=delay.get(m[1],100000))
+ report("npc_visible_cue_delay",bool(cues) and all(correct_delay(l) for l in cues))
+
 
 
 except Exception as e:
