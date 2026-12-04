@@ -8,6 +8,7 @@ var pin_count := 0
 var chain_live := false
 var chain_time := 0.0
 var total_pins := 0
+var best_pins := 0
 var top_line: Label
 var bottom_line: Label
 var help_line: Label
@@ -187,6 +188,38 @@ func build_yard() -> void:
 		m.material_override = mat(Color("#708591"))
 		arena.add_child(m)
 		m.position = Vector3(-30+float(i)*15,4,43)
+	batch_stage_boxes()
+
+func batch_stage_boxes() -> void:
+	# Static visual boxes only; collision-bearing scene nodes and moving props unchanged.
+	var groups: Dictionary = {}
+	var materials: Dictionary = {}
+	for n in arena.get_children():
+		if not n is MeshInstance3D or not n.mesh is BoxMesh or not n.material_override is StandardMaterial3D:
+			continue
+		var v: MeshInstance3D = n
+		var m: StandardMaterial3D = v.material_override
+		var key := str(m.albedo_color)+"/"+str(m.emission_enabled)
+		if not groups.has(key):
+			groups[key] = []
+			materials[key] = m
+		groups[key].append(Transform3D(v.basis*Basis.from_scale(v.mesh.size),v.position))
+		arena.remove_child(v)
+		v.queue_free()
+	for key in groups:
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3.ONE
+		var mult := MultiMesh.new()
+		mult.transform_format = MultiMesh.TRANSFORM_3D
+		mult.mesh = mesh
+		mult.instance_count = groups[key].size()
+		for i in range(groups[key].size()):
+			mult.set_instance_transform(i,groups[key][i])
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = mult
+		node.material_override = materials[key]
+		arena.add_child(node)
+	print("YARD_BATCH groups=",groups.size())
 
 func build_chain_lane() -> void:
 	# A real heavy ball and ten independent pins. No scripted pin falls.
@@ -282,7 +315,8 @@ func try_contact(tip: Vector3) -> bool:
 				var obs := get_world_3d().direct_space_state.intersect_ray(ray)
 				if not obs.is_empty() and obs.collider != ball:
 					continue
-				var direction := planar(ball.position-player.position).normalized()
+				var radial := planar(ball.position-player.position).normalized()
+				var direction := (Vector3(actors[0].facing)*.92+radial*.08).normalized()
 				ball.apply_central_impulse(direction*(24.0 if attack_heavy else 12.0)+Vector3.UP*.6)
 				chain_live = true
 				chain_time = 6.0
@@ -533,6 +567,7 @@ func _physics_process(dt: float) -> void:
 				count += 1
 		if count>pin_count:
 			pin_count = count
+			best_pins = maxi(best_pins,pin_count)
 			notify("%d / 10 pins knocked down" % count)
 			print("YARD_CHAIN pins=",count," tick=",tick," ball_pos=",ball.position)
 		if chain_time<=0:
@@ -543,7 +578,7 @@ func _physics_process(dt: float) -> void:
 	health_bar.value = float(player_hp)
 	top_line.text = "%d HP    •    %d credits   /   %s" % [player_hp,cash,items[equipped.tool].name]
 	help_line.text = "01  SPAR  •  centre ring\n02  BOWL  •  right lane    %d/10\n03  CRASH •  left lane     %d%%" % [pin_count,car_hp]
-	toast.text = "Chain score: %d  /  best run: %d" % [total_pins,pin_count]
+	toast.text = "Chain score: %d  /  best run: %d" % [total_pins,best_pins]
 	bottom_line.text = message if message_time>0 else ("Heavy swing the gold ball • knock over the pins" if player.position.x < -3.4 else ("W/S throttle • A/D steer • Space brake • E exit" if seated else "Choose a toy. No missions. T restores the yard."))
 	if seated:
 		bottom_line.text = "SEDAN   /   %.0f km/h    •    %d%% integrity    •    E exit" % [planar(car.linear_velocity).length()*3.6,car_hp]
@@ -577,7 +612,7 @@ func reset_arena() -> void:
 	actors.append(make_actor(Vector3(0,0,-3.4),"player",true))
 	player = actors[0].body
 	actors.append(make_actor(Vector3(0,0,-.5),"toybox.brace",false))
-	actors.append(make_actor(Vector3(-5,0,2),"toybox.rebound",false))
+	actors.append(make_actor(Vector3(-2.5,0,3.8),"toybox.rebound",false))
 	rebuild_player_gear()
 	wall = StaticBody3D.new()
 	arena.add_child(wall)
