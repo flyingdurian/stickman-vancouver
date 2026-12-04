@@ -1,0 +1,115 @@
+{
+  "task_id": "SIM-003",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "dependencies": {
+    "pr": 11,
+    "commit": "72d073c30ab6032bf2c8624b2e1433661baf1ac9",
+    "path": "data/simulation/personality_profiles.json",
+    "profile_ids": [
+      "npc.cautious.1",
+      "npc.cautious.2",
+      "npc.assertive.1",
+      "npc.assertive.2",
+      "npc.protective.1",
+      "npc.protective.2",
+      "npc.aggressive.1",
+      "npc.aggressive.2",
+      "npc.anxious.1",
+      "npc.anxious.2",
+      "npc.indifferent.1",
+      "npc.indifferent.2"
+    ]
+  },
+  "units": {
+    "distance": "m",
+    "time": "simulated s",
+    "frequency": "Hz",
+    "seed": "uint32"
+  },
+  "presets": {
+    "low": [
+      8,
+      12,
+      30
+    ],
+    "medium": [
+      12,
+      28,
+      80
+    ],
+    "festival": [
+      20,
+      55,
+      175
+    ]
+  },
+  "tier_order": [
+    "persistent",
+    "reactive",
+    "ambient"
+  ],
+  "tiers": {
+    "persistent": {
+      "decision_hz": 5,
+      "profile": true,
+      "witness": true
+    },
+    "reactive": {
+      "decision_hz": 5,
+      "profile": true,
+      "witness": true
+    },
+    "ambient": {
+      "decision_hz": 1,
+      "profile": false,
+      "witness": false
+    }
+  },
+  "limits": {
+    "enter_m": 18,
+    "exit_m": 32,
+    "dwell_s": 5,
+    "promotions": 8,
+    "demotions": 8,
+    "event_summaries": 64,
+    "local_intents": 24,
+    "witness_reports": 16,
+    "witness_per_event": 2,
+    "ledger": 1024,
+    "ledger_ttl_s": 120,
+    "traffic_zones": 4,
+    "traffic_ttl_s": 10,
+    "range_m": 12,
+    "confidence": 60,
+    "recovery_s": 4
+  },
+  "spawn": {
+    "group_size": 4,
+    "routes": [
+      "waterfront_loop",
+      "market_walk",
+      "local_errands"
+    ],
+    "event_routes": [
+      "festival_walk",
+      "waterfront_loop"
+    ],
+    "attendance_pct": 65,
+    "seed": "LCG32 (1664525*x+1013904223 mod 2^32); separate group and shell seed streams"
+  },
+  "festival": {
+    "id": "fictional_waterfront_festival",
+    "duration_s": 180,
+    "traffic_zone": "festival_route",
+    "traffic_intent": "yield",
+    "mission": false
+  },
+  "policy": {
+    "tiers": "Persistent immutable; reactive pinned while busy or valid memory; demote farthest then stable ID, promote nearest then stable ID within available slots; retain shell identity, route, seed, profile binding and state; no spawn during transition.",
+    "events": "Order by simulation time then event ID; duplicate summaries suppressed within bounded ledger; overflow summaries counted and recorded seen when space permits; ledger saturation suppresses new local summaries until expiry. Never discard authoritative engine contacts.",
+    "intents": "One local intent per shell; panic before avoid then stable ID. Only explicit contact subject or supplied local visible observation may react. Ambient uses avoid, never full SIM-002 decisions or witness reports. Witness eligibility requires current and capture tier, LOS, FOV, range and confidence; no ground truth actor attribution.",
+    "traffic": "Coalesce by zone, expire, no news feedback. Festival attendance by group, return to regular route when event ends.",
+    "scope": "Tunable proposals; not measured performance; no physical contact prediction, damage, forced positions, impulses, or real-world crowd harm modeling."
+  }
+}
