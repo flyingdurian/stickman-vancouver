@@ -29,6 +29,15 @@ var orbit_yaw := 0.0
 var previous_camera_pos := Vector3.ZERO
 var presentation_ready := false
 var launch_count := 0
+var ambience_voice: AudioStreamPlayer
+var motor_voice: AudioStreamPlayer
+var foot_voice: AudioStreamPlayer
+var steps: Array[AudioStream] = []
+var step_distance := 0.0
+var prior_player_pos := Vector3.ZERO
+var mix_peak := -200.0
+var foot_count := 0
+var motor_starts := 0
 var chain_records := 0
 var separated_fragments: Array[RigidBody3D] = []
 
@@ -58,8 +67,71 @@ func _ready() -> void:
 	camera.fov = 58
 	hud.hide()
 	status_line.hide()
+	setup_yard_audio()
 	presentation_ready = true
 	print("YARD_READY stage=rainline_v1 motion=",motion_label)
+
+func setup_yard_audio() -> void:
+	for n in ["step1","step2"]:
+		var stream := load("res://audio/"+n+".ogg") as AudioStream
+		if stream != null:
+			steps.append(stream)
+	ambience_voice = AudioStreamPlayer.new()
+	add_child(ambience_voice)
+	var harbour := load("res://audio/harbour.ogg") as AudioStreamOggVorbis
+	if harbour != null:
+		harbour.loop = true
+		ambience_voice.stream = harbour
+		ambience_voice.volume_db = -16
+		ambience_voice.play()
+	motor_voice = AudioStreamPlayer.new()
+	add_child(motor_voice)
+	var motor := load("res://audio/motor.ogg") as AudioStreamOggVorbis
+	if motor != null:
+		motor.loop = true
+		motor_voice.stream = motor
+	foot_voice = AudioStreamPlayer.new()
+	add_child(foot_voice)
+	foot_voice.volume_db = -10
+	prior_player_pos = player.position
+	print("YARD_AUDIO loaded=",steps.size()+int(harbour!=null)+int(motor!=null)," ambience=",ambience_voice.playing)
+
+func update_yard_audio(dt: float) -> void:
+	if motor_voice==null:
+		return
+	if seated:
+		if not motor_voice.playing and motor_voice.stream!=null:
+			motor_voice.play()
+			motor_starts+=1
+		var speed := planar(car.linear_velocity).length()
+		motor_voice.pitch_scale = lerpf(motor_voice.pitch_scale,1.0+minf(speed*.095,1.0),dt*5)
+		motor_voice.volume_db = lerpf(motor_voice.volume_db,-16+minf(speed,8),dt*5)
+	elif motor_voice.playing:
+		motor_voice.stop()
+	if not seated and player.is_on_floor() and actors[0].down<=0 and not shop_open:
+		var distance := planar(player.position-prior_player_pos).length()
+		if distance<.3:
+			step_distance += distance
+		if step_distance>=.92 and not steps.is_empty():
+			step_distance=0
+			foot_voice.stream=steps[foot_count%steps.size()]
+			foot_voice.pitch_scale = 1.0+float(foot_count%3)*.035
+			foot_voice.play()
+			foot_count+=1
+	prior_player_pos = player.position
+	if trace_mode:
+		mix_peak = maxf(mix_peak,AudioServer.get_bus_peak_volume_left_db(0,0))
+		if tick%180==0:
+			print("YARD_AUDIO_MIX peak_db=",mix_peak," steps=",foot_count," motor_starts=",motor_starts," driver=",AudioServer.get_driver_name())
+			mix_peak=-200.0
+
+func shutdown() -> void:
+	for v in [ambience_voice,motor_voice,foot_voice]:
+		if is_instance_valid(v):
+			v.stop()
+			v.stream=null
+	steps.clear()
+	super.shutdown()
 
 func matte_box(p: Vector3, size: Vector3, color: String) -> MeshInstance3D:
 	return mesh_box(arena,p,size,Color(color))
@@ -545,6 +617,7 @@ func _physics_process(dt: float) -> void:
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
 		return
+	update_yard_audio(dt)
 	for b in separated_fragments.duplicate():
 		if not is_instance_valid(b):
 			separated_fragments.erase(b)
