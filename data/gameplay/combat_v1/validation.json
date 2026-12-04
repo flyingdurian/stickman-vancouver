@@ -1,0 +1,139 @@
+{
+  "status": "offline_passed",
+  "runner": "V8; loaded pinned GAMEPLAY-001 actual evaluator and catalog; executed same functions as delivered; Node CLI not run",
+  "upstream": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+  "passed": 41,
+  "tests": [
+    "upstream catalogue and mappings",
+    "reject contact",
+    "reject active_window",
+    "reject obstructed",
+    "reject attacker_can_act",
+    "reject epoch",
+    "reject target",
+    "reject region",
+    "reject guard_dot",
+    "reject actor",
+    "reject invalid stats",
+    "single action even across region",
+    "guard frontal vs rear",
+    "lethal guard terminal overrides recovery",
+    "terminal new action rejected and no reward",
+    "true immunity zero damage no injuries/recoil",
+    "immune action deduped",
+    "resisted positive damage",
+    "effective critical can coexist",
+    "critical deterministic replay",
+    "resisted stagger independent from damage",
+    "light spam counter opportunity not invulnerability",
+    "fast spam still does not extend protection",
+    "later legitimate stagger",
+    "heavy down and same HP recovery",
+    "grounded action not valid standing",
+    "standing light not valid grounded",
+    "ground attack and bounded interruption across recovery",
+    "guard cannot apply on ground",
+    "localized injury and side limp",
+    "injury caps and movement floor",
+    "bleed bounded and partition invariant",
+    "bleed total cap and terminal",
+    "detachment suppresses gear without inventory loss",
+    "detachment one per slot",
+    "detachment absent when no gear",
+    "reset new epoch clears transient only, stale action rejected",
+    "reset epoch cannot be reused immediately",
+    "GP001 actual equip, loot and reset continuity",
+    "creative does not transfer combat or economy",
+    "critical sample distribution"
+  ],
+  "checks": {
+    "eight_light": [
+      {
+        "at": 0,
+        "damage": 10,
+        "hp": 95,
+        "reaction": "stagger",
+        "phase": "stagger",
+        "protected_until": 760
+      },
+      {
+        "at": 260,
+        "damage": 10,
+        "hp": 85,
+        "reaction": "stagger_resisted",
+        "phase": "ready",
+        "protected_until": 760
+      },
+      {
+        "at": 520,
+        "damage": 10,
+        "hp": 75,
+        "reaction": "stagger_resisted",
+        "phase": "ready",
+        "protected_until": 760
+      },
+      {
+        "at": 780,
+        "damage": 10,
+        "hp": 65,
+        "reaction": "stagger",
+        "phase": "stagger",
+        "protected_until": 1540
+      },
+      {
+        "at": 1040,
+        "damage": 10,
+        "hp": 55,
+        "reaction": "stagger_resisted",
+        "phase": "ready",
+        "protected_until": 1540
+      },
+      {
+        "at": 1300,
+        "damage": 10,
+        "hp": 45,
+        "reaction": "stagger_resisted",
+        "phase": "ready",
+        "protected_until": 1540
+      },
+      {
+        "at": 1560,
+        "damage": 10,
+        "hp": 35,
+        "reaction": "stagger",
+        "phase": "stagger",
+        "protected_until": 2320
+      },
+      {
+        "at": 1820,
+        "damage": 10,
+        "hp": 24,
+        "reaction": "stagger_resisted",
+        "phase": "ready",
+        "protected_until": 2320
+      }
+    ],
+    "recovery": [
+      {
+        "damage": 16,
+        "reaction": "recovery_interrupted",
+        "interrupted": true
+      },
+      {
+        "damage": 16,
+        "reaction": "stagger_resisted",
+        "interrupted": false
+      },
+      {
+        "damage": 19,
+        "reaction": "stagger_resisted",
+        "interrupted": false
+      }
+    ],
+    "heavy_critical": {
+      "samples": 20000,
+      "observed": 2412,
+      "expected": 2400
+    }
+  }
+}
