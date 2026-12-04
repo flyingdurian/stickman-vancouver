@@ -161,6 +161,9 @@ func reset_arena() -> void:
 	sign_at(Vector3(7,2.5,-15),"REAR TEST",30,Color("#ffe1a0"),true)
 	var corner:=static_box(Vector3(10.6,.8,-1.0),Vector3(.7,1.6,2.8),Color("#78878b"))
 	corner.name="SideTestCorner"
+	# Symmetric side test fixture, separate from the entry and forward routes.
+	var opposite:=static_box(Vector3(3.4,.8,-1.0),Vector3(.7,1.6,2.8),Color("#78878b"))
+	opposite.name="SideTestCornerRight"
 	if archetypes.has("toybox.rare_showboat"):
 		var rare:=make_actor(Vector3(3.1,0,3.7),"toybox.rare_showboat",false)
 		actors.append(rare)
@@ -343,8 +346,15 @@ func drive(dt:float,move:Vector3) -> void:
 	# Keep existing force controller; damage reduces propulsion through integrity.
 	super.drive(dt,move)
 	var asym:=float(stage_points.side_L)-float(stage_points.side_R)
-	car.apply_torque(Vector3.UP*asym*planar(car.linear_velocity).length()*car.mass*.20)
-	car.apply_central_force(-planar(car.linear_velocity)*car.mass*(float(stage_points.front)*.45+float(stage_points.rear)*.25))
+	var steering_scale:=1.0-.35*maxf(float(stage_points.side_L),float(stage_points.side_R))
+	var longitudinal:=car.linear_velocity.dot(planar(car.global_basis.z).normalized())
+	var desired_yaw:=move.x*clampf(longitudinal*.17,-1.35,1.35)
+	# Correct the inherited steering command, not the measured rigid-body velocity.
+	car.apply_torque(Vector3.UP*(desired_yaw*(steering_scale-1.0)*car.mass*5.5+asym*planar(car.linear_velocity).length()*car.mass*.20))
+	var drag:=float(stage_points.front)*.45+float(stage_points.rear)*.25
+	car.apply_central_force(-planar(car.linear_velocity)*car.mass*drag)
+	if trace_mode and tick%30==0:
+		print("RY04_DRIVE_FUNCTION tick=",tick," steering_scale=",steering_scale," drag=",drag," speed_cap=",12.0*maxf(.35,float(car_hp)/100)," yaw_rate=",car.angular_velocity.y," speed=",longitudinal," steer=",move.x," throttle=",move.z)
 	var v:=planar(car.linear_velocity).length()
 	if not approach_logged and car.position.z>=5.5 and car.position.z<6.6:
 		approach_speed=v
@@ -386,7 +396,8 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			var side:=float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D))
 			var f:Vector3=actors[0].facing
 			var direction:=Vector3(f.z,0,-f.x)*side if absf(side)>.1 else -f
-			actors[0].knock=direction*2.5*leg_mobility(actors[0])
+			var evade_level:=maxi(limb_level(actors[0],"leg_L"),limb_level(actors[0],"leg_R"))
+			actors[0].knock=direction*2.5*float(gp3.limbs.evade[evade_level])/1000
 			dodge_until=tick+ceili(float(gp3.evade.commit)*.06)
 			dodge_ready=tick+ceili(float(gp3.evade.cooldown)*.06)
 			evasion_clip="sidestep_L" if side>0 else ("sidestep_R" if side<0 else "evade_back")
@@ -456,7 +467,7 @@ func attack_step(dt: float) -> void:
 		player_stamina-=cost
 		var binding:Dictionary=action_map.actions[kind+"_"+side]
 		active_clip=str(binding["foot" if kicking else "hand"] if grounded_action else (binding["torso" if aim_body else "head"] if kind=="light" else binding["default"]))
-		print("RY04_ACTION kind=",kind," side=",side," clip=",active_clip," stamina=",player_stamina)
+		print("RY04_ACTION kind=",kind," side=",side," clip=",active_clip," stamina=",player_stamina," limb_power=",limb_power(actors[0],("leg_" if kicking else "arm_")+side)," limb_poise=",limb_poise(actors[0],("leg_" if kicking else "arm_")+side))
 		kick_buffer=false
 		queued_kick=false
 		queued_combo=false
@@ -680,7 +691,7 @@ func resolve_contact(tip:Vector3) -> bool:
 	var outcome := "immune" if immune else ("resisted" if guard else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit"))))
 	if guard:
 		region="arm_L" if Vector3(a.facing).cross(dir).y>0 else "arm_R"
-		a.guard_meter=maxf(0,float(a.get("guard_meter",100))-float(gp3.actions[kind].wear))
+		a.guard_meter=maxf(0,float(a.get("guard_meter",100))-float(gp3.actions[kind].wear)*float(gp3.limbs.guardWear[limb_level(a,region)])/1000)
 		if a.guard_meter<=0:
 			a.guard_open_until=tick+42
 			a.guard_until=0
@@ -690,7 +701,7 @@ func resolve_contact(tip:Vector3) -> bool:
 	var raw := float(rule.hp)*float(stats.strength)/100*tool_damage*limb_power(actors[0],("leg_" if kicking else "arm_")+active_side)*float(affinity)/1000*(1.5 if crit else 1.0)*(.35 if guard else 1.0)
 	var actual := 0 if immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
 	var tool_poise:=float(gp3.tool.poise)/1000 if equipped.tool==gp3.tool.id and kind=="heavy" else 1.0
-	var poise := roundi(float(rule.poise)*float(stats.power)/100*tool_poise*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
+	var poise := roundi(float(rule.poise)*float(stats.power)/100*tool_poise*limb_poise(actors[0],("leg_" if kicking else "arm_")+active_side)*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
 	var protected: bool = tick<int(a.get("protected_tick",0)) or a.stagger>0 or guard
 	var recoil := .22 if protected else 1.0
 	a.aggressive=true
@@ -783,11 +794,17 @@ func prop_contact(tip:Vector3,radius:float) -> bool:
 		return true
 	return false
 
-func limb_power(a:Dictionary,region:String) -> float:
+func limb_level(a:Dictionary,region:String) -> int:
 	var points:=float(a.get("injury_points",{}).get(region,0))
-	var level:=0 if points<15 else (1 if points<35 else (2 if points<60 else 3))
+	return 0 if points<15 else (1 if points<35 else (2 if points<60 else 3))
+
+func limb_power(a:Dictionary,region:String) -> float:
 	var values:Array=gp3.limbs.legDamage if region.begins_with("leg") else gp3.limbs.armDamage
-	return float(values[level])/1000
+	return float(values[limb_level(a,region)])/1000
+
+func limb_poise(a:Dictionary,region:String) -> float:
+	var values:Array=gp3.limbs.legPoise if region.begins_with("leg") else gp3.limbs.armPoise
+	return float(values[limb_level(a,region)])/1000
 
 func leg_mobility(a:Dictionary) -> float:
 	var p:Dictionary=a.get("injury_points",{})
@@ -813,6 +830,11 @@ func update_limb_indicator(a:Dictionary,region:String,points:int) -> void:
 		labels[region]=l
 		a.limb_labels=labels
 	l.text=region.replace("_"," ").to_upper()+" "+str(points)
+	if region.begins_with("leg"):
+		l.text+=" • MOVE "+str(roundi(leg_mobility(a)*100))+"%"
+	elif region.begins_with("arm"):
+		l.text+=" • POWER "+str(roundi(limb_power(a,region)*100))+"%"
+	print("RY04_LIMB_FUNCTION actor=",a.id," region=",region," points=",points," power=",limb_power(a,region)," poise=",limb_poise(a,region)," mobility=",leg_mobility(a))
 	l.modulate=Color("#ff997e") if points>=45 else Color("#e9c17d")
 	l.visible=injury_effects
 
@@ -956,7 +978,8 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	amount=mini(player_hp,amount)
 	if guard:
 		player_stamina=maxf(0,player_stamina-8)
-		guard_meter=maxf(0,guard_meter-(32 if heavy else 14))
+		var guard_limb:="arm_L" if p.facing.cross(dir).y>0 else "arm_R"
+		guard_meter=maxf(0,guard_meter-(32 if heavy else 14)*float(gp3.limbs.guardWear[limb_level(p,guard_limb)])/1000)
 		last_guard_recoil=tick+22
 		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
 		if guard_meter<=0:
