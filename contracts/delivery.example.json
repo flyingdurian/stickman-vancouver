@@ -1,0 +1,19 @@
+{
+  "task_id": "ART-001A",
+  "contract_version": "0.3",
+  "asset_version": "0.1.0",
+  "status": "delivered",
+  "files": [
+    {
+      "path": "assets/art/characters/stickman_base.glb",
+      "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+      "license": "original; confirm redistribution rights"
+    }
+  ],
+  "units": "metres",
+  "compatibility": "glTF 2.0; rig v0.3",
+  "validation": "describe actual test",
+  "limitations": [
+    "list any unresolved issues"
+  ]
+}

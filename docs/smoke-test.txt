@@ -1,0 +1,1 @@
+{'population': 50, 'mission_free': 'SANDBOX · Downtown · Health 100% · H phone', 'combat_damage': 76, 'phone': True, 'save_roundtrip': 150, 'news': 'Rain eases across the harbour', 'weather_speed': 6, 'errors': []}

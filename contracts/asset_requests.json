@@ -1,0 +1,197 @@
+{
+  "contract_version": "0.3",
+  "requests": [
+    {
+      "id": "ART-001A",
+      "owner": "art",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/art/characters/stickman_base.glb",
+      "description": "One shared articulated stickman base rig with geometry, named skeleton and collision proxy specification",
+      "acceptance": "GLB imports, exact joint naming, height 1.75m, origin at feet, no missing textures",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "ART-001B",
+      "owner": "art",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/art/characters/variants.json",
+      "description": "Six compatible civilian variants using proportions, material palettes and accessory IDs",
+      "acceptance": "All variants reference same base rig; no incompatible skeletons",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "ART-001C",
+      "owner": "art",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/art/world/canada_place.glb",
+      "description": "Five recognizable white sail roof forms on waterfront base",
+      "acceptance": "Ground origin, metre scale, low-poly, separate collider metadata and materials",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "ART-001D",
+      "owner": "art",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/art/world/harbour_centre.glb",
+      "description": "Recognizable tower and observation deck silhouette",
+      "acceptance": "Ground origin, metre scale, low-poly, separate collider metadata and materials",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "ART-001E",
+      "owner": "art",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/art/world/steam_clock.glb",
+      "description": "Gastown clock silhouette with readable face and steam emitter socket",
+      "acceptance": "Ground origin, metre scale, low-poly, separate collider metadata and materials",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "ART-001F",
+      "owner": "art",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/art/world/street_kit.glb",
+      "description": "Modular lamppost, bollard, curb, street sign, storefront and door with interaction socket",
+      "acceptance": "Ground origin, metre scale, low-poly, separate collider metadata and materials",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001A",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/rain_city/manifest.json",
+      "description": "Rain/light traffic harbour ambient loops",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001B",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/vehicle/manifest.json",
+      "description": "Engine idle/load/rev, tire and door variations",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001C",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/footsteps/manifest.json",
+      "description": "Dry/wet asphalt, concrete, grass, interior footsteps 4+ variants per surface",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001D",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/emergency/manifest.json",
+      "description": "Original spatial siren patterns, no copied recording",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001E",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/combat/manifest.json",
+      "description": "Cartoon impact, body fall, dodge cloth, multiple variations",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001F",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/vancouver/manifest.json",
+      "description": "Original transit rumble, harbour texture and crossing ambience",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "AUDIO-001G",
+      "owner": "audio",
+      "version": "0.3",
+      "status": "requested",
+      "path": "assets/audio/ui/manifest.json",
+      "description": "Phone tap, notification, interaction sounds",
+      "acceptance": "Manifest enumerates actual WAVs; no clipping; loops verified; original or commercial-use provenance",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "SIM-001A",
+      "owner": "simulation",
+      "version": "0.3",
+      "status": "requested",
+      "path": "data/simulation/personality_profiles.json",
+      "description": "Seeded personality traits, reaction thresholds, schedules, memory schema and 12 test profiles",
+      "acceptance": "Stable IDs and deterministic test vectors; no hard dependency on LLM inference",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "SIM-001B",
+      "owner": "simulation",
+      "version": "0.3",
+      "status": "requested",
+      "path": "data/simulation/event_scenarios.json",
+      "description": "City Pulse and witness/police event cases; event envelopes and expected consequences",
+      "acceptance": "At least 6 test cases including no witnesses, contradictory observations and weather changes",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    },
+    {
+      "id": "QA-001A",
+      "owner": "qa",
+      "version": "0.3",
+      "status": "requested",
+      "path": "tests/acceptance_cases.md",
+      "description": "Independent first-experience test matrix, including negative tests, input and audio checks",
+      "acceptance": "Reproducible setup/action/expected result; blocked checks explicit",
+      "dependencies": [
+        "contracts/interfaces.md"
+      ]
+    }
+  ]
+}
