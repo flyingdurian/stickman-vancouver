@@ -21,7 +21,7 @@ const checks={
  exact_contact_pairs:contacts.length>0&&contacts.length===hits.length&&adjacent===contacts.length,
  focused_live_anchor:live.some(l=>/proxy=(torso|head|arm_[LR]|leg_[LR]) /.test(l)),
  grounded_variants:variants.every(v=>hits.some(l=>l.includes('grounded=true')&&l.endsWith('clip='+v))),
- requested_faces:['left','right','rear'].every(side=>inspection.some(l=>l.includes('side='+side+' ')&&l.includes('visible=3 total=3'))),
+ requested_faces:['left','right','rear'].every(side=>inspection.some(l=>l.includes('side='+side+' ')&&l.includes('visible=6 total=6'))),
  counter_expiry:tag('RY04_COUNTER_EXPIRED ').length>0,
  no_runtime_error:!lines.some(l=>/^(SCRIPT ERROR|Parse Error|FEEL_HARNESS_ERROR)/.test(l)),
 };
