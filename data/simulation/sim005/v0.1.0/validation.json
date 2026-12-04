@@ -1,0 +1,3586 @@
+{
+  "result": "PASS",
+  "cases": 46,
+  "expected_fields": 73,
+  "metamorphic_checks": 45,
+  "dependency_gp002": true,
+  "dependency_sim004": true,
+  "detail": [
+    {
+      "id": "brawler_approach",
+      "actual": {
+        "intents": [
+          "approach"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "approach",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.approach"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "brawler_close_retreat",
+      "actual": {
+        "intents": [
+          "retreat"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "retreat",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.retreat"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "duelist_circle_without_slot",
+      "actual": {
+        "intents": [
+          "circle"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "circle",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.circle",
+            "side": "right"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "duelist_blocked_circle",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "heavy_long_tell",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack",
+          "hold"
+        ],
+        "actions": [
+          "heavy",
+          null,
+          "heavy",
+          null
+        ],
+        "limbs": [
+          "arm_R",
+          null,
+          "arm_R",
+          null
+        ],
+        "action_ids": [
+          "heavy_R",
+          null,
+          "heavy_R",
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "heavy",
+            "action_id": "heavy_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "attack",
+            "action": "heavy",
+            "action_id": "heavy_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.681.attack"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "brawler_tell",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null,
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null,
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null,
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "attack",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.341.attack"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "duelist_tell",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack"
+        ],
+        "actions": [
+          "light",
+          null,
+          "light"
+        ],
+        "limbs": [
+          "arm_L",
+          null,
+          "arm_L"
+        ],
+        "action_ids": [
+          "light_L",
+          null,
+          "light_L"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "attack",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.241.attack"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "delayed_visible_threat",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "action_ids": [
+          null,
+          null,
+          null,
+          "guard_L"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          45
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.400.guard",
+            "duration_ms": 300
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "occluded_threat",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null
+        ],
+        "action_ids": [
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "future_cue",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null
+        ],
+        "action_ids": [
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "rear_guard_veto",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null
+        ],
+        "action_ids": [
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          45
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "one_cue_one_attempt",
+      "actual": {
+        "intents": [
+          "guard",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null
+        ],
+        "action_ids": [
+          "guard_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          45,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.guard",
+            "duration_ms": 300
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "pattern_memory_dedup",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold",
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "action_ids": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 1,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 2,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 3,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "pattern_expiry",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null
+        ],
+        "action_ids": [
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          3,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 3,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "unfair_input_fields_ignored",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "injured_arm_option",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "attack"
+        ],
+        "actions": [
+          "light",
+          "light"
+        ],
+        "limbs": [
+          "arm_R",
+          "arm_R"
+        ],
+        "action_ids": [
+          "light_R",
+          "light_R"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "attack",
+            "action": "light",
+            "action_id": "light_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.341.attack"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "leg_dodge_disabled",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "option_removed_during_tell",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "low_stamina",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "wall_cancels",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "terminal_precedence",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null,
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null,
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          true,
+          true
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": null,
+            "terminal": true,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": null,
+            "terminal": true,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "ragdoll_continuity",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "hold",
+          "telegraph",
+          "attack"
+        ],
+        "actions": [
+          "light",
+          null,
+          null,
+          "light",
+          "light"
+        ],
+        "limbs": [
+          "arm_L",
+          null,
+          null,
+          "arm_L",
+          "arm_L"
+        ],
+        "action_ids": [
+          "light_L",
+          null,
+          null,
+          "light_L",
+          "light_L"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.801.telegraph"
+          },
+          {
+            "intent": "attack",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1141.attack"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "expired_grievance",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "disengage"
+        ],
+        "actions": [
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          null
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "disengage",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": null,
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.341.disengage"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "protected_counter_fits",
+      "actual": {
+        "intents": [
+          "attack"
+        ],
+        "actions": [
+          "light"
+        ],
+        "limbs": [
+          "arm_L"
+        ],
+        "action_ids": [
+          "light_L"
+        ],
+        "counter": [
+          true
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "attack",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": true,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.attack"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "protected_counter_too_slow",
+      "actual": {
+        "intents": [
+          "telegraph"
+        ],
+        "actions": [
+          "heavy"
+        ],
+        "limbs": [
+          "arm_R"
+        ],
+        "action_ids": [
+          "heavy_R"
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "heavy",
+            "action_id": "heavy_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "visible_recovery_counter",
+      "actual": {
+        "intents": [
+          "telegraph"
+        ],
+        "actions": [
+          "light"
+        ],
+        "limbs": [
+          "arm_L"
+        ],
+        "action_ids": [
+          "light_L"
+        ],
+        "counter": [
+          true
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": true,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.telegraph"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "stale_step",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold",
+          "attack",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null,
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null,
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null,
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": true,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "attack",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.341.attack"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": true,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "no_target",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          null
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": null,
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "slot_lost_mid_tell",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "target_switch",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "hold"
+        ],
+        "actions": [
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "other.fixture"
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "other.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "hidden_target",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "retreat_blocked",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "explicit_disengage",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "disengage"
+        ],
+        "actions": [
+          "light",
+          null
+        ],
+        "limbs": [
+          "arm_L",
+          null
+        ],
+        "action_ids": [
+          "light_L",
+          null
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          null
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "disengage",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": null,
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.341.disengage"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "pattern_bonus_bounded",
+      "actual": {
+        "intents": [
+          "guard"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          "guard_L"
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          3
+        ],
+        "defense_chance": [
+          65
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 3,
+            "defense_chance": 65,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.guard",
+            "duration_ms": 300
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "pattern_no_bonus_without_cues",
+      "actual": {
+        "intents": [
+          "guard"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          "guard_L"
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.guard",
+            "duration_ms": 300
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "heavy_recovery_opportunity",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "attack",
+          "hold",
+          "telegraph"
+        ],
+        "actions": [
+          "heavy",
+          "heavy",
+          null,
+          "heavy"
+        ],
+        "limbs": [
+          "arm_R",
+          "arm_R",
+          null,
+          "arm_R"
+        ],
+        "action_ids": [
+          "heavy_R",
+          "heavy_R",
+          null,
+          "heavy_R"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "telegraph",
+            "action": "heavy",
+            "action_id": "heavy_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.telegraph"
+          },
+          {
+            "intent": "attack",
+            "action": "heavy",
+            "action_id": "heavy_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.681.attack"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "telegraph",
+            "action": "heavy",
+            "action_id": "heavy_R",
+            "limb": "arm_R",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.2281.telegraph"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "group_rotation",
+      "actual": {
+        "owners": [
+          "a",
+          "b",
+          "c"
+        ],
+        "max_concurrent": 1,
+        "trace": [
+          {
+            "t": 0,
+            "grants": [
+              "a"
+            ]
+          },
+          {
+            "t": 100,
+            "grants": [
+              "a"
+            ]
+          },
+          {
+            "t": 2600,
+            "grants": []
+          },
+          {
+            "t": 3050,
+            "grants": [
+              "b"
+            ]
+          },
+          {
+            "t": 3150,
+            "grants": [
+              "b"
+            ]
+          },
+          {
+            "t": 5650,
+            "grants": []
+          },
+          {
+            "t": 6100,
+            "grants": [
+              "c"
+            ]
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "group_release_ineligible",
+      "actual": {
+        "owners": [
+          "a",
+          "b"
+        ],
+        "max_concurrent": 1,
+        "trace": [
+          {
+            "t": 0,
+            "grants": [
+              "a"
+            ]
+          },
+          {
+            "t": 100,
+            "grants": []
+          },
+          {
+            "t": 549,
+            "grants": []
+          },
+          {
+            "t": 550,
+            "grants": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "defense_budget",
+      "actual": {
+        "intents": [
+          "guard",
+          "guard",
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "limbs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "action_ids": [
+          "guard_L",
+          "guard_L",
+          null,
+          null,
+          "guard_L"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          45,
+          45,
+          45,
+          45,
+          45
+        ],
+        "defense_tokens_used": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "defenses": 3,
+        "trace": [
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.guard",
+            "duration_ms": 300
+          },
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 1,
+            "request_id": "fixture.npc.fixture.epoch.1201.guard",
+            "duration_ms": 300
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 2
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 1
+          },
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.4101.guard",
+            "duration_ms": 300
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "duelist_feint_lock",
+      "actual": {
+        "intents": [
+          "feint",
+          "hold",
+          "telegraph"
+        ],
+        "actions": [
+          null,
+          null,
+          "light"
+        ],
+        "limbs": [
+          null,
+          null,
+          "arm_L"
+        ],
+        "action_ids": [
+          null,
+          null,
+          "light_L"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "feint",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.1.feint"
+          },
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          },
+          {
+            "intent": "telegraph",
+            "action": "light",
+            "action_id": "light_L",
+            "limb": "arm_L",
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.881.telegraph"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "gp003_guard_side",
+      "actual": {
+        "intents": [
+          "guard"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          "guard_R"
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_R",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.guard",
+            "duration_ms": 300
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "gp003_defense_unavailable",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "gp003_dodge_side",
+      "actual": {
+        "intents": [
+          "dodge"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          "evade_R"
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "dodge",
+            "action": null,
+            "action_id": "evade_R",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.301.dodge",
+            "duration_ms": 320
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "mixed_pattern_breaks",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          1
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action": null,
+            "action_id": null,
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 1,
+            "defense_chance": 0,
+            "defense_tokens_used": 0
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "side_specific_patterns",
+      "actual": {
+        "intents": [
+          "guard"
+        ],
+        "actions": [
+          null
+        ],
+        "limbs": [
+          null
+        ],
+        "action_ids": [
+          "guard_L"
+        ],
+        "counter": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "rejected": [
+          false
+        ],
+        "patterns": [
+          3
+        ],
+        "defense_chance": [
+          65
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action": null,
+            "action_id": "guard_L",
+            "limb": null,
+            "counter": false,
+            "rejected": false,
+            "target": "player.fixture",
+            "terminal": false,
+            "patterns": 3,
+            "defense_chance": 65,
+            "defense_tokens_used": 0,
+            "request_id": "fixture.npc.fixture.epoch.601.guard",
+            "duration_ms": 300
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "fairness_sweep",
+      "actual": {
+        "trials": 1000,
+        "perfect_defense": false,
+        "all_tiers_have_misses": true,
+        "byTier": {
+          "brawler": 199,
+          "duelist": 450,
+          "heavy": 199
+        }
+      },
+      "result": "PASS"
+    }
+  ],
+  "execution": "Reference V8 function executed against authored JSON and actual pinned GP002 rules and SIM004 archetypes. Node CLI wrapper not executed in this session.",
+  "limitations": "Offline fixture traces, not captured gameplay, no physics/contact/damage or actual animation verification."
+}

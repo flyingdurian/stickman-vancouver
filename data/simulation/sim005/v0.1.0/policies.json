@@ -1,0 +1,167 @@
+{
+  "task_id": "SIM-005",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "dependencies": {
+    "sim004": {
+      "pr": 38,
+      "commit": "b146a7dee7fe3da55b1525120c56f8ae66873802"
+    },
+    "gameplay002": {
+      "pr": 56,
+      "commit": "365370afe523c475620e1acc484d294a56c5171f"
+    },
+    "gameplay003": {
+      "issue": 63,
+      "status": "Side-specific local IDs proposed in #60; SIM accepts mapping, runtime binding pending lead approval"
+    }
+  },
+  "units": {
+    "time": "integer simulated ms",
+    "distance": "m",
+    "facing": "dot product -1..1",
+    "stamina": "engine supplied 0..100",
+    "chance": "integer percent"
+  },
+  "tiers": {
+    "brawler": {
+      "reaction_ms": 420,
+      "decision_ms": 220,
+      "near_m": 1,
+      "far_m": 2,
+      "circle_pct": 0,
+      "defense_pct": 20,
+      "defense_tokens": 1,
+      "defense_window_ms": 2600,
+      "guard_ms": 350,
+      "dodge_ms": 0,
+      "defense_recovery_ms": 450,
+      "telegraph_ms": 340,
+      "recovery_floor_ms": 650,
+      "feint_pct": 0,
+      "feint_ms": 0,
+      "pattern_threshold": 4,
+      "pattern_bonus": 10,
+      "counter_pct": 35,
+      "attack_weights": {
+        "light": 75,
+        "heavy": 10,
+        "kick": 15
+      }
+    },
+    "duelist": {
+      "reaction_ms": 260,
+      "decision_ms": 140,
+      "near_m": 1.35,
+      "far_m": 2.35,
+      "circle_pct": 65,
+      "defense_pct": 45,
+      "defense_tokens": 2,
+      "defense_window_ms": 2800,
+      "guard_ms": 300,
+      "dodge_ms": 320,
+      "defense_recovery_ms": 520,
+      "telegraph_ms": 240,
+      "recovery_floor_ms": 650,
+      "feint_pct": 18,
+      "feint_ms": 360,
+      "pattern_threshold": 3,
+      "pattern_bonus": 20,
+      "counter_pct": 70,
+      "attack_weights": {
+        "light": 55,
+        "heavy": 20,
+        "kick": 25
+      }
+    },
+    "heavy": {
+      "reaction_ms": 520,
+      "decision_ms": 260,
+      "near_m": 1.5,
+      "far_m": 2.5,
+      "circle_pct": 15,
+      "defense_pct": 20,
+      "defense_tokens": 1,
+      "defense_window_ms": 3200,
+      "guard_ms": 450,
+      "dodge_ms": 0,
+      "defense_recovery_ms": 700,
+      "telegraph_ms": 680,
+      "recovery_floor_ms": 1150,
+      "feint_pct": 0,
+      "feint_ms": 0,
+      "pattern_threshold": 4,
+      "pattern_bonus": 10,
+      "counter_pct": 45,
+      "attack_weights": {
+        "light": 15,
+        "heavy": 65,
+        "kick": 20
+      }
+    }
+  },
+  "encounter_mapping": {
+    "toybox.brace": "brawler",
+    "toybox.rebound": "duelist",
+    "toybox.rare_showboat": "heavy"
+  },
+  "ordinary_brawler": "Only explicitly authorized fictional combatants; civilian/ambient status never grants hostility or loot; mapping does not create new encounter IDs.",
+  "limits": {
+    "memory_ms": 4500,
+    "max_patterns": 6,
+    "max_observations": 32,
+    "observation_ttl_ms": 1500,
+    "max_cue_range_m": 8,
+    "front_dot": 0.5,
+    "min_attack_stamina": 10,
+    "min_defense_stamina": 20,
+    "max_attackers_per_target": 1,
+    "slot_lease_ms": 2600,
+    "slot_rest_ms": 450,
+    "protected_startup_budget_ms": 220,
+    "defense_chance_cap": 65,
+    "max_feints_per_window": 1,
+    "feint_window_ms": 5000
+  },
+  "policy": {
+    "perception": "Only allowlisted observed visible authored cue/completed-action fields, timestamp and target ID. Reject future/occluded/out-of-range cues, dedupe IDs within bounded observation history; delayed by tier reaction time. Current engine safe/terminal/can_act/slot/path/facing/reach gates veto actions, never reveal opponent input. Cue once per decision response; no perfect defense. Completed side-specific action IDs normalize to their base action class. Mixed completed action types break the repeated-light streak.",
+    "commitment": "Telegraph is optional pre-action visible stance request (not authored contact startup); attack request starts authoritative authored action and reserves startup+recovery lock, never a hit. No retarget, defense cancel or chaining during commitment/recovery. Interrupted telegraph cancels, grievance survives. Engine may decline any intent. Feint is explicit non-contact tell + recovery, never a fake hit. Authoritative action windows take precedence.",
+    "spacing": "Approach beyond preferred band, retreat too close, circle only with engine-certified lateral clearance; direction deterministic. No forced positions, impulses or movement speed. Facing gate uses current own orientation, not hidden opponent data. Retreat requires clear retreat path, explicitly provided in production.",
+    "defense": "Visible delayed threat cue only; one attempt per cue, seeded chance, finite rolling tokens, no defense if committed, rear-facing or unavailable. Guard/dodge intent duration is an upper request bound, engine/GP003 owns actual window/cost; cooldown includes exposure. Guard/evade choices must be in authoritative GP003 legal defense options; choose eligible guard side with lower arm impairment. No immunity or timing authority.",
+    "adaptation": "Count distinct visible completed light actions from same target, bounded rolling history, not button presses; modest chance bonus and counter selection, no damage immunity, no automatic hit. Counter only after observed recovery cue or protected own opportunity with startup fitting remaining GP002 budget and no extra pre-tell beyond budget. A protected startup does not guarantee damage prevention or actual counter. Recovery-cue counter chance also gets the bounded pattern bonus, capped at 85%.",
+    "injury": "GP002 exact regions, consume engine/GP003-authorized options and limb availability; prefer lower injury levels for eligible side, no invented injury multipliers. Leg impairment uses engine-provided lateral/dodge availability, not inferred speed. Poise resistance is not immunity.",
+    "continuity": "SIM004 owns grievance/expiry/identity; use existing target, never clear on fall; terminal zero overrides; no attack during ragdoll/stagger/recovery. Adapter returns intents only; no reward, contact, HP, stamina spend, physics, or shared schema.",
+    "group": "One attack reservation per target, deterministic eligible ID ordering with rotating last-served preference, lease plus rest, no simultaneous attack permission. Defense independent. Engine must retain actual action lock through completion and reject expired lease; fixture allocator only. Reference allocator accepts timestamped eligible actor lists; lease expiry/ineligibility releases then rests; actual engine must not release an active committed attack early."
+  },
+  "action_adapter": {
+    "base_actions": [
+      "light",
+      "heavy",
+      "kick"
+    ],
+    "side_actions": [
+      "light_L",
+      "light_R",
+      "heavy_L",
+      "heavy_R",
+      "kick_L",
+      "kick_R"
+    ],
+    "defense_actions": [
+      "guard_L",
+      "guard_R",
+      "evade_L",
+      "evade_R",
+      "evade_back"
+    ],
+    "fixture_option_fields": [
+      "key",
+      "limb",
+      "startup",
+      "recovery",
+      "reach",
+      "cost"
+    ],
+    "production_note": "GP003 legal options and exact authored timing required. Local options use base key plus canonical limb; derive side-specific action_id. Engine supplies eligible guard/evade IDs. Aim/actual contact region is not decided by SIM. No grounded attack choice or tool-specific NPC behavior in this checkpoint."
+  }
+}
