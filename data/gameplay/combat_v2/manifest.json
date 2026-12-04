@@ -1,0 +1,51 @@
+{
+  "id": "GAMEPLAY-003",
+  "version": "1.0.0",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original project data and code; commercial redistribution and modification permitted; no third-party content",
+  "compatibility": {
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "gp002": "365370afe523c475620e1acc484d294a56c5171f"
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "reach": "mm fictional rig envelope",
+    "resource": "milli-points",
+    "scale": "per mille",
+    "heading": "actor-local millidegrees"
+  },
+  "limitations": [
+    "Unmerged upstream GP001/002",
+    "ART exact markers/meshes and SIM runtime bindings pending",
+    "No Node CLI/runtime/creative acceptance",
+    "Trusted engine collision and clock authority required"
+  ],
+  "evidence": "data/gameplay/combat_v2/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v2/rules.json",
+      "sha256": "e7a393a872c85ec2e2a16943711418e7ef5dbdd103ecc0108776d13d1a789865",
+      "bytes": 3298
+    },
+    {
+      "path": "data/gameplay/combat_v2/reference.cjs",
+      "sha256": "2279c7a05aff20addce708b887066304dff1c3e649c1ebde0a8811a15a9d2644",
+      "bytes": 10602
+    },
+    {
+      "path": "data/gameplay/combat_v2/tests.cjs",
+      "sha256": "63bb686056bb25caaf4f8784ddd091013cc1117406a1cf2be5959490dc82f1fb",
+      "bytes": 13478
+    },
+    {
+      "path": "data/gameplay/combat_v2/README.md",
+      "sha256": "ec1322e9bf0b1f369e8342823ef43a6d22e426a1053d2c1c54e9267bbece7e20",
+      "bytes": 7201
+    },
+    {
+      "path": "data/gameplay/combat_v2/validation.json",
+      "sha256": "5325e9392c2a73a4536f588ac05ba85eab6ce01b98c31b0b702da96741b69192",
+      "bytes": 3133
+    }
+  ]
+}
