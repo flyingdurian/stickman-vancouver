@@ -1,0 +1,111 @@
+{
+  "status": "offline_passed",
+  "runner": "V8 complete serialized CommonJS with require/console adapters; actual pinned upstream files",
+  "upstream": {
+    "gp001": {
+      "commit": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+      "passed": 32
+    },
+    "gp002": {
+      "commit": "365370afe523c475620e1acc484d294a56c5171f",
+      "passed": 44
+    }
+  },
+  "prior_fixture_issue": "Initial light chain marker violated min recovery; corrected 285/350 ms before staged tests",
+  "passed": 46,
+  "tests": [
+    "pinned compatibility",
+    "actual segment overrides aim",
+    "reject posed_segment_confirmed",
+    "reject contact_confirmed",
+    "reject obstructed",
+    "reject source_bone",
+    "reject target_bone",
+    "reject distance_mm",
+    "reject guard_dot",
+    "reject at",
+    "single action same target",
+    "global single-target with third actor",
+    "late contact rejected",
+    "untrusted marker rejected",
+    "excessive cancel rejected",
+    "early normal cancel rejected",
+    "light-light-heavy timed path",
+    "light-kick alternative",
+    "buffer dedupe and expiry",
+    "no automatic hit or commit",
+    "whiff consumes cost and full recovery",
+    "guarded contact breaks chain, injures actual arm",
+    "rear bypass",
+    "guard side mismatch",
+    "guard break and lock",
+    "severe arm disables heavy and guard but light remains",
+    "injured arm changes real damage",
+    "leg impairment affects movement and evade",
+    "severe leg availability",
+    "evade clearance cost cooldown",
+    "confirmed contact during evade still damages",
+    "stamina denial",
+    "interrupt cancels action",
+    "protected counter survives positive damage",
+    "true immunity distinct and no combo",
+    "lethal guard terminal and no reward",
+    "existing paddle distinct reach power recovery",
+    "grounded target needs grounded action",
+    "reset preserves progression and stale epoch rejected",
+    "partition invariant idle regeneration",
+    "expired action ID cannot be reused",
+    "severe unguarded arm damage drops guard during protection",
+    "guard rearm requires both time and integrity",
+    "guard intercept requires actual confirmation",
+    "buffer expires without damage to third party",
+    "player/NPC symmetry"
+  ],
+  "evidence": {
+    "combo": [
+      {
+        "action": "light_R",
+        "damage": 12,
+        "combo": [
+          "light"
+        ],
+        "reaction": "stagger"
+      },
+      {
+        "action": "light_L",
+        "damage": 12,
+        "combo": [
+          "light",
+          "light"
+        ],
+        "reaction": "stagger_resisted"
+      },
+      {
+        "action": "heavy_R",
+        "damage": 25,
+        "combo": [
+          "light",
+          "light",
+          "heavy"
+        ],
+        "reaction": "stagger_resisted"
+      }
+    ],
+    "paddle": {
+      "plain": {
+        "reach": 1000,
+        "recovery_end": 642,
+        "damage": 24,
+        "poise_scale": 1000,
+        "cost": 20
+      },
+      "paddle": {
+        "reach": 1300,
+        "recovery_end": 792,
+        "damage": 20,
+        "poise_scale": 1150,
+        "cost": 26
+      }
+    }
+  }
+}
