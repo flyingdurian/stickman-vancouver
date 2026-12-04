@@ -1,0 +1,30 @@
+name: ENGINE-006 Godot probe (no deployment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/engine-006-physics-toybox]
+    paths:
+      - 'native/physics_probe/**'
+      - 'tools/probe_godot006.sh'
+      - 'tools/test_godot006_web.py'
+      - '.github/workflows/engine006-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify official downloads, import, headless physics and export
+        run: bash tools/probe_godot006.sh
+      - name: Smoke test exported Linux executable
+        run: |
+          chmod +x builds/engine006-probe/Linux/toybox.x86_64
+          timeout 45 builds/engine006-probe/Linux/toybox.x86_64 --headless -- --probe-test
+      - name: Launch same scene in local Web export
+        run: |
+          python3 -m pip install --break-system-packages playwright==1.58.0
+          python3 tools/test_godot006_web.py
+      - name: Report output checksums (no public build upload)
+        run: cat builds/engine006-probe/SHA256SUMS

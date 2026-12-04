@@ -1,0 +1,42 @@
+{
+  "request_id": "ART-002D-cap",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/accessories/cap.glb",
+  "sha256": "4fa24d8afdd11e28ffa07a5ce24664457c3907ad703a12306be406d3d3f809dc",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "bone-local attachment origin",
+  "bounds_m": [
+    [
+      -0.20499999821186066,
+      0.04999999642372133,
+      -0.20499999821186066
+    ],
+    [
+      0.20499999821186066,
+      0.2300000035762787,
+      0.3449999958276749
+    ]
+  ],
+  "triangles": 160,
+  "materials": [
+    "accent",
+    "fabric_dark"
+  ],
+  "node_transforms": {},
+  "sockets": [],
+  "colliders": [],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+  ],
+  "attachment_space": "bone_local",
+  "attach_joint": "head",
+  "variant_id": "waterfront_runner",
+  "material_override_slot": "accent"
+}

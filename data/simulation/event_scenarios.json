@@ -1,0 +1,795 @@
+{
+  "task_id": "SIM-001B",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "units": {
+    "time": "s",
+    "position": "m",
+    "speed": "percent of baseline",
+    "confidence": "0..100"
+  },
+  "policy": {
+    "dispatch": "one investigation per unique incident if at least one distinct valid report confidence >=60; suspect only if >=2 distinct witnesses agree at >=70 and no qualifying conflicting claim; never use incident ground truth to identify a suspect",
+    "news": "publish only confirmed public incident or weather; modifiers from underlying event, not news event; rain traffic 80%, caution +15; collision traffic 90%, caution +10; expiry after 120 simulated seconds; dedupe event_id",
+    "note": "Synthetic fixture rules, not live news or approved dispatch architecture."
+  },
+  "cases": [
+    {
+      "id": "no_witness",
+      "seed": 101,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.hit.1",
+            "type": "character.hit",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "npc.subject"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "single_report",
+      "seed": 102,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.theft.1",
+            "type": "vehicle.theft",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "vehicle.test"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 85,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          }
+        ],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 1,
+        "suspect_id": null,
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 1,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "contradictory",
+      "seed": 103,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.hit.1",
+            "type": "character.hit",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "npc.subject"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 90,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          },
+          {
+            "observer_id": "npc.w2",
+            "observed_actor_id": "npc.actor.b",
+            "confidence": 85,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          }
+        ],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 1,
+        "suspect_id": null,
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 2,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "corroborated",
+      "seed": 104,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.theft.1",
+            "type": "vehicle.theft",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "vehicle.test"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 85,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          },
+          {
+            "observer_id": "npc.w2",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 75,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          }
+        ],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 1,
+        "suspect_id": "npc.actor.a",
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 2,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "occluded_and_unreported",
+      "seed": 105,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.hit.1",
+            "type": "character.hit",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "npc.subject"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 95,
+            "visible": false,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          },
+          {
+            "observer_id": "npc.w2",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 90,
+            "visible": true,
+            "reported": false,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          }
+        ],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "weather_rain",
+      "seed": 106,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.rain.1",
+            "type": "weather.changed",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [],
+            "subject_ids": [],
+            "payload": {
+              "weather": "rain"
+            },
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 1,
+        "traffic_speed_pct": 80,
+        "caution_delta": 15,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "public_collision",
+      "seed": 107,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.collision.1",
+            "type": "traffic.collision",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "vehicle.test"
+            ],
+            "subject_ids": [],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [],
+        "now_s": 20,
+        "public_confirmation": true
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 1,
+        "traffic_speed_pct": 90,
+        "caution_delta": 10,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "expired_memory",
+      "seed": 108,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.theft.1",
+            "type": "vehicle.theft",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "vehicle.test"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 90,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          }
+        ],
+        "now_s": 131,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "duplicate_replay",
+      "seed": 109,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.theft.1",
+            "type": "vehicle.theft",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "vehicle.test"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          },
+          {
+            "event_id": "evt.theft.1",
+            "type": "vehicle.theft",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [
+              "npc.actor.a"
+            ],
+            "subject_ids": [
+              "vehicle.test"
+            ],
+            "payload": {},
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 90,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          },
+          {
+            "observer_id": "npc.w1",
+            "observed_actor_id": "npc.actor.a",
+            "confidence": 90,
+            "visible": true,
+            "reported": true,
+            "observed_at_s": 11,
+            "expires_at_s": 131
+          }
+        ],
+        "now_s": 20,
+        "public_confirmation": true
+      },
+      "expected": {
+        "dispatch_count": 1,
+        "suspect_id": null,
+        "news_count": 1,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 1,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "news_no_feedback",
+      "seed": 110,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.news.1",
+            "type": "news.published",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [],
+            "subject_ids": [],
+            "payload": {
+              "source_event_id": "evt.rain.1"
+            },
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [],
+        "now_s": 20,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 0,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    },
+    {
+      "id": "expired_weather_modifier",
+      "seed": 111,
+      "initial": {
+        "events": [
+          {
+            "event_id": "evt.rain.1",
+            "type": "weather.changed",
+            "sim_time_s": 10,
+            "position_m": [
+              0,
+              0,
+              0
+            ],
+            "actor_ids": [],
+            "subject_ids": [],
+            "payload": {
+              "weather": "rain"
+            },
+            "schema_version": "0.3"
+          }
+        ],
+        "observations": [],
+        "now_s": 130,
+        "public_confirmation": false
+      },
+      "expected": {
+        "dispatch_count": 0,
+        "suspect_id": null,
+        "news_count": 1,
+        "traffic_speed_pct": 100,
+        "caution_delta": 0,
+        "accepted_reports": 0,
+        "unique_events": 1
+      },
+      "bounds": {
+        "dispatch_count": [
+          0,
+          1
+        ],
+        "news_count": [
+          0,
+          1
+        ],
+        "traffic_speed_pct": [
+          70,
+          100
+        ],
+        "caution_delta": [
+          0,
+          20
+        ]
+      },
+      "negative_checks": [
+        "no dispatch without valid report",
+        "no suspect from event actor_ids or uncorroborated evidence",
+        "no duplicated publication or dispatch"
+      ]
+    }
+  ]
+}
