@@ -7,7 +7,11 @@ function analyzeEvidence(raw, controlResults) {
   const tag=(prefix,ls=lines)=>ls.filter(l=>l.startsWith(prefix));
   let results=controlResults||null;
   for(const l of tag("FEEL_CONTROL_RESULT ")){try{results=JSON.parse(l.slice("FEEL_CONTROL_RESULT ".length))}catch{}}
-  const controls=results||{};
+  const controls={...(results||{})};
+  // Explicit aliases for established harness keys, not inferred success.
+  for(const [canonical,actual] of Object.entries({cargo_secondary_contacts:"cargo_secondary_contact",combo_jjk:"normal_jjk_chain",combo_jl:"normal_jl_chain",parry_success:"normal_parry"})){
+    if(controls[canonical]===undefined&&controls[actual]!==undefined)controls[canonical]=controls[actual];
+  }
   const baseline=["parked_0","parked_1","parked_2","weak_breakthrough","weak_panels","weak_approach","weak_exit_stable","hard_stops","hard_damage","localized_deform","hard_hold_no_repeat_damage","repeat_front","rear_damage","hard_exit_stable","far_whiff","light_contact","evade","retaliation","art007_clips","module_detach","single_resolver","kick_attempt","no_script_errors","no_shutdown_leak"];
   const epochs=[[]];
   for(const l of lines){if(l.startsWith("RY04_MODULE region=center ")&&epochs[epochs.length-1].length)epochs.push([]);epochs[epochs.length-1].push(l);}
@@ -30,7 +34,7 @@ function analyzeEvidence(raw, controlResults) {
     side_L_stage:epochs.some(ep=>staged(ep,"side_L")),
     side_R_stage:epochs.some(ep=>staged(ep,"side_R")),
     all_detachable_part_types:detachedAll.every(k=>observedParts.has(k)),
-    measured_secondary_cargo_contact:tag("RY04_CARGO_EDGE ").some(l=>target(l,"source")&&target(l,"target")&&target(l,"source")!==target(l,"target")),
+    measured_secondary_cargo_contact:tag("RY04_CARGO_EDGE ").some(l=>target(l,"source")?.startsWith("CascadeCrate")&&target(l,"target")?.startsWith("CascadeCrate")&&target(l,"source")!==target(l,"target")),
     combo_jjk_trace:combo("light,light,heavy"),
     combo_jl_trace:combo("light,kick"),
     parry_and_target_scoped_counter:pairedCounter,
