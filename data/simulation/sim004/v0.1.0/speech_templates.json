@@ -1,0 +1,39 @@
+{
+  "task_id": "SIM-004",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "locale": "en-CA fictional Vancouver flavour",
+  "templates": {
+    "neutral": [
+      "Rain again? Classic.",
+      "Nice day for a waterfront wander.",
+      "Those gulls own the place."
+    ],
+    "startled": [
+      "Whoa! That came out of nowhere.",
+      "Easy there, eh?",
+      "My hat nearly took off!"
+    ],
+    "angry": [
+      "Hey! Not cool.",
+      "That's enough of that.",
+      "You started this, pal."
+    ],
+    "determined": [
+      "My turn, eh?",
+      "Still in the game.",
+      "Ready when I am."
+    ],
+    "fearful": [
+      "I'm outta here!",
+      "Nope, taking the long way.",
+      "Give me some room, please."
+    ],
+    "relieved": [
+      "Whew. Back on my feet.",
+      "Well, that was a wobble.",
+      "Okay. We're good."
+    ]
+  },
+  "notes": "Original short comic lines. No manual conversation, slurs, real residents, or directed threats. Tone/context IDs for UI only; actual audio not required."
+}

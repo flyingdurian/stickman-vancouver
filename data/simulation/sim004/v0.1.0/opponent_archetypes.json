@@ -1,0 +1,161 @@
+{
+  "task_id": "SIM-004",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "dependencies": {
+    "sim002": {
+      "pr": 11,
+      "commit": "72d073c30ab6032bf2c8624b2e1433661baf1ac9"
+    },
+    "sim003": {
+      "pr": 24,
+      "commit": "c4b2771dba39b4af5c6265f20d2f6edebf7591f5"
+    }
+  },
+  "units": {
+    "time": "integer simulated ms",
+    "distance": "m",
+    "seed": "uint32",
+    "stamina": "0..100 engine supplied"
+  },
+  "archetypes": [
+    {
+      "id": "toybox.brace",
+      "label": "Harbour Brace",
+      "profile_id": "npc.assertive.1",
+      "tier": "persistent",
+      "counter_style": "guarded_counter",
+      "telegraph_ms": 650,
+      "counter_cooldown_ms": 1300,
+      "pursuit_m": 12,
+      "return_m": 18,
+      "lost_target_ms": 2200,
+      "retaliation_ms": 16000,
+      "min_stamina": 20,
+      "visual_cue": "brace_stance"
+    },
+    {
+      "id": "toybox.rebound",
+      "label": "Rain Rebound",
+      "profile_id": "npc.aggressive.1",
+      "tier": "persistent",
+      "counter_style": "quick_counter",
+      "telegraph_ms": 400,
+      "counter_cooldown_ms": 1050,
+      "pursuit_m": 16,
+      "return_m": 22,
+      "lost_target_ms": 3000,
+      "retaliation_ms": 18000,
+      "min_stamina": 25,
+      "visual_cue": "rebound_stance"
+    },
+    {
+      "id": "toybox.rare_showboat",
+      "label": "Neon Showboat",
+      "profile_id": "npc.assertive.2",
+      "tier": "persistent",
+      "counter_style": "showy_counter",
+      "telegraph_ms": 900,
+      "counter_cooldown_ms": 1700,
+      "pursuit_m": 14,
+      "return_m": 20,
+      "lost_target_ms": 2600,
+      "retaliation_ms": 20000,
+      "min_stamina": 25,
+      "visual_cue": "showboat_stance"
+    }
+  ],
+  "emotions": [
+    "neutral",
+    "startled",
+    "angry",
+    "determined",
+    "fearful",
+    "relieved"
+  ],
+  "policy": {
+    "physical_states": [
+      "ready",
+      "stagger",
+      "ragdoll",
+      "recovering",
+      "terminal"
+    ],
+    "retaliation": "Confirmed perceived contact from identified source opens or refreshes grievance only for explicit opponent instances. Physical incapacitation cancels action telegraph but retains target and grievance. On authoritative ready + safe gate, evaluate bounded pursuit, reacquire only via local perception; no action during recovery. Terminal or engine health_zero overrides contradictory ready flags and clears grievance. Voluntary disengagement, out-of-leash, lost target or expired pursuit only evaluated when ready; no auto-renew on recovery.",
+    "counter": "One telegraph request, then one counterattack intent after elapsed telegraph if same perceived target and engine-ready, safe, in range, clear path and sufficient stamina; blocked/unsafe conditions cancel telegraph. Engine owns contact validity, guard, action locks, stamina, damage, physics and actual outcomes.",
+    "timing": "Absolute grievance expiry; no extension for recovery or duplicate events. Do not erase grievance in ragdoll; if expired on recovery, disengage. Per-instance monotonic adapter sequence/time: duplicates or stale seq produce no output; older time with fresh seq rejected. Ready gate false cancels telegraph; no physical transform output.",
+    "crowds": "Opponents persistent, reserve within SIM-003 persistent budget; ordinary civilians remain SIM-002/003 actors; no promotion into opponent by demographics or random profile. Ambient no full profile, no witness. Bystander contact may generate startled/fearful response, never retaliation or encounter completion.",
+    "completion": "Only explicit engine-confirmed eligible encounter completion in progression mode for a registered opponent instance; one candidate per instance, terminal alone does not qualify. Reset/abort/downs/recovery never grant. GAMEPLAY owns reward dedupe, items, gear, stats, money and modes. No reward output."
+  },
+  "encounters": {
+    "keys": [
+      "toybox.brace",
+      "toybox.rebound",
+      "toybox.rare_showboat"
+    ],
+    "max_core": 2,
+    "max_rare": 1,
+    "rare_pct": 10,
+    "rare_rule": "LCG32(seed) upper 16 bits mod 100 < 10; sample once per authorized cycle; optional rare slot only if rare_enabled and capacity >=3. No reroll on reset/inspection; same seed and cycle reproduce IDs. No real-world location or resident association.",
+    "instance_id": "fixture.<world_key>.<cycle>.<encounter_key>; world key and cycle provided by lead, cycle changes only on explicit new session/encounter; not on physics reset",
+    "modes": [
+      "progression",
+      "creative"
+    ],
+    "spawn_gate": "explicit fictional arena enabled; no hostile bystanders; persistent slots reserved; rare optional roaming/opt-in in authored fictional sector only, not tied to real demographics or sites."
+  },
+  "speech": {
+    "max_chars": 56,
+    "cooldown_ms": 2400,
+    "bubble_duration_ms": 1800,
+    "near_m": 14,
+    "priority": [
+      "terminal",
+      "fearful",
+      "startled",
+      "angry",
+      "determined",
+      "relieved",
+      "neutral"
+    ],
+    "rule": "No bubble during ragdoll/stagger/recovering/terminal; only nearby visible speaker; context transitions or explicit ambient cue, no polling chatter. One per speaker cooldown, no immediate repeat within context. Runtime global UI cap recommended 3; reference tests also implement stable priority selection for simultaneous candidates."
+  },
+  "profile": {
+    "format": "Fictional generated alias, archetype label or civilian, authored traits, fictional pastime, current emotion. No real names sourced, addresses, health, ethnicity, addiction, housing, precise locations or sensitive personal fields; no reward/stat data. Same identity seed yields same alias/traits across inspection and reset; emotion is live display only.",
+    "prefixes": [
+      "Rain",
+      "Harbour",
+      "Cedar",
+      "Fog",
+      "Neon",
+      "Drift",
+      "Tide",
+      "Copper"
+    ],
+    "suffixes": [
+      "Doodle",
+      "Loop",
+      "Sprout",
+      "Pebble",
+      "Wobble",
+      "Biscuit",
+      "Dash",
+      "Sketch"
+    ],
+    "pastimes": [
+      "Collecting silly postcards",
+      "Sketching harbour clouds",
+      "Counting seagulls",
+      "Finding rainy-day murals",
+      "Watching toy cars"
+    ],
+    "traits": [
+      "patient",
+      "bold",
+      "curious",
+      "playful",
+      "reserved",
+      "dramatic"
+    ]
+  }
+}

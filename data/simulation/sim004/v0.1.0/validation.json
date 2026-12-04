@@ -1,0 +1,1065 @@
+{
+  "result": "PASS",
+  "cases": 34,
+  "expected_fields": 67,
+  "metamorphic_checks": 41,
+  "rare_seed_sweep": {
+    "seeds": 10000,
+    "rare_count": 996,
+    "rate_pct": 9.96
+  },
+  "dependency_profile_ids_verified": true,
+  "dependency_tiers_verified": true,
+  "detail": [
+    {
+      "id": "brace_retains_after_ragdoll",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "none",
+          "telegraph",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "startled",
+          "startled",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "rebound_retaliates_faster",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "brace_slower_telegraph",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "showboat_readable",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "recover_unsafe",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "telegraph",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "startled",
+          "startled",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "terminal_guard_regression",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "emotions": [
+          "determined",
+          "neutral",
+          "neutral"
+        ],
+        "terminal": [
+          false,
+          true,
+          true
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "terminal_does_not_complete",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "emotions": [
+          "determined",
+          "neutral",
+          "neutral"
+        ],
+        "terminal": [
+          false,
+          true,
+          true
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "blocked_contact_retelegraph",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "telegraph",
+          "none",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "lost_target_recovery",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "none",
+          "disengage"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          null
+        ],
+        "emotions": [
+          "determined",
+          "startled",
+          "determined",
+          "determined",
+          "relieved"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "expiry_during_ragdoll",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "disengage"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          null
+        ],
+        "emotions": [
+          "determined",
+          "startled",
+          "relieved"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "voluntary_disengagement",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "disengage",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "emotions": [
+          "determined",
+          "relieved",
+          "relieved"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "leash",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "disengage",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "emotions": [
+          "determined",
+          "relieved",
+          "relieved"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "range_and_stamina",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "pursue",
+          "none",
+          "telegraph",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "pursuit_bound",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "none",
+          "pursue",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "unperceived_contact",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "none",
+          "none"
+        ],
+        "targets": [
+          null,
+          null
+        ],
+        "emotions": [
+          "neutral",
+          "neutral"
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "unconfirmed_contact",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "none"
+        ],
+        "targets": [
+          null
+        ],
+        "emotions": [
+          "neutral"
+        ],
+        "terminal": [
+          false
+        ],
+        "rejected": [
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "bystander_not_opponent",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "none",
+          "none",
+          "none"
+        ],
+        "targets": [
+          null,
+          null,
+          null
+        ],
+        "emotions": [
+          "fearful",
+          "fearful",
+          "startled"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "completion_once",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none",
+          "telegraph",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          null,
+          null
+        ],
+        "emotions": [
+          "determined",
+          "startled",
+          "determined",
+          "determined",
+          "neutral",
+          "neutral"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 1
+      }
+    },
+    {
+      "id": "creative_no_completion",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "none"
+        ],
+        "targets": [
+          null
+        ],
+        "emotions": [
+          "neutral"
+        ],
+        "terminal": [
+          true
+        ],
+        "rejected": [
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "reset_no_completion",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          null,
+          null
+        ],
+        "emotions": [
+          "determined",
+          "relieved",
+          "relieved"
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "duplicate_and_stale_seq",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "none",
+          "counterattack",
+          "none",
+          "none",
+          "none"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "counter_cooldown",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "counterattack",
+          "none",
+          "telegraph",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "target_switch_cancels_telegraph",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "telegraph",
+          "telegraph",
+          "none",
+          "counterattack"
+        ],
+        "targets": [
+          "player.fixture",
+          "other.fixture",
+          "other.fixture",
+          "other.fixture"
+        ],
+        "emotions": [
+          "determined",
+          "determined",
+          "determined",
+          "determined"
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "completions": 0
+      }
+    },
+    {
+      "id": "rare_seed_yes",
+      "result": "PASS",
+      "actual": {
+        "roll": 1,
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound",
+          "toybox.rare_showboat"
+        ],
+        "rare_count": 1,
+        "eligible": true,
+        "instances": [
+          {
+            "key": "toybox.brace",
+            "encounter_instance_id": "fixture.toybox.1.toybox.brace",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rebound",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rebound",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rare_showboat",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rare_showboat",
+            "tier": "persistent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rare_seed_no",
+      "result": "PASS",
+      "actual": {
+        "roll": 96,
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound"
+        ],
+        "rare_count": 0,
+        "eligible": true,
+        "instances": [
+          {
+            "key": "toybox.brace",
+            "encounter_instance_id": "fixture.toybox.1.toybox.brace",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rebound",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rebound",
+            "tier": "persistent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rare_opt_out",
+      "result": "PASS",
+      "actual": {
+        "roll": 1,
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound"
+        ],
+        "rare_count": 0,
+        "eligible": true,
+        "instances": [
+          {
+            "key": "toybox.brace",
+            "encounter_instance_id": "fixture.toybox.1.toybox.brace",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rebound",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rebound",
+            "tier": "persistent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "persistent_capacity",
+      "result": "PASS",
+      "actual": {
+        "roll": 1,
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound"
+        ],
+        "rare_count": 0,
+        "eligible": true,
+        "instances": [
+          {
+            "key": "toybox.brace",
+            "encounter_instance_id": "fixture.toybox.1.toybox.brace",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rebound",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rebound",
+            "tier": "persistent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "disabled_arena",
+      "result": "PASS",
+      "actual": {
+        "roll": 1,
+        "keys": [],
+        "rare_count": 0,
+        "eligible": false,
+        "instances": []
+      }
+    },
+    {
+      "id": "creative_spawn",
+      "result": "PASS",
+      "actual": {
+        "roll": 1,
+        "keys": [
+          "toybox.brace",
+          "toybox.rebound",
+          "toybox.rare_showboat"
+        ],
+        "rare_count": 1,
+        "eligible": false,
+        "instances": [
+          {
+            "key": "toybox.brace",
+            "encounter_instance_id": "fixture.toybox.1.toybox.brace",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rebound",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rebound",
+            "tier": "persistent"
+          },
+          {
+            "key": "toybox.rare_showboat",
+            "encounter_instance_id": "fixture.toybox.1.toybox.rare_showboat",
+            "tier": "persistent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "profile_stability",
+      "result": "PASS",
+      "actual": {
+        "stable": true,
+        "fictional": true,
+        "emotion_changes_only": true,
+        "example": {
+          "identity": "fixture.toybox.1.toybox.brace",
+          "fictional": true,
+          "alias": "Harbour Sketch",
+          "archetype": "toybox.brace",
+          "trait": "curious",
+          "pastime": "Collecting silly postcards",
+          "emotion": "neutral"
+        }
+      }
+    },
+    {
+      "id": "civilian_profile",
+      "result": "PASS",
+      "actual": {
+        "stable": true,
+        "fictional": true,
+        "emotion_changes_only": true,
+        "example": {
+          "identity": "civilian.shell.001",
+          "fictional": true,
+          "alias": "Fog Sketch",
+          "archetype": "civilian",
+          "trait": "playful",
+          "pastime": "Sketching harbour clouds",
+          "emotion": "neutral"
+        }
+      }
+    },
+    {
+      "id": "speech_cooldown",
+      "result": "PASS",
+      "actual": {
+        "emitted": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "no_repeat": true,
+        "lines": [
+          "Hey! Not cool.",
+          null,
+          "That's enough of that.",
+          "Hey! Not cool."
+        ]
+      }
+    },
+    {
+      "id": "speech_visibility_and_state",
+      "result": "PASS",
+      "actual": {
+        "emitted": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "no_repeat": true,
+        "lines": [
+          null,
+          null,
+          null,
+          "Okay. We're good.",
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "speech_global_cap",
+      "result": "PASS",
+      "actual": {
+        "ids": [
+          "a",
+          "c",
+          "b"
+        ]
+      }
+    }
+  ],
+  "execution": "Reference JS function executed against authored data and fetched SIM-001/002 profile IDs and SIM-003 tiers at pinned commits. Node CLI not executed here.",
+  "runtime": "not integrated; no engine physics, actual A07 fix, QA or creative acceptance asserted"
+}

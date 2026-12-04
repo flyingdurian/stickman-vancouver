@@ -1,0 +1,55 @@
+{
+  "task_id": "SIM-004",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "status": "delivered",
+  "test_status": "reference-tested",
+  "integration_status": "pending",
+  "creative_acceptance": "pending",
+  "units": "simulated ms, metres, uint32 seed, abstract intents",
+  "compatibility": "v0.3 local fixture data; upstream #11/#24 and coordinated GAMEPLAY-001 #35 IDs; no contract changes",
+  "files": [
+    {
+      "path": "data/simulation/sim004/v0.1.0/opponent_archetypes.json",
+      "sha256": "8a3e95dd1c1823b437887593ff333339e7e9fc94d3fafd479ea5a6407bd01dc4",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim004/v0.1.0/speech_templates.json",
+      "sha256": "a66e3c8c204709dbccc64e142fa4ff04c476a991994d127aa84789433772afbe",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim004/v0.1.0/scenario_vectors.json",
+      "sha256": "fe635adec364f853e7813b32b034bb05553a7508fc45848f38815d326b61baa4",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim004/v0.1.0/validate.cjs",
+      "sha256": "a112198a5cb7023a7ceed2c8b1ee4e6e6e98f2af04c1d84a44d57d1b7313d00e",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim004/v0.1.0/validation.json",
+      "sha256": "da2616f555d43de818cbc010de231b4b02f31e88c6b9e2f5fdecdb7739a184e2",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim004/v0.1.0/README.md",
+      "sha256": "9553c99cb04013f77e4dbef8affd713ee45b9a9eacb75d20d0bd3dbacae5498a",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/sim004/v0.1.0/proposed_adapter.md",
+      "sha256": "78d9c277dc73fe1c2c6dee55168093801ad02c09d206916404c0fd6b17006ecc",
+      "license": "Original project-authored synthetic data and speech; intended for commercial redistribution; owner to confirm final license"
+    }
+  ],
+  "validation": "Reference evaluator PASS; see validation.json; Node wrapper and runtime pending",
+  "limitations": [
+    "Engine/QA/creative acceptance pending",
+    "SIM-004 issue-defined, not yet registered in shared contract",
+    "No gameplay reward/stat tables",
+    "Initial tuning not measured gameplay"
+  ]
+}
