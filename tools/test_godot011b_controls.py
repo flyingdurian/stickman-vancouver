@@ -180,7 +180,7 @@ try:
   report("side_contact_"+region[-1],stage_one)
   # Actual force-controller coefficient sampled in this same run, not a simulated state.
   damaged=rows("RY04_DRIVE_FUNCTION")[-1]
-  m=re.search(r"steering_scale=([\\d.]+)",damaged)
+  m=re.search(r"steering_scale=([\d.]+)",damaged)
   report("steering_command_reduced_"+region[-1],bool(stage_one and m and float(m[1])<.99))
   tap("x");tap("x")
   if region=="side_R":tap("x");tap("x")
@@ -194,7 +194,7 @@ try:
  # Rapid presses may not rearm inside the 40-tick cooldown.
  tap("b");wait_ticks(6)
  report("parry_spam_cooldown",len(rows("RY04_PARRY_OPEN"))==opened+1)
- wait_ticks(24)
+ wait_ticks(48)
  tap("b");wait_ticks(18)
  report("parry_rearms_after_cooldown",len(rows("RY04_PARRY_OPEN"))==opened+2)
 
