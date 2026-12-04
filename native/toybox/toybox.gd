@@ -60,6 +60,13 @@ var trace_mode := false
 var car_pre_velocity := Vector3.ZERO
 var camera_kick := 0.0
 var crash_count := 0
+var attack_buffer := 0.0
+var buffered_heavy := false
+var attack_heavy := false
+var attack_elapsed := -1.0
+var strike_done := false
+var previous_tip := Vector3.ZERO
+var whiff_count := 0
 
 func read_json(path: String) -> Dictionary:
 	var v = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -209,7 +216,7 @@ func make_actor(p: Vector3, id: String, is_player: bool) -> Dictionary:
 	label.modulate = Color("#b2dafa") if is_player else Color("#ffcc86")
 	var arche: Dictionary = archetypes.get(id,{})
 	label.text = "YOU" if is_player else str(arche.get("label",id))
-	var data := {"id":id,"body":body,"rig":rig,"sk":sk,"label":label,"collision":c,"hp":105 if is_player else (82 if id == "toybox.brace" else 58),"stagger":0.0,"down":0.0,"terminal":false,"aggressive":false,"expiry":0.0,"telegraph":0.0,"cd":0.0,"phase":0.0,"attack_pose":0.0,"facing":Vector3(0,0,1),"home":p,"dolls":[],"gear":[],"face":null,"is_player":is_player}
+	var data := {"id":id,"body":body,"rig":rig,"sk":sk,"label":label,"collision":c,"hp":105 if is_player else (82 if id == "toybox.brace" else 58),"stagger":0.0,"down":0.0,"terminal":false,"aggressive":false,"expiry":0.0,"telegraph":0.0,"cd":0.0,"phase":0.0,"attack_pose":0.0,"knock":Vector3.ZERO,"joints":[],"doll_bones":[],"recover_poses":[],"blend":0.0,"facing":Vector3(0,0,1),"home":p,"dolls":[],"gear":[],"face":null,"is_player":is_player}
 	if not is_player:
 		data.face = attach(sk,"head",FACE)
 		if id == "toybox.brace":
@@ -277,6 +284,8 @@ func reset_arena() -> void:
 	car_hp = 100
 	player_hp = int(stats.health)
 	cooldown = 0.0
+	attack_elapsed = -1.0
+	attack_buffer = 0.0
 	car_pre_velocity = Vector3.ZERO
 	car_contact_cd = 0.0
 	static_box(Vector3(0,-.25,0),Vector3(30,.5,30),Color("#52666b")).set_meta("ground",true)
@@ -441,83 +450,160 @@ func toggle_shop() -> void:
 	if shop_open:
 		refresh_shop()
 
+func bone_aim(s: Skeleton3D, bone: String, child: String, direction: Vector3, weight: float) -> void:
+	var i := s.find_bone(bone)
+	var j := s.find_bone(child)
+	if i < 0 or j < 0:
+		return
+	var parent_index := s.get_bone_parent(i)
+	var parent_basis := Basis.IDENTITY if parent_index < 0 else s.get_bone_global_pose(parent_index).basis
+	var local_dir := (parent_basis.inverse()*direction).normalized()
+	var rest_dir := s.get_bone_rest(j).origin.normalized()
+	if local_dir.length_squared() < .1 or rest_dir.length_squared() < .1:
+		return
+	var q := Quaternion(rest_dir,local_dir)
+	s.set_bone_pose_rotation(i,s.get_bone_rest(i).basis.get_rotation_quaternion().slerp(q,weight))
+	s.force_update_all_bone_transforms()
+
 func pose(a: Dictionary, dt: float, speed: float) -> void:
 	var s: Skeleton3D = a.sk
 	if s == null:
 		return
-	a.phase += dt*speed*4
-	var stride := sin(float(a.phase))*minf(.5,speed*.15)
-	for pair in [["thigh_L",stride],["thigh_R",-stride],["upper_arm_L",-stride*.6],["upper_arm_R",stride*.6-float(a.attack_pose)*1.9]]:
+	a.phase += dt*speed*4.7
+	var stride := sin(float(a.phase))*minf(.65,speed*.19)
+	var lean := clampf(speed*.035,0,.18)
+	for pair in [["thigh_L",stride],["thigh_R",-stride],["shin_L",maxf(0,-stride)*.8],["shin_R",maxf(0,stride)*.8],["spine",-lean],["upper_arm_L",-stride*.65],["upper_arm_R",stride*.65],["forearm_R",0.0],["forearm_L",0.0]]:
 		var i := s.find_bone(pair[0])
 		if i >= 0:
-			s.set_bone_pose_rotation(i,Quaternion(Vector3.RIGHT,float(pair[1])))
-	a.attack_pose = maxf(0,float(a.attack_pose)-dt*4)
+			s.set_bone_pose_rotation(i,s.get_bone_rest(i).basis.get_rotation_quaternion()*Quaternion(Vector3.RIGHT,float(pair[1])))
+	var amount := float(a.attack_pose)
+	if amount > 0:
+		bone_aim(s,"upper_arm_R","forearm_R",Vector3(.15,-.08,.32),amount)
+		bone_aim(s,"forearm_R","hand_R",Vector3(.10,.05,.33),amount)
+		bone_aim(s,"upper_arm_L","forearm_L",Vector3(-.10,-.15,.15),amount*.6)
+	if not a.is_player:
+		a.attack_pose = maxf(0,amount-dt*4)
 	var pos := Vector3(a.facing)
 	a.rig.rotation.y = atan2(pos.x,pos.z)
+	if float(a.blend)>0:
+		a.blend = maxf(0,float(a.blend)-dt*4.0)
+		for row in a.recover_poses:
+			s.set_bone_global_pose_override(int(row[0]),s.global_transform.affine_inverse()*row[1],float(a.blend),true)
+		if a.blend <= 0:
+			s.clear_bones_global_pose_override()
+			a.recover_poses.clear()
+	s.force_update_all_bone_transforms()
 
 func planar(a: Vector3) -> Vector3:
 	return Vector3(a.x,0,a.z)
 
-func closest_attack(reach: float) -> Dictionary:
-	var a: Dictionary = actors[0]
-	var best: Dictionary = {}
-	var dist := reach
-	for i in range(1,actors.size()):
-		var foe: Dictionary = actors[i]
-		if foe.terminal or foe.down > 0:
-			continue
-		var delta := planar(foe.body.position-player.position)
-		var d := delta.length()
-		if d <= dist and (d < .85 or delta.normalized().dot(a.facing) > .15):
-			var query := PhysicsRayQueryParameters3D.create(player.position+Vector3(0,.85,0),foe.body.position+Vector3(0,.85,0))
-			query.exclude = [player.get_rid()]
-			var hit := get_world_3d().direct_space_state.intersect_ray(query)
-			if hit.is_empty() or hit.collider == foe.body:
-				best = foe
-				dist = d
-	return best
+func hand_tip(a: Dictionary) -> Vector3:
+	var s: Skeleton3D = a.sk
+	var i := s.find_bone("hand_R")
+	if i < 0:
+		return a.body.position+Vector3(0,1,0)+Vector3(a.facing)*.7
+	return s.global_transform * (s.get_bone_global_pose(i).origin) + Vector3(a.facing)*.27
 
 func strike(heavy: bool) -> void:
-	if cooldown > 0 or player_hp <= 0 or seated or shop_open or actors[0].down > 0:
+	if player_hp <= 0 or seated or shop_open or actors[0].down > 0:
 		return
-	attack_count += 1
-	cooldown = (.65 if heavy else .32)*100.0/float(stats.attack_rate)
-	actors[0].attack_pose = 1.0
-	var reach := 2.0 if heavy else 1.65
-	if equipped.get("tool") == "gp.tool.puff" or equipped.get("tool") == "gp.tool.spring":
-		reach += .35
-	var foe := closest_attack(reach)
-	if not foe.is_empty():
-		hit_count += 1
-		var dir := planar(foe.body.position-player.position).normalized()
-		actors[0].facing = dir
-		foe.aggressive = true
-		foe.expiry = float(archetypes[foe.id].retaliation_ms)/1000.0
-		var damage := int((28 if heavy else 17)*float(stats.strength)/100.0)
-		if foe.id == "toybox.brace" and foe.telegraph > 0 and not heavy:
-			damage = int(damage*.6)
-			play_sound("guard",-7)
-		else:
-			play_sound("toy" if heavy else "punch",-5)
-		damage_actor(foe,damage,dir,heavy)
-		notify("%s  -%d HP" % [archetypes[foe.id].label,damage])
-		print("TOYBOX_CONTACT player->",foe.id," hp=",foe.hp," heavy=",heavy)
+	attack_buffer = .23
+	buffered_heavy = heavy
+
+func attack_step(dt: float) -> void:
+	if seated or shop_open or player_hp <= 0 or actors[0].down > 0:
+		attack_elapsed = -1.0
+		attack_buffer = 0
+		actors[0].attack_pose = 0.0
 		return
-	if is_instance_valid(wall) and wall_hp > 0 and player.position.distance_to(wall.position) < reach+1.2 and planar(wall.position-player.position).normalized().dot(actors[0].facing) > .1:
-		wall_hp -= 40 if heavy else 25
-		play_sound("wood",-8)
-		if wall_hp <= 0:
-			fracture_wall()
-		else:
-			notify("Wall integrity %d" % wall_hp)
-		print("TOYBOX_WALL hp=",wall_hp)
+	if attack_elapsed < 0 and attack_buffer > 0 and cooldown <= 0:
+		attack_elapsed = 0.0
+		attack_heavy = buffered_heavy
+		attack_buffer = 0
+		attack_count += 1
+		strike_done = false
+		previous_tip = hand_tip(actors[0])
+		print("FEEL_SWING start=",tick," heavy=",attack_heavy)
+	attack_buffer = maxf(0,attack_buffer-dt)
+	if attack_elapsed < 0:
+		actors[0].attack_pose = 0.0
 		return
-	for body in arena.get_children():
-		if body is RigidBody3D and body != car and body.position.distance_to(player.position) < reach:
-			body.apply_central_impulse(Vector3(actors[0].facing)*float(stats.power)*.09+Vector3.UP*2)
+	attack_elapsed += dt
+	var scale_time := 100.0/float(stats.attack_rate)
+	var wind := (.16 if attack_heavy else .085)*scale_time
+	var contact := (.18 if attack_heavy else .14)*scale_time
+	var recover_time := (.28 if attack_heavy else .16)*scale_time
+	var end := wind+contact+recover_time
+	var ext := clampf((attack_elapsed-wind)/(.09 if attack_heavy else .055),0,1)
+	actors[0].attack_pose = ext if attack_elapsed < wind+contact else maxf(0,1-(attack_elapsed-wind-contact)/recover_time)
+	pose(actors[0],0,0)
+	var tip := hand_tip(actors[0])
+	if attack_elapsed >= wind and attack_elapsed <= wind+contact and not strike_done:
+		for n in range(5):
+			if try_contact(previous_tip.lerp(tip,float(n)/4)):
+				strike_done = true
+				break
+	previous_tip = tip
+	if attack_elapsed >= end:
+		if not strike_done:
+			whiff_count += 1
+			notify("Miss — move closer and face the target")
+			print("FEEL_WHIFF tick=",tick)
+		attack_elapsed = -1.0
+		cooldown = .035
+		actors[0].attack_pose = 0.0
+
+func try_contact(tip: Vector3) -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = .40 if attack_heavy else .32
+	query.shape = sphere
+	query.transform = Transform3D(Basis.IDENTITY,tip)
+	query.exclude = [player.get_rid()]
+	query.collision_mask = 1
+	var hits := get_world_3d().direct_space_state.intersect_shape(query,16)
+	for h in hits:
+		var target: Node = h.collider
+		if target == null:
+			continue
+		var ray := PhysicsRayQueryParameters3D.create(player.position+Vector3(0,.92,0),tip)
+		ray.exclude = [player.get_rid()]
+		var obstruction := get_world_3d().direct_space_state.intersect_ray(ray)
+		if not obstruction.is_empty() and obstruction.collider != target:
+			continue
+		for a in actors:
+			if a.is_player or a.terminal or a.down > 0 or a.body != target:
+				continue
+			var dir := planar(a.body.position-player.position).normalized()
+			a.aggressive = true
+			a.expiry = float(archetypes[a.id].retaliation_ms)/1000.0
+			var damage := int((28 if attack_heavy else 17)*float(stats.strength)/100.0)
+			if a.id=="toybox.brace" and a.telegraph>0 and not attack_heavy:
+				damage = int(damage*.6)
+				play_sound("guard",-7)
+			else:
+				play_sound("toy" if attack_heavy else "punch",-5)
+			hit_count += 1
+			camera_kick = .16 if attack_heavy else .075
+			damage_actor(a,damage,dir,attack_heavy)
+			notify("%s  -%d HP" % [archetypes[a.id].label,damage])
+			print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
+			return true
+		if is_instance_valid(wall) and target == wall and wall_hp>0:
+			wall_hp = maxi(0,wall_hp-(40 if attack_heavy else 25))
+			play_sound("wood",-8)
+			camera_kick = .12
+			if wall_hp<=0:
+				fracture_wall()
+			else:
+				notify("Wall integrity %d" % wall_hp)
+			print("TOYBOX_WALL hp=",wall_hp," sweep=true")
+			return true
+		if target is RigidBody3D and target != car:
+			target.apply_central_impulse(Vector3(actors[0].facing)*float(stats.power)*.09+Vector3.UP*2)
 			play_sound("toy",-8)
-			return
-	notify("Swing missed — close the distance")
+			return true
+	return false
 
 func damage_actor(a: Dictionary, amount: int, dir: Vector3, heavy: bool) -> void:
 	a.hp = maxi(0,int(a.hp)-amount)
@@ -525,7 +611,9 @@ func damage_actor(a: Dictionary, amount: int, dir: Vector3, heavy: bool) -> void
 		player_hp = int(a.hp)
 	a.telegraph = 0.0
 	a.stagger = .21 if not heavy else .42
-	a.body.velocity += dir*(2.4 if heavy else .8)
+	a.knock = Vector3(a.knock)+dir*(4.0 if heavy else 2.3)
+	if a.is_player:
+		camera_kick = .10
 	if a.hp <= 0:
 		a.terminal = true
 		a.aggressive = false
@@ -789,18 +877,22 @@ func _physics_process(dt: float) -> void:
 	elif not p.terminal and p.down <= 0:
 		var speed := (6.2 if Input.is_physical_key_pressed(KEY_SHIFT) else 4.0)*float(stats.move_speed)/100
 		var horizontal := move.normalized()*speed if not shop_open else Vector3.ZERO
-		player.velocity.x = horizontal.x
-		player.velocity.z = horizontal.z
+		if attack_elapsed >= 0:
+			horizontal *= .45
+		p.knock = Vector3(p.knock).move_toward(Vector3.ZERO,dt*7)
+		player.velocity.x = horizontal.x+Vector3(p.knock).x
+		player.velocity.z = horizontal.z+Vector3(p.knock).z
 		if not player.is_on_floor():
 			player.velocity.y -= 18*dt
 		else:
 			player.velocity.y = 0
 			if Input.is_physical_key_pressed(KEY_SPACE) and not shop_open:
 				player.velocity.y = 5
-		if move.length()>.1:
+		if move.length()>.1 and attack_elapsed<0:
 			p.facing = move.normalized()
 		player.move_and_slide()
 		pose(p,dt,horizontal.length())
+		attack_step(dt)
 	for a in actors:
 		if a.down > 0:
 			a.down = maxf(0,float(a.down)-dt)
@@ -850,7 +942,8 @@ func _physics_process(dt: float) -> void:
 		else:
 			a.aggressive = false
 			a.label.text = "%s  %d HP" % [config.label,a.hp]
-		b.velocity = Vector3(vel.x,b.velocity.y-18*dt if not b.is_on_floor() else 0,vel.z)
+		a.knock = Vector3(a.knock).move_toward(Vector3.ZERO,dt*6)
+		b.velocity = Vector3(vel.x+Vector3(a.knock).x,b.velocity.y-18*dt if not b.is_on_floor() else 0,vel.z+Vector3(a.knock).z)
 		b.move_and_slide()
 		pose(a,dt,vel.length())
 	for d in drops:
