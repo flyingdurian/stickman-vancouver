@@ -83,7 +83,8 @@ func setup_yard_audio() -> void:
 		harbour.loop = true
 		ambience_voice.stream = harbour
 		ambience_voice.volume_db = -16
-		ambience_voice.play()
+		if not test_mode:
+			ambience_voice.play()
 	motor_voice = AudioStreamPlayer.new()
 	add_child(motor_voice)
 	var motor := load("res://audio/motor.ogg") as AudioStreamOggVorbis
@@ -335,11 +336,15 @@ func build_chain_lane() -> void:
 	ball.body_entered.connect(ball_contact)
 	for row in range(4):
 		for col in range(row+1):
-			var p := Vector3(-6+(float(col)-float(row)*.5)*.57,.46,.85+float(row)*.63)
+			var p := Vector3(-6+(float(col)-float(row)*.5)*.42,.46,.85+float(row)*.44)
 			var b := RigidBody3D.new()
 			arena.add_child(b)
 			b.position = p
-			b.mass = .65
+			b.mass = .48
+			var pin_material := PhysicsMaterial.new()
+			pin_material.friction = .28
+			pin_material.bounce = .12
+			b.physics_material_override = pin_material
 			b.linear_damp = .13
 			b.angular_damp = .18
 			b.contact_monitor = true
@@ -389,7 +394,7 @@ func try_contact(tip: Vector3) -> bool:
 					continue
 				var radial := planar(ball.position-player.position).normalized()
 				var direction := (Vector3(actors[0].facing)*.92+radial*.08).normalized()
-				ball.apply_central_impulse(direction*(24.0 if attack_heavy else 12.0)+Vector3.UP*.6)
+				ball.apply_central_impulse(direction*(30.0 if attack_heavy else 12.0)+Vector3.UP*.6)
 				chain_live = true
 				chain_time = 6.0
 				launch_count += 1
@@ -397,7 +402,7 @@ func try_contact(tip: Vector3) -> bool:
 				impact_mark(tip,attack_heavy)
 				play_sound("toy",-4)
 				notify("ROLLING! Watch the pins.")
-				print("YARD_LAUNCH heavy=",attack_heavy," ball=",ball.position," impulse=",24 if attack_heavy else 12)
+				print("YARD_LAUNCH heavy=",attack_heavy," ball=",ball.position," impulse=",30 if attack_heavy else 12)
 				return true
 	return super.try_contact(tip)
 
