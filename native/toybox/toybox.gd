@@ -67,6 +67,7 @@ var buffered_heavy := false
 var attack_heavy := false
 var attack_elapsed := -1.0
 var strike_done := false
+var impact_marks: Array[Label3D] = []
 var previous_tip := Vector3.ZERO
 var whiff_count := 0
 
@@ -282,6 +283,7 @@ func reset_arena() -> void:
 		remove_child(arena)
 		arena.queue_free()
 	actors.clear()
+	impact_marks.clear()
 	chunks.clear()
 	drops.clear()
 	arena = Node3D.new()
@@ -561,6 +563,26 @@ func attack_step(dt: float) -> void:
 		cooldown = .035
 		actors[0].attack_pose = 0.0
 
+func impact_mark(p: Vector3, heavy: bool) -> void:
+	if impact_marks.size() >= 8:
+		return
+	var n := Label3D.new()
+	arena.add_child(n)
+	n.global_position = p+Vector3(0,.22,0)
+	n.text = "WHAM!" if heavy else "POW!"
+	n.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	n.font_size = 56 if heavy else 40
+	n.outline_size = 10
+	n.modulate = Color("#ffd05b") if heavy else Color("#fff2ce")
+	impact_marks.append(n)
+	var tw := n.create_tween()
+	tw.tween_property(n,"position",n.position+Vector3(0,.55,0),.30)
+	tw.parallel().tween_property(n,"modulate:a",0.0,.30)
+	tw.tween_callback(func():
+		impact_marks.erase(n)
+		if is_instance_valid(n):
+			n.queue_free())
+
 func try_contact(tip: Vector3) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	var sphere := SphereShape3D.new()
@@ -593,6 +615,7 @@ func try_contact(tip: Vector3) -> bool:
 				play_sound("toy" if attack_heavy else "punch",-5)
 			hit_count += 1
 			camera_kick = .16 if attack_heavy else .075
+			impact_mark(tip,attack_heavy)
 			damage_actor(a,damage,dir,attack_heavy)
 			notify("%s  -%d HP" % [archetypes[a.id].label,damage])
 			print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
@@ -601,6 +624,7 @@ func try_contact(tip: Vector3) -> bool:
 			wall_hp = maxi(0,wall_hp-(40 if attack_heavy else 25))
 			play_sound("wood",-8)
 			camera_kick = .12
+			impact_mark(tip,attack_heavy)
 			if wall_hp<=0:
 				fracture_wall()
 			else:
@@ -691,6 +715,8 @@ func sync_doll(a: Dictionary) -> void:
 			var local_pose: Transform3D = s.global_transform.affine_inverse()*b.global_transform
 			s.set_bone_global_pose_override(int(a.doll_bones[i]),local_pose,1.0,true)
 	s.force_update_all_bone_transforms()
+	if not a.dolls.is_empty():
+		a.label.global_position = a.dolls[0].position+Vector3(0,.9,0)
 
 func recover(a: Dictionary) -> void:
 	if a.terminal or a.dolls.is_empty():
@@ -713,6 +739,7 @@ func recover(a: Dictionary) -> void:
 	a.collision.set_deferred("disabled",false)
 	a.rig.show()
 	a.down = 0
+	a.label.position = Vector3(0,2.05,0)
 	a.blend = 1.0
 	print("TOYBOX_RECOVERY id=",a.id," hp=",a.hp," engaged=",a.aggressive," same_rig=true")
 
@@ -857,6 +884,8 @@ func interact() -> void:
 			seated = false
 			seat_transition_cd = .35
 			player.position = p
+			player.collision_layer = 1
+			player.collision_mask = 1
 			player.velocity = Vector3.ZERO
 			actors[0].rig.show()
 			actors[0].collision.set_deferred("disabled",false)
@@ -868,6 +897,8 @@ func interact() -> void:
 	elif player.position.distance_to(car.position)<3.2:
 		seated = true
 		seat_transition_cd = .35
+		player.collision_layer = 0
+		player.collision_mask = 0
 		player.velocity = Vector3.ZERO
 		actors[0].rig.hide()
 		actors[0].collision.set_deferred("disabled",true)
@@ -893,7 +924,7 @@ func drive(dt: float,move: Vector3) -> void:
 	if absf(longitudinal)<.20 and absf(throttle)<.1:
 		car.angular_velocity.y = move_toward(car.angular_velocity.y,0,dt*4)
 	player.position = car.position
-	if trace_mode and tick%15==0:
+	if trace_mode and tick%6==0:
 		print("FEEL_DRIVE tick=",tick," pos=",car.position," yaw=",car.rotation.y," speed=",longitudinal," lateral=",lateral," steer=",move.x," throttle=",move.z," brake=",brake," hp=",car_hp)
 
 func _unhandled_key_input(e: InputEvent) -> void:
@@ -1023,7 +1054,7 @@ func _physics_process(dt: float) -> void:
 		status_line.text = "%s   |   Speed %.1f m/s   |   Integrity %d%%" % [message if message_time>0 else "Driving",planar(car.linear_velocity).length(),car_hp]
 	if player_hp <= 0:
 		status_line.text = "Knocked out — T resets the arena"
-	if trace_mode and tick%30==0 and not seated:
+	if trace_mode and tick%6==0 and not seated:
 		print("FEEL_WALK tick=",tick," pos=",player.position," hp=",player_hp," brace=",actors[1].body.position," brace_hp=",actors[1].hp," wall=",wall_hp," car=",car_hp," hits=",hit_count)
 	if tick % 180 == 0:
 		print("TOYBOX_METRICS attacks=",attack_count," hits=",hit_count," npc_hits=",enemy_hits," cash=",cash," drops=",drops.size()," wall=",wall_hp," car=",car_hp," audio=",audio_starts," fps=",Engine.get_frames_per_second())

@@ -1,8 +1,9 @@
 ; ENGINE-007 — production vertical slice, Godot 4.5.1
 config_version=5
 [application]
-config/name="STICKMAN Vancouver — 0.6B Native Toybox"
+config/name="STICKMAN Vancouver — 0.6C Physics Feel"
 run/main_scene="res://toybox.tscn"
+run/flush_stdout_on_print=true
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=760

@@ -15,7 +15,7 @@ def wait_for(fn,timeout=30):
   if p.poll() is not None:raise RuntimeError("game exited "+str(p.returncode))
   v=fn()
   if v:return v
-  time.sleep(.1)
+  time.sleep(.025)
  raise RuntimeError("timeout")
 def rows(tag):
  return [l for l in read().splitlines() if l.startswith(tag)]
@@ -29,7 +29,7 @@ def hold(keys,ticks):
   wait_for(lambda:tick()>=t+ticks)
  finally:
   for k in keys:key("keyup",k)
-def tap(k):key("key",k)
+def tap(k):key("keydown",k);time.sleep(.07);key("keyup",k)
 def wait_ticks(n):
  t=tick();wait_for(lambda:tick()>=t+n)
 def report(k,v):
@@ -50,7 +50,7 @@ def shot(name):
 def reset():
  tap("t");wait_ticks(60)
 def enter():
- hold(["a"],75);hold(["s"],30);wait_ticks(30)
+ hold(["a"],68);hold(["s"],30);wait_ticks(12)
  before=len(rows("FEEL_ENTER"))
  tap("e");wait_for(lambda:len(rows("FEEL_ENTER"))>before)
  wait_ticks(30)
@@ -89,7 +89,7 @@ try:
  reset()
  tap("j");wait_ticks(45)
  report("far_whiff",len(rows("FEEL_WHIFF"))>0)
- hold(["w"],45);wait_ticks(30)
+ hold(["w"],40);wait_ticks(12)
  before=len(rows("TOYBOX_CONTACT player->"))
  tap("j");wait_ticks(30)
  if len(rows("TOYBOX_CONTACT player->"))==before:
