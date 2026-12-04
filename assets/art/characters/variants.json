@@ -1,0 +1,247 @@
+{
+  "request_id": "ART-001B",
+  "version": "0.3",
+  "base_rig": "assets/art/characters/stickman_base.glb",
+  "scale_range": [
+    0.88,
+    1.12
+  ],
+  "variant_format_status": "art-side descriptive proposal, runtime adapter not yet approved",
+  "palette_encoding": "sRGB hex; convert to linear PBR baseColorFactor",
+  "accessory_catalog": {
+    "none": {
+      "type": "none"
+    },
+    "beanie": {
+      "attach_joint": "head",
+      "primitives": [
+        {
+          "shape": "ellipsoid",
+          "center_m": [
+            0,
+            0.137,
+            0
+          ],
+          "radii_m": [
+            0.203,
+            0.105,
+            0.203
+          ],
+          "material_slot": "accent"
+        }
+      ]
+    },
+    "cap": {
+      "attach_joint": "head",
+      "primitives": [
+        {
+          "shape": "ellipsoid",
+          "center_m": [
+            0,
+            0.14,
+            0
+          ],
+          "radii_m": [
+            0.205,
+            0.09,
+            0.205
+          ],
+          "material_slot": "accent"
+        },
+        {
+          "shape": "box",
+          "center_m": [
+            0,
+            0.092,
+            0.212
+          ],
+          "size_m": [
+            0.25,
+            0.018,
+            0.16
+          ],
+          "material_slot": "accent"
+        }
+      ]
+    },
+    "scarf": {
+      "attach_joint": "neck",
+      "primitives": [
+        {
+          "shape": "ellipsoid",
+          "center_m": [
+            0,
+            0.022,
+            0
+          ],
+          "radii_m": [
+            0.085,
+            0.045,
+            0.085
+          ],
+          "material_slot": "accent"
+        },
+        {
+          "shape": "box",
+          "center_m": [
+            0.055,
+            -0.09,
+            0.07
+          ],
+          "size_m": [
+            0.05,
+            0.19,
+            0.025
+          ],
+          "material_slot": "accent"
+        }
+      ]
+    },
+    "backpack": {
+      "attach_joint": "chest",
+      "primitives": [
+        {
+          "shape": "box",
+          "center_m": [
+            0,
+            -0.115,
+            -0.117
+          ],
+          "size_m": [
+            0.23,
+            0.32,
+            0.16
+          ],
+          "material_slot": "accent"
+        }
+      ]
+    },
+    "crossbody_bag": {
+      "attach_joint": "pelvis",
+      "primitives": [
+        {
+          "shape": "box",
+          "center_m": [
+            0.145,
+            0.065,
+            0.065
+          ],
+          "size_m": [
+            0.15,
+            0.19,
+            0.105
+          ],
+          "material_slot": "accent"
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "harbour_commuter",
+      "base_rig": "assets/art/characters/stickman_base.glb",
+      "uniform_scale": 1.03,
+      "nominal_height_m": 1.8025,
+      "proportions": {
+        "uniform_scale": 1.03,
+        "joint_offsets_unchanged": true
+      },
+      "material_overrides_srgb_hex": {
+        "body": "#455D70",
+        "accent": "#91A1A2",
+        "face": "#C9A88B"
+      },
+      "accessory_ids": [
+        "backpack"
+      ]
+    },
+    {
+      "id": "gastown_regular",
+      "base_rig": "assets/art/characters/stickman_base.glb",
+      "uniform_scale": 0.98,
+      "nominal_height_m": 1.715,
+      "proportions": {
+        "uniform_scale": 0.98,
+        "joint_offsets_unchanged": true
+      },
+      "material_overrides_srgb_hex": {
+        "body": "#66775D",
+        "accent": "#AF925E",
+        "face": "#D5B69B"
+      },
+      "accessory_ids": [
+        "beanie"
+      ]
+    },
+    {
+      "id": "waterfront_runner",
+      "base_rig": "assets/art/characters/stickman_base.glb",
+      "uniform_scale": 1.08,
+      "nominal_height_m": 1.89,
+      "proportions": {
+        "uniform_scale": 1.08,
+        "joint_offsets_unchanged": true
+      },
+      "material_overrides_srgb_hex": {
+        "body": "#536B79",
+        "accent": "#A26D54",
+        "face": "#946E55"
+      },
+      "accessory_ids": [
+        "cap"
+      ]
+    },
+    {
+      "id": "rainy_day_shopper",
+      "base_rig": "assets/art/characters/stickman_base.glb",
+      "uniform_scale": 0.93,
+      "nominal_height_m": 1.6275,
+      "proportions": {
+        "uniform_scale": 0.93,
+        "joint_offsets_unchanged": true
+      },
+      "material_overrides_srgb_hex": {
+        "body": "#70576C",
+        "accent": "#A39AAB",
+        "face": "#E2C7A8"
+      },
+      "accessory_ids": [
+        "scarf"
+      ]
+    },
+    {
+      "id": "late_shift_worker",
+      "base_rig": "assets/art/characters/stickman_base.glb",
+      "uniform_scale": 1.0,
+      "nominal_height_m": 1.75,
+      "proportions": {
+        "uniform_scale": 1.0,
+        "joint_offsets_unchanged": true
+      },
+      "material_overrides_srgb_hex": {
+        "body": "#4D585B",
+        "accent": "#B38D5E",
+        "face": "#B48B70"
+      },
+      "accessory_ids": [
+        "crossbody_bag"
+      ]
+    },
+    {
+      "id": "downtown_visitor",
+      "base_rig": "assets/art/characters/stickman_base.glb",
+      "uniform_scale": 1.12,
+      "nominal_height_m": 1.96,
+      "proportions": {
+        "uniform_scale": 1.12,
+        "joint_offsets_unchanged": true
+      },
+      "material_overrides_srgb_hex": {
+        "body": "#6B7D85",
+        "accent": "#78978C",
+        "face": "#D0A88E"
+      },
+      "accessory_ids": []
+    }
+  ]
+}

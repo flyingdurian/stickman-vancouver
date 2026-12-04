@@ -1,0 +1,52 @@
+name: ENGINE-010 Rainline Yard 02 (encrypted transfer)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/engine-010-rainline-02]
+    paths:
+      - 'native/toybox/**'
+      - 'tools/build_godot010.sh'
+      - 'tools/test_godot010_controls.py'
+      - '.github/workflows/engine010.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Import, smoke and export Linux and Windows
+        run: bash tools/build_godot010.sh
+      - name: Test actual packaged Linux keyboard controls
+        id: controls
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xdotool xvfb xauth
+          python3 -m pip install --break-system-packages pillow==11.3.0
+          chmod +x builds/engine010/Linux/stickman_rainline_02.x86_64
+          xvfb-run -a -s '-screen 0 960x540x24' python3 tools/test_godot010_controls.py
+      - name: Encrypt Windows and internal Linux exports with exact evidence
+        run: |
+          mkdir -p transfer
+          cd builds/engine010
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          cat SHA256SUMS
+          zip -q -r "$RUNNER_TEMP/rainline02.zip" .
+          cd ../..
+          sha256sum "$RUNNER_TEMP/rainline02.zip" | cut -d' ' -f1 > transfer/plain_sha256.txt
+          openssl rand -hex 32 > "$RUNNER_TEMP/transfer_key"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -pass file:"$RUNNER_TEMP/transfer_key" -in "$RUNNER_TEMP/rainline02.zip" -out transfer/rainline02.zip.enc
+          openssl pkeyutl -encrypt -pubin -inkey native/toybox/transfer_pub_010.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$RUNNER_TEMP/transfer_key" -out transfer/key.enc
+          rm -f "$RUNNER_TEMP/transfer_key" "$RUNNER_TEMP/rainline02.zip"
+          cat transfer/plain_sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: encrypted-rainline02-director-transfer
+          path: transfer/
+          retention-days: 1
+          compression-level: 0
+      - name: Require controls gate
+        if: steps.controls.outcome != 'success'
+        run: exit 1

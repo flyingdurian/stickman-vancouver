@@ -1,0 +1,9 @@
+{
+  "count": 61,
+  "loops": 16,
+  "source_bytes": 61538204,
+  "runtime_bytes": 8271889,
+  "max_decoded_peak_dbfs": -4.0,
+  "max_loop_seam_delta": 0.218017578125,
+  "checks": "source SHA, decoded frames/channels, peak <= -1 dBFS, seam delta <= max(0.025, source+0.015); no subjective audition or engine test"
+}

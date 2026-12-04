@@ -1,0 +1,42 @@
+{
+  "request_id": "ART-002D-backpack",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/accessories/backpack.glb",
+  "sha256": "f8ede89df3825d96e49eb97a137b95ddb0d4c1f1a8a2f3bb85766b4d25bcc278",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "bone-local attachment origin",
+  "bounds_m": [
+    [
+      -0.11500000208616257,
+      -0.2749999964237213,
+      -0.24250000089406967
+    ],
+    [
+      0.11500000208616257,
+      0.06750000089406967,
+      0.0925000000745058
+    ]
+  ],
+  "triangles": 60,
+  "materials": [
+    "accent",
+    "fabric_dark"
+  ],
+  "node_transforms": {},
+  "sockets": [],
+  "colliders": [],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Decorative rigid attachment, no additional joints/colliders; no collision or clipping tests in posed runtime."
+  ],
+  "attachment_space": "bone_local",
+  "attach_joint": "chest",
+  "variant_id": "harbour_commuter",
+  "material_override_slot": "accent"
+}
