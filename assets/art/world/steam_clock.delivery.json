@@ -1,0 +1,55 @@
+{
+  "request_id": "ART-001E",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/world/steam_clock.glb",
+  "units": "metres, Y up, +Z forward",
+  "sha256": "692e599ca94fbf599d987135ebf3a15e56be7e52df63bfb54e542f526cb1aea7",
+  "bytes": 92820,
+  "status": {
+    "delivered": true,
+    "tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "compatibility": "contracts/interfaces.md v0.3; engine-neutral glTF 2.0",
+  "provenance": {
+    "origin": "Original procedural geometry and authored palette/variant metadata generated specifically for STICKMAN: VANCOUVER for this delivery; no imported models, images, textures, third-party fonts in geometry, logos, recordings or game assets.",
+    "license": "Intended for project use and commercial redistribution subject to the project owner’s applicable rights and terms; no third-party asset-license obligations identified. No external source mesh or texture was used.",
+    "method": "Reproducible Python/NumPy/trimesh primitives and hand-authored geometry, glTF 2.0 serialization. Contact sheets are software-rendered from imported geometry."
+  },
+  "acceptance_evidence": {
+    "path": "assets/art/_delivery/ART-001/validation.json",
+    "request_id": "ART-001E",
+    "passed_checks": 11,
+    "total_checks": 11
+  },
+  "known_limitations": [
+    "Static clock hands and socket only; no steam effect, clock updates or sound."
+  ],
+  "technical_sidecar": {
+    "path": "assets/art/world/steam_clock.colliders.json",
+    "sha256": "8da063ae9f99f12e1c625718b11c9b42885a45b43b0c79995a23169e58252dcc"
+  },
+  "bounds_m": [
+    [
+      -0.69,
+      0.0,
+      -0.69
+    ],
+    [
+      0.69,
+      4.9,
+      0.69
+    ]
+  ],
+  "triangles": 3216,
+  "materials": [
+    "blackened",
+    "bronze",
+    "glass",
+    "brass",
+    "dial",
+    "eye"
+  ]
+}
