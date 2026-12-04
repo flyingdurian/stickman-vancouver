@@ -43,6 +43,11 @@ var injury_effects := true
 var hit_serial := 0
 var combat_rules: Dictionary = {}
 var combat_epoch := 0
+var injury_map: Dictionary = {}
+var effect_presets: Dictionary = {}
+var active_clip := ""
+var grounded_action := false
+var gear_debris: Array[RigidBody3D] = []
 var cascade_props: Array[RigidBody3D] = []
 var cascade_seen: Dictionary = {}
 var cascade_count := 0
@@ -64,6 +69,8 @@ var separated_fragments: Array[RigidBody3D] = []
 
 func _ready() -> void:
 	combat_rules=read_json("res://assets/combat_rules.json")
+	injury_map=read_json("res://assets/ART-006_injury_map.json")
+	effect_presets=read_json("res://assets/impact_presets.json")
 	if FileAccess.file_exists("res://assets/motion_pack.json"):
 		motion = read_json("res://assets/motion_pack.json")
 		for clip in motion.get("clips",[]):
@@ -71,6 +78,11 @@ func _ready() -> void:
 		motion_names = motion.get("source_rig",{}).get("joint_names",[])
 		if clips.size()==8 and motion_names.size()==18:
 			motion_label = "ART-005A"
+	var new_motion:=read_json("res://assets/ART-006_motion.json")
+	for clip in new_motion.get("clips",[]):
+		clips[clip.id]=clip
+	if clips.size()==13:
+		motion_label="ART-005A+ART-006"
 	super._ready()
 	start_msec = Time.get_ticks_msec()
 	for child in get_children():
@@ -533,7 +545,7 @@ func sample_clip(a: Dictionary, clip_id: String, t: float, alpha: float) -> void
 	motion_frames_used[clip_id] = int(motion_frames_used.get(clip_id,0))+1
 
 func pose(a: Dictionary, dt: float, speed: float) -> void:
-	if clips.size()!=8 or a.sk==null or a.down>0:
+	if clips.size()<8 or a.sk==null or a.down>0:
 		super.pose(a,dt,speed)
 		return
 	var sk: Skeleton3D = a.sk
@@ -548,6 +560,9 @@ func pose(a: Dictionary, dt: float, speed: float) -> void:
 	if speed>.15:
 		id = "run" if speed>2.4 else "walk"
 		playback = clampf(speed/(3.1 if id=="run" else 1.35),.5,1.65)
+		if int(a.get("leg_damage",0))>=20 and clips.has("limp_L"):
+			id="limp_L" if a.get("injury_leg","leg_L")=="leg_L" else "limp_R"
+			playback=clampf(speed/.82,.5,1.65)
 	if a.get("motion_id","")!=id:
 		t=0
 	t += dt*playback
@@ -555,7 +570,7 @@ func pose(a: Dictionary, dt: float, speed: float) -> void:
 	a.motion_time = t
 	var alpha := minf(1,dt*16.0)
 	if bool(a.is_player) and attack_elapsed>=0:
-		id = "heavy_swing" if attack_heavy else "light_swing"
+		id = active_clip if not active_clip.is_empty() else ("heavy_swing" if attack_heavy else "light_swing")
 		t = attack_elapsed*float(stats.attack_rate)/100.0
 		alpha = 1.0
 		a.rig.rotation.y = desired
@@ -569,12 +584,6 @@ func pose(a: Dictionary, dt: float, speed: float) -> void:
 		t = clampf(.21-float(a.stagger),0,.56)
 		alpha = maxf(.35,alpha)
 	sample_clip(a,id,t,alpha)
-	if bool(a.is_player) and kicking and attack_elapsed>=0:
-		kick_pose(sk,attack_elapsed)
-	elif speed>.15 and float(a.get("leg_damage",0))>20:
-		var leg := sk.find_bone("thigh_L" if a.get("injury_leg","leg_L")=="leg_L" else "thigh_R")
-		if leg>=0:
-			sk.set_bone_pose_rotation(leg,sk.get_bone_pose_rotation(leg).slerp(Quaternion.IDENTITY,.55))
 	if float(a.blend)>0:
 		a.blend = maxf(0,float(a.blend)-dt*2.8)
 		for row in a.recover_poses:
@@ -603,21 +612,23 @@ func attack_step(dt: float) -> void:
 		attack_elapsed=0
 		attack_heavy=buffered_heavy
 		kicking=kick_buffer
+		grounded_action=(kicking or attack_heavy) and grounded_nearby()
+		active_clip=("grounded_kick" if kicking else "grounded_strike") if grounded_action else ("standing_kick" if kicking else ("heavy_swing" if attack_heavy else "light_swing"))
 		kick_buffer=false
 		attack_buffer=0
 		attack_count+=1
 		strike_done=false
 		previous_tip=attack_tip(actors[0])
 		print("FEEL_SWING start=",tick," heavy=",attack_heavy)
-		print("RY02_SWING tick=",tick," kick=",kicking)
+		print("RY02_SWING tick=",tick," kick=",kicking," clip=",active_clip)
 	attack_buffer=maxf(0,attack_buffer-dt)
 	if attack_elapsed<0:
 		return
 	attack_elapsed+=dt
-	var clip: Dictionary = clips["heavy_swing" if attack_heavy else "light_swing"]
+	var clip: Dictionary = clips[active_clip]
 	var phase := attack_elapsed*float(stats.attack_rate)/100.0
-	var start := .19 if kicking else float(clip.markers_s.contact_start)
-	var end := .34 if kicking else float(clip.markers_s.contact_end)
+	var start := float(clip.markers_s.contact_start)
+	var end := float(clip.markers_s.contact_end)
 	pose(actors[0],0,0)
 	var tip := attack_tip(actors[0])
 	if phase>=start and phase<=end and not strike_done:
@@ -626,13 +637,15 @@ func attack_step(dt: float) -> void:
 				strike_done=true
 				break
 	previous_tip=tip
-	if phase>=(.62 if kicking else float(clip.duration_s)):
+	if phase>=float(clip.duration_s):
 		if not strike_done:
 			whiff_count+=1
 			print("FEEL_WHIFF tick=",tick)
 			notify("Miss — step closer and face your target")
 		attack_elapsed=-1.0
 		kicking=false
+		grounded_action=false
+		active_clip=""
 		cooldown=.025
 		actors[0].attack_pose=0.0
 
@@ -730,6 +743,9 @@ func reset_arena() -> void:
 	cascade_seen.clear()
 	cascade_count = 0
 	injury_nodes.clear()
+	gear_debris.clear()
+	active_clip=""
+	grounded_action=false
 	kicking = false
 	kick_buffer = false
 	wall_hp = 65
@@ -1023,24 +1039,33 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			kick_buffer=false
 	super._unhandled_key_input(e)
 
-func kick_pose(sk: Skeleton3D,t: float) -> void:
-	# Provisional lead motion, not ART-006. Local pose on unchanged rig.
-	var u:=clampf(t/.62,0,1)
-	var arc:=sin(u*PI)
-	var thigh:=sk.find_bone("thigh_R")
-	var shin:=sk.find_bone("shin_R")
-	if thigh>=0:
-		sk.set_bone_pose_rotation(thigh,Quaternion(Vector3.RIGHT,-1.15*arc))
-	if shin>=0:
-		sk.set_bone_pose_rotation(shin,Quaternion(Vector3.RIGHT,.85*sin(clampf(u*2,0,1)*PI)))
-	sk.force_update_all_bone_transforms()
+func grounded_nearby() -> bool:
+	for a in actors:
+		if a.is_player or a.terminal:
+			continue
+		if a.down>0:
+			for b in a.dolls:
+				var d:=planar(Vector3(b.position)-player.position)
+				if d.length()<1.65 and d.normalized().dot(actors[0].facing)>.05:
+					return true
+		elif a.blend>0:
+			var d:=planar(Vector3(a.body.position)-player.position)
+			if d.length()<1.65 and d.normalized().dot(actors[0].facing)>.05:
+				return true
+	return false
 
 func attack_tip(a: Dictionary) -> Vector3:
-	if not kicking:
+	if not clips.has(active_clip):
 		return hand_tip(a)
-	var sk: Skeleton3D=a.sk
-	var id:=sk.find_bone("foot_R")
-	return sk.global_transform*sk.get_bone_global_pose(id).origin+Vector3(a.facing)*.10
+	var clip:Dictionary=clips[active_clip]
+	if not clip.has("contact_trajectory"):
+		return hand_tip(a)
+	var trajectory:Dictionary=clip.contact_trajectory
+	var sk:Skeleton3D=a.sk
+	var id:=sk.find_bone(str(trajectory.joint))
+	if id<0:
+		return hand_tip(a)
+	return sk.global_transform*sk.get_bone_global_pose(id)*v_from(trajectory.contact_offset_joint_local_m)
 
 func region_for(a: Dictionary,point: Vector3,body: Node3D) -> String:
 	if body.has_meta("region"):
@@ -1086,8 +1111,8 @@ func resolve_contact(tip: Vector3) -> bool:
 				continue
 			var region:=region_for(a,tip,target)
 			var dir:=planar(target.global_position-player.position).normalized()
-			var kind := "grounded" if grounded and kicking else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
-			if grounded and not kicking:
+			var kind := "grounded" if grounded_action else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
+			if (grounded and not grounded_action) or (grounded_action and not grounded and a.blend<=0):
 				continue
 			var rule: Dictionary = combat_rules.actions[kind]
 			var profile: Dictionary = combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
@@ -1135,6 +1160,8 @@ func resolve_contact(tip: Vector3) -> bool:
 					a.injury_leg=region
 				if int(points[region])>=20:
 					add_injury(a,region)
+				if rule.detach and not guard and poise>=int(combat_rules.detach.min_poise) and int(points[region])>=45:
+					detach_wearable(a,region,dir)
 				if not guard and int(points[region])>=45 and int(a.get("bleed_left",0))==0 and int(a.get("bleed_spent",0))<6 and not a.terminal:
 					a.bleed_left=mini(3,6-int(a.get("bleed_spent",0)))
 					a.bleed_tick=tick+45
@@ -1144,26 +1171,80 @@ func resolve_contact(tip: Vector3) -> bool:
 			camera_kick=.18 if crit else (.13 if attack_heavy else .065)
 			combat_audio(outcome,guard,grounded,kicking,crit,affinity,actual)
 			damage_fx(tip,actual,outcome)
+			if protected and actual>0:
+				preset_fx(tip,"stagger_resisted")
 			notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
 			print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
-			print("RY02_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected)
+			print("RY02_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected," clip=",active_clip)
 			return true
 	return super.try_contact(tip)
 
 func add_injury(a: Dictionary,region: String) -> void:
-	var marks: Dictionary=a.get("injuries",{})
-	if marks.has(region):
+	if not injury_map.get("regions",{}).has(region):
 		return
-	var map:={"head":"head","torso":"chest","arm_L":"upper_arm_L","arm_R":"upper_arm_R","leg_L":"thigh_L","leg_R":"thigh_R"}
-	var mark: Node3D = primitive_attachment(a.sk,map[region],Vector3(.11,.045,.025),Color("#a34f54"),Vector3(0,.02,.16 if region=="head" else .07))
-	if mark!=null:
+	var data:Dictionary=injury_map.regions[region]
+	var marks:Dictionary=a.get("injuries",{})
+	var mark:Node3D
+	if marks.has(region):
+		mark=marks[region]
+	else:
+		var path:=str(data.expression_cover_asset if region=="head" and not a.is_player else data.asset).get_file()
+		var scene:=load("res://assets/"+path) as PackedScene
+		if scene==null:
+			return
+		mark=attach(a.sk,str(data.joint),scene)
+		if mark==null:
+			return
+		mark.position=v_from(data.translation_m)
+		mark.quaternion=q_from(data.rotation_xyzw)
+		mark.scale=v_from(data.scale)
 		marks[region]=mark
-		mark.visible=injury_effects
 		injury_nodes.append(mark)
 		a.injuries=marks
+	mark.visible=injury_effects
+	var points:=int(a.injury_points[region])
+	for index in range(data.nodes_low_to_high.size()):
+		var node:=mark.find_child(str(data.nodes_low_to_high[index]),true,false) as Node3D
+		if node!=null:
+			node.visible=index==0 or points>=45
+	print("RY02_INJURY region=",region," points=",points," asset=",mark.scene_file_path)
+
+func detach_wearable(a:Dictionary,region:String,dir:Vector3) -> void:
+	if a.is_player or gear_debris.size()>=6:
+		return
+	var slot:String="head" if region=="head" else ("chest" if region=="torso" else "")
+	if slot.is_empty() or a.get("detached_slots",[]).has(slot):
+		return
+	var file: String = "ridge_helmet.glb" if slot=="head" else "harbour_guard.glb"
+	var sk:Skeleton3D=a.sk
+	for attachment in sk.get_children():
+		if not attachment is BoneAttachment3D:
+			continue
+		for visual in attachment.get_children():
+			if not visual is Node3D or not str(visual.scene_file_path).ends_with(file):
+				continue
+			var p:Transform3D=visual.global_transform
+			var b:=RigidBody3D.new()
+			arena.add_child(b)
+			b.name="DetachedGear"
+			b.mass=.5
+			b.global_transform=Transform3D(p.basis.orthonormalized(),p.origin)
+			shape_box(b,Vector3(.4,.25,.4))
+			visual.reparent(b,true)
+			b.apply_central_impulse(dir*1.6+Vector3.UP*1.2)
+			var detached:Array=a.get("detached_slots",[])
+			detached.append(slot)
+			a.detached_slots=detached
+			gear_debris.append(b)
+			preset_fx(p.origin,"gear_detached")
+			print("RY02_GEAR slot=",slot," collectible=false")
+			return
 
 func damage_fx(p: Vector3,amount: int,outcome: String) -> void:
-	impact_mark(p,attack_heavy)
+	if amount>0:
+		preset_fx(p,"hit")
+	if outcome!="hit":
+		preset_fx(p,outcome)
 	var l:=Label3D.new()
 	arena.add_child(l)
 	l.global_position=p+Vector3(0,.4,0)
@@ -1302,3 +1383,79 @@ func run_test() -> void:
 		check(player.position.is_finite() and car.position.is_finite(),"finite_start")
 		print("TOYBOX_RESULT pass=",test_fail.is_empty()," failures=",test_fail)
 		get_tree().quit(0 if test_fail.is_empty() else 1)
+
+func preset_fx(p:Vector3,key:String) -> void:
+	if not effect_presets.get("presets",{}).has(key) or fx.size()>48:
+		return
+	var right:=camera.global_basis.x.normalized()
+	var up:=camera.global_basis.y.normalized()
+	var front:=camera.global_basis.z.normalized()
+	var layers:Array=effect_presets.presets[key].layers
+	for layer in layers:
+		if fx.size()>48:
+			break
+		var root:=Node3D.new()
+		arena.add_child(root)
+		root.global_transform=Transform3D(Basis(right,up,front),p)
+		fx.append(root)
+		var c:=Color(str(layer.rgba_srgb))
+		var material:=StandardMaterial3D.new()
+		material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color=c
+		material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		var shape:String=layer.shape
+		var lifetime:=float(layer.lifetime_s)
+		if shape=="ring":
+			var torus:=TorusMesh.new()
+			torus.inner_radius=.82
+			torus.outer_radius=1
+			torus.rings=16
+			torus.ring_segments=8
+			var v:=MeshInstance3D.new()
+			v.mesh=torus
+			v.material_override=material
+			root.add_child(v)
+			v.rotation.x=PI/2
+			root.scale=Vector3.ONE*float(layer.radius_m[0][1])
+			var tw:=root.create_tween()
+			tw.tween_property(root,"scale",Vector3.ONE*float(layer.radius_m[-1][1]),lifetime)
+		elif shape=="lightning_polylines":
+			for path in layer.paths_m:
+				for i in range(path.size()-1):
+					fx_segment(root,v_from(path[i]),v_from(path[i+1]),float(layer.width_m),material)
+		elif shape=="spark_streaks":
+			for line in layer.instances:
+				var a:=v_from(line.from_m)
+				var b:=v_from(line.to_m)
+				var v:=fx_segment(root,a,a+(b-a).normalized()*float(line.length_m),float(layer.width_m),material)
+				var tw:=v.create_tween()
+				tw.tween_property(v,"position",b,lifetime)
+		else:
+			var v:=MeshInstance3D.new()
+			var mesh:=TorusMesh.new()
+			mesh.inner_radius=.82
+			mesh.outer_radius=1
+			v.mesh=mesh
+			v.material_override=material
+			root.add_child(v)
+			v.rotation.x=PI/2
+			root.scale=Vector3.ONE*.22
+		var fade:=root.create_tween()
+		fade.tween_property(material,"albedo_color:a",0.0,lifetime)
+		fade.tween_callback(func():
+			fx.erase(root)
+			if is_instance_valid(root):
+				root.queue_free())
+	print("RY02_FX key=",key)
+
+func fx_segment(parent:Node3D,a:Vector3,b:Vector3,width:float,material:Material) -> MeshInstance3D:
+	var v:=MeshInstance3D.new()
+	var mesh:=BoxMesh.new()
+	mesh.size=Vector3(width,width,maxf(.001,a.distance_to(b)))
+	v.mesh=mesh
+	v.material_override=material
+	parent.add_child(v)
+	v.position=(a+b)*.5
+	if a.distance_to(b)>.001:
+		v.look_at(parent.to_global(b),parent.global_basis.y)
+	return v
