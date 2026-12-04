@@ -1,0 +1,836 @@
+{
+  "request_id": "ART-004A-fragments",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/world/destruction/toy_wall_fragments.glb",
+  "description": "toy_wall fracture assembly",
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "sha256": "32111056eb5c94256e6d6c5cb1c10788a4bf256b8683f2da446bfe5b46f8a6f0",
+  "bytes": 5620,
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -1.5,
+      0.0,
+      -0.12
+    ],
+    [
+      1.5,
+      2.0,
+      0.12
+    ]
+  ],
+  "triangles": 64,
+  "materials": [
+    "brick",
+    "brick_alt"
+  ],
+  "node_transforms": {
+    "fragment_01": {
+      "translation_m": [
+        -0.7200000000000001,
+        0.29333333333333333,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick_alt",
+      "local_bounds_m": [
+        [
+          -0.7799999999999999,
+          -0.29333333333333333,
+          -0.12
+        ],
+        [
+          0.7200000000000001,
+          0.5866666666666667,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_02": {
+      "translation_m": [
+        -0.22,
+        0.96,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick",
+      "local_bounds_m": [
+        [
+          -0.44000000000000006,
+          -0.96,
+          -0.12
+        ],
+        [
+          0.22,
+          1.04,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_03": {
+      "translation_m": [
+        -0.7200000000000001,
+        1.6266666666666667,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick",
+      "local_bounds_m": [
+        [
+          -0.7799999999999999,
+          -0.7466666666666667,
+          -0.12
+        ],
+        [
+          0.7200000000000001,
+          0.3733333333333333,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_04": {
+      "translation_m": [
+        -1.22,
+        0.96,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick_alt",
+      "local_bounds_m": [
+        [
+          -0.28,
+          -0.96,
+          -0.12
+        ],
+        [
+          0.5599999999999999,
+          1.04,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_05": {
+      "translation_m": [
+        0.7633333333333333,
+        0.37333333333333335,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick",
+      "local_bounds_m": [
+        [
+          -0.7633333333333333,
+          -0.37333333333333335,
+          -0.12
+        ],
+        [
+          0.7366666666666667,
+          0.7466666666666668,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_06": {
+      "translation_m": [
+        1.2633333333333334,
+        1.04,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick",
+      "local_bounds_m": [
+        [
+          -0.4733333333333334,
+          -1.04,
+          -0.12
+        ],
+        [
+          0.23666666666666658,
+          0.96,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_07": {
+      "translation_m": [
+        0.7633333333333333,
+        1.7066666666666668,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick_alt",
+      "local_bounds_m": [
+        [
+          -0.7633333333333333,
+          -0.5866666666666667,
+          -0.12
+        ],
+        [
+          0.7366666666666667,
+          0.2933333333333332,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    },
+    "fragment_08": {
+      "translation_m": [
+        0.26333333333333336,
+        1.04,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "parent": "asset_root",
+      "material": "brick",
+      "local_bounds_m": [
+        [
+          -0.26333333333333336,
+          -1.04,
+          -0.12
+        ],
+        [
+          0.5266666666666666,
+          0.96,
+          0.12
+        ]
+      ],
+      "triangles": 8
+    }
+  },
+  "sockets": [
+    {
+      "node": "module_anchor",
+      "parent": "asset_root",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "direction_local": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "node": "fragment_01",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          -0.7799999999999999,
+          -0.29333333333333333,
+          -0.12
+        ],
+        [
+          0.7200000000000001,
+          -0.29333333333333333,
+          -0.12
+        ],
+        [
+          0.06000000000000005,
+          0.5866666666666667,
+          -0.12
+        ],
+        [
+          -0.7799999999999999,
+          -0.29333333333333333,
+          0.12
+        ],
+        [
+          0.7200000000000001,
+          -0.29333333333333333,
+          0.12
+        ],
+        [
+          0.06000000000000005,
+          0.5866666666666667,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_02",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          0.22,
+          -0.96,
+          -0.12
+        ],
+        [
+          0.22,
+          1.04,
+          -0.12
+        ],
+        [
+          -0.44000000000000006,
+          -0.07999999999999996,
+          -0.12
+        ],
+        [
+          0.22,
+          -0.96,
+          0.12
+        ],
+        [
+          0.22,
+          1.04,
+          0.12
+        ],
+        [
+          -0.44000000000000006,
+          -0.07999999999999996,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_03",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          0.7200000000000001,
+          0.3733333333333333,
+          -0.12
+        ],
+        [
+          -0.7799999999999999,
+          0.3733333333333333,
+          -0.12
+        ],
+        [
+          0.06000000000000005,
+          -0.7466666666666667,
+          -0.12
+        ],
+        [
+          0.7200000000000001,
+          0.3733333333333333,
+          0.12
+        ],
+        [
+          -0.7799999999999999,
+          0.3733333333333333,
+          0.12
+        ],
+        [
+          0.06000000000000005,
+          -0.7466666666666667,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_04",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          -0.28,
+          1.04,
+          -0.12
+        ],
+        [
+          -0.28,
+          -0.96,
+          -0.12
+        ],
+        [
+          0.5599999999999999,
+          -0.07999999999999996,
+          -0.12
+        ],
+        [
+          -0.28,
+          1.04,
+          0.12
+        ],
+        [
+          -0.28,
+          -0.96,
+          0.12
+        ],
+        [
+          0.5599999999999999,
+          -0.07999999999999996,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_05",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          -0.7633333333333333,
+          -0.37333333333333335,
+          -0.12
+        ],
+        [
+          0.7366666666666667,
+          -0.37333333333333335,
+          -0.12
+        ],
+        [
+          0.026666666666666727,
+          0.7466666666666668,
+          -0.12
+        ],
+        [
+          -0.7633333333333333,
+          -0.37333333333333335,
+          0.12
+        ],
+        [
+          0.7366666666666667,
+          -0.37333333333333335,
+          0.12
+        ],
+        [
+          0.026666666666666727,
+          0.7466666666666668,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_06",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          0.23666666666666658,
+          -1.04,
+          -0.12
+        ],
+        [
+          0.23666666666666658,
+          0.96,
+          -0.12
+        ],
+        [
+          -0.4733333333333334,
+          0.08000000000000007,
+          -0.12
+        ],
+        [
+          0.23666666666666658,
+          -1.04,
+          0.12
+        ],
+        [
+          0.23666666666666658,
+          0.96,
+          0.12
+        ],
+        [
+          -0.4733333333333334,
+          0.08000000000000007,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_07",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          0.7366666666666667,
+          0.2933333333333332,
+          -0.12
+        ],
+        [
+          -0.7633333333333333,
+          0.2933333333333332,
+          -0.12
+        ],
+        [
+          0.026666666666666727,
+          -0.5866666666666667,
+          -0.12
+        ],
+        [
+          0.7366666666666667,
+          0.2933333333333332,
+          0.12
+        ],
+        [
+          -0.7633333333333333,
+          0.2933333333333332,
+          0.12
+        ],
+        [
+          0.026666666666666727,
+          -0.5866666666666667,
+          0.12
+        ]
+      ]
+    },
+    {
+      "node": "fragment_08",
+      "shape": "convex",
+      "vertices_m": [
+        [
+          -0.26333333333333336,
+          0.96,
+          -0.12
+        ],
+        [
+          -0.26333333333333336,
+          -1.04,
+          -0.12
+        ],
+        [
+          0.5266666666666666,
+          0.08000000000000007,
+          -0.12
+        ],
+        [
+          -0.26333333333333336,
+          0.96,
+          0.12
+        ],
+        [
+          -0.26333333333333336,
+          -1.04,
+          0.12
+        ],
+        [
+          0.5266666666666666,
+          0.08000000000000007,
+          0.12
+        ]
+      ]
+    }
+  ],
+  "lod_intent": "Single lightweight LOD0; runtime LOD and physics policy lead-owned",
+  "compatibility": "glTF 2.0 / contract v0.3; art-side proposal only",
+  "provenance": "Original procedural geometry for STICKMAN: VANCOUVER; no third-party geometry, images, logos or textures. Intended for project use and commercial redistribution subject to owner rights.",
+  "known_limitations": [
+    "Reusable pivot-local convex toy chunks; no automatic fracture or dynamic simulation; runtime not tested."
+  ],
+  "pairing": {
+    "intact_path": "assets/art/world/destruction/toy_wall_intact.glb",
+    "fragment_path": "assets/art/world/destruction/toy_wall_fragments.glb",
+    "fragments": [
+      {
+        "node": "fragment_01",
+        "translation_m": [
+          -0.7200000000000001,
+          0.29333333333333333,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.7799999999999999,
+            -0.29333333333333333,
+            -0.12
+          ],
+          [
+            0.7200000000000001,
+            0.5866666666666667,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_01"
+      },
+      {
+        "node": "fragment_02",
+        "translation_m": [
+          -0.22,
+          0.96,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.44000000000000006,
+            -0.96,
+            -0.12
+          ],
+          [
+            0.22,
+            1.04,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_02"
+      },
+      {
+        "node": "fragment_03",
+        "translation_m": [
+          -0.7200000000000001,
+          1.6266666666666667,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.7799999999999999,
+            -0.7466666666666667,
+            -0.12
+          ],
+          [
+            0.7200000000000001,
+            0.3733333333333333,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_03"
+      },
+      {
+        "node": "fragment_04",
+        "translation_m": [
+          -1.22,
+          0.96,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.28,
+            -0.96,
+            -0.12
+          ],
+          [
+            0.5599999999999999,
+            1.04,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_04"
+      },
+      {
+        "node": "fragment_05",
+        "translation_m": [
+          0.7633333333333333,
+          0.37333333333333335,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.7633333333333333,
+            -0.37333333333333335,
+            -0.12
+          ],
+          [
+            0.7366666666666667,
+            0.7466666666666668,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_05"
+      },
+      {
+        "node": "fragment_06",
+        "translation_m": [
+          1.2633333333333334,
+          1.04,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.4733333333333334,
+            -1.04,
+            -0.12
+          ],
+          [
+            0.23666666666666658,
+            0.96,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_06"
+      },
+      {
+        "node": "fragment_07",
+        "translation_m": [
+          0.7633333333333333,
+          1.7066666666666668,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.7633333333333333,
+            -0.5866666666666667,
+            -0.12
+          ],
+          [
+            0.7366666666666667,
+            0.2933333333333332,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_07"
+      },
+      {
+        "node": "fragment_08",
+        "translation_m": [
+          0.26333333333333336,
+          1.04,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "bounds_local_m": [
+          [
+            -0.26333333333333336,
+            -1.04,
+            -0.12
+          ],
+          [
+            0.5266666666666666,
+            0.96,
+            0.12
+          ]
+        ],
+        "collider_node": "fragment_08"
+      }
+    ],
+    "retained_static_nodes": [],
+    "states": {
+      "intact": {
+        "asset": "assets/art/world/destruction/toy_wall_intact.glb"
+      },
+      "damaged": {
+        "asset": "assets/art/world/destruction/toy_wall_fragments.glb",
+        "hidden_or_detached_nodes": [
+          "fragment_01"
+        ],
+        "retain_other_fragments": true
+      },
+      "fractured": {
+        "asset": "assets/art/world/destruction/toy_wall_fragments.glb",
+        "detach_nodes": [
+          "fragment_01",
+          "fragment_02",
+          "fragment_03",
+          "fragment_04",
+          "fragment_05",
+          "fragment_06",
+          "fragment_07",
+          "fragment_08"
+        ]
+      },
+      "reset": {
+        "asset": "assets/art/world/destruction/toy_wall_intact.glb",
+        "remove_all_spawned_fragments": true
+      }
+    },
+    "note": "Fictional decorative non-load-bearing toy module; authored chunk swaps only; no structural simulation, fracture forces or thresholds. Lead owns pooling, reset, masses and activation."
+  },
+  "facade_category": "generic fictional low-rise masonry infill",
+  "acceptance_evidence": "assets/art/_delivery/ART-004/validation.json"
+}
