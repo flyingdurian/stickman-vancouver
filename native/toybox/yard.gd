@@ -17,6 +17,9 @@ var title_panel: PanelContainer
 var objective_panel: PanelContainer
 var fx: Array[Node3D] = []
 var motion: Dictionary = {}
+var clips: Dictionary = {}
+var motion_names: Array = []
+var motion_frames_used: Dictionary = {}
 var motion_label := "PROVISIONAL_LEAD"
 var last_step := 0
 var last_sound_time := 0
@@ -31,6 +34,11 @@ var separated_fragments: Array[RigidBody3D] = []
 func _ready() -> void:
 	if FileAccess.file_exists("res://assets/motion_pack.json"):
 		motion = read_json("res://assets/motion_pack.json")
+		for clip in motion.get("clips",[]):
+			clips[clip.id] = clip
+		motion_names = motion.get("source_rig",{}).get("joint_names",[])
+		if clips.size()==8 and motion_names.size()==18:
+			motion_label = "ART-005A"
 	super._ready()
 	start_msec = Time.get_ticks_msec()
 	for child in get_children():
@@ -355,36 +363,130 @@ func make_ui() -> void:
 	shop.add_theme_stylebox_override("panel",panel_style(Color("#23333df2"),Color("#668c90")))
 	shop.move_to_front()
 
-func pose(a: Dictionary, dt: float, speed: float) -> void:
-	super.pose(a,dt,speed)
-	# Provisional authored-by-lead accents, until ART-005 exact motion is available.
+func q_from(v: Array) -> Quaternion:
+	return Quaternion(float(v[0]),float(v[1]),float(v[2]),float(v[3])).normalized()
+
+func v_from(v: Array) -> Vector3:
+	return Vector3(float(v[0]),float(v[1]),float(v[2]))
+
+func sample_clip(a: Dictionary, clip_id: String, t: float, alpha: float) -> void:
 	var sk: Skeleton3D = a.sk
-	if sk == null or a.down>0 or a.blend>0:
-		return
-	var moving := clampf(speed/4.0,0,1)
-	var phase := float(a.phase)
-	var spine := sk.find_bone("spine")
-	var pelvis := sk.find_bone("pelvis")
-	var chest := sk.find_bone("chest")
-	var guard: bool = bool(a.is_player) and Input.is_physical_key_pressed(KEY_B)
-	if spine>=0:
-		sk.set_bone_pose_rotation(spine,sk.get_bone_rest(spine).basis.get_rotation_quaternion()*Quaternion.from_euler(Vector3(-.09*moving, sin(phase)*.10*moving,cos(phase)*.035*moving)))
-	if pelvis>=0:
-		var base := sk.get_bone_rest(pelvis).origin
-		base.y += (.012+.027*moving)*sin(phase*2.0)
-		sk.set_bone_pose_position(pelvis,base)
-	if chest>=0:
-		sk.set_bone_pose_rotation(chest,sk.get_bone_rest(chest).basis.get_rotation_quaternion())
-	if chest>=0 and a.is_player and attack_elapsed>=0:
-		var wind := .16 if attack_heavy else .085
-		var turn := sin(clampf(attack_elapsed/(wind+.18),0,1)*PI)*(.38 if attack_heavy else .18)
-		sk.set_bone_pose_rotation(chest,sk.get_bone_rest(chest).basis.get_rotation_quaternion()*Quaternion(Vector3.UP,turn))
-	if guard:
-		bone_aim(sk,"upper_arm_L","forearm_L",Vector3(-.13,.14,.25),.94)
-		bone_aim(sk,"forearm_L","hand_L",Vector3(.15,.28,.10),.94)
-		bone_aim(sk,"upper_arm_R","forearm_R",Vector3(.13,.14,.25),.94)
-		bone_aim(sk,"forearm_R","hand_R",Vector3(-.15,.28,.10),.94)
+	var clip: Dictionary = clips[clip_id]
+	var frames: Array = clip.frames
+	var duration := float(clip.duration_s)
+	t = fposmod(t,duration) if clip.loop else clampf(t,0,duration)
+	var hi := 1
+	while hi<frames.size()-1 and float(frames[hi].t)<t:
+		hi += 1
+	var lo := hi-1
+	var left: Dictionary = frames[lo]
+	var right: Dictionary = frames[hi]
+	var w := clampf((t-float(left.t))/maxf(.0001,float(right.t)-float(left.t)),0,1)
+	for k in range(motion_names.size()):
+		var id := sk.find_bone(str(motion_names[k]))
+		if id<0:
+			continue
+		var q := q_from(left.q[k]).slerp(q_from(right.q[k]),w)
+		# The source rest rotations are identity; Godot local pose uses absolute locals.
+		sk.set_bone_pose_rotation(id,sk.get_bone_pose_rotation(id).slerp(q,alpha))
+		if motion_names[k]=="pelvis":
+			var p := v_from(left.p).lerp(v_from(right.p),w)
+			sk.set_bone_pose_position(id,sk.get_bone_pose_position(id).lerp(p,alpha))
 	sk.force_update_all_bone_transforms()
+	motion_frames_used[clip_id] = int(motion_frames_used.get(clip_id,0))+1
+
+func pose(a: Dictionary, dt: float, speed: float) -> void:
+	if clips.size()!=8 or a.sk==null or a.down>0:
+		super.pose(a,dt,speed)
+		return
+	var sk: Skeleton3D = a.sk
+	var f: Vector3 = a.facing
+	var desired := atan2(f.x,f.z)
+	a.rig.rotation.y = lerp_angle(a.rig.rotation.y,desired,minf(1,dt*20.0)) if dt>0 else a.rig.rotation.y
+	var id := "ready_loose"
+	if a.aggressive or (bool(a.is_player) and Input.is_physical_key_pressed(KEY_B)):
+		id = "ready_guard"
+	var t := float(a.get("motion_time",0.0))
+	var playback := 1.0
+	if speed>.15:
+		id = "run" if speed>2.4 else "walk"
+		playback = clampf(speed/(3.1 if id=="run" else 1.35),.5,1.65)
+	if a.get("motion_id","")!=id:
+		t=0
+	t += dt*playback
+	a.motion_id = id
+	a.motion_time = t
+	var alpha := minf(1,dt*16.0)
+	if bool(a.is_player) and attack_elapsed>=0:
+		id = "heavy_swing" if attack_heavy else "light_swing"
+		t = attack_elapsed*float(stats.attack_rate)/100.0
+		alpha = 1.0
+		a.rig.rotation.y = desired
+	elif not bool(a.is_player) and float(a.attack_pose)>0:
+		id = "light_swing"
+		t = (1.0-float(a.attack_pose))*.385
+		a.attack_pose = maxf(0,float(a.attack_pose)-dt/0.385)
+		alpha = 1.0
+	elif float(a.stagger)>0 and Vector3(a.knock).length()>.1:
+		id = "stagger"
+		t = clampf(.21-float(a.stagger),0,.56)
+		alpha = maxf(.35,alpha)
+	sample_clip(a,id,t,alpha)
+	if float(a.blend)>0:
+		a.blend = maxf(0,float(a.blend)-dt*2.8)
+		for row in a.recover_poses:
+			sk.set_bone_global_pose_override(int(row[0]),sk.global_transform.affine_inverse()*row[1],float(a.blend),true)
+		if a.blend<=0:
+			sk.clear_bones_global_pose_override()
+			a.recover_poses.clear()
+	sk.force_update_all_bone_transforms()
+
+func hand_tip(a: Dictionary) -> Vector3:
+	var sk: Skeleton3D = a.sk
+	var id := sk.find_bone("hand_R")
+	if id<0:
+		return super.hand_tip(a)
+	var pose_world := sk.global_transform*sk.get_bone_global_pose(id)
+	return pose_world*Vector3(0,0,.27)
+
+func attack_step(dt: float) -> void:
+	if seated or shop_open or player_hp<=0 or actors[0].down>0:
+		attack_elapsed=-1.0
+		attack_buffer=0
+		actors[0].attack_pose=0.0
+		return
+	if attack_elapsed<0 and attack_buffer>0 and cooldown<=0:
+		attack_elapsed=0
+		attack_heavy=buffered_heavy
+		attack_buffer=0
+		attack_count+=1
+		strike_done=false
+		previous_tip=hand_tip(actors[0])
+		print("FEEL_SWING start=",tick," heavy=",attack_heavy)
+	attack_buffer=maxf(0,attack_buffer-dt)
+	if attack_elapsed<0:
+		return
+	attack_elapsed+=dt
+	var clip: Dictionary = clips["heavy_swing" if attack_heavy else "light_swing"]
+	var phase := attack_elapsed*float(stats.attack_rate)/100.0
+	var start := float(clip.markers_s.contact_start)
+	var end := float(clip.markers_s.contact_end)
+	pose(actors[0],0,0)
+	var tip := hand_tip(actors[0])
+	if phase>=start and phase<=end and not strike_done:
+		for n in range(7):
+			if try_contact(previous_tip.lerp(tip,float(n)/6)):
+				strike_done=true
+				break
+	previous_tip=tip
+	if phase>=float(clip.duration_s):
+		if not strike_done:
+			whiff_count+=1
+			print("FEEL_WHIFF tick=",tick)
+			notify("Miss — step closer and face your target")
+		attack_elapsed=-1.0
+		cooldown=.025
+		actors[0].attack_pose=0.0
 
 func impact_mark(p: Vector3, heavy: bool) -> void:
 	super.impact_mark(p,heavy)
@@ -404,6 +506,8 @@ func impact_mark(p: Vector3, heavy: bool) -> void:
 				shard.queue_free())
 
 func _physics_process(dt: float) -> void:
+	if not actors.is_empty():
+		actors[0].stagger = maxf(0,float(actors[0].stagger)-dt)
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
 		return
@@ -444,6 +548,8 @@ func _physics_process(dt: float) -> void:
 	if seated:
 		bottom_line.text = "SEDAN   /   %.0f km/h    •    %d%% integrity    •    E exit" % [planar(car.linear_velocity).length()*3.6,car_hp]
 	# Real render/physics trace for measuring the sequence; no state injection.
+	if trace_mode and tick%180==0:
+		print("YARD_MOTION ",motion_frames_used)
 	if trace_mode and tick%30==0:
 		print("YARD_TRACE tick=",tick," player=",player.position," ball=",ball.position," ball_speed=",ball.linear_velocity.length()," pins=",pin_count," fps=",Engine.get_frames_per_second())
 

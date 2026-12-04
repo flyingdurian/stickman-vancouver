@@ -13,8 +13,10 @@ sed -i 's|res://toybox.tscn|res://yard.tscn|; s|0.6C Physics Feel|Rainline Yard 
 art=5d50b449b4a85f4f58ad4a101c3e3febe7545f19
 game=c52670ab87c7d7b7d504c4718d49954b846ecf17
 sim=b146a7dee7fe3da55b1525120c56f8ae66873802
-for ref in "$art" "$game" "$sim"; do git fetch --no-tags origin "$ref"; done
+motion=d21c1befc75cc5bec7937eacf60605d7059b93c3
+for ref in "$art" "$game" "$sim" "$motion"; do git fetch --no-tags origin "$ref"; done
 git archive "$art" assets/art/characters/equipment assets/art/characters/expressions assets/art/vehicles/damage assets/art/world/destruction | tar -x -C "$work/source"
+git archive "$motion" assets/art/characters/motion | tar -x -C "$work/source"
 git archive "$game" data/gameplay | tar -x -C "$work/source"
 git archive "$sim" data/simulation/sim004 | tar -x -C "$work/source"
 python3 - "$work" "$root" <<'PY'
@@ -29,6 +31,10 @@ for name in names:
  p=next((w/'source/assets/art').rglob(name+'.glb'));meta=json.loads(p.with_suffix('.delivery.json').read_text());assert sha(p)==meta['sha256'];shutil.copy(p,dest/p.name);print('ASSET_VERIFIED',p.name,sha(p))
 for path in ['data/gameplay/catalog.json','data/simulation/sim004/v0.1.0/opponent_archetypes.json']:
  p=w/'source'/path;shutil.copy(p,dest/p.name);print('DATA_PINNED',p.name,sha(p))
+p=w/"source/assets/art/characters/motion/ART-005_motion.json"
+assert sha(p)=="ef49f676ff6c691228596c232888d7384b39f8c1ae08dc7286d6e65b5be6792a"
+assert json.loads(p.read_text())["source_rig"]["sha256"]==sha(dest/"stickman_base.glb")
+shutil.copy(p,dest/"motion_pack.json");print("MOTION_VERIFIED",sha(p))
 expected={'punch':'c320dd30d4a9e70056d34366f5e53ece7cfa4611a92c38004092285970ff4dd8','guard':'87436ba17b055cb58a62bc2456a7b8f704b04ab0d7066f060680bad55ff79a64','fall':'c9c04d6b6028be1d5187c458882fd2b39a8257d5aa50909609325284be41ae9c','wood':'141f35a3166d5e22d09e8340a9f8ef99ad9f8f1d3db9e20a657223bd804863e0','pickup':'953b28b1e00d6d868618a6c1ec24caa200986b612a6ee39d8e591b3a27c8677a','shop':'67f051bfae3c51db7aea70472b4898dc3d161466191e46ad4b4a12d661863a8c','toy':'8ed8730ec867b010e3624c409033849e242cf29e039c8c60ecf444510f52b383','car_heavy':'2f4a71ff6b3d67a20a59d326abfdb3fd80ea784d85137ca1b13c9009ca4506fc'}
 for name,h in expected.items():
  p=w/'project/audio'/(name+'.wav'); assert sha(p)==h;print('AUDIO_VERIFIED',name,h)
