@@ -1,0 +1,739 @@
+{
+  "task_id": "SIM-002",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "depends_on": [
+    "SIM-001A v0.1.0",
+    "SIM-001B v0.1.0",
+    "SIM-002 profiles v0.1.0"
+  ],
+  "cases": [
+    {
+      "id": "cautious_guard",
+      "seed": 1,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "guard"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "no immediate hit",
+        "not flee"
+      ]
+    },
+    {
+      "id": "assertive_urgent_dodge",
+      "seed": 2,
+      "initial": {
+        "profile_id": "npc.assertive.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 90,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "dodge"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          220,
+          320
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard"
+      ]
+    },
+    {
+      "id": "protective_friend_help",
+      "seed": 3,
+      "initial": {
+        "profile_id": "npc.protective.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 80,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "help"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          260,
+          360
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard",
+        "not report"
+      ]
+    },
+    {
+      "id": "protective_stranger_witness",
+      "seed": 4,
+      "initial": {
+        "profile_id": "npc.protective.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "witness"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          260,
+          360
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not help"
+      ]
+    },
+    {
+      "id": "aggressive_stand_ground",
+      "seed": 5,
+      "initial": {
+        "profile_id": "npc.aggressive.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "guard"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          180,
+          280
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not flee",
+        "no autonomous damage"
+      ]
+    },
+    {
+      "id": "anxious_flee",
+      "seed": 6,
+      "initial": {
+        "profile_id": "npc.anxious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "flee"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          480,
+          580
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard"
+      ]
+    },
+    {
+      "id": "indifferent_continue",
+      "seed": 7,
+      "initial": {
+        "profile_id": "npc.indifferent.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          650,
+          750
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not witness",
+        "not report"
+      ]
+    },
+    {
+      "id": "low_stamina_retreat",
+      "seed": 8,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 10,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "retreat"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard",
+        "not dodge"
+      ]
+    },
+    {
+      "id": "reaction_delay",
+      "seed": 9,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 100,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard"
+      ]
+    },
+    {
+      "id": "occluded_threat",
+      "seed": 10,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": false,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard",
+        "not witness"
+      ]
+    },
+    {
+      "id": "outside_range",
+      "seed": 11,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 13,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard"
+      ]
+    },
+    {
+      "id": "behind_observer",
+      "seed": 12,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": false,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard"
+      ]
+    },
+    {
+      "id": "report_personal_memory",
+      "seed": 13,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": false,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": {
+          "event_id": "evt.hit.1",
+          "observed_at_s": 11,
+          "expires_at_s": 131,
+          "observed_actor_id": "npc.actor.a",
+          "confidence": 85,
+          "reported": false
+        }
+      },
+      "expected": {
+        "action": "report"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not witness",
+        "no ground truth suspect"
+      ]
+    },
+    {
+      "id": "expired_report",
+      "seed": 14,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": false,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": {
+          "event_id": "evt.hit.1",
+          "observed_at_s": 11,
+          "expires_at_s": 20,
+          "observed_actor_id": "npc.actor.a",
+          "confidence": 85,
+          "reported": false
+        }
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not report"
+      ]
+    },
+    {
+      "id": "already_reported",
+      "seed": 15,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": false,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": {
+          "event_id": "evt.hit.1",
+          "observed_at_s": 11,
+          "expires_at_s": 131,
+          "observed_actor_id": "npc.actor.a",
+          "confidence": 85,
+          "reported": true
+        }
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not report"
+      ]
+    },
+    {
+      "id": "deescalation",
+      "seed": 16,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": true,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard",
+        "not flee"
+      ]
+    },
+    {
+      "id": "deescalation_retains_evidence",
+      "seed": 17,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": true,
+        "now_s": 20,
+        "memory": {
+          "event_id": "evt.hit.1",
+          "observed_at_s": 11,
+          "expires_at_s": 131,
+          "observed_actor_id": "npc.actor.a",
+          "confidence": 85,
+          "reported": false
+        }
+      },
+      "expected": {
+        "action": "report"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard",
+        "not help"
+      ]
+    },
+    {
+      "id": "exhausted",
+      "seed": 18,
+      "initial": {
+        "profile_id": "npc.cautious.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 0,
+        "threat": "self",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "continue_schedule"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          350,
+          450
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not guard",
+        "not dodge",
+        "not flee"
+      ]
+    },
+    {
+      "id": "indifferent_reports_serious_observation",
+      "seed": 19,
+      "initial": {
+        "profile_id": "npc.indifferent.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 50,
+        "relationship": 0,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": {
+          "event_id": "evt.hit.1",
+          "observed_at_s": 11,
+          "expires_at_s": 131,
+          "observed_actor_id": "npc.actor.a",
+          "confidence": 85,
+          "reported": false
+        }
+      },
+      "expected": {
+        "action": "report"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          650,
+          750
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not help"
+      ]
+    },
+    {
+      "id": "protective_high_danger",
+      "seed": 20,
+      "initial": {
+        "profile_id": "npc.protective.1",
+        "distance_m": 4,
+        "line_of_sight": true,
+        "in_fov": true,
+        "elapsed_ms": 1000,
+        "stamina": 100,
+        "threat": "other",
+        "urgency": 95,
+        "relationship": 80,
+        "deescalated": false,
+        "now_s": 20,
+        "memory": null
+      },
+      "expected": {
+        "action": "witness"
+      },
+      "bounds": {
+        "reaction_delay_ms": [
+          260,
+          360
+        ],
+        "stamina_delta": [
+          0,
+          0
+        ]
+      },
+      "negative_checks": [
+        "not help",
+        "not guard"
+      ]
+    }
+  ]
+}
