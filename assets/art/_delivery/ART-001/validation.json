@@ -1,0 +1,266 @@
+{
+  "contract_version": "0.3",
+  "results": {
+    "ART-001A": {
+      "path": "assets/art/characters/stickman_base.glb",
+      "checks": {
+        "independent_loader_nonempty": true,
+        "ground_origin_y_zero": true,
+        "unique_node_names": true,
+        "no_external_textures_or_buffers": true,
+        "primitive_indices_normals_materials_bounds_valid": true,
+        "triangle_count_matches_importer": true,
+        "collider_node_references_exist": true,
+        "material_metadata_matches": true,
+        "named_nodes_survive_independent_import": true,
+        "height_exact_1_75m": true,
+        "centred_feet_and_symmetric_x_bounds": true,
+        "exact_18_joint_names": true,
+        "exact_joint_parent_hierarchy": true,
+        "all_17_physical_joints_have_collision_proxies": true,
+        "all_inverse_bind_matrices_identity_in_rest_pose": true,
+        "sidecar_joint_transforms_match_glb": true,
+        "one_shared_skin_mesh_node": true,
+        "one_weight_per_vertex_all_body_joints_used": true,
+        "numerical_pose_test_left_arm_only": true
+      },
+      "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "bytes": 175844,
+      "importer": "trimesh 4.11.1, force=scene, process=False",
+      "bounds_m": [
+        [
+          -0.48056,
+          0.0,
+          -0.23
+        ],
+        [
+          0.48056,
+          1.75,
+          0.23
+        ]
+      ],
+      "triangles": 4544,
+      "material_names": [
+        "ink",
+        "body",
+        "accent",
+        "face",
+        "eye",
+        "shoe"
+      ],
+      "geometry_primitives": 6,
+      "pose_test": {
+        "rest_max_abs_error_m": 5.245208734017126e-08,
+        "left_arm_max_displacement_m": 0.2988538299494523,
+        "other_body_max_displacement_m": 5.245208734017126e-08,
+        "method": "evaluate weighted vertices with rest vs 30-degree arm rotation; not an engine animation/physics test"
+      },
+      "status": "tested"
+    },
+    "ART-001B": {
+      "path": "assets/art/characters/variants.json",
+      "checks": {
+        "six_unique_civilian_variants": true,
+        "same_rig_no_joint_mutation": true,
+        "all_scales_in_contract_range": true,
+        "palette_slots_and_accessory_ids_resolve": true,
+        "accessory_attachment_joints_and_slots_resolve": true
+      },
+      "sha256": "62b128da43a15cee1b1182d93635a9ffff2f745981587ca4b8a3d8a9d9b448a7",
+      "bytes": 5361,
+      "status": "tested"
+    },
+    "ART-001C": {
+      "path": "assets/art/world/canada_place.glb",
+      "checks": {
+        "independent_loader_nonempty": true,
+        "ground_origin_y_zero": true,
+        "unique_node_names": true,
+        "no_external_textures_or_buffers": true,
+        "primitive_indices_normals_materials_bounds_valid": true,
+        "triangle_count_matches_importer": true,
+        "collider_node_references_exist": true,
+        "material_metadata_matches": true,
+        "named_nodes_survive_independent_import": true,
+        "five_distinct_sail_nodes": true
+      },
+      "sha256": "f8c2cdcf0d0153951baa4191323058155dc7861b71205f4debfe248a3767a136",
+      "bytes": 63036,
+      "importer": "trimesh 4.11.1, force=scene, process=False",
+      "bounds_m": [
+        [
+          -17.0,
+          0.0,
+          -58.0
+        ],
+        [
+          17.0,
+          20.799999,
+          58.0
+        ]
+      ],
+      "triangles": 1860,
+      "material_names": [
+        "concrete",
+        "dark_concrete",
+        "glass",
+        "sail_edge",
+        "steel",
+        "sail"
+      ],
+      "geometry_primitives": 20,
+      "status": "tested"
+    },
+    "ART-001D": {
+      "path": "assets/art/world/harbour_centre.glb",
+      "checks": {
+        "independent_loader_nonempty": true,
+        "ground_origin_y_zero": true,
+        "unique_node_names": true,
+        "no_external_textures_or_buffers": true,
+        "primitive_indices_normals_materials_bounds_valid": true,
+        "triangle_count_matches_importer": true,
+        "collider_node_references_exist": true,
+        "material_metadata_matches": true,
+        "named_nodes_survive_independent_import": true,
+        "tower_and_observation_deck_nodes": true
+      },
+      "sha256": "ba195347a653884efafb4a44c0b5d4f9e3d459e173d742965140e2374341a938",
+      "bytes": 59144,
+      "importer": "trimesh 4.11.1, force=scene, process=False",
+      "bounds_m": [
+        [
+          -21.0,
+          0.0,
+          -18.5
+        ],
+        [
+          21.0,
+          146.179993,
+          18.5
+        ]
+      ],
+      "triangles": 1944,
+      "material_names": [
+        "concrete",
+        "glass",
+        "dark_concrete",
+        "steel",
+        "roof",
+        "lamp"
+      ],
+      "geometry_primitives": 12,
+      "status": "tested"
+    },
+    "ART-001E": {
+      "path": "assets/art/world/steam_clock.glb",
+      "checks": {
+        "independent_loader_nonempty": true,
+        "ground_origin_y_zero": true,
+        "unique_node_names": true,
+        "no_external_textures_or_buffers": true,
+        "primitive_indices_normals_materials_bounds_valid": true,
+        "triangle_count_matches_importer": true,
+        "collider_node_references_exist": true,
+        "material_metadata_matches": true,
+        "named_nodes_survive_independent_import": true,
+        "four_clock_faces": true,
+        "steam_socket_transform_matches": true
+      },
+      "sha256": "692e599ca94fbf599d987135ebf3a15e56be7e52df63bfb54e542f526cb1aea7",
+      "bytes": 92820,
+      "importer": "trimesh 4.11.1, force=scene, process=False",
+      "bounds_m": [
+        [
+          -0.69,
+          0.0,
+          -0.69
+        ],
+        [
+          0.69,
+          4.9,
+          0.69
+        ]
+      ],
+      "triangles": 3216,
+      "material_names": [
+        "blackened",
+        "bronze",
+        "glass",
+        "brass",
+        "dial",
+        "eye"
+      ],
+      "geometry_primitives": 16,
+      "status": "tested"
+    },
+    "ART-001F": {
+      "path": "assets/art/world/street_kit.glb",
+      "checks": {
+        "independent_loader_nonempty": true,
+        "ground_origin_y_zero": true,
+        "unique_node_names": true,
+        "no_external_textures_or_buffers": true,
+        "primitive_indices_normals_materials_bounds_valid": true,
+        "triangle_count_matches_importer": true,
+        "collider_node_references_exist": true,
+        "material_metadata_matches": true,
+        "named_nodes_survive_independent_import": true,
+        "six_module_roots": true,
+        "stage_offsets_match": true,
+        "module_socket_transforms_match": true,
+        "door_leaf_moves_with_hinge": true,
+        "lamppost_local_ground_origin": true,
+        "bollard_local_ground_origin": true,
+        "curb_local_ground_origin": true,
+        "street_sign_local_ground_origin": true,
+        "storefront_local_ground_origin": true,
+        "door_local_ground_origin": true
+      },
+      "sha256": "916bbac23b45e39ab11e31900c43297d8a45d0abc10994e7d63a08240d672bc7",
+      "bytes": 124448,
+      "importer": "trimesh 4.11.1, force=scene, process=False",
+      "bounds_m": [
+        [
+          -8.2,
+          0.0,
+          -0.21
+        ],
+        [
+          7.335,
+          4.12,
+          0.49
+        ]
+      ],
+      "triangles": 3996,
+      "material_names": [
+        "blackened",
+        "lamp",
+        "bronze",
+        "concrete",
+        "dark_concrete",
+        "steel",
+        "sign",
+        "letter",
+        "brick",
+        "roof",
+        "glass",
+        "door",
+        "brass"
+      ],
+      "geometry_primitives": 19,
+      "status": "tested"
+    }
+  },
+  "summary": {
+    "checks_passed": 74,
+    "checks_total": 74,
+    "failures": []
+  },
+  "limitations": [
+    "Independent trimesh import confirms geometry/materials/nodes, not Godot import or gameplay.",
+    "Binary accessor and numerical skin checks are independent of the mesh loader; Khronos validator not installed.",
+    "No visual approval, in-engine ragdoll, animation, socket interaction, collision behavior or performance test.",
+    "Variant runtime format/adapter not defined; accessory primitives are descriptive JSON, not separately imported meshes."
+  ]
+}

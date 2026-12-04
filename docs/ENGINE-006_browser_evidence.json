@@ -1,0 +1,863 @@
+{
+  "initial": {
+    "inventory": {
+      "cash": 60,
+      "owned": [],
+      "equipped": {},
+      "granted": [],
+      "mode": "progression",
+      "round": 1
+    },
+    "foes": [
+      {
+        "id": 0,
+        "hp": 76,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": -0.6,
+        "z": -60.1
+      },
+      {
+        "id": 1,
+        "hp": 100,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": 1.7,
+        "z": -62.8
+      }
+    ],
+    "wall": 65,
+    "debris": 0,
+    "wallCollider": true,
+    "audio": [],
+    "master": 0.8500000238418579,
+    "player": {
+      "x": 0,
+      "z": -56.2,
+      "hp": 100
+    },
+    "ragdolls": 0,
+    "render": "CPU"
+  },
+  "shop": true,
+  "audio_meter": [
+    {
+      "peakDb": -6.437747180083022,
+      "rmsDb": -19.19814426054845
+    },
+    {
+      "peakDb": -20.937749968969737,
+      "rmsDb": -30.927675849964356
+    },
+    {
+      "peakDb": -27.730048148547098,
+      "rmsDb": -37.547764196493894
+    },
+    {
+      "peakDb": -31.18908199360723,
+      "rmsDb": -40.19667646265184
+    },
+    {
+      "peakDb": -32.04259959364948,
+      "rmsDb": -41.374430988984614
+    },
+    {
+      "peakDb": -30.2871344484058,
+      "rmsDb": -39.88664901948189
+    },
+    {
+      "peakDb": -30.33356106730067,
+      "rmsDb": -41.405046785094186
+    },
+    {
+      "peakDb": -30.50983669001195,
+      "rmsDb": -41.456003887414006
+    },
+    {
+      "peakDb": -30.43884900515601,
+      "rmsDb": -41.2118088424651
+    },
+    {
+      "peakDb": -31.61586602682631,
+      "rmsDb": -40.10974575431804
+    },
+    {
+      "peakDb": -29.24268703390906,
+      "rmsDb": -39.33916249912048
+    },
+    {
+      "peakDb": -30.153506761860957,
+      "rmsDb": -40.74806743609591
+    }
+  ],
+  "normal_controls": {
+    "state": {
+      "inventory": {
+        "cash": 15,
+        "owned": [
+          "cap"
+        ],
+        "equipped": {
+          "head": "cap"
+        },
+        "granted": [],
+        "mode": "progression",
+        "round": 1
+      },
+      "foes": [
+        {
+          "id": 0,
+          "hp": 38,
+          "engaged": true,
+          "defeated": false,
+          "down": false,
+          "x": -0.36243060768316326,
+          "z": -59.40623513458497
+        },
+        {
+          "id": 1,
+          "hp": 100,
+          "engaged": false,
+          "defeated": false,
+          "down": false,
+          "x": 1.7,
+          "z": -62.8
+        }
+      ],
+      "wall": 65,
+      "debris": 0,
+      "wallCollider": true,
+      "audio": [
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 1.0833333333333344,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_01.wav",
+          "time": 2.633333333333329,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 3.399999999999993,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_03.wav",
+          "time": 4.149999999999991,
+          "gain": 2
+        }
+      ],
+      "master": 0.8500000238418579,
+      "player": {
+        "x": -0.0049141358771922355,
+        "z": -58.81479611505371,
+        "hp": 83
+      },
+      "ragdolls": 0,
+      "render": "CPU"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "start",
+        "sim_time_s": 2.466666666666663,
+        "actor": "player",
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 2,
+        "kind": "hit",
+        "sim_time_s": 2.633333333333329,
+        "actor": "player",
+        "target": 0,
+        "part": "forearm_L",
+        "damage": 19
+      },
+      {
+        "sequence": 3,
+        "kind": "start",
+        "sim_time_s": 3.183333333333327,
+        "actor": "player",
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 4,
+        "kind": "start",
+        "sim_time_s": 3.26666666666666,
+        "actor": 0,
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 5,
+        "kind": "hit",
+        "sim_time_s": 3.399999999999993,
+        "actor": 0,
+        "target": "player",
+        "part": "forearm_L",
+        "damage": 17
+      },
+      {
+        "sequence": 6,
+        "kind": "start",
+        "sim_time_s": 3.983333333333324,
+        "actor": "player",
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 7,
+        "kind": "hit",
+        "sim_time_s": 4.149999999999991,
+        "actor": "player",
+        "target": 0,
+        "part": "forearm_L",
+        "damage": 19
+      },
+      {
+        "sequence": 8,
+        "kind": "start",
+        "sim_time_s": 4.39999999999999,
+        "actor": 0,
+        "target": null,
+        "part": null,
+        "damage": 0
+      }
+    ]
+  },
+  "contact_fixture": {
+    "state": {
+      "inventory": {
+        "cash": 15,
+        "owned": [
+          "cap"
+        ],
+        "equipped": {
+          "head": "cap"
+        },
+        "granted": [],
+        "mode": "progression",
+        "round": 2
+      },
+      "foes": [
+        {
+          "id": 0,
+          "hp": 57,
+          "engaged": true,
+          "defeated": false,
+          "down": false,
+          "x": 2.201373424971523e-17,
+          "z": -56.95975578154487
+        },
+        {
+          "id": 1,
+          "hp": 100,
+          "engaged": false,
+          "defeated": false,
+          "down": false,
+          "x": 1.7,
+          "z": -62.8
+        }
+      ],
+      "wall": 65,
+      "debris": 0,
+      "wallCollider": true,
+      "audio": [
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 1.0833333333333344,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_01.wav",
+          "time": 2.633333333333329,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 3.399999999999993,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_03.wav",
+          "time": 4.149999999999991,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_04.wav",
+          "time": 4.566666666666656,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_01.wav",
+          "time": 4.941666666666663,
+          "gain": 2
+        }
+      ],
+      "master": 0.8500000238418579,
+      "player": {
+        "x": 0,
+        "z": -56.2,
+        "hp": 100
+      },
+      "ragdolls": 0,
+      "render": "CPU"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "start",
+        "sim_time_s": 4.783333333333322,
+        "actor": "player",
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 2,
+        "kind": "hit",
+        "sim_time_s": 4.941666666666663,
+        "actor": "player",
+        "target": 0,
+        "part": "forearm_L",
+        "damage": 19
+      }
+    ]
+  },
+  "loot_fixture": {
+    "state": {
+      "inventory": {
+        "cash": 90,
+        "owned": [
+          "cap",
+          "vest"
+        ],
+        "equipped": {
+          "head": "cap"
+        },
+        "granted": [
+          "3:0"
+        ],
+        "mode": "progression",
+        "round": 3
+      },
+      "foes": [
+        {
+          "id": 0,
+          "hp": 0,
+          "engaged": false,
+          "defeated": true,
+          "down": true,
+          "x": -0.03472040851980094,
+          "z": -57.4469496661303
+        },
+        {
+          "id": 1,
+          "hp": 100,
+          "engaged": false,
+          "defeated": false,
+          "down": false,
+          "x": 1.7,
+          "z": -62.8
+        }
+      ],
+      "wall": 65,
+      "debris": 0,
+      "wallCollider": true,
+      "audio": [
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 1.0833333333333344,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_01.wav",
+          "time": 2.633333333333329,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 3.399999999999993,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_03.wav",
+          "time": 4.149999999999991,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_04.wav",
+          "time": 4.566666666666656,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_01.wav",
+          "time": 4.941666666666663,
+          "gain": 2
+        },
+        {
+          "key": "audio003/contact/contact_02.wav",
+          "time": 5.208333333333343,
+          "gain": 2
+        }
+      ],
+      "master": 0.8500000238418579,
+      "player": {
+        "x": 0,
+        "z": -56.2,
+        "hp": 100
+      },
+      "ragdolls": 1,
+      "render": "CPU"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "start",
+        "sim_time_s": 5.050000000000002,
+        "actor": "player",
+        "target": null,
+        "part": null,
+        "damage": 0
+      },
+      {
+        "sequence": 2,
+        "kind": "hit",
+        "sim_time_s": 5.208333333333343,
+        "actor": "player",
+        "target": 0,
+        "part": "forearm_L",
+        "damage": 19
+      },
+      {
+        "sequence": 3,
+        "kind": "down",
+        "sim_time_s": 5.208333333333343,
+        "actor": "player",
+        "target": 0,
+        "part": null,
+        "damage": 0
+      }
+    ]
+  },
+  "terminal_guard": {
+    "hp": 0,
+    "down": true
+  },
+  "wall_contact": {
+    "inventory": {
+      "cash": 90,
+      "owned": [
+        "cap",
+        "vest"
+      ],
+      "equipped": {
+        "head": "cap"
+      },
+      "granted": [
+        "3:0"
+      ],
+      "mode": "progression",
+      "round": 5
+    },
+    "foes": [
+      {
+        "id": 0,
+        "hp": 76,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": -0.6,
+        "z": -60.1
+      },
+      {
+        "id": 1,
+        "hp": 100,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": 1.7,
+        "z": -62.8
+      }
+    ],
+    "wall": 25,
+    "debris": 0,
+    "wallCollider": true,
+    "audio": [
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 1.0833333333333344,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_01.wav",
+        "time": 2.633333333333329,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 3.399999999999993,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_03.wav",
+        "time": 4.149999999999991,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_04.wav",
+        "time": 4.566666666666656,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_01.wav",
+        "time": 4.941666666666663,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 5.208333333333343,
+        "gain": 2
+      },
+      {
+        "key": "audio003/guard/guard_04.wav",
+        "time": 5.466666666666689,
+        "gain": 0
+      },
+      {
+        "key": "audio003/prop_large/prop_large_01.wav",
+        "time": 5.700000000000034,
+        "gain": 1
+      }
+    ],
+    "master": 0.8500000238418579,
+    "player": {
+      "x": 0,
+      "z": -65.28,
+      "hp": 100
+    },
+    "ragdolls": 0,
+    "render": "CPU"
+  },
+  "wall_fixture": {
+    "inventory": {
+      "cash": 90,
+      "owned": [
+        "cap",
+        "vest"
+      ],
+      "equipped": {
+        "head": "cap"
+      },
+      "granted": [
+        "3:0"
+      ],
+      "mode": "progression",
+      "round": 6
+    },
+    "foes": [
+      {
+        "id": 0,
+        "hp": 76,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": -0.6,
+        "z": -60.1
+      },
+      {
+        "id": 1,
+        "hp": 100,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": 1.7,
+        "z": -62.8
+      }
+    ],
+    "wall": 0,
+    "debris": 15,
+    "wallCollider": false,
+    "audio": [
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 1.0833333333333344,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_01.wav",
+        "time": 2.633333333333329,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 3.399999999999993,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_03.wav",
+        "time": 4.149999999999991,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_04.wav",
+        "time": 4.566666666666656,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_01.wav",
+        "time": 4.941666666666663,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 5.208333333333343,
+        "gain": 2
+      },
+      {
+        "key": "audio003/guard/guard_04.wav",
+        "time": 5.466666666666689,
+        "gain": 0
+      },
+      {
+        "key": "audio003/prop_large/prop_large_01.wav",
+        "time": 5.700000000000034,
+        "gain": 1
+      },
+      {
+        "key": "audio003/prop_large/prop_large_02.wav",
+        "time": 5.866666666666709,
+        "gain": 1
+      }
+    ],
+    "master": 0.8500000238418579,
+    "player": {
+      "x": 0,
+      "z": -56.2,
+      "hp": 100
+    },
+    "ragdolls": 0,
+    "render": "CPU"
+  },
+  "reset": {
+    "inventory": {
+      "cash": 90,
+      "owned": [
+        "cap",
+        "vest"
+      ],
+      "equipped": {
+        "head": "cap"
+      },
+      "granted": [
+        "3:0"
+      ],
+      "mode": "progression",
+      "round": 7
+    },
+    "foes": [
+      {
+        "id": 0,
+        "hp": 76,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": -0.6,
+        "z": -60.1
+      },
+      {
+        "id": 1,
+        "hp": 100,
+        "engaged": false,
+        "defeated": false,
+        "down": false,
+        "x": 1.7,
+        "z": -62.8
+      }
+    ],
+    "wall": 65,
+    "debris": 0,
+    "wallCollider": true,
+    "audio": [
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 1.0833333333333344,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_01.wav",
+        "time": 2.633333333333329,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 3.399999999999993,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_03.wav",
+        "time": 4.149999999999991,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_04.wav",
+        "time": 4.566666666666656,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_01.wav",
+        "time": 4.941666666666663,
+        "gain": 2
+      },
+      {
+        "key": "audio003/contact/contact_02.wav",
+        "time": 5.208333333333343,
+        "gain": 2
+      },
+      {
+        "key": "audio003/guard/guard_04.wav",
+        "time": 5.466666666666689,
+        "gain": 0
+      },
+      {
+        "key": "audio003/prop_large/prop_large_01.wav",
+        "time": 5.700000000000034,
+        "gain": 1
+      },
+      {
+        "key": "audio003/prop_large/prop_large_02.wav",
+        "time": 5.866666666666709,
+        "gain": 1
+      }
+    ],
+    "master": 0.8500000238418579,
+    "player": {
+      "x": 0,
+      "z": -56.2,
+      "hp": 100
+    },
+    "ragdolls": 0,
+    "render": "CPU"
+  },
+  "frame_sample": [
+    -7.099999999976717,
+    33.399999999999636,
+    16.700000000000728,
+    33.29999999999927,
+    33.399999999999636,
+    16.600000000000364,
+    33.30000000000109,
+    33.29999999999927,
+    16.700000000000728,
+    33.399999999999636,
+    33.29999999999927,
+    33.30000000000109,
+    33.399999999999636,
+    33.399999999999636,
+    16.5,
+    33.399999999999636,
+    33.30000000000109,
+    16.69999999999891,
+    33.399999999999636,
+    33.20000000000073,
+    33.399999999999636,
+    33.30000000000109,
+    16.69999999999891,
+    33.399999999999636,
+    33.30000000000109,
+    33.29999999999927,
+    33.30000000000109,
+    33.399999999999636,
+    33.29999999999927,
+    33.399999999999636,
+    16.600000000000364,
+    33.399999999999636,
+    33.30000000000109,
+    33.29999999999927,
+    33.30000000000109,
+    16.69999999999891,
+    33.30000000000109,
+    33.399999999999636,
+    33.29999999999927,
+    33.30000000000109,
+    16.69999999999891,
+    33.30000000000109,
+    33.399999999999636,
+    33.29999999999927,
+    16.600000000000364,
+    33.399999999999636,
+    33.30000000000109,
+    16.599999999998545,
+    33.400000000001455,
+    33.29999999999927,
+    33.399999999999636,
+    33.30000000000109,
+    33.399999999999636,
+    33.19999999999891,
+    33.400000000001455,
+    16.69999999999891,
+    50,
+    49.899999999999636,
+    33.400000000001455,
+    16.69999999999891,
+    33.30000000000109,
+    33.399999999999636,
+    33.29999999999927,
+    33.30000000000109,
+    16.69999999999891,
+    33.30000000000109,
+    33.29999999999927,
+    33.399999999999636,
+    16.600000000000364,
+    50,
+    33.399999999999636,
+    66.60000000000036,
+    33.399999999999636,
+    33.20000000000073,
+    33.399999999999636,
+    16.600000000000364,
+    50.100000000000364,
+    33.29999999999927,
+    50,
+    33.29999999999927,
+    16.700000000000728,
+    50,
+    33.29999999999927,
+    50.100000000000364,
+    33.30000000000109,
+    33.29999999999927,
+    49.899999999999636,
+    33.399999999999636,
+    33.30000000000109,
+    33.29999999999927,
+    33.399999999999636,
+    33.400000000001455,
+    33.29999999999927,
+    33.29999999999927,
+    16.600000000000364,
+    50
+  ],
+  "audio_decoded": {
+    "decoded": 110,
+    "failures": []
+  },
+  "audio_state": {
+    "bank": 110,
+    "context": "running",
+    "decoded": 110,
+    "starts": 16,
+    "loops": 2,
+    "failures": []
+  },
+  "errors": []
+}

@@ -1,0 +1,202 @@
+{
+  "task_id": "SIM-002",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "depends_on": "SIM-001A v0.1.0",
+  "units": {
+    "score": "integer utility points",
+    "delay": "ms",
+    "range": "m",
+    "stamina": "0..100",
+    "relationship": "-100..100"
+  },
+  "rules": {
+    "actions": [
+      "guard",
+      "dodge",
+      "retreat",
+      "flee",
+      "help",
+      "witness",
+      "report"
+    ],
+    "selection": "highest eligible score >= 40; ties in declared actions order; otherwise continue_schedule; no action until reaction delay",
+    "reaction": "base profile delay plus seeded jitter 0..100 ms",
+    "perception": "visible iff line_of_sight, in_fov and distance <= profile range; report may use valid personal memory without current visibility",
+    "stamina_min": {
+      "guard": 20,
+      "dodge": 35,
+      "retreat": 5,
+      "flee": 10,
+      "help": 15,
+      "witness": 0,
+      "report": 0
+    },
+    "context": "self threat: guard/dodge/retreat/flee; other threat: help only if relationship >=60 and urgency <80, witness only without recorded memory, report only on valid personal unreported confidence >=60; flee/retreat if other threat urgency >=80; de-escalation cancels new defensive intents, permits only evidence-based reporting",
+    "score_modifiers": {
+      "urgent_dodge": 40,
+      "low_stamina_retreat": 25,
+      "friend_help": 15,
+      "report": 15
+    },
+    "notes": "Intents, not contact outcomes or an attack strategy. Runtime must apply same combat state machine as player; never infer hit, guard success, or HP from these scores."
+  },
+  "profiles": [
+    {
+      "profile_id": "npc.cautious.1",
+      "weights": {
+        "guard": 72,
+        "dodge": 45,
+        "retreat": 66,
+        "flee": 55,
+        "help": 25,
+        "witness": 62,
+        "report": 70
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.cautious.2",
+      "weights": {
+        "guard": 69,
+        "dodge": 42,
+        "retreat": 63,
+        "flee": 52,
+        "help": 22,
+        "witness": 59,
+        "report": 67
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.assertive.1",
+      "weights": {
+        "guard": 82,
+        "dodge": 60,
+        "retreat": 35,
+        "flee": 25,
+        "help": 65,
+        "witness": 55,
+        "report": 74
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.assertive.2",
+      "weights": {
+        "guard": 79,
+        "dodge": 57,
+        "retreat": 32,
+        "flee": 22,
+        "help": 62,
+        "witness": 52,
+        "report": 71
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.protective.1",
+      "weights": {
+        "guard": 70,
+        "dodge": 50,
+        "retreat": 35,
+        "flee": 25,
+        "help": 95,
+        "witness": 60,
+        "report": 80
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.protective.2",
+      "weights": {
+        "guard": 67,
+        "dodge": 47,
+        "retreat": 32,
+        "flee": 22,
+        "help": 92,
+        "witness": 57,
+        "report": 77
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.aggressive.1",
+      "weights": {
+        "guard": 95,
+        "dodge": 58,
+        "retreat": 20,
+        "flee": 15,
+        "help": 32,
+        "witness": 45,
+        "report": 25
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.aggressive.2",
+      "weights": {
+        "guard": 92,
+        "dodge": 55,
+        "retreat": 17,
+        "flee": 12,
+        "help": 29,
+        "witness": 42,
+        "report": 22
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.anxious.1",
+      "weights": {
+        "guard": 30,
+        "dodge": 55,
+        "retreat": 70,
+        "flee": 95,
+        "help": 20,
+        "witness": 45,
+        "report": 62
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.anxious.2",
+      "weights": {
+        "guard": 27,
+        "dodge": 52,
+        "retreat": 67,
+        "flee": 92,
+        "help": 17,
+        "witness": 42,
+        "report": 59
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.indifferent.1",
+      "weights": {
+        "guard": 30,
+        "dodge": 25,
+        "retreat": 45,
+        "flee": 40,
+        "help": 12,
+        "witness": 20,
+        "report": 30
+      },
+      "min_utility": 40
+    },
+    {
+      "profile_id": "npc.indifferent.2",
+      "weights": {
+        "guard": 27,
+        "dodge": 22,
+        "retreat": 42,
+        "flee": 37,
+        "help": 9,
+        "witness": 17,
+        "report": 27
+      },
+      "min_utility": 40
+    }
+  ]
+}
