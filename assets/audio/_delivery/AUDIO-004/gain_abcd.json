@@ -1,0 +1,62 @@
+{
+  "no_loudness_normalization": true,
+  "segments": [
+    {
+      "time_s": 1,
+      "label": "A: legacy sample, 0.5B close gain",
+      "combined_gain_db": -13.535014192041992,
+      "metrics": {
+        "peak_dbfs": -21.661,
+        "true_peak_dbtp_4x_est": -21.655,
+        "rms_dbfs": -41.778,
+        "max_50ms_rms_dbfs": -34.727,
+        "dc_max_abs": 1.8e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "time_s": 3,
+      "label": "B: identical legacy sample, calibrated gain",
+      "combined_gain_db": -5,
+      "metrics": {
+        "peak_dbfs": -13.126,
+        "true_peak_dbtp_4x_est": -13.12,
+        "rms_dbfs": -33.243,
+        "max_50ms_rms_dbfs": -26.192,
+        "dc_max_abs": 4.81e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "time_s": 5,
+      "label": "C: reused AUDIO-003 contact, calibrated gain",
+      "combined_gain_db": -5,
+      "metrics": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.995,
+        "rms_dbfs": -28.231,
+        "max_50ms_rms_dbfs": -20.609,
+        "dc_max_abs": 0.0001379,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "time_s": 6.5,
+      "label": "D: new punch, calibrated gain",
+      "combined_gain_db": -5,
+      "metrics": {
+        "peak_dbfs": -8.0,
+        "true_peak_dbtp_4x_est": -7.994,
+        "rms_dbfs": -24.932,
+        "max_50ms_rms_dbfs": -17.908,
+        "dc_max_abs": 0.000184,
+        "clip_samples": 0,
+        "finite": true
+      }
+    }
+  ],
+  "note": "A approximates legacy linear close cue, not exact final 0.5B audio; no attenuation, panning or compressor. B isolates gain-only change; C/D change source. Compare on same device at fixed comfortable volume."
+}

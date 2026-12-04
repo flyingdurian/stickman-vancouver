@@ -1,0 +1,735 @@
+{
+  "prior_archive_sha256": "990e2f3d46004dbee18b5d13c9aaa114ad14fb875ea1a276b03fb117946784a0",
+  "prior_49": [
+    {
+      "asset_id": "AUDIO-003.bump.01",
+      "path": "assets/audio/runtime/v0.3/audio003/bump/bump_01.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -10.0,
+        "true_peak_dbtp_4x_est": -9.995,
+        "rms_dbfs": -26.243,
+        "max_50ms_rms_dbfs": -19.496,
+        "dc_max_abs": 0.0002764,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.bump.02",
+      "path": "assets/audio/runtime/v0.3/audio003/bump/bump_02.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -10.0,
+        "true_peak_dbtp_4x_est": -9.994,
+        "rms_dbfs": -29.341,
+        "max_50ms_rms_dbfs": -22.11,
+        "dc_max_abs": 0.0001845,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.bump.03",
+      "path": "assets/audio/runtime/v0.3/audio003/bump/bump_03.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -9.999,
+        "true_peak_dbtp_4x_est": -9.994,
+        "rms_dbfs": -27.636,
+        "max_50ms_rms_dbfs": -20.434,
+        "dc_max_abs": 0.0001982,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.bump.04",
+      "path": "assets/audio/runtime/v0.3/audio003/bump/bump_04.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -9.999,
+        "true_peak_dbtp_4x_est": -9.987,
+        "rms_dbfs": -28.206,
+        "max_50ms_rms_dbfs": -21.398,
+        "dc_max_abs": 0.0002269,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.contact.01",
+      "path": "assets/audio/runtime/v0.3/audio003/contact/contact_01.wav",
+      "original_gain_db": -6,
+      "metrics": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.989,
+        "rms_dbfs": -19.841,
+        "max_50ms_rms_dbfs": -12.839,
+        "dc_max_abs": 0.0004482,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.contact.02",
+      "path": "assets/audio/runtime/v0.3/audio003/contact/contact_02.wav",
+      "original_gain_db": -6,
+      "metrics": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.995,
+        "rms_dbfs": -23.231,
+        "max_50ms_rms_dbfs": -15.609,
+        "dc_max_abs": 0.0002452,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.contact.03",
+      "path": "assets/audio/runtime/v0.3/audio003/contact/contact_03.wav",
+      "original_gain_db": -6,
+      "metrics": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.992,
+        "rms_dbfs": -22.8,
+        "max_50ms_rms_dbfs": -15.654,
+        "dc_max_abs": 0.0002968,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.contact.04",
+      "path": "assets/audio/runtime/v0.3/audio003/contact/contact_04.wav",
+      "original_gain_db": -6,
+      "metrics": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.978,
+        "rms_dbfs": -21.401,
+        "max_50ms_rms_dbfs": -13.882,
+        "dc_max_abs": 0.0002417,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.guard.01",
+      "path": "assets/audio/runtime/v0.3/audio003/guard/guard_01.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.994,
+        "rms_dbfs": -26.561,
+        "max_50ms_rms_dbfs": -19.037,
+        "dc_max_abs": 0.0001065,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.guard.02",
+      "path": "assets/audio/runtime/v0.3/audio003/guard/guard_02.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.922,
+        "rms_dbfs": -26.638,
+        "max_50ms_rms_dbfs": -19.79,
+        "dc_max_abs": 0.0001177,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.guard.03",
+      "path": "assets/audio/runtime/v0.3/audio003/guard/guard_03.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.856,
+        "rms_dbfs": -26.413,
+        "max_50ms_rms_dbfs": -18.855,
+        "dc_max_abs": 0.0001259,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.guard.04",
+      "path": "assets/audio/runtime/v0.3/audio003/guard/guard_04.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.993,
+        "rms_dbfs": -25.365,
+        "max_50ms_rms_dbfs": -18.535,
+        "dc_max_abs": 0.0001732,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.miss.01",
+      "path": "assets/audio/runtime/v0.3/audio003/miss/miss_01.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -9.999,
+        "true_peak_dbtp_4x_est": -9.941,
+        "rms_dbfs": -25.729,
+        "max_50ms_rms_dbfs": -20.818,
+        "dc_max_abs": 1.37e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.miss.02",
+      "path": "assets/audio/runtime/v0.3/audio003/miss/miss_02.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -10.0,
+        "true_peak_dbtp_4x_est": -9.882,
+        "rms_dbfs": -26.298,
+        "max_50ms_rms_dbfs": -21.274,
+        "dc_max_abs": 1.43e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.miss.03",
+      "path": "assets/audio/runtime/v0.3/audio003/miss/miss_03.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -10.0,
+        "true_peak_dbtp_4x_est": -9.992,
+        "rms_dbfs": -25.276,
+        "max_50ms_rms_dbfs": -20.295,
+        "dc_max_abs": 1.38e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.miss.04",
+      "path": "assets/audio/runtime/v0.3/audio003/miss/miss_04.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -10.0,
+        "true_peak_dbtp_4x_est": -9.995,
+        "rms_dbfs": -25.454,
+        "max_50ms_rms_dbfs": -20.218,
+        "dc_max_abs": 1.39e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.cloth.01",
+      "path": "assets/audio/runtime/v0.3/audio003/cloth/cloth_01.wav",
+      "original_gain_db": -14,
+      "metrics": {
+        "peak_dbfs": -12.0,
+        "true_peak_dbtp_4x_est": -11.994,
+        "rms_dbfs": -29.527,
+        "max_50ms_rms_dbfs": -23.999,
+        "dc_max_abs": 1.38e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.cloth.02",
+      "path": "assets/audio/runtime/v0.3/audio003/cloth/cloth_02.wav",
+      "original_gain_db": -14,
+      "metrics": {
+        "peak_dbfs": -12.001,
+        "true_peak_dbtp_4x_est": -11.93,
+        "rms_dbfs": -28.871,
+        "max_50ms_rms_dbfs": -22.74,
+        "dc_max_abs": 1.32e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.cloth.03",
+      "path": "assets/audio/runtime/v0.3/audio003/cloth/cloth_03.wav",
+      "original_gain_db": -14,
+      "metrics": {
+        "peak_dbfs": -12.0,
+        "true_peak_dbtp_4x_est": -11.979,
+        "rms_dbfs": -29.452,
+        "max_50ms_rms_dbfs": -23.834,
+        "dc_max_abs": 1.64e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.tumble.01",
+      "path": "assets/audio/runtime/v0.3/audio003/tumble/tumble_01.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.986,
+        "rms_dbfs": -23.196,
+        "max_50ms_rms_dbfs": -14.702,
+        "dc_max_abs": 1.52e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.tumble.02",
+      "path": "assets/audio/runtime/v0.3/audio003/tumble/tumble_02.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.98,
+        "rms_dbfs": -23.856,
+        "max_50ms_rms_dbfs": -14.711,
+        "dc_max_abs": 1.52e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.tumble.03",
+      "path": "assets/audio/runtime/v0.3/audio003/tumble/tumble_03.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.994,
+        "rms_dbfs": -23.768,
+        "max_50ms_rms_dbfs": -15.054,
+        "dc_max_abs": 1.53e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.landing.01",
+      "path": "assets/audio/runtime/v0.3/audio003/landing/landing_01.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.994,
+        "rms_dbfs": -23.505,
+        "max_50ms_rms_dbfs": -14.973,
+        "dc_max_abs": 0.0001453,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.landing.02",
+      "path": "assets/audio/runtime/v0.3/audio003/landing/landing_02.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.978,
+        "rms_dbfs": -23.054,
+        "max_50ms_rms_dbfs": -15.073,
+        "dc_max_abs": 0.0001513,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.landing.03",
+      "path": "assets/audio/runtime/v0.3/audio003/landing/landing_03.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.994,
+        "rms_dbfs": -21.923,
+        "max_50ms_rms_dbfs": -13.489,
+        "dc_max_abs": 0.000172,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.prop_small.01",
+      "path": "assets/audio/runtime/v0.3/audio003/prop_small/prop_small_01.wav",
+      "original_gain_db": -11,
+      "metrics": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.995,
+        "rms_dbfs": -28.391,
+        "max_50ms_rms_dbfs": -20.203,
+        "dc_max_abs": 3.39e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.prop_small.02",
+      "path": "assets/audio/runtime/v0.3/audio003/prop_small/prop_small_02.wav",
+      "original_gain_db": -11,
+      "metrics": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.935,
+        "rms_dbfs": -29.197,
+        "max_50ms_rms_dbfs": -20.609,
+        "dc_max_abs": 3.37e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.prop_small.03",
+      "path": "assets/audio/runtime/v0.3/audio003/prop_small/prop_small_03.wav",
+      "original_gain_db": -11,
+      "metrics": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.827,
+        "rms_dbfs": -31.403,
+        "max_50ms_rms_dbfs": -21.954,
+        "dc_max_abs": 3.47e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.prop_large.01",
+      "path": "assets/audio/runtime/v0.3/audio003/prop_large/prop_large_01.wav",
+      "original_gain_db": -7,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.988,
+        "rms_dbfs": -25.539,
+        "max_50ms_rms_dbfs": -16.312,
+        "dc_max_abs": 8.63e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.prop_large.02",
+      "path": "assets/audio/runtime/v0.3/audio003/prop_large/prop_large_02.wav",
+      "original_gain_db": -7,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.983,
+        "rms_dbfs": -23.114,
+        "max_50ms_rms_dbfs": -14.454,
+        "dc_max_abs": 0.0001118,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.prop_large.03",
+      "path": "assets/audio/runtime/v0.3/audio003/prop_large/prop_large_03.wav",
+      "original_gain_db": -7,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.952,
+        "rms_dbfs": -23.571,
+        "max_50ms_rms_dbfs": -14.19,
+        "dc_max_abs": 9.86e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.car_light.01",
+      "path": "assets/audio/runtime/v0.3/audio003/car_light/car_light_01.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.994,
+        "rms_dbfs": -26.085,
+        "max_50ms_rms_dbfs": -16.714,
+        "dc_max_abs": 9.29e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.car_light.02",
+      "path": "assets/audio/runtime/v0.3/audio003/car_light/car_light_02.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.95,
+        "rms_dbfs": -24.915,
+        "max_50ms_rms_dbfs": -15.881,
+        "dc_max_abs": 0.0001235,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.car_light.03",
+      "path": "assets/audio/runtime/v0.3/audio003/car_light/car_light_03.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -5.0,
+        "true_peak_dbtp_4x_est": -4.933,
+        "rms_dbfs": -28.156,
+        "max_50ms_rms_dbfs": -17.898,
+        "dc_max_abs": 7.73e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.car_heavy.01",
+      "path": "assets/audio/runtime/v0.3/audio003/car_heavy/car_heavy_01.wav",
+      "original_gain_db": -5,
+      "metrics": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.994,
+        "rms_dbfs": -23.062,
+        "max_50ms_rms_dbfs": -13.014,
+        "dc_max_abs": 9.01e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.car_heavy.02",
+      "path": "assets/audio/runtime/v0.3/audio003/car_heavy/car_heavy_02.wav",
+      "original_gain_db": -5,
+      "metrics": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.979,
+        "rms_dbfs": -22.169,
+        "max_50ms_rms_dbfs": -12.587,
+        "dc_max_abs": 9.06e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.car_heavy.03",
+      "path": "assets/audio/runtime/v0.3/audio003/car_heavy/car_heavy_03.wav",
+      "original_gain_db": -5,
+      "metrics": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.89,
+        "rms_dbfs": -24.579,
+        "max_50ms_rms_dbfs": -14.167,
+        "dc_max_abs": 7.35e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.scrape.01",
+      "path": "assets/audio/runtime/v0.3/audio003/scrape/scrape_01.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -10.0,
+        "true_peak_dbtp_4x_est": -9.95,
+        "rms_dbfs": -23.817,
+        "max_50ms_rms_dbfs": -21.194,
+        "dc_max_abs": 1.52e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.scrape.02",
+      "path": "assets/audio/runtime/v0.3/audio003/scrape/scrape_02.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -9.999,
+        "true_peak_dbtp_4x_est": -9.92,
+        "rms_dbfs": -23.898,
+        "max_50ms_rms_dbfs": -20.782,
+        "dc_max_abs": 1.53e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.scrape.03",
+      "path": "assets/audio/runtime/v0.3/audio003/scrape/scrape_03.wav",
+      "original_gain_db": -12,
+      "metrics": {
+        "peak_dbfs": -9.999,
+        "true_peak_dbtp_4x_est": -9.994,
+        "rms_dbfs": -24.916,
+        "max_50ms_rms_dbfs": -22.098,
+        "dc_max_abs": 1.52e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.door_force.01",
+      "path": "assets/audio/runtime/v0.3/audio003/door_force/door_force_01.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.995,
+        "rms_dbfs": -23.681,
+        "max_50ms_rms_dbfs": -16.157,
+        "dc_max_abs": 0.0001019,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.door_force.02",
+      "path": "assets/audio/runtime/v0.3/audio003/door_force/door_force_02.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.927,
+        "rms_dbfs": -22.546,
+        "max_50ms_rms_dbfs": -15.743,
+        "dc_max_abs": 0.0001418,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.door_force.03",
+      "path": "assets/audio/runtime/v0.3/audio003/door_force/door_force_03.wav",
+      "original_gain_db": -8,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.994,
+        "rms_dbfs": -23.974,
+        "max_50ms_rms_dbfs": -16.891,
+        "dc_max_abs": 0.0001126,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.glass.01",
+      "path": "assets/audio/runtime/v0.3/audio003/glass/glass_01.wav",
+      "original_gain_db": -9,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.994,
+        "rms_dbfs": -30.17,
+        "max_50ms_rms_dbfs": -18.894,
+        "dc_max_abs": 1.5e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.glass.02",
+      "path": "assets/audio/runtime/v0.3/audio003/glass/glass_02.wav",
+      "original_gain_db": -9,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.852,
+        "rms_dbfs": -30.868,
+        "max_50ms_rms_dbfs": -19.277,
+        "dc_max_abs": 1.57e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.glass.03",
+      "path": "assets/audio/runtime/v0.3/audio003/glass/glass_03.wav",
+      "original_gain_db": -9,
+      "metrics": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.639,
+        "rms_dbfs": -29.475,
+        "max_50ms_rms_dbfs": -18.502,
+        "dc_max_abs": 1.55e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.crowd_murmur.01",
+      "path": "assets/audio/runtime/v0.3/audio003/crowd_murmur/crowd_murmur_01.wav",
+      "original_gain_db": -14,
+      "metrics": {
+        "peak_dbfs": -12.0,
+        "true_peak_dbtp_4x_est": -11.979,
+        "rms_dbfs": -26.1,
+        "max_50ms_rms_dbfs": -24.275,
+        "dc_max_abs": 1.53e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.crowd_shuffle.01",
+      "path": "assets/audio/runtime/v0.3/audio003/crowd_shuffle/crowd_shuffle_01.wav",
+      "original_gain_db": -18,
+      "metrics": {
+        "peak_dbfs": -15.0,
+        "true_peak_dbtp_4x_est": -14.966,
+        "rms_dbfs": -28.363,
+        "max_50ms_rms_dbfs": -25.95,
+        "dc_max_abs": 1.53e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "asset_id": "AUDIO-003.crowd_festival.01",
+      "path": "assets/audio/runtime/v0.3/audio003/crowd_festival/crowd_festival_01.wav",
+      "original_gain_db": -17,
+      "metrics": {
+        "peak_dbfs": -14.0,
+        "true_peak_dbtp_4x_est": -13.995,
+        "rms_dbfs": -29.98,
+        "max_50ms_rms_dbfs": -25.677,
+        "dc_max_abs": 1.52e-05,
+        "clip_samples": 0,
+        "finite": true
+      }
+    }
+  ],
+  "legacy_002_hit_comparison": [
+    {
+      "path": "assets/audio/runtime/v0.3/combat/impact_01.wav",
+      "source": {
+        "peak_dbfs": -8.635,
+        "true_peak_dbtp_4x_est": -8.608,
+        "rms_dbfs": -30.637,
+        "max_50ms_rms_dbfs": -23.673,
+        "dc_max_abs": 8.65e-05,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "old_close_peak_dbfs": -22.17,
+      "old_close_rms_dbfs": -44.172
+    },
+    {
+      "path": "assets/audio/runtime/v0.3/combat/impact_02.wav",
+      "source": {
+        "peak_dbfs": -7.675,
+        "true_peak_dbtp_4x_est": -7.621,
+        "rms_dbfs": -27.307,
+        "max_50ms_rms_dbfs": -20.41,
+        "dc_max_abs": 0.0001751,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "old_close_peak_dbfs": -21.21,
+      "old_close_rms_dbfs": -40.842
+    },
+    {
+      "path": "assets/audio/runtime/v0.3/combat/impact_03.wav",
+      "source": {
+        "peak_dbfs": -8.126,
+        "true_peak_dbtp_4x_est": -8.12,
+        "rms_dbfs": -28.243,
+        "max_50ms_rms_dbfs": -21.192,
+        "dc_max_abs": 8.56e-05,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "old_close_peak_dbfs": -21.661,
+      "old_close_rms_dbfs": -41.778
+    }
+  ]
+}

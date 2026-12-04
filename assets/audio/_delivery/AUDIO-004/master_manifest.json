@@ -1,0 +1,248 @@
+{
+  "request_id": "AUDIO-004",
+  "version": "0.3",
+  "assets": [
+    {
+      "asset_id": "AUDIO-004.punch.01",
+      "source_path": "assets/audio/toybox/v0.3/punch/punch_01.wav",
+      "source_sha256": "3ca27d8c7a1fe1b981fa7404794b32d64c383dd2d8ea1e297536a76f0e1d0841",
+      "frames": 16320,
+      "duration_s": 0.34,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.punch.02",
+      "source_path": "assets/audio/toybox/v0.3/punch/punch_02.wav",
+      "source_sha256": "e62ebc5ae869f3d7cc0115a1407c6095b5a5d37832817925e4c2c499f396d37f",
+      "frames": 16320,
+      "duration_s": 0.34,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.punch.03",
+      "source_path": "assets/audio/toybox/v0.3/punch/punch_03.wav",
+      "source_sha256": "43885ffee1d3d3749758407c06b8ec9bd77a5b6ab0cab6e22912be1b766f7074",
+      "frames": 16320,
+      "duration_s": 0.34,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.guard.01",
+      "source_path": "assets/audio/toybox/v0.3/guard/guard_01.wav",
+      "source_sha256": "31416d0cfb82e201243883f5d43823044b759ed54104c570e012e589acd2396d",
+      "frames": 13440,
+      "duration_s": 0.28,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.guard.02",
+      "source_path": "assets/audio/toybox/v0.3/guard/guard_02.wav",
+      "source_sha256": "19665dd96fca9b63cf396b52e6feaa7b061c059303be0d60542e5e111abccedd",
+      "frames": 13440,
+      "duration_s": 0.28,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.fall.01",
+      "source_path": "assets/audio/toybox/v0.3/fall/fall_01.wav",
+      "source_sha256": "23c57e6143dcfaaab18b25d9aa86f36c630230da2ce932a078d2ef6d2ed926e4",
+      "frames": 29760,
+      "duration_s": 0.62,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.fall.02",
+      "source_path": "assets/audio/toybox/v0.3/fall/fall_02.wav",
+      "source_sha256": "9f6501f8c7918291d4d4f9393aab0a874602065c1a3d4b77594e9fabd93aa0fe",
+      "frames": 29760,
+      "duration_s": 0.62,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.wood.01",
+      "source_path": "assets/audio/toybox/v0.3/wood/wood_01.wav",
+      "source_sha256": "93a78b266ad46b5a831374cca815360898f2170e21ce077b974cd638052b96ef",
+      "frames": 31200,
+      "duration_s": 0.65,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.wood.02",
+      "source_path": "assets/audio/toybox/v0.3/wood/wood_02.wav",
+      "source_sha256": "8e086858dd6f2e22cd3704523645d99b22872551a9000f7cb249c916bf86266a",
+      "frames": 31200,
+      "duration_s": 0.65,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.wood.03",
+      "source_path": "assets/audio/toybox/v0.3/wood/wood_03.wav",
+      "source_sha256": "3675e0e1503b50c104d2c26c1121a096516d6ff508fc1bdd5e21bd9492114ca8",
+      "frames": 31200,
+      "duration_s": 0.65,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.debris.01",
+      "source_path": "assets/audio/toybox/v0.3/debris/debris_01.wav",
+      "source_sha256": "0fb4e9565058532a7dc2e7c23ab1622c8c28ed970c8e993102ba4ca2d5d75ed9",
+      "frames": 40800,
+      "duration_s": 0.85,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.debris.02",
+      "source_path": "assets/audio/toybox/v0.3/debris/debris_02.wav",
+      "source_sha256": "69661a26c5555b2ab74cf5fdf39ed466401ea64472646de31b7e5adc613557cd",
+      "frames": 40800,
+      "duration_s": 0.85,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.debris.03",
+      "source_path": "assets/audio/toybox/v0.3/debris/debris_03.wav",
+      "source_sha256": "2d10b80d0f4a50cd99a66bd68059b6398734cba0ab37468d127e78fe23b2fed2",
+      "frames": 40800,
+      "duration_s": 0.85,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.pickup.01",
+      "source_path": "assets/audio/toybox/v0.3/pickup/pickup_01.wav",
+      "source_sha256": "1f33c33078eda7a0b02d6f5d7fa4232d28ec2cb0abb3ae8e884ed3e5602db1f7",
+      "frames": 12960,
+      "duration_s": 0.27,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.pickup.02",
+      "source_path": "assets/audio/toybox/v0.3/pickup/pickup_02.wav",
+      "source_sha256": "efa7d9fbeb3763b0d9a95b4e7ff5c5c5fcf0ce817e4c6cc68f69ea52705d2a96",
+      "frames": 12960,
+      "duration_s": 0.27,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.equip.01",
+      "source_path": "assets/audio/toybox/v0.3/equip/equip_01.wav",
+      "source_sha256": "50088b28ed5b245be360b7e8cd1400275030489dc5abaef2119076037425922f",
+      "frames": 18240,
+      "duration_s": 0.38,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.equip.02",
+      "source_path": "assets/audio/toybox/v0.3/equip/equip_02.wav",
+      "source_sha256": "2d06d2df59ddb098001bc15abcaaf38b3f2af46b3c2bdcd4789c5feee248313b",
+      "frames": 18240,
+      "duration_s": 0.38,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.shop.01",
+      "source_path": "assets/audio/toybox/v0.3/shop/shop_01.wav",
+      "source_sha256": "758a4cb2469f139b12567d76bb47f9dbe5da2a1476cfde8c437f7772e7c6fb7b",
+      "frames": 22080,
+      "duration_s": 0.46,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.shop.02",
+      "source_path": "assets/audio/toybox/v0.3/shop/shop_02.wav",
+      "source_sha256": "e40d2d40e6efb034dd27940ebfdb767c07e042e56f3c2b14812bdaf82c9eb84a",
+      "frames": 22080,
+      "duration_s": 0.46,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.toy.01",
+      "source_path": "assets/audio/toybox/v0.3/toy/toy_01.wav",
+      "source_sha256": "09447e1202f89eba49a1c8ed675922cee5a320be50f6bc957c7315b7e03a75d5",
+      "frames": 27839,
+      "duration_s": 0.5799791666666667,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.toy.02",
+      "source_path": "assets/audio/toybox/v0.3/toy/toy_02.wav",
+      "source_sha256": "febab9c89a750c3bfcfa2d6226daf06c3743ab4a0d20382573534ae727c5b48f",
+      "frames": 27839,
+      "duration_s": 0.5799791666666667,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    },
+    {
+      "asset_id": "AUDIO-004.toy.03",
+      "source_path": "assets/audio/toybox/v0.3/toy/toy_03.wav",
+      "source_sha256": "f9190ce0d64861719f7a9a6ba02ed9c86fec6bd1cc26d09fceb0ec6a83e8151f",
+      "frames": 27839,
+      "duration_s": 0.5799791666666667,
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "provenance": "Original seeded numerical synthesis; no external source recordings or music.",
+      "license": "See LICENSE.md"
+    }
+  ]
+}
