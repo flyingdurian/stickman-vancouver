@@ -1,0 +1,353 @@
+{
+  "request_id": "ART-007C",
+  "version": "0.3",
+  "id_status": "proposed optional replacement visual mapping; GP002 region IDs unchanged",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "source_ART006_map_sha256": "31d582b65e7f13b924bf689be3144103f628839ef4e8081d4112bd5940b0c5c2",
+  "units": "metres",
+  "space": "bone local",
+  "regions": {
+    "torso": {
+      "asset": "assets/art/characters/injury/ART-007/readable_torso.glb",
+      "joint": "chest",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "injury_primary",
+        "injury_accent",
+        "injury_deep_edge"
+      ],
+      "sha256": "a725f1de16fe460fe6a2658814daabcb7b963384d1209cd909de7c5a3d76f6d9",
+      "bounds_m": [
+        [
+          -0.1621499959230423,
+          -0.064,
+          -0.07760000264644623
+        ],
+        [
+          0.1621499959230423,
+          0.065,
+          0.07760000264644623
+        ]
+      ],
+      "triangles": 746
+    },
+    "arm_L": {
+      "asset": "assets/art/characters/injury/ART-007/readable_arm_L.glb",
+      "joint": "forearm_L",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "injury_primary",
+        "injury_accent",
+        "injury_deep_edge"
+      ],
+      "sha256": "d4b2d12308f089291502251ed7b80bc3ccbc4b60eca2e546a8a7175353417033",
+      "bounds_m": [
+        [
+          -0.007095755780993695,
+          -0.17829602757794744,
+          -0.041009667459731176
+        ],
+        [
+          0.13276586487966777,
+          -0.01717680110775004,
+          0.041009667459731176
+        ]
+      ],
+      "triangles": 120
+    },
+    "arm_R": {
+      "asset": "assets/art/characters/injury/ART-007/readable_arm_R.glb",
+      "joint": "forearm_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "injury_primary",
+        "injury_accent",
+        "injury_deep_edge"
+      ],
+      "sha256": "36d6784396787c41bfcb0166150c72d430b8f9798d3a2b7673fe75765fec9959",
+      "bounds_m": [
+        [
+          -0.13276586487966777,
+          -0.17829602757794744,
+          -0.041009667459731176
+        ],
+        [
+          0.007095755780993695,
+          -0.01717680110775004,
+          0.041009667459731176
+        ]
+      ],
+      "triangles": 120
+    },
+    "leg_L": {
+      "asset": "assets/art/characters/injury/ART-007/readable_leg_L.glb",
+      "joint": "shin_L",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "injury_primary",
+        "injury_accent",
+        "injury_deep_edge"
+      ],
+      "sha256": "1d3bc1fcdafa92d93b7aeb584a8567bf45824c964e9ba99019c839a09fc47345",
+      "bounds_m": [
+        [
+          -0.04119207536609527,
+          -0.2654942241031887,
+          -0.04483723625015755
+        ],
+        [
+          0.04452052916278981,
+          -0.08942301129765846,
+          0.04483723625015755
+        ]
+      ],
+      "triangles": 120
+    },
+    "leg_R": {
+      "asset": "assets/art/characters/injury/ART-007/readable_leg_R.glb",
+      "joint": "shin_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "injury_primary",
+        "injury_accent",
+        "injury_deep_edge"
+      ],
+      "sha256": "0639b3006fa7c40a6fcea443b86528e813c745778851d38f8810668a2d68b2f8",
+      "bounds_m": [
+        [
+          -0.04452052916278981,
+          -0.2654942241031887,
+          -0.04483723625015755
+        ],
+        [
+          0.04119207536609527,
+          -0.08942301129765846,
+          0.04483723625015755
+        ]
+      ],
+      "triangles": 120
+    },
+    "head": {
+      "asset": "assets/art/characters/injury/ART-007/readable_head.glb",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "injury_primary",
+        "injury_accent",
+        "injury_deep_edge"
+      ],
+      "sha256": "cd993a1e0ddba38c0028fe7281b9650416efd6749e0b82ca5b30597edfe22c63",
+      "bounds_m": [
+        [
+          -0.18423092162806906,
+          -0.11180901609554747,
+          0.09095196399584159
+        ],
+        [
+          0.19312844577243485,
+          -0.013799072897090862,
+          0.21748191345065623
+        ]
+      ],
+      "triangles": 864,
+      "expression_cover_asset": "assets/art/characters/injury/ART-007/readable_head_expression.glb",
+      "expression_cover_sha256": "98a0803962f158a158547a6ec115bdabb03157a5b2f57c2f162bdb41dfd373a6",
+      "expression_cover_triangles": 864
+    }
+  },
+  "level_visibility": {
+    "0": {
+      "nodes": 0
+    },
+    "1": {
+      "nodes": 1
+    },
+    "2": {
+      "nodes": 2
+    },
+    "3": {
+      "nodes": 3
+    }
+  },
+  "aggregate_queries": {
+    "arms": [
+      "arm_L",
+      "arm_R"
+    ],
+    "legs": [
+      "leg_L",
+      "leg_R"
+    ]
+  },
+  "limp_clip_by_confirmed_side": {
+    "L": "limp_L",
+    "R": "limp_R"
+  },
+  "gear_detachment": [
+    {
+      "asset": "assets/art/characters/equipment/harbour_guard.glb",
+      "sha256": "26753cda54aaf89ee6be891667f6766fa22c16f141f92a022cd2e3038a32d615",
+      "slot": "torso",
+      "attachment": {
+        "joint": "chest",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inherit_uniform_scale": true
+      },
+      "detach_transform": "capture actual posed bone world transform times existing attachment local transform, preserving actor scale; remove/hide the same worn instance, then use a visual-only detached instance; no new collectible copy"
+    },
+    {
+      "asset": "assets/art/characters/equipment/pulse_cuff_L.glb",
+      "sha256": "10635cbeb2ead48bc125b87ef4ae4a65f7827f0b71f5646163e2b897889314e8",
+      "slot": "forearm_L",
+      "attachment": {
+        "joint": "forearm_L",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inherit_uniform_scale": true
+      },
+      "detach_transform": "capture actual posed bone world transform times existing attachment local transform, preserving actor scale; remove/hide the same worn instance, then use a visual-only detached instance; no new collectible copy"
+    },
+    {
+      "asset": "assets/art/characters/equipment/ridge_helmet.glb",
+      "sha256": "b24eef0746e7fb99d7a5c9cbe2e12009fff0b71f4956c49da8d32f96e8605f8a",
+      "slot": "head",
+      "attachment": {
+        "joint": "head",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inherit_uniform_scale": true
+      },
+      "detach_transform": "capture actual posed bone world transform times existing attachment local transform, preserving actor scale; remove/hide the same worn instance, then use a visual-only detached instance; no new collectible copy"
+    }
+  ],
+  "binding": [
+    "Use ART-006 or ART-007 marks per actor, not both. Choose expression-cover head asset when cover is present.",
+    "Use one region attachment and activate named nodes in listed order. Clear on confirmed injury reset; no thresholds, damage or inventory mutation.",
+    "Broad non-gory plum and warm scuffs wrap limb surface, intentionally exaggerated; visible from multiple azimuths. Gear can occlude naturally. No optional blood mesh; retain ART-006 bleed setting off by default."
+  ],
+  "provenance": "Original stylized marks derived from own ART-001/004 geometry; commercial project use."
+}

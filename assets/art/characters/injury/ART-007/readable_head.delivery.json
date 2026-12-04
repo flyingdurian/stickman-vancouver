@@ -1,0 +1,33 @@
+{
+  "request_id": "ART-007C",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/injury/ART-007/readable_head.glb",
+  "sha256": "cd993a1e0ddba38c0028fe7281b9650416efd6749e0b82ca5b30597edfe22c63",
+  "bytes": 11516,
+  "units": "metres; +Y up, +Z forward",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Readable region head marks",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending.",
+    "Non-gory graphic scuffs; intentionally broad palette, can look like bands on narrow limbs. Gear and unusual posed clipping not tested."
+  ],
+  "attachment_joint": "head",
+  "bounds_m": [
+    [
+      -0.18423092162806906,
+      -0.11180901609554747,
+      0.09095196399584159
+    ],
+    [
+      0.19312844577243485,
+      -0.013799072897090862,
+      0.21748191345065623
+    ]
+  ],
+  "triangles": 864,
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31"
+}

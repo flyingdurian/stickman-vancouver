@@ -1,0 +1,35 @@
+{
+  "request_id": "ART-007A",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/vehicles/damage/ART-007/sedan_side_R_s1.glb",
+  "sha256": "215aee877ecdbb62283f9f089aa200be48d071ce98e6c44630f7dc1a4b24899c",
+  "bytes": 38076,
+  "units": "metres; +Y up, +Z forward",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Sedan side_R visual region stage 1",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending.",
+    "Discrete mesh swaps; source vehicle collision and handling remain runtime-owned. Detached box proxies conservative; no dynamic physics/deformation."
+  ],
+  "module_region": "side_R",
+  "stage": 1,
+  "source_sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+  "bounds_m": [
+    [
+      -1.0688699027945985,
+      0.3599972881102477,
+      -1.4650000524520874
+    ],
+    [
+      -0.6102252741465961,
+      1.3472904493900892,
+      1.0850000008940697
+    ]
+  ],
+  "triangles": 1824,
+  "binding_map": "assets/art/vehicles/damage/ART-007/sedan_damage_map.json"
+}

@@ -1,0 +1,1325 @@
+{
+  "scope": "Independent offline GLB reimport, source-hash and local-transform checks, measured staged mesh bounds, 120 Hz rigid skin FK, actual surface distances, contact marker and virtual-root-path checks. No Godot gameplay or creative acceptance.",
+  "passed": 703,
+  "total": 703,
+  "failed": [],
+  "checks": {
+    "sedan_exact": true,
+    "all_original_pivots_preserved": true,
+    "disjoint_mesh_only_swap": true,
+    "sedan_underbody_center:import": true,
+    "sedan_underbody_center:finite_nonzero_geometry": true,
+    "sedan_underbody_center:embedded_materials": true,
+    "center_0:hash": true,
+    "center_0:nodes": true,
+    "center_0:bounds": true,
+    "center_0:triangle_count": true,
+    "center_0:underbody_center:attachment": true,
+    "center_0:underbody_center:local_bounds": true,
+    "sedan_front_s0:import": true,
+    "sedan_front_s0:finite_nonzero_geometry": true,
+    "sedan_front_s0:embedded_materials": true,
+    "front_0:hash": true,
+    "front_0:nodes": true,
+    "front_0:bounds": true,
+    "front_0:triangle_count": true,
+    "front_0:front_underbody:attachment": true,
+    "front_0:front_underbody:local_bounds": true,
+    "front_0:grille_bar_4:attachment": true,
+    "front_0:grille_bar_4:local_bounds": true,
+    "front_0:grille_bar_4:source_pivot": true,
+    "front_0:grille_bar_3:attachment": true,
+    "front_0:grille_bar_3:local_bounds": true,
+    "front_0:grille_bar_3:source_pivot": true,
+    "front_0:grille_bar_2:attachment": true,
+    "front_0:grille_bar_2:local_bounds": true,
+    "front_0:grille_bar_2:source_pivot": true,
+    "front_0:grille_bar_1:attachment": true,
+    "front_0:grille_bar_1:local_bounds": true,
+    "front_0:grille_bar_1:source_pivot": true,
+    "front_0:grille_bar_0:attachment": true,
+    "front_0:grille_bar_0:local_bounds": true,
+    "front_0:grille_bar_0:source_pivot": true,
+    "front_0:front_grille:attachment": true,
+    "front_0:front_grille:local_bounds": true,
+    "front_0:front_grille:source_pivot": true,
+    "front_0:front_plate:attachment": true,
+    "front_0:front_plate:local_bounds": true,
+    "front_0:front_plate:source_pivot": true,
+    "front_0:front_bumper:attachment": true,
+    "front_0:front_bumper:local_bounds": true,
+    "front_0:front_bumper:source_pivot": true,
+    "front_0:front_bumper:proxy_contains_mesh": true,
+    "front_0:headlamp_R:attachment": true,
+    "front_0:headlamp_R:local_bounds": true,
+    "front_0:headlamp_R:source_pivot": true,
+    "front_0:headlamp_R:proxy_contains_mesh": true,
+    "front_0:headlamp_L:attachment": true,
+    "front_0:headlamp_L:local_bounds": true,
+    "front_0:headlamp_L:source_pivot": true,
+    "front_0:headlamp_L:proxy_contains_mesh": true,
+    "front_0:front_deck:attachment": true,
+    "front_0:front_deck:local_bounds": true,
+    "front_0:front_deck:source_pivot": true,
+    "front_0:front_hood:attachment": true,
+    "front_0:front_hood:local_bounds": true,
+    "front_0:front_hood:proxy_contains_mesh": true,
+    "front_0:front_inner_bay:attachment": true,
+    "front_0:front_inner_bay:local_bounds": true,
+    "sedan_front_s1:import": true,
+    "sedan_front_s1:finite_nonzero_geometry": true,
+    "sedan_front_s1:embedded_materials": true,
+    "front_1:hash": true,
+    "front_1:nodes": true,
+    "front_1:bounds": true,
+    "front_1:triangle_count": true,
+    "front_1:front_underbody:attachment": true,
+    "front_1:front_underbody:local_bounds": true,
+    "front_1:grille_bar_4:attachment": true,
+    "front_1:grille_bar_4:local_bounds": true,
+    "front_1:grille_bar_4:source_pivot": true,
+    "front_1:grille_bar_3:attachment": true,
+    "front_1:grille_bar_3:local_bounds": true,
+    "front_1:grille_bar_3:source_pivot": true,
+    "front_1:grille_bar_2:attachment": true,
+    "front_1:grille_bar_2:local_bounds": true,
+    "front_1:grille_bar_2:source_pivot": true,
+    "front_1:grille_bar_1:attachment": true,
+    "front_1:grille_bar_1:local_bounds": true,
+    "front_1:grille_bar_1:source_pivot": true,
+    "front_1:grille_bar_0:attachment": true,
+    "front_1:grille_bar_0:local_bounds": true,
+    "front_1:grille_bar_0:source_pivot": true,
+    "front_1:front_grille:attachment": true,
+    "front_1:front_grille:local_bounds": true,
+    "front_1:front_grille:source_pivot": true,
+    "front_1:front_plate:attachment": true,
+    "front_1:front_plate:local_bounds": true,
+    "front_1:front_plate:source_pivot": true,
+    "front_1:front_bumper:attachment": true,
+    "front_1:front_bumper:local_bounds": true,
+    "front_1:front_bumper:source_pivot": true,
+    "front_1:front_bumper:proxy_contains_mesh": true,
+    "front_1:headlamp_R:attachment": true,
+    "front_1:headlamp_R:local_bounds": true,
+    "front_1:headlamp_R:source_pivot": true,
+    "front_1:headlamp_R:proxy_contains_mesh": true,
+    "front_1:headlamp_L_housing:attachment": true,
+    "front_1:headlamp_L_housing:local_bounds": true,
+    "front_1:headlamp_L:attachment": true,
+    "front_1:headlamp_L:local_bounds": true,
+    "front_1:headlamp_L:source_pivot": true,
+    "front_1:headlamp_L:proxy_contains_mesh": true,
+    "front_1:front_deck:attachment": true,
+    "front_1:front_deck:local_bounds": true,
+    "front_1:front_deck:source_pivot": true,
+    "front_1:front_hood:attachment": true,
+    "front_1:front_hood:local_bounds": true,
+    "front_1:front_hood:proxy_contains_mesh": true,
+    "front_1:front_inner_bay:attachment": true,
+    "front_1:front_inner_bay:local_bounds": true,
+    "sedan_front_s2:import": true,
+    "sedan_front_s2:finite_nonzero_geometry": true,
+    "sedan_front_s2:embedded_materials": true,
+    "front_2:hash": true,
+    "front_2:nodes": true,
+    "front_2:bounds": true,
+    "front_2:triangle_count": true,
+    "front_2:front_underbody:attachment": true,
+    "front_2:front_underbody:local_bounds": true,
+    "front_2:grille_bar_4:attachment": true,
+    "front_2:grille_bar_4:local_bounds": true,
+    "front_2:grille_bar_4:source_pivot": true,
+    "front_2:grille_bar_3:attachment": true,
+    "front_2:grille_bar_3:local_bounds": true,
+    "front_2:grille_bar_3:source_pivot": true,
+    "front_2:grille_bar_2:attachment": true,
+    "front_2:grille_bar_2:local_bounds": true,
+    "front_2:grille_bar_2:source_pivot": true,
+    "front_2:grille_bar_1:attachment": true,
+    "front_2:grille_bar_1:local_bounds": true,
+    "front_2:grille_bar_1:source_pivot": true,
+    "front_2:grille_bar_0:attachment": true,
+    "front_2:grille_bar_0:local_bounds": true,
+    "front_2:grille_bar_0:source_pivot": true,
+    "front_2:front_grille:attachment": true,
+    "front_2:front_grille:local_bounds": true,
+    "front_2:front_grille:source_pivot": true,
+    "front_2:front_plate:attachment": true,
+    "front_2:front_plate:local_bounds": true,
+    "front_2:front_plate:source_pivot": true,
+    "front_2:front_bumper:attachment": true,
+    "front_2:front_bumper:local_bounds": true,
+    "front_2:front_bumper:source_pivot": true,
+    "front_2:front_bumper:proxy_contains_mesh": true,
+    "front_2:headlamp_R:attachment": true,
+    "front_2:headlamp_R:local_bounds": true,
+    "front_2:headlamp_R:source_pivot": true,
+    "front_2:headlamp_R:proxy_contains_mesh": true,
+    "front_2:headlamp_L_housing:attachment": true,
+    "front_2:headlamp_L_housing:local_bounds": true,
+    "front_2:headlamp_L:attachment": true,
+    "front_2:headlamp_L:local_bounds": true,
+    "front_2:headlamp_L:source_pivot": true,
+    "front_2:headlamp_L:proxy_contains_mesh": true,
+    "front_2:front_deck:attachment": true,
+    "front_2:front_deck:local_bounds": true,
+    "front_2:front_deck:source_pivot": true,
+    "front_2:front_hood:attachment": true,
+    "front_2:front_hood:local_bounds": true,
+    "front_2:front_hood:proxy_contains_mesh": true,
+    "front_2:front_inner_bay:attachment": true,
+    "front_2:front_inner_bay:local_bounds": true,
+    "sedan_rear_s0:import": true,
+    "sedan_rear_s0:finite_nonzero_geometry": true,
+    "sedan_rear_s0:embedded_materials": true,
+    "rear_0:hash": true,
+    "rear_0:nodes": true,
+    "rear_0:bounds": true,
+    "rear_0:triangle_count": true,
+    "rear_0:rear_underbody:attachment": true,
+    "rear_0:rear_underbody:local_bounds": true,
+    "rear_0:rear_plate:attachment": true,
+    "rear_0:rear_plate:local_bounds": true,
+    "rear_0:rear_plate:source_pivot": true,
+    "rear_0:rear_bumper:attachment": true,
+    "rear_0:rear_bumper:local_bounds": true,
+    "rear_0:rear_bumper:source_pivot": true,
+    "rear_0:rear_bumper:proxy_contains_mesh": true,
+    "rear_0:taillamp_R:attachment": true,
+    "rear_0:taillamp_R:local_bounds": true,
+    "rear_0:taillamp_R:source_pivot": true,
+    "rear_0:taillamp_R:proxy_contains_mesh": true,
+    "rear_0:taillamp_L:attachment": true,
+    "rear_0:taillamp_L:local_bounds": true,
+    "rear_0:taillamp_L:source_pivot": true,
+    "rear_0:taillamp_L:proxy_contains_mesh": true,
+    "rear_0:rear_deck:attachment": true,
+    "rear_0:rear_deck:local_bounds": true,
+    "rear_0:rear_deck:source_pivot": true,
+    "rear_0:rear_trunk_lid:attachment": true,
+    "rear_0:rear_trunk_lid:local_bounds": true,
+    "rear_0:rear_trunk_lid:proxy_contains_mesh": true,
+    "rear_0:rear_inner_bay:attachment": true,
+    "rear_0:rear_inner_bay:local_bounds": true,
+    "sedan_rear_s1:import": true,
+    "sedan_rear_s1:finite_nonzero_geometry": true,
+    "sedan_rear_s1:embedded_materials": true,
+    "rear_1:hash": true,
+    "rear_1:nodes": true,
+    "rear_1:bounds": true,
+    "rear_1:triangle_count": true,
+    "rear_1:rear_underbody:attachment": true,
+    "rear_1:rear_underbody:local_bounds": true,
+    "rear_1:rear_plate:attachment": true,
+    "rear_1:rear_plate:local_bounds": true,
+    "rear_1:rear_plate:source_pivot": true,
+    "rear_1:rear_bumper:attachment": true,
+    "rear_1:rear_bumper:local_bounds": true,
+    "rear_1:rear_bumper:source_pivot": true,
+    "rear_1:rear_bumper:proxy_contains_mesh": true,
+    "rear_1:taillamp_R_housing:attachment": true,
+    "rear_1:taillamp_R_housing:local_bounds": true,
+    "rear_1:taillamp_R:attachment": true,
+    "rear_1:taillamp_R:local_bounds": true,
+    "rear_1:taillamp_R:source_pivot": true,
+    "rear_1:taillamp_R:proxy_contains_mesh": true,
+    "rear_1:taillamp_L:attachment": true,
+    "rear_1:taillamp_L:local_bounds": true,
+    "rear_1:taillamp_L:source_pivot": true,
+    "rear_1:taillamp_L:proxy_contains_mesh": true,
+    "rear_1:rear_deck:attachment": true,
+    "rear_1:rear_deck:local_bounds": true,
+    "rear_1:rear_deck:source_pivot": true,
+    "rear_1:rear_trunk_lid:attachment": true,
+    "rear_1:rear_trunk_lid:local_bounds": true,
+    "rear_1:rear_trunk_lid:proxy_contains_mesh": true,
+    "rear_1:rear_inner_bay:attachment": true,
+    "rear_1:rear_inner_bay:local_bounds": true,
+    "sedan_rear_s2:import": true,
+    "sedan_rear_s2:finite_nonzero_geometry": true,
+    "sedan_rear_s2:embedded_materials": true,
+    "rear_2:hash": true,
+    "rear_2:nodes": true,
+    "rear_2:bounds": true,
+    "rear_2:triangle_count": true,
+    "rear_2:rear_underbody:attachment": true,
+    "rear_2:rear_underbody:local_bounds": true,
+    "rear_2:rear_plate:attachment": true,
+    "rear_2:rear_plate:local_bounds": true,
+    "rear_2:rear_plate:source_pivot": true,
+    "rear_2:rear_bumper:attachment": true,
+    "rear_2:rear_bumper:local_bounds": true,
+    "rear_2:rear_bumper:source_pivot": true,
+    "rear_2:rear_bumper:proxy_contains_mesh": true,
+    "rear_2:taillamp_R_housing:attachment": true,
+    "rear_2:taillamp_R_housing:local_bounds": true,
+    "rear_2:taillamp_R:attachment": true,
+    "rear_2:taillamp_R:local_bounds": true,
+    "rear_2:taillamp_R:source_pivot": true,
+    "rear_2:taillamp_R:proxy_contains_mesh": true,
+    "rear_2:taillamp_L:attachment": true,
+    "rear_2:taillamp_L:local_bounds": true,
+    "rear_2:taillamp_L:source_pivot": true,
+    "rear_2:taillamp_L:proxy_contains_mesh": true,
+    "rear_2:rear_deck:attachment": true,
+    "rear_2:rear_deck:local_bounds": true,
+    "rear_2:rear_deck:source_pivot": true,
+    "rear_2:rear_trunk_lid:attachment": true,
+    "rear_2:rear_trunk_lid:local_bounds": true,
+    "rear_2:rear_trunk_lid:proxy_contains_mesh": true,
+    "rear_2:rear_inner_bay:attachment": true,
+    "rear_2:rear_inner_bay:local_bounds": true,
+    "sedan_side_L_s0:import": true,
+    "sedan_side_L_s0:finite_nonzero_geometry": true,
+    "sedan_side_L_s0:embedded_materials": true,
+    "side_L_0:hash": true,
+    "side_L_0:nodes": true,
+    "side_L_0:bounds": true,
+    "side_L_0:triangle_count": true,
+    "side_L_0:side_sill_L:attachment": true,
+    "side_L_0:side_sill_L:local_bounds": true,
+    "side_L_0:side_sill_L:source_pivot": true,
+    "side_L_0:mirror_L:attachment": true,
+    "side_L_0:mirror_L:local_bounds": true,
+    "side_L_0:mirror_L:source_pivot": true,
+    "side_L_0:mirror_L:proxy_contains_mesh": true,
+    "side_L_0:door_rear_L_pivot_handle:attachment": true,
+    "side_L_0:door_rear_L_pivot_handle:local_bounds": true,
+    "side_L_0:door_rear_L_pivot_handle:source_pivot": true,
+    "side_L_0:door_rear_L_pivot_window:attachment": true,
+    "side_L_0:door_rear_L_pivot_window:local_bounds": true,
+    "side_L_0:door_rear_L_pivot_window:source_pivot": true,
+    "side_L_0:door_rear_L_pivot_skin:attachment": true,
+    "side_L_0:door_rear_L_pivot_skin:local_bounds": true,
+    "side_L_0:door_rear_L_pivot_skin:source_pivot": true,
+    "side_L_0:door_front_L_pivot_handle:attachment": true,
+    "side_L_0:door_front_L_pivot_handle:local_bounds": true,
+    "side_L_0:door_front_L_pivot_handle:source_pivot": true,
+    "side_L_0:door_front_L_pivot_window:attachment": true,
+    "side_L_0:door_front_L_pivot_window:local_bounds": true,
+    "side_L_0:door_front_L_pivot_window:source_pivot": true,
+    "side_L_0:door_front_L_pivot_skin:attachment": true,
+    "side_L_0:door_front_L_pivot_skin:local_bounds": true,
+    "side_L_0:door_front_L_pivot_skin:source_pivot": true,
+    "sedan_side_L_s1:import": true,
+    "sedan_side_L_s1:finite_nonzero_geometry": true,
+    "sedan_side_L_s1:embedded_materials": true,
+    "side_L_1:hash": true,
+    "side_L_1:nodes": true,
+    "side_L_1:bounds": true,
+    "side_L_1:triangle_count": true,
+    "side_L_1:side_sill_L:attachment": true,
+    "side_L_1:side_sill_L:local_bounds": true,
+    "side_L_1:side_sill_L:source_pivot": true,
+    "side_L_1:mirror_L:attachment": true,
+    "side_L_1:mirror_L:local_bounds": true,
+    "side_L_1:mirror_L:source_pivot": true,
+    "side_L_1:mirror_L:proxy_contains_mesh": true,
+    "side_L_1:door_rear_L_pivot_handle:attachment": true,
+    "side_L_1:door_rear_L_pivot_handle:local_bounds": true,
+    "side_L_1:door_rear_L_pivot_handle:source_pivot": true,
+    "side_L_1:door_rear_L_pivot_window:attachment": true,
+    "side_L_1:door_rear_L_pivot_window:local_bounds": true,
+    "side_L_1:door_rear_L_pivot_window:source_pivot": true,
+    "side_L_1:door_rear_L_pivot_skin_scrape:attachment": true,
+    "side_L_1:door_rear_L_pivot_skin_scrape:local_bounds": true,
+    "side_L_1:door_rear_L_pivot_skin:attachment": true,
+    "side_L_1:door_rear_L_pivot_skin:local_bounds": true,
+    "side_L_1:door_rear_L_pivot_skin:source_pivot": true,
+    "side_L_1:door_front_L_pivot_handle:attachment": true,
+    "side_L_1:door_front_L_pivot_handle:local_bounds": true,
+    "side_L_1:door_front_L_pivot_handle:source_pivot": true,
+    "side_L_1:door_front_L_pivot_window:attachment": true,
+    "side_L_1:door_front_L_pivot_window:local_bounds": true,
+    "side_L_1:door_front_L_pivot_window:source_pivot": true,
+    "side_L_1:door_front_L_pivot_skin_scrape:attachment": true,
+    "side_L_1:door_front_L_pivot_skin_scrape:local_bounds": true,
+    "side_L_1:door_front_L_pivot_skin:attachment": true,
+    "side_L_1:door_front_L_pivot_skin:local_bounds": true,
+    "side_L_1:door_front_L_pivot_skin:source_pivot": true,
+    "sedan_side_L_s2:import": true,
+    "sedan_side_L_s2:finite_nonzero_geometry": true,
+    "sedan_side_L_s2:embedded_materials": true,
+    "side_L_2:hash": true,
+    "side_L_2:nodes": true,
+    "side_L_2:bounds": true,
+    "side_L_2:triangle_count": true,
+    "side_L_2:side_sill_L:attachment": true,
+    "side_L_2:side_sill_L:local_bounds": true,
+    "side_L_2:side_sill_L:source_pivot": true,
+    "side_L_2:mirror_L:attachment": true,
+    "side_L_2:mirror_L:local_bounds": true,
+    "side_L_2:mirror_L:source_pivot": true,
+    "side_L_2:mirror_L:proxy_contains_mesh": true,
+    "side_L_2:door_rear_L_pivot_handle:attachment": true,
+    "side_L_2:door_rear_L_pivot_handle:local_bounds": true,
+    "side_L_2:door_rear_L_pivot_handle:source_pivot": true,
+    "side_L_2:door_rear_L_pivot_window:attachment": true,
+    "side_L_2:door_rear_L_pivot_window:local_bounds": true,
+    "side_L_2:door_rear_L_pivot_window:source_pivot": true,
+    "side_L_2:door_rear_L_pivot_skin_scrape:attachment": true,
+    "side_L_2:door_rear_L_pivot_skin_scrape:local_bounds": true,
+    "side_L_2:door_rear_L_pivot_skin:attachment": true,
+    "side_L_2:door_rear_L_pivot_skin:local_bounds": true,
+    "side_L_2:door_rear_L_pivot_skin:source_pivot": true,
+    "side_L_2:door_front_L_pivot_handle:attachment": true,
+    "side_L_2:door_front_L_pivot_handle:local_bounds": true,
+    "side_L_2:door_front_L_pivot_handle:source_pivot": true,
+    "side_L_2:door_front_L_pivot_window:attachment": true,
+    "side_L_2:door_front_L_pivot_window:local_bounds": true,
+    "side_L_2:door_front_L_pivot_window:source_pivot": true,
+    "side_L_2:door_front_L_pivot_skin_scrape:attachment": true,
+    "side_L_2:door_front_L_pivot_skin_scrape:local_bounds": true,
+    "side_L_2:door_front_L_pivot_skin:attachment": true,
+    "side_L_2:door_front_L_pivot_skin:local_bounds": true,
+    "side_L_2:door_front_L_pivot_skin:source_pivot": true,
+    "sedan_side_R_s0:import": true,
+    "sedan_side_R_s0:finite_nonzero_geometry": true,
+    "sedan_side_R_s0:embedded_materials": true,
+    "side_R_0:hash": true,
+    "side_R_0:nodes": true,
+    "side_R_0:bounds": true,
+    "side_R_0:triangle_count": true,
+    "side_R_0:side_sill_R:attachment": true,
+    "side_R_0:side_sill_R:local_bounds": true,
+    "side_R_0:side_sill_R:source_pivot": true,
+    "side_R_0:mirror_R:attachment": true,
+    "side_R_0:mirror_R:local_bounds": true,
+    "side_R_0:mirror_R:source_pivot": true,
+    "side_R_0:mirror_R:proxy_contains_mesh": true,
+    "side_R_0:door_rear_R_pivot_handle:attachment": true,
+    "side_R_0:door_rear_R_pivot_handle:local_bounds": true,
+    "side_R_0:door_rear_R_pivot_handle:source_pivot": true,
+    "side_R_0:door_rear_R_pivot_window:attachment": true,
+    "side_R_0:door_rear_R_pivot_window:local_bounds": true,
+    "side_R_0:door_rear_R_pivot_window:source_pivot": true,
+    "side_R_0:door_rear_R_pivot_skin:attachment": true,
+    "side_R_0:door_rear_R_pivot_skin:local_bounds": true,
+    "side_R_0:door_rear_R_pivot_skin:source_pivot": true,
+    "side_R_0:door_front_R_pivot_handle:attachment": true,
+    "side_R_0:door_front_R_pivot_handle:local_bounds": true,
+    "side_R_0:door_front_R_pivot_handle:source_pivot": true,
+    "side_R_0:door_front_R_pivot_window:attachment": true,
+    "side_R_0:door_front_R_pivot_window:local_bounds": true,
+    "side_R_0:door_front_R_pivot_window:source_pivot": true,
+    "side_R_0:door_front_R_pivot_skin:attachment": true,
+    "side_R_0:door_front_R_pivot_skin:local_bounds": true,
+    "side_R_0:door_front_R_pivot_skin:source_pivot": true,
+    "sedan_side_R_s1:import": true,
+    "sedan_side_R_s1:finite_nonzero_geometry": true,
+    "sedan_side_R_s1:embedded_materials": true,
+    "side_R_1:hash": true,
+    "side_R_1:nodes": true,
+    "side_R_1:bounds": true,
+    "side_R_1:triangle_count": true,
+    "side_R_1:side_sill_R:attachment": true,
+    "side_R_1:side_sill_R:local_bounds": true,
+    "side_R_1:side_sill_R:source_pivot": true,
+    "side_R_1:mirror_R:attachment": true,
+    "side_R_1:mirror_R:local_bounds": true,
+    "side_R_1:mirror_R:source_pivot": true,
+    "side_R_1:mirror_R:proxy_contains_mesh": true,
+    "side_R_1:door_rear_R_pivot_handle:attachment": true,
+    "side_R_1:door_rear_R_pivot_handle:local_bounds": true,
+    "side_R_1:door_rear_R_pivot_handle:source_pivot": true,
+    "side_R_1:door_rear_R_pivot_window:attachment": true,
+    "side_R_1:door_rear_R_pivot_window:local_bounds": true,
+    "side_R_1:door_rear_R_pivot_window:source_pivot": true,
+    "side_R_1:door_rear_R_pivot_skin_scrape:attachment": true,
+    "side_R_1:door_rear_R_pivot_skin_scrape:local_bounds": true,
+    "side_R_1:door_rear_R_pivot_skin:attachment": true,
+    "side_R_1:door_rear_R_pivot_skin:local_bounds": true,
+    "side_R_1:door_rear_R_pivot_skin:source_pivot": true,
+    "side_R_1:door_front_R_pivot_handle:attachment": true,
+    "side_R_1:door_front_R_pivot_handle:local_bounds": true,
+    "side_R_1:door_front_R_pivot_handle:source_pivot": true,
+    "side_R_1:door_front_R_pivot_window:attachment": true,
+    "side_R_1:door_front_R_pivot_window:local_bounds": true,
+    "side_R_1:door_front_R_pivot_window:source_pivot": true,
+    "side_R_1:door_front_R_pivot_skin_scrape:attachment": true,
+    "side_R_1:door_front_R_pivot_skin_scrape:local_bounds": true,
+    "side_R_1:door_front_R_pivot_skin:attachment": true,
+    "side_R_1:door_front_R_pivot_skin:local_bounds": true,
+    "side_R_1:door_front_R_pivot_skin:source_pivot": true,
+    "sedan_side_R_s2:import": true,
+    "sedan_side_R_s2:finite_nonzero_geometry": true,
+    "sedan_side_R_s2:embedded_materials": true,
+    "side_R_2:hash": true,
+    "side_R_2:nodes": true,
+    "side_R_2:bounds": true,
+    "side_R_2:triangle_count": true,
+    "side_R_2:side_sill_R:attachment": true,
+    "side_R_2:side_sill_R:local_bounds": true,
+    "side_R_2:side_sill_R:source_pivot": true,
+    "side_R_2:mirror_R:attachment": true,
+    "side_R_2:mirror_R:local_bounds": true,
+    "side_R_2:mirror_R:source_pivot": true,
+    "side_R_2:mirror_R:proxy_contains_mesh": true,
+    "side_R_2:door_rear_R_pivot_handle:attachment": true,
+    "side_R_2:door_rear_R_pivot_handle:local_bounds": true,
+    "side_R_2:door_rear_R_pivot_handle:source_pivot": true,
+    "side_R_2:door_rear_R_pivot_window:attachment": true,
+    "side_R_2:door_rear_R_pivot_window:local_bounds": true,
+    "side_R_2:door_rear_R_pivot_window:source_pivot": true,
+    "side_R_2:door_rear_R_pivot_skin_scrape:attachment": true,
+    "side_R_2:door_rear_R_pivot_skin_scrape:local_bounds": true,
+    "side_R_2:door_rear_R_pivot_skin:attachment": true,
+    "side_R_2:door_rear_R_pivot_skin:local_bounds": true,
+    "side_R_2:door_rear_R_pivot_skin:source_pivot": true,
+    "side_R_2:door_front_R_pivot_handle:attachment": true,
+    "side_R_2:door_front_R_pivot_handle:local_bounds": true,
+    "side_R_2:door_front_R_pivot_handle:source_pivot": true,
+    "side_R_2:door_front_R_pivot_window:attachment": true,
+    "side_R_2:door_front_R_pivot_window:local_bounds": true,
+    "side_R_2:door_front_R_pivot_window:source_pivot": true,
+    "side_R_2:door_front_R_pivot_skin_scrape:attachment": true,
+    "side_R_2:door_front_R_pivot_skin_scrape:local_bounds": true,
+    "side_R_2:door_front_R_pivot_skin:attachment": true,
+    "side_R_2:door_front_R_pivot_skin:local_bounds": true,
+    "side_R_2:door_front_R_pivot_skin:source_pivot": true,
+    "front:monotonic_crumple": true,
+    "front:large_silhouette_delta": true,
+    "rear:monotonic_crumple": true,
+    "rear:large_silhouette_delta": true,
+    "side_L:monotonic_inward_dent": true,
+    "side_R:monotonic_inward_dent": true,
+    "exact_rig": true,
+    "exact_motion_dependencies": true,
+    "rig_metadata_and_hierarchy": true,
+    "no_clip_overwrite": true,
+    "seventeen_unique_clips": true,
+    "punch_L_head:ordered_times_markers": true,
+    "punch_L_head:quaternion_normalization": true,
+    "punch_L_head:fixed_root": true,
+    "punch_L_head:guard_endpoints": true,
+    "punch_L_head:no_stretch": true,
+    "punch_L_head:floor_clearance": true,
+    "punch_L_head:height_bound": true,
+    "punch_L_head:rotation_continuity": true,
+    "punch_L_head:contact_fk_parity": true,
+    "punch_L_head:contact_order": true,
+    "punch_L_head:positive_forward_contact": true,
+    "punch_L_head:correct_contact_hand": true,
+    "punch_L_head:intent_height": true,
+    "punch_L_body:ordered_times_markers": true,
+    "punch_L_body:quaternion_normalization": true,
+    "punch_L_body:fixed_root": true,
+    "punch_L_body:guard_endpoints": true,
+    "punch_L_body:no_stretch": true,
+    "punch_L_body:floor_clearance": true,
+    "punch_L_body:height_bound": true,
+    "punch_L_body:rotation_continuity": true,
+    "punch_L_body:contact_fk_parity": true,
+    "punch_L_body:contact_order": true,
+    "punch_L_body:positive_forward_contact": true,
+    "punch_L_body:correct_contact_hand": true,
+    "punch_L_body:intent_height": true,
+    "punch_R_head:ordered_times_markers": true,
+    "punch_R_head:quaternion_normalization": true,
+    "punch_R_head:fixed_root": true,
+    "punch_R_head:guard_endpoints": true,
+    "punch_R_head:no_stretch": true,
+    "punch_R_head:floor_clearance": true,
+    "punch_R_head:height_bound": true,
+    "punch_R_head:rotation_continuity": true,
+    "punch_R_head:contact_fk_parity": true,
+    "punch_R_head:contact_order": true,
+    "punch_R_head:positive_forward_contact": true,
+    "punch_R_head:correct_contact_hand": true,
+    "punch_R_head:intent_height": true,
+    "punch_R_body:ordered_times_markers": true,
+    "punch_R_body:quaternion_normalization": true,
+    "punch_R_body:fixed_root": true,
+    "punch_R_body:guard_endpoints": true,
+    "punch_R_body:no_stretch": true,
+    "punch_R_body:floor_clearance": true,
+    "punch_R_body:height_bound": true,
+    "punch_R_body:rotation_continuity": true,
+    "punch_R_body:contact_fk_parity": true,
+    "punch_R_body:contact_order": true,
+    "punch_R_body:positive_forward_contact": true,
+    "punch_R_body:correct_contact_hand": true,
+    "punch_R_body:intent_height": true,
+    "guard_recoil_L:ordered_times_markers": true,
+    "guard_recoil_L:quaternion_normalization": true,
+    "guard_recoil_L:fixed_root": true,
+    "guard_recoil_L:guard_endpoints": true,
+    "guard_recoil_L:no_stretch": true,
+    "guard_recoil_L:floor_clearance": true,
+    "guard_recoil_L:height_bound": true,
+    "guard_recoil_L:rotation_continuity": true,
+    "guard_recoil_R:ordered_times_markers": true,
+    "guard_recoil_R:quaternion_normalization": true,
+    "guard_recoil_R:fixed_root": true,
+    "guard_recoil_R:guard_endpoints": true,
+    "guard_recoil_R:no_stretch": true,
+    "guard_recoil_R:floor_clearance": true,
+    "guard_recoil_R:height_bound": true,
+    "guard_recoil_R:rotation_continuity": true,
+    "bob:ordered_times_markers": true,
+    "bob:quaternion_normalization": true,
+    "bob:fixed_root": true,
+    "bob:guard_endpoints": true,
+    "bob:no_stretch": true,
+    "bob:floor_clearance": true,
+    "bob:height_bound": true,
+    "bob:rotation_continuity": true,
+    "weave_L:ordered_times_markers": true,
+    "weave_L:quaternion_normalization": true,
+    "weave_L:fixed_root": true,
+    "weave_L:guard_endpoints": true,
+    "weave_L:no_stretch": true,
+    "weave_L:floor_clearance": true,
+    "weave_L:height_bound": true,
+    "weave_L:rotation_continuity": true,
+    "weave_R:ordered_times_markers": true,
+    "weave_R:quaternion_normalization": true,
+    "weave_R:fixed_root": true,
+    "weave_R:guard_endpoints": true,
+    "weave_R:no_stretch": true,
+    "weave_R:floor_clearance": true,
+    "weave_R:height_bound": true,
+    "weave_R:rotation_continuity": true,
+    "sidestep_L:ordered_times_markers": true,
+    "sidestep_L:quaternion_normalization": true,
+    "sidestep_L:fixed_root": true,
+    "sidestep_L:guard_endpoints": true,
+    "sidestep_L:no_stretch": true,
+    "sidestep_L:floor_clearance": true,
+    "sidestep_L:height_bound": true,
+    "sidestep_L:rotation_continuity": true,
+    "sidestep_L:correct_path_side": true,
+    "sidestep_L:virtual_root_plant": true,
+    "sidestep_R:ordered_times_markers": true,
+    "sidestep_R:quaternion_normalization": true,
+    "sidestep_R:fixed_root": true,
+    "sidestep_R:guard_endpoints": true,
+    "sidestep_R:no_stretch": true,
+    "sidestep_R:floor_clearance": true,
+    "sidestep_R:height_bound": true,
+    "sidestep_R:rotation_continuity": true,
+    "sidestep_R:correct_path_side": true,
+    "sidestep_R:virtual_root_plant": true,
+    "evade_back:ordered_times_markers": true,
+    "evade_back:quaternion_normalization": true,
+    "evade_back:fixed_root": true,
+    "evade_back:guard_endpoints": true,
+    "evade_back:no_stretch": true,
+    "evade_back:floor_clearance": true,
+    "evade_back:height_bound": true,
+    "evade_back:rotation_continuity": true,
+    "evade_back:correct_path_side": true,
+    "evade_back:virtual_root_plant": true,
+    "ready_guard_mirrored:ordered_times_markers": true,
+    "ready_guard_mirrored:quaternion_normalization": true,
+    "ready_guard_mirrored:fixed_root": true,
+    "ready_guard_mirrored:guard_endpoints": true,
+    "ready_guard_mirrored:no_stretch": true,
+    "ready_guard_mirrored:floor_clearance": true,
+    "ready_guard_mirrored:height_bound": true,
+    "ready_guard_mirrored:rotation_continuity": true,
+    "heavy_swing_L:ordered_times_markers": true,
+    "heavy_swing_L:quaternion_normalization": true,
+    "heavy_swing_L:fixed_root": true,
+    "heavy_swing_L:guard_endpoints": true,
+    "heavy_swing_L:no_stretch": true,
+    "heavy_swing_L:floor_clearance": true,
+    "heavy_swing_L:height_bound": true,
+    "heavy_swing_L:rotation_continuity": true,
+    "heavy_swing_L:contact_fk_parity": true,
+    "heavy_swing_L:contact_order": true,
+    "standing_kick_L:ordered_times_markers": true,
+    "standing_kick_L:quaternion_normalization": true,
+    "standing_kick_L:fixed_root": true,
+    "standing_kick_L:guard_endpoints": true,
+    "standing_kick_L:no_stretch": true,
+    "standing_kick_L:floor_clearance": true,
+    "standing_kick_L:height_bound": true,
+    "standing_kick_L:rotation_continuity": true,
+    "standing_kick_L:contact_fk_parity": true,
+    "standing_kick_L:contact_order": true,
+    "grounded_kick_L:ordered_times_markers": true,
+    "grounded_kick_L:quaternion_normalization": true,
+    "grounded_kick_L:fixed_root": true,
+    "grounded_kick_L:guard_endpoints": true,
+    "grounded_kick_L:no_stretch": true,
+    "grounded_kick_L:floor_clearance": true,
+    "grounded_kick_L:height_bound": true,
+    "grounded_kick_L:rotation_continuity": true,
+    "grounded_kick_L:contact_fk_parity": true,
+    "grounded_kick_L:contact_order": true,
+    "grounded_strike_L:ordered_times_markers": true,
+    "grounded_strike_L:quaternion_normalization": true,
+    "grounded_strike_L:fixed_root": true,
+    "grounded_strike_L:guard_endpoints": true,
+    "grounded_strike_L:no_stretch": true,
+    "grounded_strike_L:floor_clearance": true,
+    "grounded_strike_L:height_bound": true,
+    "grounded_strike_L:rotation_continuity": true,
+    "grounded_strike_L:contact_fk_parity": true,
+    "grounded_strike_L:contact_order": true,
+    "region_IDs_unchanged": true,
+    "injury_levels_0_3": true,
+    "injury_source": true,
+    "readable_torso:import": true,
+    "readable_torso:finite_nonzero_geometry": true,
+    "readable_torso:embedded_materials": true,
+    "torso:mark_hash_nodes": true,
+    "torso:surface_fit": true,
+    "readable_arm_L:import": true,
+    "readable_arm_L:finite_nonzero_geometry": true,
+    "readable_arm_L:embedded_materials": true,
+    "arm_L:mark_hash_nodes": true,
+    "arm_L:surface_fit": true,
+    "readable_arm_R:import": true,
+    "readable_arm_R:finite_nonzero_geometry": true,
+    "readable_arm_R:embedded_materials": true,
+    "arm_R:mark_hash_nodes": true,
+    "arm_R:surface_fit": true,
+    "readable_leg_L:import": true,
+    "readable_leg_L:finite_nonzero_geometry": true,
+    "readable_leg_L:embedded_materials": true,
+    "leg_L:mark_hash_nodes": true,
+    "leg_L:surface_fit": true,
+    "readable_leg_R:import": true,
+    "readable_leg_R:finite_nonzero_geometry": true,
+    "readable_leg_R:embedded_materials": true,
+    "leg_R:mark_hash_nodes": true,
+    "leg_R:surface_fit": true,
+    "readable_head:import": true,
+    "readable_head:finite_nonzero_geometry": true,
+    "readable_head:embedded_materials": true,
+    "head:mark_hash_nodes": true,
+    "head:surface_fit": true,
+    "readable_head_expression:import": true,
+    "readable_head_expression:finite_nonzero_geometry": true,
+    "readable_head_expression:embedded_materials": true,
+    "head_expression_hash": true,
+    "face_angry:visible_fit": true,
+    "face_dazed:visible_fit": true,
+    "face_happy:visible_fit": true,
+    "face_neutral:visible_fit": true,
+    "face_surprised:visible_fit": true,
+    "face_worried:visible_fit": true,
+    "puff_paddle:import": true,
+    "puff_paddle:finite_nonzero_geometry": true,
+    "puff_paddle:embedded_materials": true,
+    "puff_existing_ID_hand_fit": true,
+    "puff_tip_bounds": true
+  },
+  "vehicle": {
+    "center_0": {
+      "triangles": 40,
+      "bounds_m": [
+        [
+          -0.6840000152587891,
+          0.1899999976158142,
+          -1.54
+        ],
+        [
+          0.6840000152587891,
+          0.6100000143051147,
+          1.12
+        ]
+      ],
+      "detachable": []
+    },
+    "front_0": {
+      "triangles": 254,
+      "bounds_m": [
+        [
+          -0.8999999761581421,
+          0.1899999976158142,
+          1.12
+        ],
+        [
+          0.8999999761581421,
+          0.9100000262260437,
+          2.3875000001862645
+        ]
+      ],
+      "detachable": [
+        "front_bumper",
+        "headlamp_R",
+        "headlamp_L",
+        "front_hood"
+      ]
+    },
+    "front_1": {
+      "triangles": 4748,
+      "bounds_m": [
+        [
+          -0.8999999761581421,
+          0.1899999976158142,
+          1.12
+        ],
+        [
+          0.9358982889902271,
+          1.0367324103134605,
+          2.193740495446784
+        ]
+      ],
+      "detachable": [
+        "front_bumper",
+        "headlamp_R",
+        "headlamp_L",
+        "front_hood"
+      ]
+    },
+    "front_2": {
+      "triangles": 4748,
+      "bounds_m": [
+        [
+          -0.8999999761581421,
+          0.1899999976158142,
+          1.12
+        ],
+        [
+          0.9690351931429209,
+          1.2056392456510379,
+          2.019590096175122
+        ]
+      ],
+      "detachable": [
+        "front_bumper",
+        "headlamp_R",
+        "headlamp_L",
+        "front_hood"
+      ]
+    },
+    "rear_0": {
+      "triangles": 182,
+      "bounds_m": [
+        [
+          -0.8999999761581421,
+          0.1899999976158142,
+          -2.3875000001862645
+        ],
+        [
+          0.8999999761581421,
+          0.9100000262260437,
+          -1.5399999618530273
+        ]
+      ],
+      "detachable": [
+        "rear_bumper",
+        "taillamp_R",
+        "taillamp_L",
+        "rear_trunk_lid"
+      ]
+    },
+    "rear_1": {
+      "triangles": 4460,
+      "bounds_m": [
+        [
+          -0.926868955331565,
+          0.1899999976158142,
+          -2.193740495446784
+        ],
+        [
+          0.8999999761581421,
+          1.0680127823864662,
+          -1.5399999618530273
+        ]
+      ],
+      "detachable": [
+        "rear_bumper",
+        "taillamp_R",
+        "taillamp_L",
+        "rear_trunk_lid"
+      ]
+    },
+    "rear_2": {
+      "triangles": 4460,
+      "bounds_m": [
+        [
+          -0.9516710899531861,
+          0.1899999976158142,
+          -2.019590096175122
+        ],
+        [
+          0.8999999761581421,
+          1.2415630336975523,
+          -1.5221141521383743
+        ]
+      ],
+      "detachable": [
+        "rear_bumper",
+        "taillamp_R",
+        "taillamp_L",
+        "rear_trunk_lid"
+      ]
+    },
+    "side_L_0": {
+      "triangles": 96,
+      "bounds_m": [
+        [
+          0.6102358937263489,
+          0.3600000013411045,
+          -1.4650000524520874
+        ],
+        [
+          1.0599999988079072,
+          1.3472892975807191,
+          1.0850000008940697
+        ]
+      ],
+      "detachable": [
+        "mirror_L"
+      ]
+    },
+    "side_L_1": {
+      "triangles": 1824,
+      "bounds_m": [
+        [
+          0.6102252741465961,
+          0.3599972881102477,
+          -1.4650000524520874
+        ],
+        [
+          1.068419705332553,
+          1.3472904493900892,
+          1.0850000008940697
+        ]
+      ],
+      "detachable": [
+        "mirror_L"
+      ]
+    },
+    "side_L_2": {
+      "triangles": 1824,
+      "bounds_m": [
+        [
+          0.5905851518589267,
+          0.3599947835894568,
+          -1.4650000524520874
+        ],
+        [
+          1.07122401839905,
+          1.3472915125987384,
+          1.0850000008940697
+        ]
+      ],
+      "detachable": [
+        "mirror_L"
+      ]
+    },
+    "side_R_0": {
+      "triangles": 96,
+      "bounds_m": [
+        [
+          -1.0599999988079072,
+          0.3600000013411045,
+          -1.4650000524520874
+        ],
+        [
+          -0.6102358937263489,
+          1.3472892975807191,
+          1.0850000008940697
+        ]
+      ],
+      "detachable": [
+        "mirror_R"
+      ]
+    },
+    "side_R_1": {
+      "triangles": 1824,
+      "bounds_m": [
+        [
+          -1.0688699027945985,
+          0.3599972881102477,
+          -1.4650000524520874
+        ],
+        [
+          -0.6102252741465961,
+          1.3472904493900892,
+          1.0850000008940697
+        ]
+      ],
+      "detachable": [
+        "mirror_R"
+      ]
+    },
+    "side_R_2": {
+      "triangles": 1824,
+      "bounds_m": [
+        [
+          -1.0720574689177764,
+          0.3599947835894568,
+          -1.4650000524520874
+        ],
+        [
+          -0.5905851518589267,
+          1.3472915125987384,
+          1.0850000008940697
+        ]
+      ],
+      "detachable": [
+        "mirror_R"
+      ]
+    },
+    "front_measured": [
+      {
+        "end_z_m": 2.3099999380111695,
+        "peak_y_m": 0.9100000262260436
+      },
+      {
+        "end_z_m": 2.1327304792404176,
+        "peak_y_m": 1.0367324090003969
+      },
+      {
+        "end_z_m": 1.9690970134735108,
+        "peak_y_m": 1.2056392467021944
+      }
+    ],
+    "rear_measured": [
+      {
+        "end_z_m": 2.309999921321869,
+        "peak_y_m": 0.9100000262260436
+      },
+      {
+        "end_z_m": 2.1344770574569703,
+        "peak_y_m": 1.06801277756691
+      },
+      {
+        "end_z_m": 1.9724559569358826,
+        "peak_y_m": 1.241563025712967
+      }
+    ],
+    "side_L_measured_min_outward_x_m": [
+      0.8985006337519735,
+      0.7406575620174408,
+      0.5940331757068634
+    ],
+    "side_R_measured_min_outward_x_m": [
+      0.8985006337519735,
+      0.7406575620174408,
+      0.5940331757068634
+    ]
+  },
+  "motion": {
+    "punch_L_head": {
+      "samples": 61,
+      "keyframes": 19,
+      "minimum_skin_y_m": -0.0018659245314179979,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 45.01583958341025,
+      "contact_peak_m": [
+        0.16278833562652617,
+        1.3816204577453315,
+        0.621101797930931
+      ],
+      "contact_error_m": 8.294095776850696e-07
+    },
+    "punch_L_body": {
+      "samples": 68,
+      "keyframes": 20,
+      "minimum_skin_y_m": -0.0014913725494884178,
+      "max_bone_length_error_m": 3.3306690738754696e-16,
+      "max_local_key_step_deg": 36.35145121733366,
+      "contact_peak_m": [
+        0.12050870182901646,
+        0.7472653345235883,
+        0.7339646721008228
+      ],
+      "contact_error_m": 8.329268827989011e-07
+    },
+    "punch_R_head": {
+      "samples": 61,
+      "keyframes": 19,
+      "minimum_skin_y_m": -0.0035147176578163714,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 45.06054866941756,
+      "contact_peak_m": [
+        -0.1127883356265262,
+        1.3816204577453315,
+        0.621101797930931
+      ],
+      "contact_error_m": 8.294095776850696e-07
+    },
+    "punch_R_body": {
+      "samples": 68,
+      "keyframes": 20,
+      "minimum_skin_y_m": -0.0016044326046634333,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 37.08502314980284,
+      "contact_peak_m": [
+        -0.0705087018290164,
+        0.7472653345235886,
+        0.7339646721008228
+      ],
+      "contact_error_m": 8.329268827989011e-07
+    },
+    "guard_recoil_L": {
+      "samples": 55,
+      "keyframes": 15,
+      "minimum_skin_y_m": -0.001565836423130268,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 25.493333837350285
+    },
+    "guard_recoil_R": {
+      "samples": 55,
+      "keyframes": 15,
+      "minimum_skin_y_m": -0.001485659622537966,
+      "max_bone_length_error_m": 3.3306690738754696e-16,
+      "max_local_key_step_deg": 37.70288422425285
+    },
+    "bob": {
+      "samples": 61,
+      "keyframes": 15,
+      "minimum_skin_y_m": -0.0010883302653252186,
+      "max_bone_length_error_m": 2.220446049250313e-16,
+      "max_local_key_step_deg": 13.944712300294016
+    },
+    "weave_L": {
+      "samples": 70,
+      "keyframes": 17,
+      "minimum_skin_y_m": -0.0008127172591016057,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 16.488475232977407
+    },
+    "weave_R": {
+      "samples": 70,
+      "keyframes": 17,
+      "minimum_skin_y_m": -0.000764380680321336,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 17.46127611965948
+    },
+    "sidestep_L": {
+      "samples": 98,
+      "keyframes": 25,
+      "minimum_skin_y_m": -0.0006012185595620778,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 17.058543739200545,
+      "virtual_world_plant_drift_m": 0.0006102617071799909,
+      "reference_root_end_m": [
+        0.48,
+        0,
+        0
+      ]
+    },
+    "sidestep_R": {
+      "samples": 98,
+      "keyframes": 25,
+      "minimum_skin_y_m": -0.0006324340614176222,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 15.44101826965096,
+      "virtual_world_plant_drift_m": 0.0006195833236421309,
+      "reference_root_end_m": [
+        -0.48,
+        0,
+        0
+      ]
+    },
+    "evade_back": {
+      "samples": 98,
+      "keyframes": 25,
+      "minimum_skin_y_m": -0.0005322599493523261,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 15.319028609915087,
+      "virtual_world_plant_drift_m": 0.000536196157770645,
+      "reference_root_end_m": [
+        0,
+        0,
+        -0.42
+      ]
+    },
+    "ready_guard_mirrored": {
+      "samples": 225,
+      "keyframes": 49,
+      "minimum_skin_y_m": -2.096412490534827e-06,
+      "max_bone_length_error_m": 2.220446049250313e-16,
+      "max_local_key_step_deg": 0.5822558269358642
+    },
+    "heavy_swing_L": {
+      "samples": 92,
+      "keyframes": 25,
+      "minimum_skin_y_m": -0.0031387164270918477,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 54.562219357085205,
+      "contact_peak_m": [
+        0.03732725904399936,
+        1.0890381786636287,
+        0.7246405698031005
+      ],
+      "contact_error_m": 4.975787504246654e-07
+    },
+    "standing_kick_L": {
+      "samples": 112,
+      "keyframes": 29,
+      "minimum_skin_y_m": -0.0004643903892455614,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 39.731982946228094,
+      "contact_peak_m": [
+        0.1200000230781136,
+        0.7138350972529822,
+        0.7760569269283022
+      ],
+      "contact_error_m": 4.905611459549153e-07
+    },
+    "grounded_kick_L": {
+      "samples": 125,
+      "keyframes": 32,
+      "minimum_skin_y_m": -0.0007029426072365785,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 32.91362928894295,
+      "contact_peak_m": [
+        0.14999994456334634,
+        0.07369668740607666,
+        0.514867654576788
+      ],
+      "contact_error_m": 4.931502372573782e-07
+    },
+    "grounded_strike_L": {
+      "samples": 116,
+      "keyframes": 30,
+      "minimum_skin_y_m": -0.000989343901123485,
+      "max_bone_length_error_m": 3.3306690738754696e-16,
+      "max_local_key_step_deg": 66.26608431452301,
+      "contact_peak_m": [
+        0.09423837285170521,
+        0.27835445438578726,
+        0.5674684741048612
+      ],
+      "contact_error_m": 4.921987835082575e-07
+    }
+  },
+  "injury": {
+    "torso": {
+      "max_surface_distance_m": 0.005500000584384378,
+      "bounds_m": [
+        [
+          -0.16214999556541443,
+          -0.06400000303983688,
+          -0.07760000228881836
+        ],
+        [
+          0.16214999556541443,
+          0.06499999761581421,
+          0.07760000228881836
+        ]
+      ],
+      "triangles": 746
+    },
+    "arm_L": {
+      "max_surface_distance_m": 0.005498794788141495,
+      "bounds_m": [
+        [
+          -0.007095756009221077,
+          -0.1782960295677185,
+          -0.04100966826081276
+        ],
+        [
+          0.13276585936546326,
+          -0.017176801338791847,
+          0.04100966826081276
+        ]
+      ],
+      "triangles": 120
+    },
+    "arm_R": {
+      "max_surface_distance_m": 0.005498794788141495,
+      "bounds_m": [
+        [
+          -0.13276585936546326,
+          -0.1782960295677185,
+          -0.04100966826081276
+        ],
+        [
+          0.007095756009221077,
+          -0.017176801338791847,
+          0.04100966826081276
+        ]
+      ],
+      "triangles": 120
+    },
+    "leg_L": {
+      "max_surface_distance_m": 0.00549868133483311,
+      "bounds_m": [
+        [
+          -0.04119207710027695,
+          -0.2654942274093628,
+          -0.044837236404418945
+        ],
+        [
+          0.044520530849695206,
+          -0.08942300826311111,
+          0.044837236404418945
+        ]
+      ],
+      "triangles": 120
+    },
+    "leg_R": {
+      "max_surface_distance_m": 0.00549868133483311,
+      "bounds_m": [
+        [
+          -0.044520530849695206,
+          -0.2654942274093628,
+          -0.044837236404418945
+        ],
+        [
+          0.04119207710027695,
+          -0.08942300826311111,
+          0.044837236404418945
+        ]
+      ],
+      "triangles": 120
+    },
+    "head": {
+      "max_surface_distance_m": 0.007664757146550454,
+      "bounds_m": [
+        [
+          -0.18423092365264893,
+          -0.11180901527404785,
+          0.09095196425914764
+        ],
+        [
+          0.19312845170497894,
+          -0.013799073174595833,
+          0.21748191118240356
+        ]
+      ],
+      "triangles": 864
+    },
+    "face_angry": {
+      "min_gap_m": 0.004377367735417442,
+      "max_gap_m": 0.009139780685266663
+    },
+    "face_dazed": {
+      "min_gap_m": 0.004377367735417442,
+      "max_gap_m": 0.009139780685266663
+    },
+    "face_happy": {
+      "min_gap_m": 0.004377367735417442,
+      "max_gap_m": 0.009139780685266663
+    },
+    "face_neutral": {
+      "min_gap_m": 0.004377367735417442,
+      "max_gap_m": 0.009139780685266663
+    },
+    "face_surprised": {
+      "min_gap_m": 0.004377367735417442,
+      "max_gap_m": 0.009139780685266663
+    },
+    "face_worried": {
+      "min_gap_m": 0.004377367735417442,
+      "max_gap_m": 0.009139780685266663
+    }
+  },
+  "puff_paddle": {
+    "bounds_m": [
+      [
+        -0.23499999940395355,
+        -0.17499999701976776,
+        -0.034999996423721313
+      ],
+      [
+        0.23499999940395355,
+        0.17499999701976776,
+        0.4850000007599592
+      ]
+    ],
+    "triangles": 1216
+  }
+}

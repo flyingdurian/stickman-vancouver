@@ -1,0 +1,258 @@
+{
+  "request_id": "ART-007B",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/motion/ART-007_motion.json",
+  "sha256": "5d948f8e66018ae8bd769abd905533b150b46dd9ef2c5a482a028cc56d69361f",
+  "bytes": 341844,
+  "units": "metres, seconds, xyzw quaternions",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "17 clips, 12 original plus five exact mirrored derivatives",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending.",
+    "Mirrored derivatives need mirrored stance; one inherited grounded-strike rotation step ~66\u00b0 warrants runtime viewing. Virtual root path requires collision-resolved motion; blocked foot corrections engine-owned."
+  ],
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "source_ART005_sha256": "ef49f676ff6c691228596c232888d7384b39f8c1ae08dc7286d6e65b5be6792a",
+  "source_ART006_sha256": "407a6ea32b54e02e55fbb8d9af766d0115169de255f6901ffe13af7ec5470587",
+  "clips": [
+    {
+      "id": "punch_L_head",
+      "duration_s": 0.405,
+      "frames": 19,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.085,
+        "forward_stroke_start": 0.085,
+        "contact_start": 0.124,
+        "contact_peak": 0.15,
+        "contact_end": 0.205,
+        "follow_through": 0.205,
+        "recovery_start": 0.25,
+        "ready": 0.405
+      }
+    },
+    {
+      "id": "punch_L_body",
+      "duration_s": 0.44,
+      "frames": 20,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.105,
+        "forward_stroke_start": 0.105,
+        "contact_start": 0.154,
+        "contact_peak": 0.18,
+        "contact_end": 0.245,
+        "follow_through": 0.245,
+        "recovery_start": 0.285,
+        "ready": 0.44
+      }
+    },
+    {
+      "id": "punch_R_head",
+      "duration_s": 0.405,
+      "frames": 19,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.085,
+        "forward_stroke_start": 0.085,
+        "contact_start": 0.124,
+        "contact_peak": 0.15,
+        "contact_end": 0.205,
+        "follow_through": 0.205,
+        "recovery_start": 0.25,
+        "ready": 0.405
+      }
+    },
+    {
+      "id": "punch_R_body",
+      "duration_s": 0.44,
+      "frames": 20,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.105,
+        "forward_stroke_start": 0.105,
+        "contact_start": 0.154,
+        "contact_peak": 0.18,
+        "contact_end": 0.245,
+        "follow_through": 0.245,
+        "recovery_start": 0.285,
+        "ready": 0.44
+      }
+    },
+    {
+      "id": "guard_recoil_L",
+      "duration_s": 0.37,
+      "frames": 15,
+      "markers_s": {
+        "reaction_start": 0,
+        "recoil_peak": 0.065,
+        "recovery_start": 0.15,
+        "ready": 0.37
+      }
+    },
+    {
+      "id": "guard_recoil_R",
+      "duration_s": 0.37,
+      "frames": 15,
+      "markers_s": {
+        "reaction_start": 0,
+        "recoil_peak": 0.065,
+        "recovery_start": 0.15,
+        "ready": 0.37
+      }
+    },
+    {
+      "id": "bob",
+      "duration_s": 0.42,
+      "frames": 15,
+      "markers_s": {
+        "anticipation_start": 0,
+        "displacement_peak": 0.19,
+        "recovery_start": 0.3,
+        "ready": 0.42
+      }
+    },
+    {
+      "id": "weave_L",
+      "duration_s": 0.48,
+      "frames": 17,
+      "markers_s": {
+        "anticipation_start": 0,
+        "displacement_peak": 0.23,
+        "recovery_start": 0.3,
+        "ready": 0.48
+      }
+    },
+    {
+      "id": "weave_R",
+      "duration_s": 0.48,
+      "frames": 17,
+      "markers_s": {
+        "anticipation_start": 0,
+        "displacement_peak": 0.23,
+        "recovery_start": 0.3,
+        "ready": 0.48
+      }
+    },
+    {
+      "id": "sidestep_L",
+      "duration_s": 0.66,
+      "frames": 25,
+      "markers_s": {
+        "anticipation_start": 0,
+        "lead_liftoff": 0.07,
+        "lead_plant": 0.29,
+        "trail_liftoff": 0.32,
+        "trail_plant": 0.56,
+        "recovery_start": 0.56,
+        "ready": 0.66
+      }
+    },
+    {
+      "id": "sidestep_R",
+      "duration_s": 0.66,
+      "frames": 25,
+      "markers_s": {
+        "anticipation_start": 0,
+        "lead_liftoff": 0.07,
+        "lead_plant": 0.29,
+        "trail_liftoff": 0.32,
+        "trail_plant": 0.56,
+        "recovery_start": 0.56,
+        "ready": 0.66
+      }
+    },
+    {
+      "id": "evade_back",
+      "duration_s": 0.66,
+      "frames": 25,
+      "markers_s": {
+        "anticipation_start": 0,
+        "lead_liftoff": 0.07,
+        "lead_plant": 0.29,
+        "trail_liftoff": 0.32,
+        "trail_plant": 0.56,
+        "recovery_start": 0.56,
+        "ready": 0.66
+      }
+    },
+    {
+      "id": "ready_guard_mirrored",
+      "duration_s": 1.6,
+      "frames": 49,
+      "markers_s": {
+        "loop_start": 0,
+        "weight_transfer": 0.8,
+        "loop_end": 1.6
+      }
+    },
+    {
+      "id": "heavy_swing_L",
+      "duration_s": 0.62,
+      "frames": 25,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.16,
+        "forward_stroke_start": 0.16,
+        "contact_start": 0.22,
+        "contact_peak": 0.25,
+        "contact_end": 0.31,
+        "follow_through": 0.34,
+        "recovery_start": 0.34,
+        "ready": 0.62
+      }
+    },
+    {
+      "id": "standing_kick_L",
+      "duration_s": 0.76,
+      "frames": 29,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.22,
+        "forward_stroke_start": 0.22,
+        "contact_start": 0.275,
+        "contact_peak": 0.31,
+        "contact_end": 0.37,
+        "follow_through": 0.39,
+        "recovery_start": 0.39,
+        "ready": 0.76
+      }
+    },
+    {
+      "id": "grounded_kick_L",
+      "duration_s": 0.86,
+      "frames": 32,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.25,
+        "forward_stroke_start": 0.25,
+        "contact_start": 0.325,
+        "contact_peak": 0.36,
+        "contact_end": 0.415,
+        "follow_through": 0.43,
+        "recovery_start": 0.43,
+        "ready": 0.86
+      }
+    },
+    {
+      "id": "grounded_strike_L",
+      "duration_s": 0.78,
+      "frames": 30,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.13,
+        "forward_stroke_start": 0.13,
+        "contact_start": 0.285,
+        "contact_peak": 0.36,
+        "contact_end": 0.415,
+        "follow_through": 0.43,
+        "recovery_start": 0.43,
+        "ready": 0.78
+      }
+    }
+  ]
+}

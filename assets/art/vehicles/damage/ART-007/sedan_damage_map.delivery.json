@@ -1,0 +1,18 @@
+{
+  "request_id": "ART-007A-map",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/vehicles/damage/ART-007/sedan_damage_map.json",
+  "sha256": "633968e1abfbe87af6c68c26e53567968610d146e2a5fb221d55cafcd8143850",
+  "bytes": 252520,
+  "units": "metres; +Y up, +Z forward",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Per-stage modular node mapping and detached proxy/transform guidance",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending."
+  ],
+  "source_sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0"
+}

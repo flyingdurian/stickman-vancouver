@@ -1,0 +1,33 @@
+{
+  "request_id": "ART-007C",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/injury/ART-007/readable_torso.glb",
+  "sha256": "a725f1de16fe460fe6a2658814daabcb7b963384d1209cd909de7c5a3d76f6d9",
+  "bytes": 34472,
+  "units": "metres; +Y up, +Z forward",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Readable region torso marks",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending.",
+    "Non-gory graphic scuffs; intentionally broad palette, can look like bands on narrow limbs. Gear and unusual posed clipping not tested."
+  ],
+  "attachment_joint": "chest",
+  "bounds_m": [
+    [
+      -0.1621499959230423,
+      -0.064,
+      -0.07760000264644623
+    ],
+    [
+      0.1621499959230423,
+      0.065,
+      0.07760000264644623
+    ]
+  ],
+  "triangles": 746,
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31"
+}

@@ -1,0 +1,19 @@
+{
+  "request_id": "ART-007C-map",
+  "id_status": "proposed art sub-ID; lead registry approval pending",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/characters/injury/ART-007/ART-007_injury_map.json",
+  "sha256": "f09cf742cbac3a62d0182af75e16343f003dfe6dbb2bb1d51df7c0366b3cf8e5",
+  "bytes": 8766,
+  "units": "metres; +Y up, +Z forward",
+  "provenance": "Original ART-007 derivative and newly authored geometry/motion for STICKMAN: VANCOUVER; no third-party assets; intended commercial redistribution under project owner rights.",
+  "description": "Six unchanged regions and four confirmed visual levels",
+  "compatibility": "ART-001/002/004/005/006 source dependencies as specified; no shared contract or engine edits",
+  "validation": "assets/art/_delivery/ART-007/validation.json",
+  "known_limitations": [
+    "Offline reimport and numerical validation only; Godot production import, live collision/physics, frame pacing and creative acceptance pending."
+  ],
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "source_ART006_map_sha256": "31d582b65e7f13b924bf689be3144103f628839ef4e8081d4112bd5940b0c5c2"
+}
