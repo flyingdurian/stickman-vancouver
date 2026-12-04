@@ -66,7 +66,7 @@ def set_view(side):
  raise RuntimeError("inspection view not acknowledged "+side)
 def inspection_ok(side,baseline):
  records=[l for l in rows("RY05_INSPECT ")[baseline:] if "side="+side+" " in l]
- return bool(records and "visible=3 total=3" in records[-1] and "side="+side+" " in rows("RY05_INSPECT_VIEW")[-1])
+ return bool(records and "visible=6 total=6" in records[-1] and "side="+side+" " in rows("RY05_INSPECT_VIEW")[-1])
 def enter():
  hold(["a"],68);hold(["s"],30);wait_ticks(12)
  before=len(rows("FEEL_ENTER"))
