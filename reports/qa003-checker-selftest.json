@@ -1,0 +1,62 @@
+{
+  "task": "QA-003",
+  "scope": "Synthetic offline checker test only, executed in V8; no game candidate evidence",
+  "results": [
+    {
+      "name": "balanced pair",
+      "id": "pair_momentum",
+      "expected": "PASS",
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "name": "clean frame",
+      "id": "identity",
+      "expected": "PASS",
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "name": "missing ragdoll evidence",
+      "id": "joint_error",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "matched": true
+    },
+    {
+      "name": "one-sided response",
+      "id": "pair_momentum",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "duplicate id",
+      "id": "identity",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "voice overflow",
+      "id": "budgets",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "wall damage",
+      "id": "contact",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true
+    },
+    {
+      "name": "missing caps",
+      "id": "budgets",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "matched": true
+    }
+  ]
+}
