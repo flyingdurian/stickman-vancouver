@@ -1,0 +1,93 @@
+{
+  "master_gain_db": -3,
+  "recipes": {
+    "low": [
+      {
+        "group": "body_light",
+        "offset_s": 0,
+        "gain_db": -5
+      },
+      {
+        "group": "metal_light",
+        "offset_s": 0.006,
+        "gain_db": -11
+      }
+    ],
+    "medium": [
+      {
+        "group": "body_heavy",
+        "offset_s": 0,
+        "gain_db": -7
+      },
+      {
+        "group": "metal_light",
+        "offset_s": 0.006,
+        "gain_db": -9
+      }
+    ],
+    "high": [
+      {
+        "group": "body_heavy",
+        "offset_s": 0,
+        "gain_db": -3
+      },
+      {
+        "group": "metal_heavy",
+        "offset_s": 0.006,
+        "gain_db": -8
+      }
+    ],
+    "high_fracture": [
+      {
+        "group": "body_heavy",
+        "offset_s": 0,
+        "gain_db": -3
+      },
+      {
+        "group": "metal_heavy",
+        "offset_s": 0.006,
+        "gain_db": -8
+      },
+      {
+        "group": "debris_tail",
+        "offset_s": 0.085,
+        "gain_db": -10
+      }
+    ]
+  },
+  "intensity": "normalized dimensionless 0..1 from lead-calibrated committed contact; no speed-only or HP-only trigger",
+  "thresholds": [
+    [
+      0,
+      "none"
+    ],
+    [
+      0.079,
+      "none"
+    ],
+    [
+      0.08,
+      "low"
+    ],
+    [
+      0.349,
+      "low"
+    ],
+    [
+      0.35,
+      "medium"
+    ],
+    [
+      0.699,
+      "medium"
+    ],
+    [
+      0.7,
+      "high"
+    ],
+    [
+      1,
+      "high"
+    ]
+  ]
+}

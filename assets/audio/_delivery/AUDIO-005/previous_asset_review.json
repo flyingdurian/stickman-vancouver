@@ -1,0 +1,357 @@
+[
+  {
+    "asset_id": "AUDIO-003.bump.01",
+    "runtime_sha256": "6837e8cc5d6311b4cbe82f5b86e34af954ba421dada72b65c089bdea20bcd676",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.bump.02",
+    "runtime_sha256": "68be6f12955bde20374e92e6d3a9fe68dd090283c6a68713a5301e1bd02d9358",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.bump.03",
+    "runtime_sha256": "2b2a7b3e4e63189b0f2c8741dd7247a329ab0f044c8e9828af6d57a79729b280",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.bump.04",
+    "runtime_sha256": "13826f39c06ea1766a89d900d14e337b411d60e73f161c9a906a73c912ea9985",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.contact.01",
+    "runtime_sha256": "94e88aad0d8e52bec385dc27b6aa34df11e8ca17fbe3420aa53c6783fa11316b",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.contact.02",
+    "runtime_sha256": "cb8e83cf9f311b475278fe2380eb3d69c65dad51937e2bd65ce395870294cfba",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.contact.03",
+    "runtime_sha256": "112bd71c63d4b217ff7d2eec344e9fce8a4eeda870b743732c994edcd975de26",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.contact.04",
+    "runtime_sha256": "4ef5d9a8e2917bd85aa897e3b471b8cfa692c2bdd18d9037370ca140a57b63c1",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.guard.01",
+    "runtime_sha256": "48912956bc3852080f1e7fa042805c0c1cc2fbd5f38ef8b10ea5245141358477",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.guard.02",
+    "runtime_sha256": "9d333c6021d4359d2ca303080641ab6282b22fb4cf7ec3f818d155152eb56171",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.guard.03",
+    "runtime_sha256": "bd4a9b69d7b5711ddf16591952dc771901370548b75dfba613114f1f946574f3",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.guard.04",
+    "runtime_sha256": "04f3b28718820880acc2d279ba87777721952028786bb702e5d045588845645f",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.miss.01",
+    "runtime_sha256": "72ffc65663fc4fd4c4eac6a4401b08f43add8e8721adcf80b50d18963d9447c3",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.miss.02",
+    "runtime_sha256": "2db9bf8a9607ced206837f30f922592bfeac4bdacc649797365893caee794ac2",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.miss.03",
+    "runtime_sha256": "765912f856ecea9893748e07be4816cf737d2d1ef9407576822f97d8e426e32e",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.miss.04",
+    "runtime_sha256": "389fd91a8677195a3b9e5c1c59fb82a87ec4fbf4234abb96726fb51a05155f63",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.cloth.01",
+    "runtime_sha256": "7ea4767e315b642176496a1698274645514a4eb4fa2f149e422aeed7494d6f88",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.cloth.02",
+    "runtime_sha256": "f54340631c88d4247a7561c98580583510ad7b695a4aa5d8a85795aa2d35000d",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.cloth.03",
+    "runtime_sha256": "0797136ca537cb49c78c814bea0679af67a0abbce522501ecb72043c920b6726",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.tumble.01",
+    "runtime_sha256": "20d93b86af321356028757a24e31a9147fbe51905a55dca70ecfcb958424d188",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.tumble.02",
+    "runtime_sha256": "5706b1311bd71ac4971a36b44c0218529934f2bce70d9a88d92358388018c06e",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.tumble.03",
+    "runtime_sha256": "26ef546859cb654aea831fbe83b1b361d9a75e50b16eb5fe240bb150d0088062",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.landing.01",
+    "runtime_sha256": "6aad947e893d436880119fcb67cf47dc30a48ba7cdf6314215a3b81170d92e82",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.landing.02",
+    "runtime_sha256": "8f6cd923340f29667ab032502d3235c3b9397326f8b31f6ced2a84c2b259e71d",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.landing.03",
+    "runtime_sha256": "0bb87c4c080c574fecb22505fe2bf4e4132fa975c0b815d0d8edc10ab408ee81",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.prop_small.01",
+    "runtime_sha256": "54569c2beb3ddd9740bae5c64b823e569c7eec36fc41999a4c92ded410bbd9ef",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.prop_small.02",
+    "runtime_sha256": "8eb2cfd24502b90bd0d016bb6b4231c08b5a76eaa3869b57dbb5857d5b7b3d8c",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.prop_small.03",
+    "runtime_sha256": "f5ec11ac8e5e8fa7b8a3aa81945ade9d28777b4fea7b8a5d1c895c5b4647ee14",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.prop_large.01",
+    "runtime_sha256": "b1aa677c2344f3190bb97402a25a4c53e6e61d1274060cd5091d126434dc80f0",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.prop_large.02",
+    "runtime_sha256": "cb170fadefb57767fc9dd1c3022fe0c64bd0ba5ff0023fcdea1df4e45870848d",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.prop_large.03",
+    "runtime_sha256": "ac9607537b549228faaa6882798ffd1d76a8bce2135928e10df9d9418b5af72e",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.car_light.01",
+    "runtime_sha256": "eb5184d91307e67a30305f32027acb4f7125fc498266facd44b787a701236623",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.car_light.02",
+    "runtime_sha256": "8f1b4cebf35187072db850e907a36ea651a4cda933e0ca96ea10952788b9cf9a",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.car_light.03",
+    "runtime_sha256": "a5f9688334e06eaab857e0de0110158892287084ad9fa63e3d00f231ef90d6cc",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.car_heavy.01",
+    "runtime_sha256": "2f4a71ff6b3d67a20a59d326abfdb3fd80ea784d85137ca1b13c9009ca4506fc",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.car_heavy.02",
+    "runtime_sha256": "3bac662c48c68cfb74dc6a2d2eebd98dbc055359219a6bad328c8f8081b10d2c",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.car_heavy.03",
+    "runtime_sha256": "408a6995182502e3b9e8e45a65e05d0db97c0166a09bd5720f16a0a25372805f",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.scrape.01",
+    "runtime_sha256": "a18112d77c3a4477a5646f3f46a1dad7f998175b7e063a30655c40b7c648816a",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.scrape.02",
+    "runtime_sha256": "5a46c83758bb5dc12a4dc4d790e8a36a848ce645b5ab33e67c47627f103fcd05",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.scrape.03",
+    "runtime_sha256": "db24aea4c6f0a15c9d506be9f8174682b45ee37b5fd3f85fd8dce6ad8a3522e7",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.door_force.01",
+    "runtime_sha256": "fe8998d8121a28d914ea97d082da7a13e1f668d5b12ff964331e6d73994430f9",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.door_force.02",
+    "runtime_sha256": "64f49e5bd032b1d16038487346d2585c8563a89f8904a844205a7c950e815bbc",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.door_force.03",
+    "runtime_sha256": "bf1c4e63b32457892812cea92d632101c3fee792644c87f63382ac68831826ba",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.glass.01",
+    "runtime_sha256": "78078407a30e58d2e4278bcb46fc72e24d391d8b6f037d49e27a171261b18b55",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.glass.02",
+    "runtime_sha256": "0a56671819cb33e3ca1bf9adb64c7894b976a6772c68ee329255d560563a075d",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-003.glass.03",
+    "runtime_sha256": "14547ec4d1387fbd6e238eb92a19f6d85884e9a63502c4bab23818585823d429",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.crowd_murmur.01",
+    "runtime_sha256": "c77ff215ef20ac1d7d41977e9ceb73c25a700174dc2503c85ad5a164f6d8b594",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.crowd_shuffle.01",
+    "runtime_sha256": "947af1db8a9359ef34eea8a06e15f06255d6787905d5fce06e34d58fc3612cd2",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-003.crowd_festival.01",
+    "runtime_sha256": "db2d8156b6fc7b9942a03d16c293c72f847f4f1de0fb4227f5e1cf589bb97bf8",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.punch.01",
+    "runtime_sha256": "c320dd30d4a9e70056d34366f5e53ece7cfa4611a92c38004092285970ff4dd8",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.punch.02",
+    "runtime_sha256": "70ccb2aac16d3ff4dac567455a2657166cb489a74a689d6c477f5944f0721007",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.punch.03",
+    "runtime_sha256": "8b178dba2482ff9ded2e0d7acf709d12042c234336d845d30bcffca429890cc5",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.guard.01",
+    "runtime_sha256": "87436ba17b055cb58a62bc2456a7b8f704b04ab0d7066f060680bad55ff79a64",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.guard.02",
+    "runtime_sha256": "830367f7902b2d0894b20f90cde4a128bcefd6448523df40550a97ac040ce778",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.fall.01",
+    "runtime_sha256": "c9c04d6b6028be1d5187c458882fd2b39a8257d5aa50909609325284be41ae9c",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.fall.02",
+    "runtime_sha256": "a62a2940c46d3d27d9a05718e3566fb83b2f1c19dcc68645645a62b9de5db3f1",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.wood.01",
+    "runtime_sha256": "141f35a3166d5e22d09e8340a9f8ef99ad9f8f1d3db9e20a657223bd804863e0",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.wood.02",
+    "runtime_sha256": "a5ba0861365be4c301c93ab0df27aa7b1bc7cfdb4e0cdedeafb4e6e4dfa0a5e2",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.wood.03",
+    "runtime_sha256": "ccfc61146e077bb9c69dec108284727c7801a07b9f8414714326dc7067d8e21e",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.debris.01",
+    "runtime_sha256": "b520774d26cad6e674355a3dc9f8302dab7c74406f45ff5d69c16d0050da90cc",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.debris.02",
+    "runtime_sha256": "37aa80457b7fe80ad32123c9e70c1ab5047e4005601742af7b77640becd0e363",
+    "selected": true
+  },
+  {
+    "asset_id": "AUDIO-004.debris.03",
+    "runtime_sha256": "bf456e9dc9c9e9fe4a4213348732db20d9c24ac25e71b9997730d8712267c43f",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.pickup.01",
+    "runtime_sha256": "953b28b1e00d6d868618a6c1ec24caa200986b612a6ee39d8e591b3a27c8677a",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.pickup.02",
+    "runtime_sha256": "02a7241189ea65822aabc85563fb20ece4bbe4b75b35db6457ae86da87a7475f",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.equip.01",
+    "runtime_sha256": "2f5f9f1e19b9dbe927b460ff0e4eb1fc08e8f7b0f337bca3f8d6cacbd62d5295",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.equip.02",
+    "runtime_sha256": "4bb65c713a8db31db7c99c777b61190a30ad0dcee16c36ca17f41edd728a15e6",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.shop.01",
+    "runtime_sha256": "67f051bfae3c51db7aea70472b4898dc3d161466191e46ad4b4a12d661863a8c",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.shop.02",
+    "runtime_sha256": "8da3b9bd659eddd60586894f8f4f989563b513d77e01a727e0aebadd8d8b2f32",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.toy.01",
+    "runtime_sha256": "8ed8730ec867b010e3624c409033849e242cf29e039c8c60ecf444510f52b383",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.toy.02",
+    "runtime_sha256": "0a4ddfcde483d2ce4f8ff35692a81d77078f7cb49e3182f0f3a6465aaf8bf1fd",
+    "selected": false
+  },
+  {
+    "asset_id": "AUDIO-004.toy.03",
+    "runtime_sha256": "eeb6a6446f3e3b50d22063687432957f2f0fd37e0487df3eb46b591efd6f02bb",
+    "selected": false
+  }
+]

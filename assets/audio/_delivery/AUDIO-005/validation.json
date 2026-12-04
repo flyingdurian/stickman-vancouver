@@ -1,0 +1,3930 @@
+{
+  "new_pairs": 37,
+  "all_pairs_pass": true,
+  "reused_runtime_count": 23,
+  "prior_assets_hash_reviewed": 71,
+  "pairs": [
+    {
+      "asset_id": "AUDIO-005.body_light.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.994,
+        "rms_dbfs": -23.551,
+        "max_50ms_rms_dbfs": -15.828,
+        "dc_abs": 6.453e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 12.0,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.995,
+        "rms_dbfs": -23.551,
+        "max_50ms_rms_dbfs": -15.828,
+        "dc_abs": 7.973e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 12.0,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.body_light.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.986,
+        "rms_dbfs": -22.888,
+        "max_50ms_rms_dbfs": -15.113,
+        "dc_abs": 5.465e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 10.833,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.987,
+        "rms_dbfs": -22.888,
+        "max_50ms_rms_dbfs": -15.113,
+        "dc_abs": 6.982e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 10.812,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.body_light.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.994,
+        "rms_dbfs": -22.277,
+        "max_50ms_rms_dbfs": -14.551,
+        "dc_abs": 6.074e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 10.375,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -6.0,
+        "true_peak_dbtp_4x_est": -5.995,
+        "rms_dbfs": -22.277,
+        "max_50ms_rms_dbfs": -14.551,
+        "dc_abs": 7.591e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 10.375,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.body_heavy.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.994,
+        "rms_dbfs": -20.281,
+        "max_50ms_rms_dbfs": -11.573,
+        "dc_abs": 4.003e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.875,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.995,
+        "rms_dbfs": -20.281,
+        "max_50ms_rms_dbfs": -11.573,
+        "dc_abs": 5.523e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.875,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.body_heavy.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.992,
+        "rms_dbfs": -22.506,
+        "max_50ms_rms_dbfs": -13.139,
+        "dc_abs": 4.271e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.354,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.993,
+        "rms_dbfs": -22.506,
+        "max_50ms_rms_dbfs": -13.139,
+        "dc_abs": 5.785e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.354,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.body_heavy.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.994,
+        "rms_dbfs": -20.082,
+        "max_50ms_rms_dbfs": -10.667,
+        "dc_abs": 3.892e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.896,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.995,
+        "rms_dbfs": -20.082,
+        "max_50ms_rms_dbfs": -10.667,
+        "dc_abs": 5.406e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.896,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.metal_light.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -8.0,
+        "true_peak_dbtp_4x_est": -7.994,
+        "rms_dbfs": -27.979,
+        "max_50ms_rms_dbfs": -20.868,
+        "dc_abs": 3.592e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 2.104,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.999,
+        "true_peak_dbtp_4x_est": -7.994,
+        "rms_dbfs": -27.979,
+        "max_50ms_rms_dbfs": -20.868,
+        "dc_abs": 5.116e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 2.104,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.metal_light.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -8.0,
+        "true_peak_dbtp_4x_est": -7.974,
+        "rms_dbfs": -30.286,
+        "max_50ms_rms_dbfs": -23.095,
+        "dc_abs": 7.59e-06,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.021,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -8.0,
+        "true_peak_dbtp_4x_est": -7.974,
+        "rms_dbfs": -30.286,
+        "max_50ms_rms_dbfs": -23.095,
+        "dc_abs": 2.293e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.021,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.metal_light.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -8.0,
+        "true_peak_dbtp_4x_est": -7.54,
+        "rms_dbfs": -28.798,
+        "max_50ms_rms_dbfs": -21.504,
+        "dc_abs": 3.185e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.562,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.999,
+        "true_peak_dbtp_4x_est": -7.54,
+        "rms_dbfs": -28.798,
+        "max_50ms_rms_dbfs": -21.504,
+        "dc_abs": 4.698e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.562,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.metal_heavy.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.994,
+        "rms_dbfs": -23.1,
+        "max_50ms_rms_dbfs": -15.086,
+        "dc_abs": 1.583e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.0,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.995,
+        "rms_dbfs": -23.1,
+        "max_50ms_rms_dbfs": -15.086,
+        "dc_abs": 3.117e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.0,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.metal_heavy.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.714,
+        "rms_dbfs": -23.666,
+        "max_50ms_rms_dbfs": -15.674,
+        "dc_abs": 8.82e-06,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.958,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.713,
+        "rms_dbfs": -23.666,
+        "max_50ms_rms_dbfs": -15.674,
+        "dc_abs": 2.397e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.958,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.metal_heavy.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.994,
+        "rms_dbfs": -25.277,
+        "max_50ms_rms_dbfs": -17.366,
+        "dc_abs": 1.88e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.104,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.994,
+        "rms_dbfs": -25.277,
+        "max_50ms_rms_dbfs": -17.366,
+        "dc_abs": 3.406e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.104,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.debris_tail.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.994,
+        "rms_dbfs": -31.013,
+        "max_50ms_rms_dbfs": -22.917,
+        "dc_abs": 5e-08,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 67.896,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.994,
+        "rms_dbfs": -31.013,
+        "max_50ms_rms_dbfs": -22.917,
+        "dc_abs": 1.393e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 67.896,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.debris_tail.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.857,
+        "rms_dbfs": -31.04,
+        "max_50ms_rms_dbfs": -23.383,
+        "dc_abs": 6e-08,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 151.125,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.858,
+        "rms_dbfs": -31.04,
+        "max_50ms_rms_dbfs": -23.382,
+        "dc_abs": 1.442e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 151.125,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.debris_tail.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.791,
+        "rms_dbfs": -30.922,
+        "max_50ms_rms_dbfs": -21.681,
+        "dc_abs": 5e-08,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 43.208,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.791,
+        "rms_dbfs": -30.922,
+        "max_50ms_rms_dbfs": -21.681,
+        "dc_abs": 1.377e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 43.208,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.pin_tap.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.994,
+        "rms_dbfs": -26.021,
+        "max_50ms_rms_dbfs": -20.133,
+        "dc_abs": 9.322e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 3.562,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.001,
+        "true_peak_dbtp_4x_est": -6.995,
+        "rms_dbfs": -26.021,
+        "max_50ms_rms_dbfs": -20.133,
+        "dc_abs": 0.00010841,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 3.562,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.pin_tap.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.897,
+        "rms_dbfs": -26.483,
+        "max_50ms_rms_dbfs": -20.599,
+        "dc_abs": 8.168e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 2.396,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.896,
+        "rms_dbfs": -26.483,
+        "max_50ms_rms_dbfs": -20.599,
+        "dc_abs": 9.676e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 2.396,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.pin_tap.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.884,
+        "rms_dbfs": -24.093,
+        "max_50ms_rms_dbfs": -18.206,
+        "dc_abs": 0.00012114,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.25,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.883,
+        "rms_dbfs": -24.093,
+        "max_50ms_rms_dbfs": -18.206,
+        "dc_abs": 0.00013625,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.25,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.pin_tap.04",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.963,
+        "rms_dbfs": -27.226,
+        "max_50ms_rms_dbfs": -21.332,
+        "dc_abs": 7.009e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.854,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.963,
+        "rms_dbfs": -27.226,
+        "max_50ms_rms_dbfs": -21.333,
+        "dc_abs": 8.529e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.854,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.wood_cascade.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.932,
+        "rms_dbfs": -26.801,
+        "max_50ms_rms_dbfs": -18.756,
+        "dc_abs": 2.376e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.875,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.001,
+        "true_peak_dbtp_4x_est": -6.932,
+        "rms_dbfs": -26.801,
+        "max_50ms_rms_dbfs": -18.756,
+        "dc_abs": 3.891e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 5.875,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.wood_cascade.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.854,
+        "rms_dbfs": -27.084,
+        "max_50ms_rms_dbfs": -18.738,
+        "dc_abs": 1.635e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 9.75,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.854,
+        "rms_dbfs": -27.084,
+        "max_50ms_rms_dbfs": -18.738,
+        "dc_abs": 3.152e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 9.75,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.wood_cascade.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.959,
+        "rms_dbfs": -29.117,
+        "max_50ms_rms_dbfs": -21.325,
+        "dc_abs": 1.946e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 3.625,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.958,
+        "rms_dbfs": -29.117,
+        "max_50ms_rms_dbfs": -21.325,
+        "dc_abs": 3.458e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 3.625,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.kick.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.982,
+        "rms_dbfs": -22.383,
+        "max_50ms_rms_dbfs": -14.545,
+        "dc_abs": 4.981e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 20.521,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.982,
+        "rms_dbfs": -22.383,
+        "max_50ms_rms_dbfs": -14.545,
+        "dc_abs": 6.503e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 20.521,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.kick.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.994,
+        "rms_dbfs": -21.223,
+        "max_50ms_rms_dbfs": -13.402,
+        "dc_abs": 3.955e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 23.042,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.995,
+        "rms_dbfs": -21.223,
+        "max_50ms_rms_dbfs": -13.402,
+        "dc_abs": 5.465e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 23.042,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.kick.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.783,
+        "rms_dbfs": -21.086,
+        "max_50ms_rms_dbfs": -13.275,
+        "dc_abs": 5.523e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.229,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -3.0,
+        "true_peak_dbtp_4x_est": -2.783,
+        "rms_dbfs": -21.086,
+        "max_50ms_rms_dbfs": -13.275,
+        "dc_abs": 7.038e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.229,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.grounded.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.994,
+        "rms_dbfs": -21.354,
+        "max_50ms_rms_dbfs": -13.736,
+        "dc_abs": 4.116e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.375,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.995,
+        "rms_dbfs": -21.354,
+        "max_50ms_rms_dbfs": -13.736,
+        "dc_abs": 5.635e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.375,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.grounded.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.98,
+        "rms_dbfs": -22.695,
+        "max_50ms_rms_dbfs": -15.006,
+        "dc_abs": 3.54e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.979,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.98,
+        "rms_dbfs": -22.695,
+        "max_50ms_rms_dbfs": -15.006,
+        "dc_abs": 5.052e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.979,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.grounded.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.916,
+        "rms_dbfs": -22.188,
+        "max_50ms_rms_dbfs": -14.513,
+        "dc_abs": 4.1e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.396,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -4.0,
+        "true_peak_dbtp_4x_est": -3.916,
+        "rms_dbfs": -22.188,
+        "max_50ms_rms_dbfs": -14.513,
+        "dc_abs": 5.62e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.396,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.critical.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.756,
+        "rms_dbfs": -25.7,
+        "max_50ms_rms_dbfs": -20.037,
+        "dc_abs": 4.62e-06,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.688,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.756,
+        "rms_dbfs": -25.7,
+        "max_50ms_rms_dbfs": -20.037,
+        "dc_abs": 1.973e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 8.688,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.critical.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.74,
+        "rms_dbfs": -27.994,
+        "max_50ms_rms_dbfs": -22.3,
+        "dc_abs": 2e-08,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.125,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.001,
+        "true_peak_dbtp_4x_est": -6.741,
+        "rms_dbfs": -27.994,
+        "max_50ms_rms_dbfs": -22.3,
+        "dc_abs": 1.506e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.125,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.effective.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.994,
+        "rms_dbfs": -26.832,
+        "max_50ms_rms_dbfs": -21.914,
+        "dc_abs": 3.739e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 2.875,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.995,
+        "rms_dbfs": -26.832,
+        "max_50ms_rms_dbfs": -21.914,
+        "dc_abs": 5.279e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 2.875,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.effective.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.955,
+        "rms_dbfs": -27.95,
+        "max_50ms_rms_dbfs": -23.001,
+        "dc_abs": 2.858e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 7.188,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -9.0,
+        "true_peak_dbtp_4x_est": -8.955,
+        "rms_dbfs": -27.95,
+        "max_50ms_rms_dbfs": -23.001,
+        "dc_abs": 4.383e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 7.188,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.resisted.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.861,
+        "rms_dbfs": -25.786,
+        "max_50ms_rms_dbfs": -20.352,
+        "dc_abs": 3.802e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 7.521,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.86,
+        "rms_dbfs": -25.786,
+        "max_50ms_rms_dbfs": -20.352,
+        "dc_abs": 5.331e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 7.521,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.resisted.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.994,
+        "rms_dbfs": -27.312,
+        "max_50ms_rms_dbfs": -21.872,
+        "dc_abs": 4.788e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.333,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.994,
+        "rms_dbfs": -27.312,
+        "max_50ms_rms_dbfs": -21.872,
+        "dc_abs": 6.304e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.333,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.resisted.03",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.994,
+        "rms_dbfs": -24.138,
+        "max_50ms_rms_dbfs": -18.736,
+        "dc_abs": 5.145e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.667,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -7.0,
+        "true_peak_dbtp_4x_est": -6.994,
+        "rms_dbfs": -24.138,
+        "max_50ms_rms_dbfs": -18.736,
+        "dc_abs": 6.665e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 6.667,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.immune.01",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -11.0,
+        "true_peak_dbtp_4x_est": -10.915,
+        "rms_dbfs": -31.285,
+        "max_50ms_rms_dbfs": -26.569,
+        "dc_abs": 4.269e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 3.0,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -11.0,
+        "true_peak_dbtp_4x_est": -10.915,
+        "rms_dbfs": -31.285,
+        "max_50ms_rms_dbfs": -26.569,
+        "dc_abs": 5.801e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 3.0,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    },
+    {
+      "asset_id": "AUDIO-005.immune.02",
+      "pass_": true,
+      "master": {
+        "peak_dbfs": -11.0,
+        "true_peak_dbtp_4x_est": -10.693,
+        "rms_dbfs": -30.46,
+        "max_50ms_rms_dbfs": -25.749,
+        "dc_abs": 3.528e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.292,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "runtime": {
+        "peak_dbfs": -10.999,
+        "true_peak_dbtp_4x_est": -10.693,
+        "rms_dbfs": -30.46,
+        "max_50ms_rms_dbfs": -25.749,
+        "dc_abs": 5.027e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 4.292,
+        "clip_samples": 0,
+        "finite": true
+      },
+      "max_pcm_error": 3.039836883544922e-05
+    }
+  ],
+  "collision_recipes": [
+    {
+      "recipe": "low",
+      "variants": [
+        1,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.01",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.01",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.174,
+        "true_peak_dbtp_4x_est": -12.169,
+        "rms_dbfs": -31.247,
+        "max_50ms_rms_dbfs": -23.521,
+        "dc_abs": 4.015e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 12.188,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        1,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.01",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.02",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.954,
+        "true_peak_dbtp_4x_est": -11.936,
+        "rms_dbfs": -31.388,
+        "max_50ms_rms_dbfs": -23.658,
+        "dc_abs": 3.551e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 12.0,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        1,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.01",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.03",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.957,
+        "true_peak_dbtp_4x_est": -11.952,
+        "rms_dbfs": -31.339,
+        "max_50ms_rms_dbfs": -23.596,
+        "dc_abs": 3.946e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 11.979,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        2,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.02",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.01",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.731,
+        "true_peak_dbtp_4x_est": -12.725,
+        "rms_dbfs": -30.564,
+        "max_50ms_rms_dbfs": -22.776,
+        "dc_abs": 3.62e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 10.833,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        2,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.02",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.02",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.613,
+        "true_peak_dbtp_4x_est": -12.561,
+        "rms_dbfs": -30.755,
+        "max_50ms_rms_dbfs": -22.979,
+        "dc_abs": 3.156e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 11.021,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        2,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.02",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.03",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -14.354,
+        "true_peak_dbtp_4x_est": -14.349,
+        "rms_dbfs": -30.715,
+        "max_50ms_rms_dbfs": -22.932,
+        "dc_abs": 3.551e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 11.271,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        3,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.03",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.01",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.748,
+        "true_peak_dbtp_4x_est": -11.724,
+        "rms_dbfs": -29.946,
+        "max_50ms_rms_dbfs": -22.205,
+        "dc_abs": 3.863e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 11.25,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        3,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.03",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.02",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.077,
+        "true_peak_dbtp_4x_est": -12.072,
+        "rms_dbfs": -30.179,
+        "max_50ms_rms_dbfs": -22.453,
+        "dc_abs": 3.399e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 11.021,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "low",
+      "variants": [
+        3,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_light.03",
+          0,
+          -5
+        ],
+        [
+          "AUDIO-005.metal_light.03",
+          0.006,
+          -11
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.232,
+        "true_peak_dbtp_4x_est": -12.227,
+        "rms_dbfs": -30.082,
+        "max_50ms_rms_dbfs": -22.34,
+        "dc_abs": 3.794e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 10.312,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        1,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.01",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.461,
+        "true_peak_dbtp_4x_est": -11.442,
+        "rms_dbfs": -30.048,
+        "max_50ms_rms_dbfs": -21.228,
+        "dc_abs": 2.3e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.146,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        1,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.02",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.892,
+        "true_peak_dbtp_4x_est": -11.845,
+        "rms_dbfs": -30.158,
+        "max_50ms_rms_dbfs": -21.416,
+        "dc_abs": 1.995e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.833,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        1,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.03",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.268,
+        "true_peak_dbtp_4x_est": -12.225,
+        "rms_dbfs": -30.102,
+        "max_50ms_rms_dbfs": -21.304,
+        "dc_abs": 2.255e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.354,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        2,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.01",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.264,
+        "true_peak_dbtp_4x_est": -12.192,
+        "rms_dbfs": -32.187,
+        "max_50ms_rms_dbfs": -22.712,
+        "dc_abs": 2.383e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.375,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        2,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.02",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.36,
+        "true_peak_dbtp_4x_est": -11.275,
+        "rms_dbfs": -32.331,
+        "max_50ms_rms_dbfs": -22.909,
+        "dc_abs": 2.078e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.312,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        2,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.03",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.335,
+        "true_peak_dbtp_4x_est": -11.33,
+        "rms_dbfs": -32.267,
+        "max_50ms_rms_dbfs": -22.794,
+        "dc_abs": 2.338e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.354,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        3,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.01",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.166,
+        "true_peak_dbtp_4x_est": -12.102,
+        "rms_dbfs": -29.912,
+        "max_50ms_rms_dbfs": -20.438,
+        "dc_abs": 2.263e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.667,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        3,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.02",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -12.701,
+        "true_peak_dbtp_4x_est": -12.695,
+        "rms_dbfs": -29.987,
+        "max_50ms_rms_dbfs": -20.541,
+        "dc_abs": 1.958e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.188,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "medium",
+      "variants": [
+        3,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -7
+        ],
+        [
+          "AUDIO-005.metal_light.03",
+          0.006,
+          -9
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -11.865,
+        "true_peak_dbtp_4x_est": -11.758,
+        "rms_dbfs": -29.944,
+        "max_50ms_rms_dbfs": -20.474,
+        "dc_abs": 2.218e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.792,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        1,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.216,
+        "true_peak_dbtp_4x_est": -7.21,
+        "rms_dbfs": -25.769,
+        "max_50ms_rms_dbfs": -17.086,
+        "dc_abs": 3.471e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.104,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        1,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.234,
+        "true_peak_dbtp_4x_est": -7.207,
+        "rms_dbfs": -25.798,
+        "max_50ms_rms_dbfs": -17.13,
+        "dc_abs": 3.308e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.75,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        1,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.801,
+        "true_peak_dbtp_4x_est": -7.796,
+        "rms_dbfs": -26.045,
+        "max_50ms_rms_dbfs": -17.356,
+        "dc_abs": 3.536e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.5,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        2,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.731,
+        "true_peak_dbtp_4x_est": -7.725,
+        "rms_dbfs": -27.699,
+        "max_50ms_rms_dbfs": -18.529,
+        "dc_abs": 3.602e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.333,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        2,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.764,
+        "true_peak_dbtp_4x_est": -7.739,
+        "rms_dbfs": -27.729,
+        "max_50ms_rms_dbfs": -18.441,
+        "dc_abs": 3.44e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.438,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        2,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.391,
+        "true_peak_dbtp_4x_est": -7.385,
+        "rms_dbfs": -27.974,
+        "max_50ms_rms_dbfs": -18.729,
+        "dc_abs": 3.668e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.479,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        3,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.444,
+        "true_peak_dbtp_4x_est": -7.439,
+        "rms_dbfs": -25.585,
+        "max_50ms_rms_dbfs": -16.239,
+        "dc_abs": 3.412e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.771,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        3,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.356,
+        "true_peak_dbtp_4x_est": -8.291,
+        "rms_dbfs": -25.637,
+        "max_50ms_rms_dbfs": -16.279,
+        "dc_abs": 3.25e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.167,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high",
+      "variants": [
+        3,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.543,
+        "true_peak_dbtp_4x_est": -8.531,
+        "rms_dbfs": -25.799,
+        "max_50ms_rms_dbfs": -16.419,
+        "dc_abs": 3.478e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.854,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.216,
+        "true_peak_dbtp_4x_est": -7.21,
+        "rms_dbfs": -27.265,
+        "max_50ms_rms_dbfs": -17.086,
+        "dc_abs": 2.696e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.104,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.216,
+        "true_peak_dbtp_4x_est": -7.21,
+        "rms_dbfs": -27.269,
+        "max_50ms_rms_dbfs": -17.086,
+        "dc_abs": 2.706e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.104,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        1,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.216,
+        "true_peak_dbtp_4x_est": -7.21,
+        "rms_dbfs": -27.257,
+        "max_50ms_rms_dbfs": -17.086,
+        "dc_abs": 2.693e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.104,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        2,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.234,
+        "true_peak_dbtp_4x_est": -7.207,
+        "rms_dbfs": -27.294,
+        "max_50ms_rms_dbfs": -17.13,
+        "dc_abs": 2.583e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.75,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        2,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.234,
+        "true_peak_dbtp_4x_est": -7.207,
+        "rms_dbfs": -27.291,
+        "max_50ms_rms_dbfs": -17.13,
+        "dc_abs": 2.594e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.75,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        2,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.234,
+        "true_peak_dbtp_4x_est": -7.207,
+        "rms_dbfs": -27.289,
+        "max_50ms_rms_dbfs": -17.13,
+        "dc_abs": 2.58e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.75,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        3,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.801,
+        "true_peak_dbtp_4x_est": -7.796,
+        "rms_dbfs": -27.534,
+        "max_50ms_rms_dbfs": -17.356,
+        "dc_abs": 2.742e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.5,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        3,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.801,
+        "true_peak_dbtp_4x_est": -7.796,
+        "rms_dbfs": -27.534,
+        "max_50ms_rms_dbfs": -17.356,
+        "dc_abs": 2.752e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.5,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        1,
+        3,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.01",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.801,
+        "true_peak_dbtp_4x_est": -7.796,
+        "rms_dbfs": -27.531,
+        "max_50ms_rms_dbfs": -17.356,
+        "dc_abs": 2.738e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.5,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        1,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.731,
+        "true_peak_dbtp_4x_est": -7.725,
+        "rms_dbfs": -29.147,
+        "max_50ms_rms_dbfs": -18.529,
+        "dc_abs": 2.788e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.333,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.731,
+        "true_peak_dbtp_4x_est": -7.725,
+        "rms_dbfs": -29.144,
+        "max_50ms_rms_dbfs": -18.529,
+        "dc_abs": 2.798e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.333,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        1,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.731,
+        "true_peak_dbtp_4x_est": -7.725,
+        "rms_dbfs": -29.138,
+        "max_50ms_rms_dbfs": -18.529,
+        "dc_abs": 2.784e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.333,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        2,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.764,
+        "true_peak_dbtp_4x_est": -7.739,
+        "rms_dbfs": -29.177,
+        "max_50ms_rms_dbfs": -18.441,
+        "dc_abs": 2.675e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.438,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        2,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.764,
+        "true_peak_dbtp_4x_est": -7.739,
+        "rms_dbfs": -29.162,
+        "max_50ms_rms_dbfs": -18.441,
+        "dc_abs": 2.685e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.438,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        2,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.764,
+        "true_peak_dbtp_4x_est": -7.739,
+        "rms_dbfs": -29.172,
+        "max_50ms_rms_dbfs": -18.441,
+        "dc_abs": 2.672e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.438,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        3,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.391,
+        "true_peak_dbtp_4x_est": -7.385,
+        "rms_dbfs": -29.411,
+        "max_50ms_rms_dbfs": -18.729,
+        "dc_abs": 2.833e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.479,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        3,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.391,
+        "true_peak_dbtp_4x_est": -7.385,
+        "rms_dbfs": -29.401,
+        "max_50ms_rms_dbfs": -18.729,
+        "dc_abs": 2.843e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.479,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        2,
+        3,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.02",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.391,
+        "true_peak_dbtp_4x_est": -7.385,
+        "rms_dbfs": -29.41,
+        "max_50ms_rms_dbfs": -18.729,
+        "dc_abs": 2.83e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 16.479,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        1,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.444,
+        "true_peak_dbtp_4x_est": -7.439,
+        "rms_dbfs": -27.086,
+        "max_50ms_rms_dbfs": -16.239,
+        "dc_abs": 2.656e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.771,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.444,
+        "true_peak_dbtp_4x_est": -7.439,
+        "rms_dbfs": -27.092,
+        "max_50ms_rms_dbfs": -16.239,
+        "dc_abs": 2.666e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.771,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        1,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.01",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -7.444,
+        "true_peak_dbtp_4x_est": -7.439,
+        "rms_dbfs": -27.077,
+        "max_50ms_rms_dbfs": -16.239,
+        "dc_abs": 2.652e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.771,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        2,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.356,
+        "true_peak_dbtp_4x_est": -8.291,
+        "rms_dbfs": -27.137,
+        "max_50ms_rms_dbfs": -16.279,
+        "dc_abs": 2.543e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.167,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        2,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.356,
+        "true_peak_dbtp_4x_est": -8.291,
+        "rms_dbfs": -27.136,
+        "max_50ms_rms_dbfs": -16.279,
+        "dc_abs": 2.553e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.167,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        2,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.02",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.356,
+        "true_peak_dbtp_4x_est": -8.291,
+        "rms_dbfs": -27.131,
+        "max_50ms_rms_dbfs": -16.279,
+        "dc_abs": 2.539e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.167,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        3,
+        1
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.01",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.543,
+        "true_peak_dbtp_4x_est": -8.531,
+        "rms_dbfs": -27.294,
+        "max_50ms_rms_dbfs": -16.419,
+        "dc_abs": 2.701e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.854,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        3,
+        2
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.02",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.543,
+        "true_peak_dbtp_4x_est": -8.531,
+        "rms_dbfs": -27.297,
+        "max_50ms_rms_dbfs": -16.419,
+        "dc_abs": 2.711e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.854,
+        "clip_samples": 0,
+        "finite": true
+      }
+    },
+    {
+      "recipe": "high_fracture",
+      "variants": [
+        3,
+        3,
+        3
+      ],
+      "layers": [
+        [
+          "AUDIO-005.body_heavy.03",
+          0,
+          -3
+        ],
+        [
+          "AUDIO-005.metal_heavy.03",
+          0.006,
+          -8
+        ],
+        [
+          "AUDIO-005.debris_tail.03",
+          0.085,
+          -10
+        ]
+      ],
+      "metrics": {
+        "peak_dbfs": -8.543,
+        "true_peak_dbtp_4x_est": -8.531,
+        "rms_dbfs": -27.291,
+        "max_50ms_rms_dbfs": -16.419,
+        "dc_abs": 2.698e-05,
+        "first_sample": 0.0,
+        "last_sample": 0.0,
+        "peak_time_ms": 17.854,
+        "clip_samples": 0,
+        "finite": true
+      }
+    }
+  ],
+  "audition_metrics": {
+    "peak_dbfs": -7.216,
+    "true_peak_dbtp_4x_est": -7.21,
+    "rms_dbfs": -33.34,
+    "max_50ms_rms_dbfs": -16.189,
+    "dc_abs": 1.485e-05,
+    "first_sample": 0.0,
+    "last_sample": 0.0,
+    "peak_time_ms": 5316.104,
+    "clip_samples": 0,
+    "finite": true
+  },
+  "ffmpeg_loudness_summary": "\n\n  Integrated loudness:\n    I:         -26.2 LUFS\n    Threshold: -38.1 LUFS\n\n  Loudness range:\n    LRA:         8.0 LU\n    Threshold: -51.1 LUFS\n    LRA low:   -36.2 LUFS\n    LRA high:  -28.2 LUFS\n\n  True peak:\n    Peak:       -7.2 dBFS\n[out#0/null @ 0x55b991952500] video:0KiB audio:4500KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:24.00 bitrate=N/A speed= 188x    \n",
+  "overlap": {
+    "request_count": 58,
+    "decisions": {
+      "played": 3,
+      "conservative_peak_bound": 19,
+      "inaudible_before_allocate": 16,
+      "episode_duplicate": 19,
+      "subthreshold": 1
+    },
+    "max_voices": 2,
+    "unbounded_eligible_mix": {
+      "peak_dbfs": 5.833,
+      "true_peak_dbtp_4x_est": 5.884,
+      "rms_dbfs": -23.353,
+      "max_50ms_rms_dbfs": -6.399,
+      "dc_abs": 6.29e-05,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "peak_time_ms": 5.25,
+      "clip_samples": 131,
+      "finite": true
+    },
+    "bounded_mix": {
+      "peak_dbfs": -3.521,
+      "true_peak_dbtp_4x_est": -3.515,
+      "rms_dbfs": -27.724,
+      "max_50ms_rms_dbfs": -12.651,
+      "dc_abs": 1.856e-05,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "peak_time_ms": 16.375,
+      "clip_samples": 0,
+      "finite": true
+    },
+    "log": [
+      {
+        "time_s": 0,
+        "episode": "crash0",
+        "asset_id": "AUDIO-005.body_heavy.01",
+        "gain_db": -3,
+        "priority": 100,
+        "intensity": 0.8,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "played"
+      },
+      {
+        "time_s": 0,
+        "episode": "crash1",
+        "asset_id": "AUDIO-005.body_heavy.02",
+        "gain_db": -3,
+        "priority": 100,
+        "intensity": 0.8,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "played"
+      },
+      {
+        "time_s": 0,
+        "episode": "crash2",
+        "asset_id": "AUDIO-005.body_heavy.03",
+        "gain_db": -3,
+        "priority": 100,
+        "intensity": 0.8,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "kick",
+        "asset_id": "AUDIO-005.kick.01",
+        "gain_db": -2,
+        "priority": 97,
+        "intensity": 0.7,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "far0",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far1",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far10",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far11",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far12",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far13",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far14",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far15",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far2",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far3",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far4",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far5",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far6",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far7",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far8",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "far9",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 100,
+        "max_distance_m": 24,
+        "decision": "inaudible_before_allocate"
+      },
+      {
+        "time_s": 0,
+        "episode": "near0",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near1",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near10",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near11",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near12",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near13",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near14",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near2",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near3",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near4",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near5",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near6",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near7",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near8",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "near9",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.3,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.03",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.04",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.2,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "episode_duplicate"
+      },
+      {
+        "time_s": 0.05,
+        "episode": "subthreshold",
+        "asset_id": "AUDIO-005.pin_tap.01",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.02,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "subthreshold"
+      },
+      {
+        "time_s": 0.45,
+        "episode": "same-pin-pair",
+        "asset_id": "AUDIO-005.pin_tap.02",
+        "gain_db": -8,
+        "priority": 65,
+        "intensity": 0.4,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "conservative_peak_bound"
+      },
+      {
+        "time_s": 0.8,
+        "episode": "later-real-crash",
+        "asset_id": "AUDIO-005.body_heavy.02",
+        "gain_db": -3,
+        "priority": 100,
+        "intensity": 0.8,
+        "distance_m": 1,
+        "max_distance_m": 24,
+        "decision": "played"
+      }
+    ]
+  },
+  "intensity_boundary_tests": [
+    [
+      0,
+      "none"
+    ],
+    [
+      0.079,
+      "none"
+    ],
+    [
+      0.08,
+      "low"
+    ],
+    [
+      0.349,
+      "low"
+    ],
+    [
+      0.35,
+      "medium"
+    ],
+    [
+      0.699,
+      "medium"
+    ],
+    [
+      0.7,
+      "high"
+    ],
+    [
+      1,
+      "high"
+    ]
+  ],
+  "combat_outcome_tests": [
+    {
+      "input": [
+        false,
+        0,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        "miss"
+      ],
+      "actual": [
+        "miss"
+      ]
+    },
+    {
+      "input": [
+        true,
+        0,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "expected": [
+        "immune"
+      ],
+      "actual": [
+        "immune"
+      ]
+    },
+    {
+      "input": [
+        true,
+        2,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        "guard"
+      ],
+      "actual": [
+        "guard"
+      ]
+    },
+    {
+      "input": [
+        true,
+        3,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "expected": [
+        "resisted"
+      ],
+      "actual": [
+        "resisted"
+      ]
+    },
+    {
+      "input": [
+        true,
+        12,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        "kick",
+        "critical"
+      ],
+      "actual": [
+        "kick",
+        "critical"
+      ]
+    },
+    {
+      "input": [
+        true,
+        12,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "expected": [
+        "grounded",
+        "effective"
+      ],
+      "actual": [
+        "grounded",
+        "effective"
+      ]
+    },
+    {
+      "input": [
+        true,
+        12,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expected": [
+        "punch"
+      ],
+      "actual": [
+        "punch"
+      ]
+    },
+    {
+      "input": [
+        true,
+        0,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expected": [
+        "bump"
+      ],
+      "actual": [
+        "bump"
+      ]
+    }
+  ],
+  "staggered_cascade": {
+    "sequence": [
+      {
+        "time_s": 0.05,
+        "kind": "high fracture",
+        "layers": [
+          [
+            "AUDIO-005.body_heavy.01",
+            0,
+            -3
+          ],
+          [
+            "AUDIO-005.metal_heavy.01",
+            0.006,
+            -8
+          ],
+          [
+            "AUDIO-005.debris_tail.01",
+            0.085,
+            -10
+          ]
+        ]
+      },
+      {
+        "time_s": 0.25,
+        "kind": "pin contact A",
+        "layers": [
+          [
+            "AUDIO-005.pin_tap.01",
+            0,
+            -9
+          ]
+        ]
+      },
+      {
+        "time_s": 0.4,
+        "kind": "pin contact B",
+        "layers": [
+          [
+            "AUDIO-005.pin_tap.02",
+            0,
+            -10
+          ]
+        ]
+      },
+      {
+        "time_s": 0.59,
+        "kind": "wood contact",
+        "layers": [
+          [
+            "AUDIO-005.wood_cascade.02",
+            0,
+            -9
+          ]
+        ]
+      },
+      {
+        "time_s": 0.77,
+        "kind": "pin contact C",
+        "layers": [
+          [
+            "AUDIO-005.pin_tap.03",
+            0,
+            -13
+          ]
+        ]
+      },
+      {
+        "time_s": 1.08,
+        "kind": "kick",
+        "layers": [
+          [
+            "AUDIO-005.kick.02",
+            0,
+            -2
+          ]
+        ]
+      },
+      {
+        "time_s": 1.32,
+        "kind": "guard",
+        "layers": [
+          [
+            "AUDIO-003.guard.02",
+            0,
+            -5
+          ]
+        ]
+      },
+      {
+        "time_s": 1.55,
+        "kind": "grounded impact",
+        "layers": [
+          [
+            "AUDIO-005.grounded.03",
+            0,
+            -4
+          ]
+        ]
+      },
+      {
+        "time_s": 1.95,
+        "kind": "new vehicle impact",
+        "layers": [
+          [
+            "AUDIO-005.body_heavy.02",
+            0,
+            -7
+          ],
+          [
+            "AUDIO-005.metal_light.02",
+            0.006,
+            -9
+          ]
+        ]
+      }
+    ],
+    "metrics": {
+      "peak_dbfs": -7.216,
+      "true_peak_dbtp_4x_est": -7.21,
+      "rms_dbfs": -30.428,
+      "max_50ms_rms_dbfs": -17.086,
+      "dc_abs": 2.215e-05,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "peak_time_ms": 66.104,
+      "clip_samples": 0,
+      "finite": true
+    }
+  },
+  "scope": "offline decoded PCM and deterministic scheduler fixture; no engine, real output or subjective audition"
+}
