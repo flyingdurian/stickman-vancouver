@@ -55,6 +55,11 @@ var queued_combo:=false
 var parry_flash_until:=0
 var cargo_edges:Dictionary={}
 var guard_recoil_clip:="guard_recoil_R"
+var completed_attack_tick:=-1
+var completed_attack_serial:=-1
+var completed_attack_kind:=""
+var npc_slot_owner:=""
+var npc_slot_rest_until:=0
 
 func _ready() -> void:
 	vehicle_map=read_json("res://assets/sedan_damage_map.json")
@@ -101,6 +106,11 @@ func reset_arena() -> void:
 	parry_count=0
 	last_guard_recoil=0
 	guard_recoil_clip="guard_recoil_R"
+	completed_attack_tick=-1
+	completed_attack_serial=-1
+	completed_attack_kind=""
+	npc_slot_owner=""
+	npc_slot_rest_until=0
 	evasion_clip=""
 	panels.clear()
 	panel_origins.clear()
@@ -501,6 +511,9 @@ func attack_step(dt: float) -> void:
 	var cut:float=maxf(float(clip.markers_s.contact_end)+float(gp3.combo.minRecovery)/1000,float(clip.duration_s)-float(gp3.combo.maxCut)/1000)
 	var can_chain:=attack_buffer>0 and queued_combo and strike_done and last_hit_positive and valid_combo_followup(next_kind) and phase>=cut and phase<float(clip.duration_s)
 	if phase>=float(clip.duration_s) or can_chain:
+		completed_attack_tick=tick
+		completed_attack_serial=attack_count
+		completed_attack_kind="grounded" if grounded_action else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
 		if can_chain:
 			print("RY04_CHAIN_TRANSITION tick=",tick," clip=",active_clip," cut_ms=",roundi((float(clip.duration_s)-phase)*1000)," next=",next_kind)
 		if not strike_done or not last_hit_positive:
@@ -728,6 +741,7 @@ func resolve_contact(tip:Vector3) -> bool:
 					a.knock=Vector3(a.knock)*recoil
 				elif not down:
 					a.npc_clip=""
+					release_npc_slot(a)
 					a.stagger=float(combat_rules.poise.stagger_ms)/1000
 					a.protected_tick=tick+ceili(float(combat_rules.poise.stagger_ms+combat_rules.poise.protected_after_ms)*.06)
 		var points: Dictionary=a.get("injury_points",{})
@@ -853,6 +867,74 @@ func npc_tip(a:Dictionary) -> Vector3:
 	var id:=sk.find_bone(str(tr.get("joint","hand_R")))
 	return sk.global_transform*sk.get_bone_global_pose(id)*v_from(tr.get("contact_offset_joint_local_m",[0,0,.12]))
 
+# A cue is an observed authored motion, not a key event. Each actor owns delayed,
+# bounded history and a separate deterministic RNG; reward/critical RNG is untouched.
+func observe_npc_cues(a:Dictionary,policy:Dictionary,dist:float,direction:Vector3) -> void:
+	var limits:Dictionary=sim5.limits
+	var delay:=ceili(float(policy.reaction_ms)*.06)
+	var visible:=dist<=float(limits.max_cue_range_m) and Vector3(a.facing).dot(direction)>=float(limits.front_dot) and clear_strike(a,actors[0],player.position+Vector3.UP*.85)
+	if visible and attack_elapsed>=0 and clips.has(active_clip) and int(a.get("seen_cue",-1))!=attack_count:
+		var motion:Dictionary=clips[active_clip]
+		var phase:=attack_elapsed*float(stats.attack_rate)/100
+		if phase>=float(motion.markers_s.get("windup_end",.08)) and phase<=float(motion.markers_s.contact_end):
+			a.seen_cue=attack_count
+			a.cue_ready=tick+delay
+			a.cue_expiry=tick+ceili(float(limits.observation_ttl_ms)*.06)
+			print("RY04_AI_CUE actor=",a.id," serial=",attack_count," visible_tick=",tick," ready_tick=",a.cue_ready)
+	var history:Array=a.get("pattern_history",[])
+	if visible and completed_attack_tick==tick and int(a.get("seen_completion",-1))!=completed_attack_serial:
+		a.seen_completion=completed_attack_serial
+		history.append({"at":tick,"ready":tick+delay,"kind":completed_attack_kind})
+	while history.size()>int(limits.max_patterns):
+		history.pop_front()
+	while not history.is_empty() and tick-int(history[0].at)>ceili(float(limits.memory_ms)*.06):
+		history.pop_front()
+	a.pattern_history=history
+	var streak:=0
+	for entry in history:
+		if tick<int(entry.ready):
+			continue
+		streak=streak+1 if entry.kind=="light" else 0
+	a.light_streak=streak
+
+func npc_rng(a:Dictionary) -> RandomNumberGenerator:
+	if not a.has("decision_rng"):
+		var rng:=RandomNumberGenerator.new()
+		rng.seed=hash(str(a.id))+17011
+		a.decision_rng=rng
+	return a.decision_rng
+
+func npc_action(a:Dictionary,policy:Dictionary) -> Dictionary:
+	var eligible:Array=[]
+	var total:=0
+	for kind in ["light","heavy","kick"]:
+		var prefix:="leg_" if kind=="kick" else "arm_"
+		var side:="L" if int(a.get("npc_serial",0))%2==0 else "R"
+		var other:="R" if side=="L" else "L"
+		if limb_level(a,prefix+side)>limb_level(a,prefix+other):
+			side=other
+		if limb_level(a,prefix+side)>=3 and kind!="light":
+			continue
+		var cost:=float(gp3.actions[kind].cost)
+		if float(a.get("npc_stamina",100))<cost:
+			continue
+		var weight:=int(policy.attack_weights[kind])
+		total+=weight
+		eligible.append({"kind":kind,"side":side,"cost":cost,"weight":weight})
+	if total<=0:
+		return {}
+	var roll:=npc_rng(a).randi_range(1,total)
+	for option in eligible:
+		roll-=int(option.weight)
+		if roll<=0:
+			return option
+	return {}
+
+func release_npc_slot(a:Dictionary) -> void:
+	if npc_slot_owner==a.id:
+		npc_slot_owner=""
+		npc_slot_rest_until=tick+ceili(float(sim5.limits.slot_rest_ms)*.06)
+
 func step_npc(a:Dictionary,dt:float) -> void:
 	var b:CharacterBody3D=a.body
 	a.cd=maxf(0,float(a.cd)-dt)
@@ -861,6 +943,7 @@ func step_npc(a:Dictionary,dt:float) -> void:
 	a.expiry=maxf(0,float(a.expiry)-dt)
 	if a.terminal or a.down>0:
 		a.npc_clip=""
+		release_npc_slot(a)
 		a.label.text="DEFEATED" if a.terminal else "Recovering..."
 		return
 	var cfg:Dictionary=archetypes[a.id]
@@ -869,20 +952,21 @@ func step_npc(a:Dictionary,dt:float) -> void:
 	var direction:=delta.normalized()
 	var tier:String=sim5.encounter_mapping.get(a.id,"brawler")
 	var policy:Dictionary=sim5.tiers[tier]
-	var heavy:bool=tier=="heavy" or (tier=="brawler" and int(a.get("npc_serial",0))%3==2)
+	var committed:=not str(a.get("npc_clip","")).is_empty()
+	a.npc_stamina=minf(100,float(a.get("npc_stamina",100))+dt*(0.0 if committed else float(gp3.resources.staminaRegen)))
 	var vel:=Vector3.ZERO
 	var state: String="READY"
 	if a.aggressive and a.expiry>0 and dist<float(cfg.pursuit_m) and player_hp>0 and not seated:
-		a.facing=direction
-		if tick>=int(a.get("sense_at",0)):
-			a.sense_at=tick+ceili(float(policy.reaction_ms)*.06)
-			a.sensed_attack=attack_elapsed>=0
-		if not str(a.get("npc_clip","")).is_empty():
+		# Keep orientation fixed through the authored committed strike.
+		if not committed:
+			a.facing=direction
+		observe_npc_cues(a,policy,dist,direction)
+		if committed:
 			state="COMMITTED"
 			a.npc_time=float(a.npc_time)+dt
 			var clip:Dictionary=clips[a.npc_clip]
 			if float(a.npc_time)<float(clip.markers_s.contact_start):
-				state="WINDUP • "+("HEAVY" if a.npc_clip.begins_with("heavy") else "STRIKE")
+				state="WINDUP • "+str(a.get("npc_kind","light")).to_upper()
 			pose(a,0,0)
 			var tip:=npc_tip(a)
 			if not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end):
@@ -890,48 +974,74 @@ func step_npc(a:Dictionary,dt:float) -> void:
 					var sample:=Vector3(a.npc_prev).lerp(tip,float(n)/4)
 					var hit:=posed_region(actors[0],sample,.27)
 					if not hit.is_empty() and clear_strike(a,actors[0],sample) and actors[0].down<=0 and not shop_open:
-						npc_damage(a,hit.region,sample,a.npc_clip=="heavy_swing")
+						npc_damage(a,hit.region,sample,a.get("npc_kind","light")=="heavy")
 						a.npc_hit=true
 						break
 			a.npc_prev=tip
 			if not str(a.get("npc_clip","")).is_empty() and a.npc_time>=float(clip.duration_s):
 				a.npc_clip=""
+				release_npc_slot(a)
 				a.cd=float(policy.recovery_floor_ms)/1000
 				a.telegraph=0.0
 				state="RECOVER"
-		elif a.stagger<=0:
-			if dist>float(policy.near_m)+.12:
-				vel=direction*(2.1 if heavy else 3.1)*leg_mobility(a)
+		elif a.stagger<=0 and a.blend<=0:
+			var reach_band:=minf(float(policy.near_m)+.12,1.12 if tier=="brawler" else (1.20 if tier=="duelist" else 1.32))
+			if dist>reach_band:
+				vel=direction*(2.1 if tier=="heavy" else 3.1)*leg_mobility(a)
 				state="APPROACH"
 			elif a.cd<=0 and tick>=int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)):
-				if bool(a.get("sensed_attack",false)) and tick>=int(a.get("defense_ready",0)) and seed_rng.randi_range(0,99)<int(policy.defense_pct):
-					a.guard_until=tick+ceili(float(policy.guard_ms)*.06)
-					a.defense_ready=tick+ceili(float(policy.defense_window_ms)*.06)
-					a.cd=float(policy.defense_recovery_ms)/1000
-					state="GUARD"
-					print("RY03_AI actor=",a.id," decision=guard")
-				else:
-					a.npc_serial=int(a.get("npc_serial",0))+1
-					a.npc_clip="heavy_swing" if heavy else ("punch_R_head" if int(a.npc_serial)%2==0 else "punch_L_body")
-					var timing:Dictionary=clips[a.npc_clip].markers_s
-					a.npc_time=-maxf(0,float(policy.telegraph_ms)/1000-float(timing.contact_start))
-					a.npc_hit=false
-					a.npc_prev=npc_tip(a)
-					a.telegraph=float(clips[a.npc_clip].markers_s.contact_start)
-					state="WINDUP"
-					print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist," tick=",tick," contact_at=",tick+ceili(maxf(float(policy.telegraph_ms)/1000,float(timing.contact_start))*60))
-			elif tier=="duelist" and a.cd>0:
+				if tick>=int(a.get("defense_window_until",0)):
+					a.defense_used=0
+					a.defense_window_until=tick+ceili(float(policy.defense_window_ms)*.06)
+				var cue:=int(a.get("seen_cue",-1))
+				var delayed:=cue>=0 and cue!=int(a.get("used_cue",-1)) and tick>=int(a.get("cue_ready",0)) and tick<=int(a.get("cue_expiry",0))
+				var defended:=false
+				if delayed:
+					a.used_cue=cue
+					var bonus:=int(policy.pattern_bonus) if int(a.get("light_streak",0))>=int(policy.pattern_threshold) else 0
+					var chance:=mini(int(sim5.limits.defense_chance_cap),int(policy.defense_pct)+bonus)
+					if int(a.get("defense_used",0))<int(policy.defense_tokens) and float(a.npc_stamina)>=float(sim5.limits.min_defense_stamina) and float(a.guard_meter)>=25 and npc_rng(a).randi_range(0,99)<chance:
+						a.guard_until=tick+ceili(float(policy.guard_ms)*.06)
+						a.defense_used=int(a.get("defense_used",0))+1
+						a.npc_stamina=maxf(0,float(a.npc_stamina)-8)
+						a.cd=float(policy.defense_recovery_ms)/1000
+						state="GUARD"
+						defended=true
+						print("RY03_AI actor=",a.id," decision=guard tier=",tier," cue=",cue," tick=",tick," tokens=",a.defense_used," pattern=",a.light_streak)
+				if not defended and npc_slot_owner.is_empty() and tick>=npc_slot_rest_until and tick>=int(a.get("decision_ready",0)) and float(a.npc_stamina)>=float(sim5.limits.min_attack_stamina) and clear_strike(a,actors[0],player.position+Vector3.UP*.85):
+					a.decision_ready=tick+ceili(float(policy.decision_ms)*.06)
+					var option:=npc_action(a,policy)
+					if not option.is_empty():
+						a.npc_serial=int(a.get("npc_serial",0))+1
+						a.npc_kind=option.kind
+						var binding:Dictionary=action_map.actions[str(option.kind)+"_"+str(option.side)]
+						a.npc_clip=str(binding["torso" if int(a.npc_serial)%2==1 else "head"] if option.kind=="light" else binding["default"])
+						a.npc_stamina-=float(option.cost)
+						npc_slot_owner=a.id
+						var timing:Dictionary=clips[a.npc_clip].markers_s
+						a.npc_time=-maxf(0,float(policy.telegraph_ms)/1000-float(timing.contact_start))
+						a.npc_hit=false
+						a.npc_prev=npc_tip(a)
+						a.telegraph=float(clips[a.npc_clip].markers_s.contact_start)
+						state="WINDUP"
+						print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist," tick=",tick," contact_at=",tick+ceili(maxf(float(policy.telegraph_ms)/1000,float(timing.contact_start))*60)," tier=",tier," stamina=",a.npc_stamina)
+			elif tier=="duelist" and a.cd>0 and tick>=int(a.get("guard_until",0)):
 				var side:=1.0 if int(tick/90)%2==0 else -1.0
-				vel=Vector3(direction.z,0,-direction.x)*side*1.15*leg_mobility(a)
-				state="CIRCLE"
+				var lateral:=Vector3(direction.z,0,-direction.x)*side
+				if not b.test_move(b.global_transform,lateral*.4):
+					vel=lateral*1.15*leg_mobility(a)
+					state="CIRCLE"
 	else:
 		a.aggressive=false
 		a.npc_clip=""
+		release_npc_slot(a)
 	a.knock=Vector3(a.knock).move_toward(Vector3.ZERO,dt*6)
 	b.velocity=Vector3(vel.x+Vector3(a.knock).x,b.velocity.y-18*dt if not b.is_on_floor() else 0,vel.z+Vector3(a.knock).z)
 	b.move_and_slide()
 	pose(a,dt,vel.length())
 	a.label.text="%s  %d HP • %s" % [cfg.label,a.hp,state]
+	if trace_mode and tick%30==0:
+		print("RY04_ACTOR tick=",tick," actor=",a.id," tier=",tier," pos=",b.position," hp=",a.hp," mobility=",leg_mobility(a)," state=",state," speed=",planar(b.velocity).length()," light_streak=",a.get("light_streak",0))
 
 func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	var p:Dictionary=actors[0]
@@ -941,6 +1051,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		parry_until=0
 		player_stamina-=8
 		a.npc_clip=""
+		release_npc_slot(a)
 		a.telegraph=0.0
 		a.stagger=.45
 		a.cd=.65
@@ -972,14 +1083,15 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		print("RY04_PARRY_SUCCESS tick=",tick," actor=",a.id," count=",parry_count)
 		return
 	var guard:bool=Input.is_physical_key_pressed(KEY_B) and front and guard_meter>=25 and player_stamina>=8 and tick>=int(p.get("guard_open_until",0)) and attack_elapsed<0 and tick>=dodge_until
-	var rule:Dictionary=combat_rules.actions.heavy if heavy else combat_rules.actions.light
+	var kind:String=str(a.get("npc_kind","heavy" if heavy else "light"))
+	var rule:Dictionary=combat_rules.actions[kind]
 	var side:="L" if str(a.npc_clip).contains("_L") else "R"
-	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,"arm_"+side)*(.28 if guard else 1.0)-float(stats.armor)*.1))
+	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,("leg_" if kind=="kick" else "arm_")+side)*(.28 if guard else 1.0)-float(stats.armor)*.1))
 	amount=mini(player_hp,amount)
 	if guard:
 		player_stamina=maxf(0,player_stamina-8)
 		var guard_limb:="arm_L" if p.facing.cross(dir).y>0 else "arm_R"
-		guard_meter=maxf(0,guard_meter-(32 if heavy else 14)*float(gp3.limbs.guardWear[limb_level(p,guard_limb)])/1000)
+		guard_meter=maxf(0,guard_meter-float(gp3.actions[kind].wear)*float(gp3.limbs.guardWear[limb_level(p,guard_limb)])/1000)
 		last_guard_recoil=tick+22
 		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
 		if guard_meter<=0:
@@ -1014,7 +1126,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	play_sound("guard" if guard else "punch",-4)
 	damage_fx(point,amount,"resisted" if guard else "hit")
 	print("TOYBOX_CONTACT ",a.id,"->player hp=",player_hp)
-	print("RY03_NPC_HIT actor=",a.id," region=",region," damage=",amount," guard=",guard," actual_pose=true")
+	print("RY03_NPC_HIT actor=",a.id," region=",region," damage=",amount," guard=",guard," actual_pose=true"," kind=",kind)
 
 func step_core(dt: float) -> void:
 	if quitting or actors.is_empty():
