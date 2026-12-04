@@ -1,0 +1,47 @@
+{
+  "request_id": "ART-006B-torso",
+  "id_status": "proposed for lead review; issue #53",
+  "assigned_role": "art",
+  "version": "0.3",
+  "path": "assets/art/characters/injury/torso_scuff.glb",
+  "description": "Chest-local scuffs, metres",
+  "sha256": "5d153b283cdf071f8c43876892a5521f313ee0b822d14b3bee9fc70928f8be6a",
+  "bytes": 5980,
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "units": "metres, seconds as applicable",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+  "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+  "validation": "assets/art/_delivery/ART-006/validation.json",
+  "limitations": [
+    "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+    "visual data only; no damage, reward, inventory or event authority"
+  ],
+  "bounds_m": [
+    [
+      0.02833450771868229,
+      -0.04650875926017761,
+      0.03873341158032417
+    ],
+    [
+      0.11166549474000931,
+      0.010508758947253227,
+      0.07463592290878296
+    ]
+  ],
+  "triangles": 336,
+  "nodes": [
+    "scuff_light",
+    "scuff_dark"
+  ],
+  "origin": "attachment-local pivot",
+  "colliders": [],
+  "attachment_map": "assets/art/characters/injury/ART-006_injury_map.json"
+}

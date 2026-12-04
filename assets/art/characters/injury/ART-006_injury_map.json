@@ -1,0 +1,287 @@
+{
+  "request_id": "ART-006B-map",
+  "version": "0.3",
+  "id_status": "proposed; region/feedback names agreed on #52, lead adapter pending",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "units": "metre",
+  "space": "bone-local, +Y up, +Z forward",
+  "regions": {
+    "head": {
+      "asset": "assets/art/characters/injury/face_marks.glb",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "cheek_bruise",
+        "cheek_scuff"
+      ],
+      "expression_cover_asset": "assets/art/characters/injury/face_marks_expression.glb"
+    },
+    "torso": {
+      "asset": "assets/art/characters/injury/torso_scuff.glb",
+      "joint": "chest",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "scuff_dark",
+        "scuff_light"
+      ]
+    },
+    "arm_L": {
+      "asset": "assets/art/characters/injury/limb_scuff.glb",
+      "joint": "forearm_L",
+      "translation_m": [
+        0.065,
+        -0.1,
+        -0.002
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.28421504507974493,
+        0.9587605582992651
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "limb_bruise",
+        "limb_scuff"
+      ]
+    },
+    "leg_L": {
+      "asset": "assets/art/characters/injury/limb_scuff.glb",
+      "joint": "shin_L",
+      "translation_m": [
+        0.002,
+        -0.155,
+        0.003
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.00684883314281979,
+        0.9999765464672568
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "limb_bruise",
+        "limb_scuff"
+      ]
+    },
+    "arm_R": {
+      "asset": "assets/art/characters/injury/limb_scuff.glb",
+      "joint": "forearm_R",
+      "translation_m": [
+        -0.065,
+        -0.1,
+        -0.002
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        -0.28421504507974493,
+        0.9587605582992651
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "limb_bruise",
+        "limb_scuff"
+      ]
+    },
+    "leg_R": {
+      "asset": "assets/art/characters/injury/limb_scuff.glb",
+      "joint": "shin_R",
+      "translation_m": [
+        -0.002,
+        -0.155,
+        0.003
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        -0.00684883314281979,
+        0.9999765464672568
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_uniform_actor_scale": true,
+      "nodes_low_to_high": [
+        "limb_bruise",
+        "limb_scuff"
+      ]
+    }
+  },
+  "aggregate_queries": {
+    "arms": [
+      "arm_L",
+      "arm_R"
+    ],
+    "legs": [
+      "leg_L",
+      "leg_R"
+    ]
+  },
+  "level_visibility": {
+    "0": {
+      "nodes": 0,
+      "opacity": 0
+    },
+    "1": {
+      "nodes": 1,
+      "opacity": 1,
+      "material_variant": "low"
+    },
+    "2": {
+      "nodes": 2,
+      "opacity": 1,
+      "material_variant": "base"
+    },
+    "3": {
+      "nodes": 2,
+      "opacity": 1,
+      "material_variant": "deep"
+    }
+  },
+  "material_variants_linear_rgb_multiplier": {
+    "low": [
+      1.28,
+      1.22,
+      1.18
+    ],
+    "base": [
+      1,
+      1,
+      1
+    ],
+    "deep": [
+      0.7,
+      0.68,
+      0.75
+    ]
+  },
+  "limp_clip_by_confirmed_side": {
+    "L": "limp_L",
+    "R": "limp_R"
+  },
+  "notes": [
+    "level values 0..3 are gameplay-owned confirmed visual inputs, not injury thresholds",
+    "use one face asset only (base or expression cover)",
+    "occluded by gear is acceptable; do not create marks over armor; use verified attachment hierarchy",
+    "if both legs affected lead/gameplay selects stronger side or blends; no additive stacking or speed rule here",
+    "material variation per instance; clamp channels to [0,1]",
+    "mild blood is a separate optional effect, off by default, never changes damage"
+  ],
+  "gear_detachment": [
+    {
+      "asset": "assets/art/characters/equipment/harbour_guard.glb",
+      "sha256": "26753cda54aaf89ee6be891667f6766fa22c16f141f92a022cd2e3038a32d615",
+      "slot": "torso",
+      "attachment": {
+        "joint": "chest",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inherit_uniform_scale": true
+      },
+      "detach_transform": "capture actual posed bone world transform times existing attachment local transform, preserving actor scale; remove/hide the same worn instance, then use a visual-only detached instance; no new collectible copy"
+    },
+    {
+      "asset": "assets/art/characters/equipment/pulse_cuff_L.glb",
+      "sha256": "10635cbeb2ead48bc125b87ef4ae4a65f7827f0b71f5646163e2b897889314e8",
+      "slot": "forearm_L",
+      "attachment": {
+        "joint": "forearm_L",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inherit_uniform_scale": true
+      },
+      "detach_transform": "capture actual posed bone world transform times existing attachment local transform, preserving actor scale; remove/hide the same worn instance, then use a visual-only detached instance; no new collectible copy"
+    },
+    {
+      "asset": "assets/art/characters/equipment/ridge_helmet.glb",
+      "sha256": "b24eef0746e7fb99d7a5c9cbe2e12009fff0b71f4956c49da8d32f96e8605f8a",
+      "slot": "head",
+      "attachment": {
+        "joint": "head",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inherit_uniform_scale": true
+      },
+      "detach_transform": "capture actual posed bone world transform times existing attachment local transform, preserving actor scale; remove/hide the same worn instance, then use a visual-only detached instance; no new collectible copy"
+    }
+  ],
+  "reset_guidance": "remove marks and transient effects when confirmed injury state clears; reattach suppressed owned wearables on encounter reset, subject to authoritative inventory state; no item spawn/reward"
+}

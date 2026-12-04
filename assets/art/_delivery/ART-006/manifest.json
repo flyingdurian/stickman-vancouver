@@ -1,0 +1,471 @@
+{
+  "delivery_id": "ART-006",
+  "contract_version": "0.3",
+  "repository": "flyingdurian/stickman-vancouver",
+  "issue": 53,
+  "context": [
+    52,
+    49,
+    51,
+    47,
+    50,
+    55
+  ],
+  "target_branch": "main",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+  "source_dependencies": [
+    {
+      "path": "assets/art/characters/stickman_base.glb",
+      "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31"
+    },
+    {
+      "path": "assets/art/characters/stickman_base.rig.json",
+      "sha256": "36791bea6d45e95af051b03f306f6ff2041561dc658f9d14f92b2110a4e36614"
+    },
+    {
+      "path": "assets/art/characters/motion/ART-005_motion.json",
+      "sha256": "ef49f676ff6c691228596c232888d7384b39f8c1ae08dc7286d6e65b5be6792a"
+    },
+    {
+      "path": "assets/art/_delivery/ART-005/build.py",
+      "sha256": "e69881326309ada5d4acd356f89a76c088d3bdf03365c8a0020cf885ca77c8e8"
+    },
+    {
+      "path": "assets/art/characters/expressions/angry.delivery.json",
+      "sha256": "412b4fa2b149d3e77e32478a0d41393fa07cd97f77bf429eeff330f22f10409c"
+    },
+    {
+      "path": "assets/art/characters/expressions/angry.glb",
+      "sha256": "22c51c0e214a753f47ee4c26d7aeb60d9c59e762ffb78eab5c191721b717b6df"
+    },
+    {
+      "path": "assets/art/characters/expressions/dazed.delivery.json",
+      "sha256": "ca79d6b82684c3f489541c86b4e742b3f116a0885a5cdd0fb32a170c6706310f"
+    },
+    {
+      "path": "assets/art/characters/expressions/dazed.glb",
+      "sha256": "c3d72ceaeb6fcd8317579d7e4f643516c5a67ffcea87ed0f0ec98a56c4987056"
+    },
+    {
+      "path": "assets/art/characters/expressions/happy.delivery.json",
+      "sha256": "40a75ad34e7487f8d79be49cfd02d6c67be8eed062a288a05e7401575ea8ade3"
+    },
+    {
+      "path": "assets/art/characters/expressions/happy.glb",
+      "sha256": "92c94f361fbdd2d6d023a2abb5ae21e37d4d2b50dfe4710d2c9c2df6ec5588ea"
+    },
+    {
+      "path": "assets/art/characters/expressions/neutral.delivery.json",
+      "sha256": "6cffa11e6056afadbd5bb36169824c4258dc74cad3755248f42fdac38f6ad54b"
+    },
+    {
+      "path": "assets/art/characters/expressions/neutral.glb",
+      "sha256": "f2c98e609d7cfa4d2b979cf47cd0c2f0cdb7a7f199c451c54b4fdfe994390c12"
+    },
+    {
+      "path": "assets/art/characters/expressions/surprised.delivery.json",
+      "sha256": "5d629345a8a6dd60c6a779d994897bc3d70aeb024a4fcb89ff63bf3911081e5b"
+    },
+    {
+      "path": "assets/art/characters/expressions/surprised.glb",
+      "sha256": "4d8839c9da6e69a3f8b2ae05f839080c555e02e2521bd213dd77ab1ff549d4ae"
+    },
+    {
+      "path": "assets/art/characters/expressions/worried.delivery.json",
+      "sha256": "852dfc88f183cf66940cf3fb99e03489e6e5dcdea318c77df9e9771c27b609c4"
+    },
+    {
+      "path": "assets/art/characters/expressions/worried.glb",
+      "sha256": "eeffa83b4d8d0e820f6174f08da0ba33720be7ac19350465a45f7abcc0e486b6"
+    },
+    {
+      "path": "assets/art/characters/equipment/harbour_guard.delivery.json",
+      "sha256": "89284f17f736d1988c1b3293c199b51f7d7144d2ed9f4157018432f7a6d4cfb5"
+    },
+    {
+      "path": "assets/art/characters/equipment/harbour_guard.glb",
+      "sha256": "26753cda54aaf89ee6be891667f6766fa22c16f141f92a022cd2e3038a32d615"
+    },
+    {
+      "path": "assets/art/characters/equipment/pulse_cuff_L.delivery.json",
+      "sha256": "1d73c34c30a6e33deefe3e0d7c260b96ec87e0dee61ccca84d3bb147592d36e5"
+    },
+    {
+      "path": "assets/art/characters/equipment/pulse_cuff_L.glb",
+      "sha256": "10635cbeb2ead48bc125b87ef4ae4a65f7827f0b71f5646163e2b897889314e8"
+    },
+    {
+      "path": "assets/art/characters/equipment/ridge_helmet.delivery.json",
+      "sha256": "6ca07de900a65982ad400634e79c33720364588f28f747ef662ceada9a371ed2"
+    },
+    {
+      "path": "assets/art/characters/equipment/ridge_helmet.glb",
+      "sha256": "b24eef0746e7fb99d7a5c9cbe2e12009fff0b71f4956c49da8d32f96e8605f8a"
+    }
+  ],
+  "assets": [
+    {
+      "request_id": "ART-006A",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/characters/motion/ART-006_motion.json",
+      "description": "Five in-place motion clips; seconds/metres; 18 original joints",
+      "sha256": "407a6ea32b54e02e55fbb8d9af766d0115169de255f6901ffe13af7ec5470587",
+      "bytes": 144478,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ],
+      "clips": [
+        {
+          "id": "standing_kick",
+          "duration_s": 0.76,
+          "loop": false,
+          "markers_s": {
+            "anticipation_start": 0,
+            "windup_end": 0.22,
+            "forward_stroke_start": 0.22,
+            "contact_start": 0.275,
+            "contact_peak": 0.31,
+            "contact_end": 0.37,
+            "follow_through": 0.39,
+            "recovery_start": 0.39,
+            "ready": 0.76
+          },
+          "frames": 29
+        },
+        {
+          "id": "grounded_kick",
+          "duration_s": 0.86,
+          "loop": false,
+          "markers_s": {
+            "anticipation_start": 0,
+            "windup_end": 0.25,
+            "forward_stroke_start": 0.25,
+            "contact_start": 0.325,
+            "contact_peak": 0.36,
+            "contact_end": 0.415,
+            "follow_through": 0.43,
+            "recovery_start": 0.43,
+            "ready": 0.86
+          },
+          "frames": 32
+        },
+        {
+          "id": "grounded_strike",
+          "duration_s": 0.78,
+          "loop": false,
+          "markers_s": {
+            "anticipation_start": 0,
+            "windup_end": 0.13,
+            "forward_stroke_start": 0.13,
+            "contact_start": 0.285,
+            "contact_peak": 0.36,
+            "contact_end": 0.415,
+            "follow_through": 0.43,
+            "recovery_start": 0.43,
+            "ready": 0.78
+          },
+          "frames": 30
+        },
+        {
+          "id": "limp_L",
+          "duration_s": 1.2,
+          "loop": true,
+          "markers_s": {
+            "loop_start": 0,
+            "injured_plant": 0,
+            "healthy_plant": 0.432,
+            "injured_liftoff": 0.516,
+            "healthy_liftoff": 0.072,
+            "loop_end": 1.2
+          },
+          "frames": 40
+        },
+        {
+          "id": "limp_R",
+          "duration_s": 1.2,
+          "loop": true,
+          "markers_s": {
+            "loop_start": 0,
+            "injured_plant": 0,
+            "healthy_plant": 0.432,
+            "injured_liftoff": 0.516,
+            "healthy_liftoff": 0.072,
+            "loop_end": 1.2
+          },
+          "frames": 40
+        }
+      ]
+    },
+    {
+      "request_id": "ART-006B-head",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/characters/injury/face_marks.glb",
+      "description": "Head-local bruise and scuff, metres",
+      "sha256": "77f7b3294bd02411ad4fb8a6fb1d3d88d46b4f87baafaab0ee164451a534eb44",
+      "bytes": 5964,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ],
+      "bounds_m": [
+        [
+          -0.1623666137456894,
+          -0.10459936410188675,
+          0.1300690472126007
+        ],
+        [
+          0.16670893132686615,
+          -0.03871820122003555,
+          0.1979973018169403
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "cheek_scuff",
+        "cheek_bruise"
+      ],
+      "origin": "attachment-local pivot",
+      "colliders": [],
+      "attachment_map": "assets/art/characters/injury/ART-006_injury_map.json"
+    },
+    {
+      "request_id": "ART-006B-expression",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/characters/injury/face_marks_expression.glb",
+      "description": "Head-local expression-cover-compatible marks, metres",
+      "sha256": "d7a944d0d1eecf931a6919020547dcd78096673661f1269ee84c9e73839752df",
+      "bytes": 5964,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ],
+      "bounds_m": [
+        [
+          -0.1623666137456894,
+          -0.10459936410188675,
+          0.1300690472126007
+        ],
+        [
+          0.16670893132686615,
+          -0.03871820122003555,
+          0.2168160080909729
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "cheek_scuff",
+        "cheek_bruise"
+      ],
+      "origin": "attachment-local pivot",
+      "colliders": [],
+      "attachment_map": "assets/art/characters/injury/ART-006_injury_map.json"
+    },
+    {
+      "request_id": "ART-006B-torso",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/characters/injury/torso_scuff.glb",
+      "description": "Chest-local scuffs, metres",
+      "sha256": "5d153b283cdf071f8c43876892a5521f313ee0b822d14b3bee9fc70928f8be6a",
+      "bytes": 5980,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ],
+      "bounds_m": [
+        [
+          0.02833450771868229,
+          -0.04650875926017761,
+          0.03873341158032417
+        ],
+        [
+          0.11166549474000931,
+          0.010508758947253227,
+          0.07463592290878296
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "scuff_light",
+        "scuff_dark"
+      ],
+      "origin": "attachment-local pivot",
+      "colliders": [],
+      "attachment_map": "assets/art/characters/injury/ART-006_injury_map.json"
+    },
+    {
+      "request_id": "ART-006B-limb",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/characters/injury/limb_scuff.glb",
+      "description": "Reusable segment-local scuffs, metres",
+      "sha256": "a7f54cb3c7a56afa1b871b78bedbfe746999deafeca3ce78e8c00f202b03a2ea",
+      "bytes": 5996,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ],
+      "bounds_m": [
+        [
+          -0.02303723432123661,
+          -0.03603693097829819,
+          0.03166380152106285
+        ],
+        [
+          0.02303723432123661,
+          0.03603693097829819,
+          0.040999915450811386
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "limb_scuff",
+        "limb_bruise"
+      ],
+      "origin": "attachment-local pivot",
+      "colliders": [],
+      "attachment_map": "assets/art/characters/injury/ART-006_injury_map.json"
+    },
+    {
+      "request_id": "ART-006B-map",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/characters/injury/ART-006_injury_map.json",
+      "description": "Region and level presentation map, bone-local metres and gear detach sockets",
+      "sha256": "31d582b65e7f13b924bf689be3144103f628839ef4e8081d4112bd5940b0c5c2",
+      "bytes": 6829,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ]
+    },
+    {
+      "request_id": "ART-006C",
+      "id_status": "proposed for lead review; issue #53",
+      "assigned_role": "art",
+      "version": "0.3",
+      "path": "assets/art/effects/ART-006/impact_presets.json",
+      "description": "Eight deterministic parameterized presentation presets, metres and seconds",
+      "sha256": "51945de0b3852b90a00e4780177fe1240caf77a8d9ef5f94a4bb4c71d2707eeb",
+      "bytes": 21976,
+      "status": {
+        "delivered": true,
+        "offline_tested": true,
+        "integrated": false,
+        "creative_accepted": false
+      },
+      "units": "metres, seconds as applicable",
+      "up_axis": "+Y",
+      "forward_axis": "+Z",
+      "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+      "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+      "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+      "validation": "assets/art/_delivery/ART-006/validation.json",
+      "limitations": [
+        "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+        "visual data only; no damage, reward, inventory or event authority"
+      ]
+    }
+  ],
+  "validation": {
+    "passed": 257,
+    "total": 257,
+    "runtime_tested": false,
+    "reproduction": "separate build + validation produced exact hashes for seven runtime payloads, authoring metrics and validation report"
+  },
+  "limitations": [
+    "All prior assets, shared contracts and engine files unchanged.",
+    "Canonical in-place kick, downward contact and limp poses; actual runtime collision/placement, speed matching, effects implementation and balance remain lead-owned.",
+    "Surface-fit preview only, no posed equipment clipping test.",
+    "No Godot import or live playtest, no creative acceptance."
+  ]
+}

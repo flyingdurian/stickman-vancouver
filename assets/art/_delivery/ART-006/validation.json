@@ -1,0 +1,496 @@
+{
+  "scope": "Offline source identity and independent SciPy 120 Hz FK on exact rigid skin; trimesh GLB reimport, face surface sampling, effect curves and references; no engine, runtime, collisions, or creative acceptance.",
+  "passed": 257,
+  "total": 257,
+  "failed": [],
+  "checks": {
+    "base_exact_sha": true,
+    "ART005_exact_sha": true,
+    "same_source_metadata": true,
+    "18_exact_names": true,
+    "rest_matches": true,
+    "parent_graph": true,
+    "no_old_clip_overwrite": true,
+    "five_distinct_clips": true,
+    "source_single_joint_weights_0": true,
+    "source_single_joint_weights_1": true,
+    "source_single_joint_weights_2": true,
+    "source_single_joint_weights_3": true,
+    "source_single_joint_weights_4": true,
+    "source_single_joint_weights_5": true,
+    "standing_kick:array_shapes": true,
+    "standing_kick:time_monotonic": true,
+    "standing_kick:finite": true,
+    "standing_kick:unit_quaternions": true,
+    "standing_kick:sign_continuity": true,
+    "standing_kick:root_fixed": true,
+    "standing_kick:markers_exact": true,
+    "standing_kick:loop_or_ready_end": true,
+    "standing_kick:ready_start": true,
+    "standing_kick:no_stretch": true,
+    "standing_kick:floor_clearance": true,
+    "standing_kick:height_bound": true,
+    "standing_kick:rotation_continuity": true,
+    "standing_kick:contact_fk_matches": true,
+    "standing_kick:contact_order": true,
+    "standing_kick:forward_contact": true,
+    "standing_kick:contact_point_above_floor": true,
+    "standing_kick:distinct_contact_height": true,
+    "standing_kick:support_ankle_drift": true,
+    "grounded_kick:array_shapes": true,
+    "grounded_kick:time_monotonic": true,
+    "grounded_kick:finite": true,
+    "grounded_kick:unit_quaternions": true,
+    "grounded_kick:sign_continuity": true,
+    "grounded_kick:root_fixed": true,
+    "grounded_kick:markers_exact": true,
+    "grounded_kick:loop_or_ready_end": true,
+    "grounded_kick:ready_start": true,
+    "grounded_kick:no_stretch": true,
+    "grounded_kick:floor_clearance": true,
+    "grounded_kick:height_bound": true,
+    "grounded_kick:rotation_continuity": true,
+    "grounded_kick:contact_fk_matches": true,
+    "grounded_kick:contact_order": true,
+    "grounded_kick:forward_contact": true,
+    "grounded_kick:contact_point_above_floor": true,
+    "grounded_kick:distinct_contact_height": true,
+    "grounded_kick:support_ankle_drift": true,
+    "grounded_strike:array_shapes": true,
+    "grounded_strike:time_monotonic": true,
+    "grounded_strike:finite": true,
+    "grounded_strike:unit_quaternions": true,
+    "grounded_strike:sign_continuity": true,
+    "grounded_strike:root_fixed": true,
+    "grounded_strike:markers_exact": true,
+    "grounded_strike:loop_or_ready_end": true,
+    "grounded_strike:ready_start": true,
+    "grounded_strike:no_stretch": true,
+    "grounded_strike:floor_clearance": true,
+    "grounded_strike:height_bound": true,
+    "grounded_strike:rotation_continuity": true,
+    "grounded_strike:contact_fk_matches": true,
+    "grounded_strike:contact_order": true,
+    "grounded_strike:forward_contact": true,
+    "grounded_strike:contact_point_above_floor": true,
+    "grounded_strike:distinct_contact_height": true,
+    "grounded_strike:support_ankle_drift": true,
+    "limp_L:array_shapes": true,
+    "limp_L:time_monotonic": true,
+    "limp_L:finite": true,
+    "limp_L:unit_quaternions": true,
+    "limp_L:sign_continuity": true,
+    "limp_L:root_fixed": true,
+    "limp_L:markers_exact": true,
+    "limp_L:loop_or_ready_end": true,
+    "limp_L:no_stretch": true,
+    "limp_L:floor_clearance": true,
+    "limp_L:height_bound": true,
+    "limp_L:rotation_continuity": true,
+    "limp_L:planted_sole": true,
+    "limp_L:reference_stride_drift": true,
+    "limp_L:injured_clearance_asymmetry": true,
+    "limp_L:healthy_stance_longer": true,
+    "limp_R:array_shapes": true,
+    "limp_R:time_monotonic": true,
+    "limp_R:finite": true,
+    "limp_R:unit_quaternions": true,
+    "limp_R:sign_continuity": true,
+    "limp_R:root_fixed": true,
+    "limp_R:markers_exact": true,
+    "limp_R:loop_or_ready_end": true,
+    "limp_R:no_stretch": true,
+    "limp_R:floor_clearance": true,
+    "limp_R:height_bound": true,
+    "limp_R:rotation_continuity": true,
+    "limp_R:planted_sole": true,
+    "limp_R:reference_stride_drift": true,
+    "limp_R:injured_clearance_asymmetry": true,
+    "limp_R:healthy_stance_longer": true,
+    "six_agreed_regions": true,
+    "four_visual_levels": true,
+    "injury_source_rig": true,
+    "limp_side_mapping": true,
+    "face_marks:geometry_reimport": true,
+    "face_marks:valid_triangles": true,
+    "face_marks:no_external_resources": true,
+    "face_marks:material_ids": true,
+    "face_marks:small_attachment_bounds": true,
+    "face_marks_expression:geometry_reimport": true,
+    "face_marks_expression:valid_triangles": true,
+    "face_marks_expression:no_external_resources": true,
+    "face_marks_expression:material_ids": true,
+    "face_marks_expression:small_attachment_bounds": true,
+    "limb_scuff:geometry_reimport": true,
+    "limb_scuff:valid_triangles": true,
+    "limb_scuff:no_external_resources": true,
+    "limb_scuff:material_ids": true,
+    "limb_scuff:small_attachment_bounds": true,
+    "torso_scuff:geometry_reimport": true,
+    "torso_scuff:valid_triangles": true,
+    "torso_scuff:no_external_resources": true,
+    "torso_scuff:material_ids": true,
+    "torso_scuff:small_attachment_bounds": true,
+    "head:joint_exists": true,
+    "head:nodes_exist": true,
+    "head:valid_transform": true,
+    "torso:joint_exists": true,
+    "torso:nodes_exist": true,
+    "torso:valid_transform": true,
+    "arm_L:joint_exists": true,
+    "arm_L:nodes_exist": true,
+    "arm_L:valid_transform": true,
+    "leg_L:joint_exists": true,
+    "leg_L:nodes_exist": true,
+    "leg_L:valid_transform": true,
+    "arm_R:joint_exists": true,
+    "arm_R:nodes_exist": true,
+    "arm_R:valid_transform": true,
+    "leg_R:joint_exists": true,
+    "leg_R:nodes_exist": true,
+    "leg_R:valid_transform": true,
+    "face_base:surface_clearance": true,
+    "face_neutral:surface_clearance": true,
+    "face_happy:surface_clearance": true,
+    "face_angry:surface_clearance": true,
+    "face_surprised:surface_clearance": true,
+    "face_worried:surface_clearance": true,
+    "face_dazed:surface_clearance": true,
+    "torso:surface_fit": true,
+    "arm_L:surface_fit": true,
+    "leg_L:surface_fit": true,
+    "arm_R:surface_fit": true,
+    "leg_R:surface_fit": true,
+    "gear:torso:source_hash": true,
+    "gear:torso:joint_exists": true,
+    "gear:forearm_L:source_hash": true,
+    "gear:forearm_L:joint_exists": true,
+    "gear:head:source_hash": true,
+    "gear:head:joint_exists": true,
+    "eight_agreed_effects": true,
+    "bleed_off_by_default": true,
+    "critical_lightning": true,
+    "immune_distinct_glyph": true,
+    "reduced_flash_default": true,
+    "fx:hit:0:bounded_lifetime": true,
+    "fx:hit:0:alpha": true,
+    "fx:hit:0:hex_color": true,
+    "fx:hit:0:alpha_keys": true,
+    "fx:hit:0:radius_m_keys": true,
+    "fx:hit:0:ring_geometry": true,
+    "fx:hit:1:bounded_lifetime": true,
+    "fx:hit:1:alpha": true,
+    "fx:hit:1:hex_color": true,
+    "fx:hit:1:alpha_keys": true,
+    "fx:hit:1:travel_fraction_keys": true,
+    "fx:hit:1:bounded_sparks": true,
+    "fx:critical:0:bounded_lifetime": true,
+    "fx:critical:0:alpha": true,
+    "fx:critical:0:hex_color": true,
+    "fx:critical:0:alpha_keys": true,
+    "fx:critical:0:bounded_bolts": true,
+    "fx:critical:1:bounded_lifetime": true,
+    "fx:critical:1:alpha": true,
+    "fx:critical:1:hex_color": true,
+    "fx:critical:1:alpha_keys": true,
+    "fx:critical:1:travel_fraction_keys": true,
+    "fx:critical:1:bounded_sparks": true,
+    "fx:critical:2:bounded_lifetime": true,
+    "fx:critical:2:alpha": true,
+    "fx:critical:2:hex_color": true,
+    "fx:critical:2:alpha_keys": true,
+    "fx:critical:2:radius_m_keys": true,
+    "fx:critical:2:ring_geometry": true,
+    "fx:effective:0:bounded_lifetime": true,
+    "fx:effective:0:alpha": true,
+    "fx:effective:0:hex_color": true,
+    "fx:effective:0:alpha_keys": true,
+    "fx:effective:0:size_m_keys": true,
+    "fx:effective:0:glyph_paths": true,
+    "fx:effective:1:bounded_lifetime": true,
+    "fx:effective:1:alpha": true,
+    "fx:effective:1:hex_color": true,
+    "fx:effective:1:alpha_keys": true,
+    "fx:effective:1:radius_m_keys": true,
+    "fx:effective:1:ring_geometry": true,
+    "fx:resisted:0:bounded_lifetime": true,
+    "fx:resisted:0:alpha": true,
+    "fx:resisted:0:hex_color": true,
+    "fx:resisted:0:alpha_keys": true,
+    "fx:resisted:0:size_m_keys": true,
+    "fx:resisted:0:glyph_paths": true,
+    "fx:resisted:1:bounded_lifetime": true,
+    "fx:resisted:1:alpha": true,
+    "fx:resisted:1:hex_color": true,
+    "fx:resisted:1:alpha_keys": true,
+    "fx:resisted:1:travel_fraction_keys": true,
+    "fx:resisted:1:bounded_sparks": true,
+    "fx:immune:0:bounded_lifetime": true,
+    "fx:immune:0:alpha": true,
+    "fx:immune:0:hex_color": true,
+    "fx:immune:0:alpha_keys": true,
+    "fx:immune:0:size_m_keys": true,
+    "fx:immune:0:glyph_paths": true,
+    "fx:immune:1:bounded_lifetime": true,
+    "fx:immune:1:alpha": true,
+    "fx:immune:1:hex_color": true,
+    "fx:immune:1:alpha_keys": true,
+    "fx:immune:1:radius_m_keys": true,
+    "fx:immune:1:ring_geometry": true,
+    "fx:stagger_resisted:0:bounded_lifetime": true,
+    "fx:stagger_resisted:0:alpha": true,
+    "fx:stagger_resisted:0:hex_color": true,
+    "fx:stagger_resisted:0:alpha_keys": true,
+    "fx:stagger_resisted:0:size_m_keys": true,
+    "fx:stagger_resisted:0:glyph_paths": true,
+    "fx:bleed:0:bounded_lifetime": true,
+    "fx:bleed:0:alpha": true,
+    "fx:bleed:0:hex_color": true,
+    "fx:bleed:0:alpha_keys": true,
+    "fx:bleed:0:travel_fraction_keys": true,
+    "fx:bleed:0:bounded_sparks": true,
+    "fx:gear_detached:0:bounded_lifetime": true,
+    "fx:gear_detached:0:alpha": true,
+    "fx:gear_detached:0:hex_color": true,
+    "fx:gear_detached:0:alpha_keys": true,
+    "fx:gear_detached:0:radius_m_keys": true,
+    "fx:gear_detached:0:ring_geometry": true,
+    "fx:gear_detached:1:bounded_lifetime": true,
+    "fx:gear_detached:1:alpha": true,
+    "fx:gear_detached:1:hex_color": true,
+    "fx:gear_detached:1:alpha_keys": true,
+    "fx:gear_detached:1:travel_fraction_keys": true,
+    "fx:gear_detached:1:bounded_sparks": true
+  },
+  "clip_metrics": {
+    "standing_kick": {
+      "frames": 29,
+      "interpolated_sample_count": 112,
+      "min_skin_y_m": -0.0004643903892455614,
+      "max_skin_y_m": 1.6577119756587055,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 39.731982946228094,
+      "contact_fk_error_m": 9.47959136521348e-07,
+      "contact_peak_xyz_m": [
+        -0.1200000230781136,
+        0.7138350972529822,
+        0.7760569269283022
+      ],
+      "contact_window_min_xyz_m": [
+        -0.13685690073019724,
+        0.5657482688230795,
+        0.6654140147757055
+      ],
+      "contact_window_max_xyz_m": [
+        -0.1200000230781136,
+        0.7138350972529822,
+        0.7760569269283022
+      ],
+      "max_support_ankle_drift_m": 0.0003473449715698496
+    },
+    "grounded_kick": {
+      "frames": 32,
+      "interpolated_sample_count": 125,
+      "min_skin_y_m": -0.0007029426072365785,
+      "max_skin_y_m": 1.6577119756587055,
+      "max_bone_length_error_m": 2.7755575615628914e-16,
+      "max_local_key_step_deg": 32.91362928894295,
+      "contact_fk_error_m": 9.592562430493778e-07,
+      "contact_peak_xyz_m": [
+        -0.14999994456334634,
+        0.07369668740607666,
+        0.514867654576788
+      ],
+      "contact_window_min_xyz_m": [
+        -0.15000015671036918,
+        0.05866111358685083,
+        0.49506757447305516
+      ],
+      "contact_window_max_xyz_m": [
+        -0.1476069451844231,
+        0.17600710332873493,
+        0.5198728968593825
+      ],
+      "max_support_ankle_drift_m": 0.000989612382207081
+    },
+    "grounded_strike": {
+      "frames": 30,
+      "interpolated_sample_count": 116,
+      "min_skin_y_m": -0.000989343901123485,
+      "max_skin_y_m": 1.662226239710076,
+      "max_bone_length_error_m": 3.3306690738754696e-16,
+      "max_local_key_step_deg": 66.26608431452301,
+      "contact_fk_error_m": 9.469302055808981e-07,
+      "contact_peak_xyz_m": [
+        -0.09423843422106964,
+        0.06445467001885913,
+        0.6372673440654699
+      ],
+      "contact_window_min_xyz_m": [
+        -0.14161180251322764,
+        0.06321447023226301,
+        0.5433831889163898
+      ],
+      "contact_window_max_xyz_m": [
+        0.0671693808785713,
+        0.30942755917094705,
+        0.8108137562780904
+      ],
+      "max_support_ankle_drift_m": 0.0010194780608230993
+    },
+    "limp_L": {
+      "frames": 40,
+      "interpolated_sample_count": 172,
+      "min_skin_y_m": -0.0005871476886183113,
+      "max_skin_y_m": 1.633896676853769,
+      "max_bone_length_error_m": 3.0531133177191805e-16,
+      "max_local_key_step_deg": 17.7145390399819,
+      "max_plant_error_m": 0.0005871476886183113,
+      "max_reference_plant_z_error_m": 0.00011912517973911019,
+      "max_sole_lift_m": {
+        "injured": 0.04560701344295773,
+        "healthy": 0.11687061482507591
+      }
+    },
+    "limp_R": {
+      "frames": 40,
+      "interpolated_sample_count": 172,
+      "min_skin_y_m": -0.0005871476886183113,
+      "max_skin_y_m": 1.633896676853769,
+      "max_bone_length_error_m": 3.0531133177191805e-16,
+      "max_local_key_step_deg": 17.7145390399819,
+      "max_plant_error_m": 0.0005871476886183113,
+      "max_reference_plant_z_error_m": 0.00011912517973911019,
+      "max_sole_lift_m": {
+        "healthy": 0.11687061482507591,
+        "injured": 0.04560701344295773
+      }
+    }
+  },
+  "asset_metrics": {
+    "face_marks": {
+      "bounds_m": [
+        [
+          -0.1623666137456894,
+          -0.10459936410188675,
+          0.1300690472126007
+        ],
+        [
+          0.16670893132686615,
+          -0.03871820122003555,
+          0.1979973018169403
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "cheek_scuff",
+        "cheek_bruise"
+      ]
+    },
+    "face_marks_expression": {
+      "bounds_m": [
+        [
+          -0.1623666137456894,
+          -0.10459936410188675,
+          0.1300690472126007
+        ],
+        [
+          0.16670893132686615,
+          -0.03871820122003555,
+          0.2168160080909729
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "cheek_scuff",
+        "cheek_bruise"
+      ]
+    },
+    "limb_scuff": {
+      "bounds_m": [
+        [
+          -0.02303723432123661,
+          -0.03603693097829819,
+          0.03166380152106285
+        ],
+        [
+          0.02303723432123661,
+          0.03603693097829819,
+          0.040999915450811386
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "limb_scuff",
+        "limb_bruise"
+      ]
+    },
+    "torso_scuff": {
+      "bounds_m": [
+        [
+          0.02833450771868229,
+          -0.04650875926017761,
+          0.03873341158032417
+        ],
+        [
+          0.11166549474000931,
+          0.010508758947253227,
+          0.07463592290878296
+        ]
+      ],
+      "triangles": 336,
+      "nodes": [
+        "scuff_light",
+        "scuff_dark"
+      ]
+    },
+    "face_base": {
+      "min_surface_gap_m": 0.0029063452244216803,
+      "max_surface_gap_m": 0.0044951415635537395
+    },
+    "face_neutral": {
+      "min_surface_gap_m": 0.002498353422131311,
+      "max_surface_gap_m": 0.004445361710142842
+    },
+    "face_happy": {
+      "min_surface_gap_m": 0.002498353422131311,
+      "max_surface_gap_m": 0.004445361710142842
+    },
+    "face_angry": {
+      "min_surface_gap_m": 0.002498353422131311,
+      "max_surface_gap_m": 0.004445361710142842
+    },
+    "face_surprised": {
+      "min_surface_gap_m": 0.002498353422131311,
+      "max_surface_gap_m": 0.004445361710142842
+    },
+    "face_worried": {
+      "min_surface_gap_m": 0.002498353422131311,
+      "max_surface_gap_m": 0.004445361710142842
+    },
+    "face_dazed": {
+      "min_surface_gap_m": 0.002498353422131311,
+      "max_surface_gap_m": 0.004445361710142842
+    },
+    "torso": {
+      "min_surface_gap_m": 0.0019532833649670567,
+      "max_surface_gap_m": 0.004000004156490239
+    },
+    "arm_L": {
+      "min_surface_gap_m": 0.0028874277936846507,
+      "max_surface_gap_m": 0.006537469380890823
+    },
+    "leg_L": {
+      "min_surface_gap_m": 0.0036124300692312802,
+      "max_surface_gap_m": 0.007403541967072325
+    },
+    "arm_R": {
+      "min_surface_gap_m": 0.0028874250892364436,
+      "max_surface_gap_m": 0.006537476155160659
+    },
+    "leg_R": {
+      "min_surface_gap_m": 0.0032730811513890304,
+      "max_surface_gap_m": 0.0074836505362704114
+    }
+  }
+}

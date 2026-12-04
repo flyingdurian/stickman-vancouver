@@ -1,0 +1,32 @@
+{
+  "standing_kick": {
+    "frames": 29,
+    "minimum_skin_y_m": -2.7755575615628914e-16,
+    "max_sole_target_error_m": 3.1051550219984847e-16,
+    "max_ik_target_clamp_m": 0
+  },
+  "grounded_kick": {
+    "frames": 32,
+    "minimum_skin_y_m": -2.7755575615628914e-16,
+    "max_sole_target_error_m": 3.0531133177191805e-16,
+    "max_ik_target_clamp_m": 0
+  },
+  "grounded_strike": {
+    "frames": 30,
+    "minimum_skin_y_m": -3.3306690738754696e-16,
+    "max_sole_target_error_m": 3.3306690738754696e-16,
+    "max_ik_target_clamp_m": 0
+  },
+  "limp_L": {
+    "frames": 40,
+    "minimum_skin_y_m": -3.3306690738754696e-16,
+    "max_sole_target_error_m": 3.3306690738754696e-16,
+    "max_ik_target_clamp_m": 0
+  },
+  "limp_R": {
+    "frames": 40,
+    "minimum_skin_y_m": -3.3306690738754696e-16,
+    "max_sole_target_error_m": 3.3306690738754696e-16,
+    "max_ik_target_clamp_m": 0
+  }
+}

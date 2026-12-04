@@ -1,0 +1,108 @@
+{
+  "request_id": "ART-006A",
+  "id_status": "proposed for lead review; issue #53",
+  "assigned_role": "art",
+  "version": "0.3",
+  "path": "assets/art/characters/motion/ART-006_motion.json",
+  "description": "Five in-place motion clips; seconds/metres; 18 original joints",
+  "sha256": "407a6ea32b54e02e55fbb8d9af766d0115169de255f6901ffe13af7ec5470587",
+  "bytes": 144478,
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "units": "metres, seconds as applicable",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+  "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+  "validation": "assets/art/_delivery/ART-006/validation.json",
+  "limitations": [
+    "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+    "visual data only; no damage, reward, inventory or event authority"
+  ],
+  "clips": [
+    {
+      "id": "standing_kick",
+      "duration_s": 0.76,
+      "loop": false,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.22,
+        "forward_stroke_start": 0.22,
+        "contact_start": 0.275,
+        "contact_peak": 0.31,
+        "contact_end": 0.37,
+        "follow_through": 0.39,
+        "recovery_start": 0.39,
+        "ready": 0.76
+      },
+      "frames": 29
+    },
+    {
+      "id": "grounded_kick",
+      "duration_s": 0.86,
+      "loop": false,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.25,
+        "forward_stroke_start": 0.25,
+        "contact_start": 0.325,
+        "contact_peak": 0.36,
+        "contact_end": 0.415,
+        "follow_through": 0.43,
+        "recovery_start": 0.43,
+        "ready": 0.86
+      },
+      "frames": 32
+    },
+    {
+      "id": "grounded_strike",
+      "duration_s": 0.78,
+      "loop": false,
+      "markers_s": {
+        "anticipation_start": 0,
+        "windup_end": 0.13,
+        "forward_stroke_start": 0.13,
+        "contact_start": 0.285,
+        "contact_peak": 0.36,
+        "contact_end": 0.415,
+        "follow_through": 0.43,
+        "recovery_start": 0.43,
+        "ready": 0.78
+      },
+      "frames": 30
+    },
+    {
+      "id": "limp_L",
+      "duration_s": 1.2,
+      "loop": true,
+      "markers_s": {
+        "loop_start": 0,
+        "injured_plant": 0,
+        "healthy_plant": 0.432,
+        "injured_liftoff": 0.516,
+        "healthy_liftoff": 0.072,
+        "loop_end": 1.2
+      },
+      "frames": 40
+    },
+    {
+      "id": "limp_R",
+      "duration_s": 1.2,
+      "loop": true,
+      "markers_s": {
+        "loop_start": 0,
+        "injured_plant": 0,
+        "healthy_plant": 0.432,
+        "injured_liftoff": 0.516,
+        "healthy_liftoff": 0.072,
+        "loop_end": 1.2
+      },
+      "frames": 40
+    }
+  ]
+}

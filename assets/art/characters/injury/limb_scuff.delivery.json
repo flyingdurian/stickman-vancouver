@@ -1,0 +1,47 @@
+{
+  "request_id": "ART-006B-limb",
+  "id_status": "proposed for lead review; issue #53",
+  "assigned_role": "art",
+  "version": "0.3",
+  "path": "assets/art/characters/injury/limb_scuff.glb",
+  "description": "Reusable segment-local scuffs, metres",
+  "sha256": "a7f54cb3c7a56afa1b871b78bedbfe746999deafeca3ce78e8c00f202b03a2ea",
+  "bytes": 5996,
+  "status": {
+    "delivered": true,
+    "offline_tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "units": "metres, seconds as applicable",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "compatibility": "ART-001 exact rig; existing ART-005 absolute local pose convention; new effect/contact/region adapter proposed, no shared contract change",
+  "provenance": "Original authored poses, procedural mesh geometry and effect curves for STICKMAN: VANCOUVER, using the exact existing ART-001 rig and ART-005 solver; no external media. Intended project commercial redistribution subject to owner rights.",
+  "validation": "assets/art/_delivery/ART-006/validation.json",
+  "limitations": [
+    "offline validation only; runtime import, physics contact, blending, actual tool geometry, gear clipping, performance and creative review pending",
+    "visual data only; no damage, reward, inventory or event authority"
+  ],
+  "bounds_m": [
+    [
+      -0.02303723432123661,
+      -0.03603693097829819,
+      0.03166380152106285
+    ],
+    [
+      0.02303723432123661,
+      0.03603693097829819,
+      0.040999915450811386
+    ]
+  ],
+  "triangles": 336,
+  "nodes": [
+    "limb_scuff",
+    "limb_bruise"
+  ],
+  "origin": "attachment-local pivot",
+  "colliders": [],
+  "attachment_map": "assets/art/characters/injury/ART-006_injury_map.json"
+}
