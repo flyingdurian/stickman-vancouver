@@ -170,6 +170,34 @@ try:
   hold(["w"],8);tap("j");wait_ticks(45)
  report("normal_counter",bool(actor and any("target="+actor+" " in l for l in rows("RY04_COUNTER")[counters:])))
  shot("parry_probe")
+ # Separate side trials: same starting car and mirrored steering commands.
+ for region,steer in [("side_L","a"),("side_R","d")]:
+  reset();enter()
+  n=len(rows("RY04_DAMAGE region="+region+" "))
+  hold(["w",steer],126);hold(["w"],40);hold(["space"],60)
+  contacts=rows("RY04_DAMAGE region="+region+" ")[n:]
+  stage_one=any(re.search(r"stage=[12] ",l) for l in contacts)
+  report("side_contact_"+region[-1],stage_one)
+  # Actual force-controller coefficient sampled in this same run, not a simulated state.
+  damaged=rows("RY04_DRIVE_FUNCTION")[-1]
+  m=re.search(r"steering_scale=([\\d.]+)",damaged)
+  report("steering_command_reduced_"+region[-1],bool(stage_one and m and float(m[1])<.99))
+  tap("x");tap("x")
+  if region=="side_R":tap("x");tap("x")
+  wait_ticks(12);shot(region+"_after")
+ # A parry in empty space must expire, with no counter granted.
+ reset()
+ opened=len(rows("RY04_PARRY_OPEN"));expired=len(rows("RY04_PARRY_EXPIRED"))
+ successes=len(rows("RY04_PARRY_SUCCESS"));counters=len(rows("RY04_COUNTER"))
+ tap("b");wait_ticks(24)
+ report("empty_parry_expires",len(rows("RY04_PARRY_OPEN"))==opened+1 and len(rows("RY04_PARRY_EXPIRED"))==expired+1 and len(rows("RY04_PARRY_SUCCESS"))==successes and len(rows("RY04_COUNTER"))==counters)
+ # Rapid presses may not rearm inside the 40-tick cooldown.
+ tap("b");wait_ticks(6)
+ report("parry_spam_cooldown",len(rows("RY04_PARRY_OPEN"))==opened+1)
+ wait_ticks(24)
+ tap("b");wait_ticks(18)
+ report("parry_rearms_after_cooldown",len(rows("RY04_PARRY_OPEN"))==opened+2)
+
 
 except Exception as e:
  print("FEEL_HARNESS_ERROR",repr(e),flush=True);results["harness_completed"]=False
