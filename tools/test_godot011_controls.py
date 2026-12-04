@@ -1,0 +1,130 @@
+"""Drive exact exported Linux build through ordinary X11 keyboard events; no state mutation."""
+from pathlib import Path
+import os,subprocess,time,re,math,json,sys
+from PIL import ImageGrab
+import threading
+root=Path("builds/engine011").resolve()
+log=root/"controls.log"; exe=root/"Linux/stickman_rainline_03.x86_64"
+f=log.open("w")
+p=subprocess.Popen([str(exe),"--resolution","960x540","--position","0,0","--max-fps","60","--audio-driver","Dummy","--","--feel-trace"],stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,LIBGL_ALWAYS_SOFTWARE="1"))
+results={}
+capture_log=(root/"capture.log").open("w")
+recorder=subprocess.Popen(["ffmpeg","-hide_banner","-loglevel","warning","-f","x11grab","-framerate","24","-video_size","960x540","-i",os.environ["DISPLAY"],"-c:v","libx264","-preset","ultrafast","-crf","25","-threads","2","-pix_fmt","yuv420p","-y",str(root/"gameplay.mp4")],stdout=capture_log,stderr=subprocess.STDOUT)
+def read():return log.read_text(errors="replace")
+def key(*a):subprocess.run(["xdotool",*a],check=True,stdout=subprocess.DEVNULL)
+def wait_for(fn,timeout=30):
+ end=time.monotonic()+timeout
+ while time.monotonic()<end:
+  if p.poll() is not None:raise RuntimeError("game exited "+str(p.returncode))
+  v=fn()
+  if v:return v
+  time.sleep(.025)
+ raise RuntimeError("timeout")
+def rows(tag):
+ return [l for l in read().splitlines() if l.startswith(tag)]
+def tick():
+ rr=re.findall(r"FEEL_(?:DRIVE|WALK) tick=(\d+)",read())
+ return int(rr[-1]) if rr else 0
+def hold(keys,ticks):
+ t=tick()
+ try:
+  for k in keys:key("keydown",k)
+  wait_for(lambda:tick()>=t+ticks)
+ finally:
+  for k in keys:key("keyup",k)
+def tap(k):key("keydown",k);time.sleep(.07);key("keyup",k)
+def wait_ticks(n):
+ t=tick();wait_for(lambda:tick()>=t+n)
+def report(k,v):
+ results[k]=bool(v);print("FEEL_TEST",k,bool(v),flush=True)
+def drive_row():
+ l=rows("FEEL_DRIVE")[-1]
+ xyz=tuple(map(float,re.search(r"pos=\(([^)]+)\)",l).group(1).split(",")))
+ def val(k):return float(re.search(k+r"=(-?[\d.eE+\-]+)",l).group(1))
+ return dict(pos=xyz,yaw=val("yaw"),speed=val("speed"),hp=val("hp"))
+def walk_row():
+ l=rows("FEEL_WALK")[-1]
+ return tuple(map(float,re.search(r"pos=\(([^)]+)\)",l).group(1).split(",")))
+def dist(a,b):return math.hypot(a[0]-b[0],a[2]-b[2])
+def ang(a,b):return abs(math.atan2(math.sin(a-b),math.cos(a-b)))
+def shot(name):
+ try:ImageGrab.grab().save(root/(name+".png"))
+ except Exception as e:print("SCREENSHOT",e)
+def reset():
+ tap("t");wait_ticks(60)
+def enter():
+ hold(["a"],68);hold(["s"],30);wait_ticks(12)
+ before=len(rows("FEEL_ENTER"))
+ tap("e");wait_for(lambda:len(rows("FEEL_ENTER"))>before)
+ wait_ticks(30)
+try:
+ wait_for(lambda:rows("TOYBOX_READY"))
+ window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
+ key("windowfocus",window)
+ wait_ticks(30)
+ shot("initial")
+ # Three parked cycles, actual normal input.
+ for trial in range(3):
+  reset();enter();start=drive_row()
+  exits=len(rows("RY02_EXIT"));tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>exits);wait_ticks(30)
+  enters=len(rows("RY02_ENTER"));tap("e");wait_for(lambda:len(rows("RY02_ENTER"))>enters);wait_ticks(30)
+  end=drive_row()
+  report("parked_"+str(trial),dist(start["pos"],end["pos"])<.12 and ang(start["yaw"],end["yaw"])<.06 and end["hp"]==100)
+ # Weak barrier: same throttle until breakthrough, then brake. No teleport.
+ reset();enter();shot("intact")
+ n=len(rows("RY03_BREAKTHROUGH"))
+ hold(["w"],186);wait_ticks(12)
+ report("weak_breakthrough",len(rows("RY03_BREAKTHROUGH"))>n)
+ report("weak_panels",len(rows("RY03_PANEL"))>=4)
+ report("weak_approach",bool(rows("RY03_APPROACH hard=false")))
+ shot("weak_after")
+ hold(["space"],90);wait_ticks(150)
+ pre=drive_row();exits=len(rows("RY02_EXIT"));damage=len(rows("TOYBOX_CAR_DAMAGE"))
+ tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>exits);wait_ticks(150)
+ report("weak_exit_stable",len(rows("TOYBOX_CAR_DAMAGE"))==damage)
+ # C is a normal-control comparison mode reset. Identical starting car and target distance.
+ tap("c");wait_ticks(60);enter()
+ n=len(rows("RY03_BREAKTHROUGH"));damage=len(rows("TOYBOX_CAR_DAMAGE"))
+ hold(["w"],186);wait_ticks(12)
+ end=drive_row()
+ report("hard_stops",len(rows("RY03_BREAKTHROUGH"))==n and end["pos"][2]<8.0 and abs(end["speed"])<1.5)
+ report("hard_damage",len(rows("TOYBOX_CAR_DAMAGE"))>damage and end["hp"]<100)
+ report("localized_deform",bool(rows("RY03_DEFORM")))
+ shot("hard_after")
+ hold(["space"],90);wait_ticks(150)
+ exits=len(rows("RY02_EXIT"));damage=len(rows("TOYBOX_CAR_DAMAGE"))
+ tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>exits);wait_ticks(150)
+ report("hard_exit_stable",len(rows("TOYBOX_CAR_DAMAGE"))==damage)
+ tap("c");wait_ticks(60)
+ tap("j");wait_ticks(45);report("far_whiff",bool(rows("FEEL_WHIFF")))
+ hold(["w"],40);wait_ticks(12)
+ before=len(rows("TOYBOX_CONTACT player->"))
+ tap("f");tap("j");wait_ticks(30)
+ if len(rows("TOYBOX_CONTACT player->"))==before:
+  hold(["w"],24);tap("j");wait_ticks(45)
+ report("light_contact",len(rows("TOYBOX_CONTACT player->"))>before)
+ hold(["a"],10);tap("q");wait_ticks(30);report("evade",bool(rows("RY03_EVADE")))
+ hold(["w"],18);tap("k");wait_ticks(60)
+ hold(["w"],18);tap("l");wait_ticks(60);shot("combat")
+ report("retaliation",any("->player" in l for l in rows("TOYBOX_CONTACT")))
+ report("kick_attempt",any("kick=true" in l for l in rows("RY02_SWING")))
+except Exception as e:
+ print("FEEL_HARNESS_ERROR",repr(e),flush=True);results["harness_completed"]=False
+finally:
+ try:
+  tap("Escape");p.wait(timeout=10)
+ except Exception:
+  p.terminate();p.wait(timeout=10)
+ if recorder.poll() is None:
+  recorder.send_signal(2)
+  try:recorder.wait(timeout=20)
+  except subprocess.TimeoutExpired:recorder.terminate();recorder.wait(timeout=10)
+ capture_log.close()
+ f.close()
+ text=read()
+ print(text,flush=True)
+ report("no_script_errors","SCRIPT ERROR" not in text and "Parse Error" not in text)
+ report("no_shutdown_leak","instances leaked" not in text and "resources still in use" not in text)
+ (root/"controls-results.json").write_text(json.dumps(results,indent=2))
+ print("FEEL_CONTROL_RESULT",json.dumps(results),flush=True)
+sys.exit(0 if all(results.values()) else 1)
