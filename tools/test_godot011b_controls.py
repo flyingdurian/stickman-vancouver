@@ -178,10 +178,14 @@ try:
   contacts=rows("RY04_DAMAGE region="+region+" ")[n:]
   stage_one=any(re.search(r"stage=[12] ",l) for l in contacts)
   report("side_contact_"+region[-1],stage_one)
-  # Actual force-controller coefficient sampled in this same run, not a simulated state.
-  damaged=rows("RY04_DRIVE_FUNCTION")[-1]
-  m=re.search(r"steering_scale=([\d.]+)",damaged)
-  report("steering_command_reduced_"+region[-1],bool(stage_one and m and float(m[1])<.99))
+  # Sample while steering under power after damage, not only while stationary.
+  start=len(rows("RY04_DRIVE_FUNCTION"))
+  hold(["s",steer],42);hold(["space"],48)
+  reduced=False
+  for line in rows("RY04_DRIVE_FUNCTION")[start:]:
+   m=re.search(r"steering_scale=([\d.]+).*steer=(-?[\d.]+).*throttle=(-?[\d.]+)",line)
+   if m and float(m[1])<.99 and abs(float(m[2]))>.5 and abs(float(m[3]))>.5:reduced=True
+  report("steering_command_reduced_"+region[-1],bool(stage_one and reduced))
   tap("x");tap("x")
   if region=="side_R":tap("x");tap("x")
   wait_ticks(12);shot(region+"_after")
