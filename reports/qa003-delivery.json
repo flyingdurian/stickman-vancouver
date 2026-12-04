@@ -1,0 +1,58 @@
+{
+  "task_id": "QA-003",
+  "request": "GitHub issue #21",
+  "version": "0.1",
+  "contract_version": "0.3",
+  "status": "delivered",
+  "integration": "not integrated; candidate acceptance blocked",
+  "compatibility": "QA-only; 0.5A fixture pinned to PR #15 commit; engine-neutral 0.5B cases and offline evidence format, extends QA-002 PR #13",
+  "units": "metres, m/s, kg m/s, radians, seconds, milliseconds, HP, stamina, counts, FPS",
+  "provenance": "Original QA work for repository; tests execute exact pinned repository code; no external assets or redistributed dependencies",
+  "license": "Repository project terms; no separate license grant",
+  "limitations": "No complete game run; 13 checkpoint fixture probes (10 pass / 3 fail); eight synthetic checker self-tests; candidate untested; no creative acceptance",
+  "evidence": "reports/qa003-checkpoint.json, reports/qa003-checker-selftest.json, reports/qa003-gate.md",
+  "files": [
+    {
+      "path": "tests/qa003_checkpoint.cjs",
+      "sha256": "5390d59fd74431118308c5a74ec9e8062469466638a01c05b046e1df0a7ecfb7",
+      "git_blob": "32a1689d71d54c3d8047547ed1d53a233188400c",
+      "status": "tested in isolated scope"
+    },
+    {
+      "path": "tests/qa003_physics_cases.md",
+      "sha256": "1ad94144c2052beeda2152b118e89081302d57073217f101559cae1b3c127ffc",
+      "git_blob": "af8acd63bdff4afcf567b5834164a89e0847276d",
+      "status": "delivered"
+    },
+    {
+      "path": "tests/qa003_trace.cjs",
+      "sha256": "56a65c73f348a54c9fdc7c0bdd72f5daef530c25433fbdc10ee8fd0d32bce3cf",
+      "git_blob": "5781c3d0fba52d3f97b38593bbba3d62c8613ba0",
+      "status": "tested in isolated scope"
+    },
+    {
+      "path": "tests/qa003_trace_format.md",
+      "sha256": "e7b29763b3243ea3b929c0eee202857e70c77cc2f5579cf94e3f8a55c1ed5268",
+      "git_blob": "bad9e0bf337b086c5eb822a79c673a0e9e890ab3",
+      "status": "delivered"
+    },
+    {
+      "path": "reports/qa003-checkpoint.json",
+      "sha256": "0a600331d8659bf72ba5cd194f4acc0c157e977e36f4fe3d9dcd5a90fe4352aa",
+      "git_blob": "ea56ed2ebf44d8b105a04829d5f02272650e10b2",
+      "status": "tested in isolated scope"
+    },
+    {
+      "path": "reports/qa003-checker-selftest.json",
+      "sha256": "507e8fb336e1aa4da72066d7c41f43ad8a22dcbadb0c3890d1a73ac50c478cd8",
+      "git_blob": "a0f7e9e8e782d9308d2c48a7cd7a4c99db42d456",
+      "status": "tested in isolated scope"
+    },
+    {
+      "path": "reports/qa003-gate.md",
+      "sha256": "910ac34545da037cd147111d02f594c7333296e424f387ea37853f4261283b56",
+      "git_blob": "58035b0e6cbfe1efaad906dcefb8820cae03d990",
+      "status": "delivered"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "task": "QA-003",
+  "version": "0.1",
+  "checkpoint": "4cf80ffa97d12261ece4b287b875bd78e9e76f0e",
+  "source_blobs": {
+    "engine/combat05.js": "eaa984e4a807805ffeca97bd3c3dbe1b770be0b4",
+    "engine/combat05_runtime.js": "bc00ec4971c811f8a92e05b1c6807289cdd92667",
+    "builds/stickman_sandbox_03.html": "6d8302f0ff64c38f71ec4724e0c26654124ad757",
+    "engine/waterfront04.js": "0833cc06cf9c4a4d8d5fe224ed6e3a16f3ba1d65",
+    "assets/art/characters/stickman_base.rig.json": "0f8a8e433bb62ae99892e20e5df5442b754b6bc2"
+  },
+  "environment": "V8 isolated JS fixtures; exact core/runtime and extracted lab update/vehicle/physics functions; 18-joint rig sidecar, no GLB verification. Stubs for world tick, audio, incident reporting, notification, DOM and traffic waypoints. Manual 120 Hz update and 60 Hz doll steps, no browser/render/real-time evidence.",
+  "results": [
+    {
+      "id": "A01",
+      "expected": "out of range: no damage",
+      "observed": 100,
+      "status": "PASS"
+    },
+    {
+      "id": "A02",
+      "expected": "close: one hit, HP 81",
+      "observed": {
+        "hp": 81,
+        "hits": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A03",
+      "expected": "wall: no damage",
+      "observed": 100,
+      "status": "PASS"
+    },
+    {
+      "id": "A04",
+      "expected": "rear: no auto-turn, no damage",
+      "observed": {
+        "hp": 100,
+        "heading": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A05",
+      "expected": "front guard at 8HP: 5HP, no lethal reset",
+      "observed": {
+        "kind": "guard",
+        "hp": 5,
+        "stamina": 90,
+        "down": false,
+        "alive": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A06",
+      "expected": "rear guard: full 19 damage",
+      "observed": {
+        "kind": "hit",
+        "hp": 81,
+        "stamina": 100,
+        "down": false,
+        "alive": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "A07",
+      "expected": "if chip damage kills, down/recovery path must activate (or HP remain positive)",
+      "observed": {
+        "kind": "guard",
+        "hp": 0,
+        "stamina": 90,
+        "down": false,
+        "alive": false
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "A08",
+      "expected": "timed evade zero damage; duplicate null",
+      "observed": {
+        "out": {
+          "kind": "evade",
+          "damage": 0,
+          "force": 0
+        },
+        "duplicate": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "V01",
+      "expected": "both movable cars respond to contact",
+      "observed": {
+        "a": {
+          "z": 0,
+          "speed": -1.8373888622449264
+        },
+        "b": {
+          "z": 2.6,
+          "speed": 0
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "V02",
+      "expected": "both exits blocked: stay seated or clear safe point",
+      "observed": {
+        "seated": false,
+        "x": 0,
+        "z": 0
+      },
+      "status": "FAIL"
+    },
+    {
+      "id": "V03",
+      "expected": "permitted simulated slow entry succeeds, seat assigned",
+      "observed": {
+        "seated": true,
+        "owned": true,
+        "speed": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R01",
+      "expected": "240 ticks: finite joints, no sampled floor/wall penetration",
+      "observed": {
+        "finite": true,
+        "penetration": 0,
+        "maxLinkErrorM": 0.022314677880717726
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R02",
+      "expected": "240 ticks: finite joints, no sampled floor/wall penetration",
+      "observed": {
+        "finite": true,
+        "penetration": 0,
+        "maxLinkErrorM": 0.018264519518002564
+      },
+      "status": "PASS"
+    }
+  ]
+}
