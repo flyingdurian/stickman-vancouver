@@ -119,44 +119,55 @@ try:
  report("kick_attempt",any("kick=true" in l for l in rows("RY02_SWING")))
  # ENGINE-011B extra normal-input probes. A failed attempt remains a failed gate.
  report("cargo_secondary_contact",any("source=CascadeCrate" in l for l in rows("RY04_CARGO_EDGE")))
+ def acquire_parry():
+  reset();hold(["w"],40);wait_ticks(6);tap("f");tap("j");wait_ticks(28)
+  parries=len(rows("RY04_PARRY_SUCCESS"))
+  for attempt in range(6):
+   n=len(rows("RY03_AI"))
+   def next_cue():
+    for l in rows("RY03_AI")[n:]:
+     m=re.search(r"actor=(\S+).*contact_at=(\d+)",l)
+     if m and int(m[2])>tick()+4:return m[1],int(m[2])
+    return None
+   try:target,at=wait_for(next_cue,timeout=6)
+   except RuntimeError:break
+   if tick()<at-8:wait_for(lambda:tick()>=at-8)
+   hold(["b"],14)
+   if len(rows("RY04_PARRY_SUCCESS"))>parries:
+    return re.search(r"actor=(\S+)",rows("RY04_PARRY_SUCCESS")[-1])[1]
+  return None
  def chain_probe(sequence):
-  baseline=len(rows("RY04_COMBO"))
-  reset();hold(["w"],40);wait_ticks(6);tap("f")
-  for button in sequence:
-   start=len(rows("FEEL_SWING"))
-   tap(button)
-   try:wait_for(lambda:len(rows("FEEL_SWING"))>start,timeout=4)
-   except RuntimeError:return False
-   hold(["w"],16);wait_ticks(3)
-  wait_ticks(50)
   expected=["light","light","heavy"] if sequence==["j","j","k"] else ["light","kick"]
-  for line in rows("RY04_COMBO")[baseline:]:
-   m=re.search(r"sequence=(\[.*?\])",line)
-   if m:
-    try:
-     if json.loads(m[1])==expected:return True
-    except ValueError:pass
+  for attempt in range(3):
+   baseline=len(rows("RY04_COMBO"))
+   target=acquire_parry()
+   if not target:continue
+   hold(["w"],6)
+   for i,button in enumerate(sequence):
+    start=len(rows("FEEL_SWING"))
+    tap(button)
+    try:line=wait_for(lambda:rows("FEEL_SWING")[-1] if len(rows("FEEL_SWING"))>start else None,timeout=4)
+    except RuntimeError:break
+    began=int(re.search(r"start=(\d+)",line)[1])
+    # After active contact and before authored recovery ends; advance by actual physics ticks.
+    if i<len(sequence)-1:
+     t=tick()
+     if t<began+14:hold(["w"],began+14-t)
+    else:wait_ticks(55)
+   for line in rows("RY04_COMBO")[baseline:]:
+    m=re.search(r"sequence=(\[.*?\])",line)
+    if m and "target="+target+" " in line:
+     try:
+      if json.loads(m[1])==expected:return True
+     except ValueError:pass
   return False
  report("normal_jjk_chain",chain_probe(["j","j","k"]))
  report("normal_jl_chain",chain_probe(["j","l"]))
- reset();hold(["w"],40);wait_ticks(6);tap("f");tap("j");wait_ticks(28)
- parries=len(rows("RY04_PARRY_SUCCESS"));counters=len(rows("RY04_COUNTER"))
- for attempt in range(6):
-  n=len(rows("RY03_AI"))
-  def next_cue():
-   for l in rows("RY03_AI")[n:]:
-    m=re.search(r"actor=(\S+).*contact_at=(\d+)",l)
-    if m and int(m[2])>tick()+4:return m[1],int(m[2])
-   return None
-  try:target,at=wait_for(next_cue,timeout=5)
-  except RuntimeError:break
-  if tick()<at-8:wait_for(lambda:tick()>=at-8)
-  hold(["b"],20)
-  if len(rows("RY04_PARRY_SUCCESS"))>parries:
-   hold(["w"],8);tap("j");wait_ticks(45);break
- report("normal_parry",len(rows("RY04_PARRY_SUCCESS"))>parries)
- successful=rows("RY04_PARRY_SUCCESS")[parries:]
- actor=re.search(r"actor=(\S+)",successful[0])[1] if successful else None
+ counters=len(rows("RY04_COUNTER"))
+ actor=acquire_parry()
+ report("normal_parry",bool(actor))
+ if actor:
+  hold(["w"],8);tap("j");wait_ticks(45)
  report("normal_counter",bool(actor and any("target="+actor+" " in l for l in rows("RY04_COUNTER")[counters:])))
  shot("parry_probe")
 
