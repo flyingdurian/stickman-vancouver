@@ -12,7 +12,8 @@
     "resource": "milli-points",
     "scale": "per mille",
     "heading": "actor-local millidegrees",
-    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless"
+    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless",
+    "launch": "N s only from existing engine-calibrated impulse budgets; dimensionless intensity/lift multipliers; no fixed velocity"
   },
   "keys": [
     "light_L",
@@ -88,7 +89,14 @@
     "maxCut": 100,
     "minRecovery": 80,
     "discount": 3,
-    "early_after": 90
+    "early_after": 90,
+    "hud": {
+      "anticipating": "Chain: J-J-K or J-L",
+      "ready_one": "J then K, or L",
+      "ready_two": "K finisher",
+      "queued": "Follow-up queued",
+      "completed": "Combination complete"
+    }
   },
   "actions": {
     "light": {
@@ -245,7 +253,9 @@
     ],
     "can_down": true,
     "detach": true,
-    "launch_intensity_permille": 1450
+    "launch_intensity_permille": 1450,
+    "launch_lift_permille": 450,
+    "launch_budget": "min(existing heavy impulse Ns * intensity, engine cap Ns) less solver impulse already transferred; actual contact normal, one application per action"
   },
   "motion": {
     "speed_mmps": 4000,
@@ -260,7 +270,8 @@
     "root_step_speed_max_mmps": 1600,
     "step_phase": "pre_active_only",
     "no_target_homing": true,
-    "no_input_translation_committed": true
+    "no_input_translation_committed": true,
+    "prepare_timeout_ms": 550
   },
   "parry": {
     "optional": true,
