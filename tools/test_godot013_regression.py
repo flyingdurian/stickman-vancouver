@@ -163,6 +163,107 @@ def exitcar():
  n=len(rows("RY02_EXIT"));tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>n);wait_ticks(30)
 def click(x,y):
  key("mousemove",str(x),str(y));key("click","1");wait_ticks(18)
+def actor_row(actor):
+ records=[l for l in rows("RY04_ACTOR ") if "actor="+actor+" " in l]
+ return records[-1] if records else None
+def walk_to(point,stop=.85,limit=170):
+ # Navigation uses only observed positions and ordinary WASD.
+ start=tick();direction=None
+ try:
+  while tick()-start<limit:
+   target=point() if callable(point) else point
+   if target is None:return False
+   player=walk_row();dx=target[0]-player[0];dz=target[2]-player[2]
+   if math.hypot(dx,dz)<=stop:return True
+   wanted=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
+   if direction!=wanted:
+    if direction:key("keyup",direction)
+    key("keydown",wanted);direction=wanted
+   wait_ticks(3)
+ finally:
+  if direction:key("keyup",direction)
+ return False
+def actor_position(actor):
+ l=actor_row(actor)
+ return vec(l,"pos") if l else None
+def late_crush(lines):
+ # A new, separated solver episode must begin AFTER terminal failure.
+ # The failure-triggering impact itself and persistent contact never count.
+ latch=None;pending=False
+ for l in lines:
+  if l.startswith("RY06_CRUSH "):
+   if int(num(l,"serial"))==1:latch=None
+   pending=(latch is not None and "failed_before=true" in l and
+            num(l,"tick")>latch and num(l,"after")>num(l,"before"))
+  elif l.startswith("RY06_PROPULSION_FAILED "):
+   latch=int(num(l,"tick"));pending=False
+  elif l.startswith("RY03_IMPACT "):
+   if pending and num(l,"episode_start")>latch and num(l,"dv")>=.22 and num(l,"approach_normal")>=1.25:
+    print("LATE_CONTACT_PROOF",l,flush=True);return True
+   pending=False
+ return False
+def injury_pair(lines,contacts):
+ # Same NPC, same pursuit state and comparable observed distance; measure
+ # actual position delta, not a requested speed or an injury animation.
+ # Require an actual leg contact between the healthy and injured samples.
+ paired=[]
+ healthy=[l for l in lines if "actor=toybox.brace " in l and "state=APPROACH " in l and num(l,"mobility")>=.99 and num(l,"recoil_mps")<=.03 and num(l,"motor_mps")>=2.85 and num(l,"actual_mps")>=2.65]
+ injured=[l for l in lines if "actor=toybox.brace " in l and "state=APPROACH " in l and num(l,"mobility")<=.64 and num(l,"recoil_mps")<=.03 and num(l,"motor_mps")>=.90*3.1*num(l,"mobility") and num(l,"actual_mps")>0]
+ for a in healthy:
+  for b in injured:
+   if num(b,"tick")<=num(a,"tick") or abs(num(a,"range")-num(b,"range"))>.30:continue
+   if not any(num(a,"tick")<t<num(b,"tick") for t in contacts):continue
+   if num(b,"actual_mps")<=.78*num(a,"actual_mps"):
+    paired.append((a,b))
+ if paired:
+  print("INJURY_MATCH_HEALTHY",paired[0][0],flush=True)
+  print("INJURY_MATCH_INJURED",paired[0][1],flush=True)
+ return bool(paired)
+def leg_contacts(lines):
+ # A real posed contact with the Brace actor precedes its hit classification.
+ tick_hit=None;out=[]
+ for l in lines:
+  if l.startswith("TOYBOX_CONTACT player->"):
+   tick_hit=int(num(l,"tick")) if "player->toybox.brace " in l else None
+  elif l.startswith("RY03_HIT "):
+   if tick_hit is not None and "region=leg_" in l and num(l,"damage")>0:out.append(tick_hit)
+   tick_hit=None
+ return out
+def npc_fairness(lines):
+ plant={"brawler":10,"duelist":8,"heavy":14}
+ begins=[];ends=[];proof=[];cues={};guards=[];contact=set()
+ for l in lines:
+  if l.startswith("RY03_AI "):
+   actor=re.search(r"actor=(\S+)",l)[1];tier=re.search(r"tier=(\S+)",l)[1]
+   if " decision=guard " in l:
+    cue=int(num(l,"cue"));when=int(num(l,"tick"))
+    ready=cues.get((actor,cue))
+    guards.append(ready is not None and when>=ready)
+   elif "contact_at=" in l:begins.append((actor,tier,l))
+  elif l.startswith("RY04_AI_CUE "):
+   cues[(re.search(r"actor=(\S+)",l)[1],int(num(l,"serial")))]=int(num(l,"ready_tick"))
+  elif l.startswith("RY06_NPC_END "):ends.append(l)
+  elif l.startswith("RY06_NPC_PROOF ") and "committed=true" in l:proof.append(l)
+  elif l.startswith("TOYBOX_CONTACT player->"):contact.add(re.search(r"player->(\S+)",l)[1])
+ passed=set()
+ for actor,tier,l in begins:
+  t=int(num(l,"tick"));ack=int(num(l,"ack"));delay=num(l,"contact_at")-t
+  if tier not in plant or num(l,"plant_ticks")<plant[tier] or delay<8 or ("decision=high_kick_" in l and delay<18):continue
+  complete=[e for e in ends if "actor="+actor+" " in e and int(num(e,"ack"))==ack and t<num(e,"tick")<=t+110]
+  if not complete or actor not in contact:continue
+  end=complete[0];end_tick=num(end,"tick")
+  if num(end,"recovery_ms")<=0:continue
+  samples=[p for p in proof if "actor="+actor+" " in p and int(num(p,"ack"))==ack and t<=num(p,"tick")<=end_tick]
+  if len(samples)<3:continue
+  if any(num(p,"motor_mps")>.01 or num(p,"locked_dot")<.99 or num(p,"actual_m")>num(p,"root_m")+num(p,"recoil_mps")/60+.012 for p in samples):continue
+  # If another attack begins after this completion in the same trial,
+  # require its actual observed recovery floor; serial 1 means a reset.
+  subsequent=[q for a,ti,q in begins if a==actor and int(num(q,"ack"))==ack+1 and end_tick<num(q,"tick")<=end_tick+240]
+  if subsequent and num(subsequent[0],"tick")-end_tick+1<math.ceil(num(end,"recovery_ms")*.06):continue
+  if tier not in passed:print("NPC_COMMIT_PROOF",tier,l,end,"samples",len(samples),flush=True)
+  passed.add(tier)
+ print("NPC_TIER_COVERAGE",sorted(passed),"observed_guards",len(guards),"delayed",sum(guards),flush=True)
+ return passed==set(plant) and bool(guards) and all(guards)
 try:
  wait_for(lambda:rows("TOYBOX_READY"))
  window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
@@ -227,6 +328,9 @@ try:
    drive_toward("s",7,-15.3,540,True);hold(["space"],60)
    if not any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):
     drive_toward("w",7,9,540,True);hold(["space"],60)
+  # Let a terminal wreck coast without more throttle/braking; count only
+  # a real later separated collision, never the failure-triggering impact.
+  if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):wait_ticks(90)
   actual=rows("RY06_CRUSH ")[n:]
   touched={re.search(r"region=(\S+)",l)[1] for l in actual}
   mixed=mixed or ({"front","rear"}.issubset(touched) and bool(touched&{"side_L","side_R"}))
@@ -234,6 +338,7 @@ try:
  report("severe_side_door_detach",doors)
  report("damaged_wheel_detach",wheels)
  report("mixed_region_same_vehicle",mixed)
+ report("late_post_cutout_contact",late_crush(read().splitlines()))
  # Actual bowling, with the independent QA05 D90/W10 approach as baseline.
  # Adjust x by ordinary movement only, avoid pushing the ball before striking.
  bowled=False
@@ -318,6 +423,35 @@ try:
  report("same_target_counter",bool(actor and any("target="+actor+" " in l for l in rows("RY04_COUNTER ")[n:])))
  reset();hold(["a"],15);n=len(rows("RY03_EVADE"));tap("q");wait_ticks(32)
  report("evade",len(rows("RY03_EVADE"))>n)
+ # Matched leg-injury trial. Provoke healthy pursuit with light contact,
+ # retreat normally, then repeat on the same injured NPC without a reset.
+ matched=False
+ for attempt in range(3):
+  engage();offset=len(read().splitlines())
+  tap("j");wait_ticks(35);hold(["s"],40);wait_ticks(35)
+  for _ in range(3):
+   approach_brace(22);tap("l");wait_ticks(48);hold(["s"],40);wait_ticks(40)
+   segment=read().splitlines()[offset:]
+   matched=injury_pair([l for l in segment if l.startswith("RY06_NPC_PROOF ")],leg_contacts(segment))
+   if matched or num(rows("FEEL_WALK ")[-1],"brace_hp")<=0:break
+  if matched:shot("injury_comparison");break
+ report("functional_injury_contrast",matched)
+ # Separate ordinary-input encounters for the non-brawler tiers, retaining
+ # brawler evidence from earlier trials. Never enable aggression by injection.
+ for target,side in [("toybox.rebound","d"),("toybox.rare_showboat","a")]:
+  reset()
+  # Detour around Brace, then close on the observed live actor position.
+  hold([side],43);wait_ticks(10)
+  if not walk_to(lambda:actor_position(target),.75,180):continue
+  tap("f");wait_ticks(6)
+  for attack in range(3):
+   tap("j" if attack!=1 else "l");wait_ticks(45)
+   if any("player->"+target+" " in l for l in rows("TOYBOX_CONTACT player->")[-3:]):break
+   walk_to(lambda:actor_position(target),.73,45)
+  # Observe actual windup/commit/recovery and permit ordinary follow-up.
+  wait_ticks(100);tap("q");wait_ticks(45);walk_to(lambda:actor_position(target),.78,65)
+  tap("j");wait_ticks(100);shot("npc_"+target.split(".")[-1])
+ report("npc_commitment_fairness",npc_fairness(read().splitlines()))
  # Earn progression with ordinary attacks and pickups, no injected balance.
  engage()
  for attempt in range(18):
