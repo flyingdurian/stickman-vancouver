@@ -1,6 +1,11 @@
 name: ENGINE-014 initial integration (not a release)
 on:
   workflow_dispatch:
+    inputs:
+      full_regression:
+        description: "Run all inherited graphical regression checks on Yard07"
+        type: boolean
+        default: false
   push:
     branches: [work/engine-014-rainline-07]
     paths:
@@ -13,12 +18,14 @@ permissions:
 jobs:
   foundation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install graphical test dependencies
         run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
       - name: Verify pinned specialist bytes and execute Yard07 source gate
+        env:
+          ENGINE014_FULL: ${{ inputs.full_regression && '1' || '0' }}
         run: bash tools/test_godot014_foundation.sh
       - name: Encrypt private engineering evidence
         if: always()

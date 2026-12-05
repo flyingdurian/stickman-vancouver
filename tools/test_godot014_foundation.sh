@@ -212,5 +212,26 @@ if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/support.log"; then exit 1; f
 
 # Stage-specific actual normal-input proof; not a release or full acceptance.
 mkdir -p "$out/yard07"
+set +e
 xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot014_controls.py" "$engine" "$work/project" "$out/yard07" 2>&1 | tee "$out/yard07/graphical.log"
-echo 'ENGINE014_INITIAL_SLICE_GATE_PASS (not full Yard07 acceptance)'
+slice_rc=${PIPESTATUS[0]}
+set -e
+if [ "${ENGINE014_FULL:-0}" = 1 ]; then
+  # Execute the existing exact 23 + 36 check harnesses against Yard07, not Yard06.
+  # Collect independent failures rather than hiding them after an earlier red gate.
+  mkdir -p "$out/legacy/regression"
+  set +e
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_internal.py" "$engine" "$work/project" "$out/legacy" 2>&1 | tee "$out/legacy/graphical.log"
+  legacy_main=${PIPESTATUS[0]}
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_regression.py" "$engine" "$work/project" "$out/legacy/regression" 2>&1 | tee "$out/legacy/regression/graphical.log"
+  legacy_regression=${PIPESTATUS[0]}
+  python3 "$root/tools/check_engine013_candidate.py" "$out/legacy" | tee "$out/legacy/gate.log"
+  legacy_gate=${PIPESTATUS[0]}
+  set -e
+  echo "ENGINE014_FULL_SOURCE_STATUS slice=$slice_rc legacy_main=$legacy_main legacy_regression=$legacy_regression legacy_gate=$legacy_gate"
+  if [ "$slice_rc" != 0 ] || [ "$legacy_main" != 0 ] || [ "$legacy_regression" != 0 ] || [ "$legacy_gate" != 0 ]; then exit 1; fi
+  echo 'ENGINE014_FULL_SOURCE_REGRESSION_PASS (export, additional targeted and creative gates pending)'
+else
+  if [ "$slice_rc" != 0 ]; then exit 1; fi
+  echo 'ENGINE014_INITIAL_SLICE_GATE_PASS (not full Yard07 acceptance)'
+fi
