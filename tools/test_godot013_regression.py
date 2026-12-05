@@ -188,6 +188,17 @@ try:
  n=len(rows("RY06_CRUSH "));hold(["s"],180);hold(["space"],60)
  report("rear_contact",any("region=rear " in l for l in rows("RY06_CRUSH ")[n:]))
  set_view("rear");wait_ticks(18);shot("rear");set_view("chase")
+ # Prior independently reproduced rear route, adapted using actual steering.
+ # The same sedan must advance past S2 and detach its trunk, not reset.
+ rear_start=n;rear_detach=len(rows("RY06_DETACH "))
+ for attempt in range(4):
+  if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
+  drive_toward("w",7,-4,420);hold(["space"],60)
+  drive_toward("s",7,-15.3,480,True);hold(["space"],60)
+  if any("component=rear_trunk_lid " in l for l in rows("RY06_DETACH ")[rear_detach:]):break
+ rear=[l for l in rows("RY06_CRUSH ")[rear_start:] if "region=rear " in l]
+ report("severe_rear_progression",len(rear)>=2 and any(re.search(r"stage=[345] ",l) for l in rear) and any("component=rear_trunk_lid " in l for l in rows("RY06_DETACH ")[rear_detach:]))
+ set_view("rear");wait_ticks(18);shot("rear_severe");set_view("chase")
  for region,steer in [("side_L","a"),("side_R","d")]:
   reset();enter();n=len(rows("RY06_CRUSH "))
   hold(["w",steer],126);hold(["w"],40);hold(["space"],60)
@@ -195,6 +206,45 @@ try:
   n=len(rows("RY06_FORCE "));hold(["s",steer],42);hold(["space"],48)
   report("steering_"+region,any(float(re.search(r"steering=([\d.]+)",l)[1])<.99 and "throttle=-1.0" in l for l in rows("RY06_FORCE ")[n:]))
   set_view("left" if region=="side_L" else "right");wait_ticks(18);shot(region)
+ # Repeat actual glancing contacts without reset on one car per trial.
+ # Route may miss; never infer a side stage from front or rear impacts.
+ doors=False;wheels=False;mixed=False
+ for region,steer,edge in [("side_L","a",12),("side_R","d",-12)]:
+  reset();enter();n=len(rows("RY06_CRUSH "));parts=len(rows("RY06_DETACH "))
+  hold(["w",steer],126);hold(["w"],40);hold(["space"],60)
+  for attempt in range(5):
+   if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
+   drive_toward("s",7,-6,480);hold(["space"],60)
+   drive_toward("w",edge,5,420,True);hold(["space"],60)
+   side="L" if region=="side_L" else "R"
+   if any("component=wheel_" in l and "_"+side+" " in l for l in rows("RY06_DETACH ")[parts:]):break
+  actual=rows("RY06_CRUSH ")[n:]
+  side="L" if region=="side_L" else "R"
+  detach=rows("RY06_DETACH ")[parts:]
+  doors=doors or (any("region="+region+" " in l and re.search(r"stage=[345] ",l) for l in actual) and any("component=door_" in l and "_"+side+" " in l for l in detach))
+  wheels=wheels or (any("component=wheel_" in l and "_"+side+" " in l for l in detach) and any("missing_wheels=" in l and not "missing_wheels=0 " in l for l in rows("RY06_FORCE ")[-25:]))
+  if not any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):
+   drive_toward("s",7,-15.3,540,True);hold(["space"],60)
+   if not any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):
+    drive_toward("w",7,9,540,True);hold(["space"],60)
+  actual=rows("RY06_CRUSH ")[n:]
+  touched={re.search(r"region=(\S+)",l)[1] for l in actual}
+  mixed=mixed or ({"front","rear"}.issubset(touched) and bool(touched&{"side_L","side_R"}))
+  set_view("left" if region=="side_L" else "right");wait_ticks(18);shot("severe_"+region)
+ report("severe_side_door_detach",doors)
+ report("damaged_wheel_detach",wheels)
+ report("mixed_region_same_vehicle",mixed)
+ # Actual bowling, with the independent QA05 D90/W10 approach as baseline.
+ # Adjust x by ordinary movement only, avoid pushing the ball before striking.
+ bowled=False
+ for trial in range(3):
+  reset();n=len(rows("YARD_LAUNCH "));c=len(rows("YARD_CHAIN_END "))
+  hold(["d"],90+(trial-1)*3);hold(["w"],10);wait_ticks(12)
+  tap("k");wait_ticks(420)
+  end=rows("YARD_CHAIN_END ")[c:]
+  if len(rows("YARD_LAUNCH "))>n and any("pins=10" in l for l in end):
+   bowled=True;shot("bowling");break
+ report("bowling_chain",bowled)
  # Distinguish genuine free-space root movement from correct collision clipping.
  reset();base=len(rows("RY06_ROOT_END "))
  key("keydown","w");wait_ticks(9)
