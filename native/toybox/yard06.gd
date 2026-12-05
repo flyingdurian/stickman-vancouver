@@ -1074,7 +1074,7 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	if int(points[region])>=20:
 		add_injury(p,region)
 		update_limb_indicator(p,region,int(points[region]))
-	var high_down:=kind=="high_kick" and not guard and not p.terminal and p.stagger<=0 and amount>0 and roundi(float(rule.poise)*limb_poise(a,"leg_"+side))>=int(combat_rules.poise.down_threshold)
+	var high_down:bool=kind=="high_kick" and not guard and not p.terminal and p.stagger<=0 and amount>0 and roundi(float(rule.poise)*limb_poise(a,"leg_"+side))>=int(combat_rules.poise.down_threshold)
 	damage_actor(p,amount,dir,high_down)
 	if high_down and not p.terminal:
 		apply_npc_launch(a,p,dir)
