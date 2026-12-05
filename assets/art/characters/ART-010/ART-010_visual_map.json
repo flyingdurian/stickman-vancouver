@@ -1,0 +1,940 @@
+{
+  "request_id": "ART-010A",
+  "version": "0.3",
+  "status": "delivered_offline_pending_runtime",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "source_models": [
+    {
+      "path": "assets/art/characters/ART-009/dock_jacket.glb",
+      "sha256": "f7e1926371c8bbf4a278b7b2c1e33d92bdeeee03f28b872ebb3d9389a926b690"
+    },
+    {
+      "path": "assets/art/characters/ART-009/rain_runner.glb",
+      "sha256": "d4627f9b48360e36f8b5d73e708abc260898bbaf9be09b7ff92beb1e4a72084d"
+    }
+  ],
+  "units": "metres; +Y up +Z forward; L +X",
+  "assets": [
+    {
+      "path": "assets/art/characters/ART-010/canvas_cap.glb",
+      "sha256": "bc221d282a0325aacaa2526c2518d596e4928f998bd679ede34bff97ead10991",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.23800000548362732,
+          -0.0030000013113021806,
+          -0.24799999535083772
+        ],
+        [
+          0.23800000548362732,
+          0.2780000002682209,
+          0.357999997138977
+        ]
+      ],
+      "triangles": 2832,
+      "nodes": [
+        "bill",
+        "bill_top",
+        "crown",
+        "crown_band",
+        "top_button",
+        "woven_patch"
+      ],
+      "catalog_id": "gp.cap.canvas",
+      "rarity": "common",
+      "visual_ref": "toybox.cap",
+      "binding": "head-local cap; suppress old slot visual"
+    },
+    {
+      "path": "assets/art/characters/ART-010/padded_vest.glb",
+      "sha256": "b11ec27496a7af352f4f848f8c72020d8134350be3eae2e21afe77aacb7ee054",
+      "joint": "chest",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.20099999833106993,
+          -0.20799999904632568,
+          -0.12600000202655792
+        ],
+        [
+          0.20099999833106993,
+          0.1549999986588955,
+          0.1530000003799796
+        ]
+      ],
+      "triangles": 4288,
+      "nodes": [
+        "pocket_-1",
+        "pocket_1",
+        "quilt_0_-1",
+        "quilt_0_1",
+        "quilt_1_-1",
+        "quilt_1_1",
+        "quilt_2_-1",
+        "quilt_2_1",
+        "quilt_3_-1",
+        "quilt_3_1",
+        "shoulder_-1",
+        "shoulder_1",
+        "vest_shell",
+        "zip_tab",
+        "zipper"
+      ],
+      "catalog_id": "gp.vest.padded",
+      "rarity": "common",
+      "visual_ref": "toybox.vest",
+      "binding": "replacement chest-local visual; overlay fit needs runtime shoulder check"
+    },
+    {
+      "path": "assets/art/characters/ART-010/breakwater_vest.glb",
+      "sha256": "725e6b7815e23ac833f59b9c3f6d44440ca9d887bcab8f299428912ec86de3e1",
+      "joint": "chest",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.2799999974966049,
+          -0.21799999833106995,
+          -0.13699999451637268
+        ],
+        [
+          0.2799999974966049,
+          0.1640000009536743,
+          0.18299999966472388
+        ]
+      ],
+      "triangles": 3104,
+      "nodes": [
+        "armor_lamella_-1_0",
+        "armor_lamella_-1_1",
+        "armor_lamella_1_0",
+        "armor_lamella_1_1",
+        "armored_underlay",
+        "breast_plate_-1",
+        "breast_plate_1",
+        "crest",
+        "gold_ridge_-1_0",
+        "gold_ridge_-1_1",
+        "gold_ridge_1_0",
+        "gold_ridge_1_1",
+        "shoulder_inset_-1",
+        "shoulder_inset_1",
+        "shoulder_shell_-1",
+        "shoulder_shell_1"
+      ],
+      "catalog_id": "gp.vest.breakwater",
+      "rarity": "epic",
+      "visual_ref": "toybox.vest",
+      "binding": "replacement chest-local visual; broader shoulder silhouette, inspect arbitrary poses"
+    },
+    {
+      "path": "assets/art/characters/ART-010/grip_boot_L.glb",
+      "sha256": "757082ca57cb33b72f70aeef4a0c3baf7cecc01e9d8178a0795f51076d1c16b9",
+      "joint": "foot_L",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.06350000202655792,
+          -0.09449999997019767,
+          -0.06999999966472387
+        ],
+        [
+          0.06350000202655792,
+          0.07900000151991844,
+          0.19200000280141832
+        ]
+      ],
+      "triangles": 936,
+      "nodes": [
+        "ankle",
+        "heel_pull",
+        "lace_0",
+        "lace_1",
+        "lace_2",
+        "sole",
+        "toe",
+        "tread_0",
+        "tread_1",
+        "tread_2",
+        "tread_3",
+        "tread_4"
+      ],
+      "catalog_id": "gp.boots.grip",
+      "rarity": "uncommon",
+      "visual_ref": "toybox.boots",
+      "binding": "paired slots, attach both once; sole y=-.0945m from ankle"
+    },
+    {
+      "path": "assets/art/characters/ART-010/grip_boot_R.glb",
+      "sha256": "757082ca57cb33b72f70aeef4a0c3baf7cecc01e9d8178a0795f51076d1c16b9",
+      "joint": "foot_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.06350000202655792,
+          -0.09449999997019767,
+          -0.06999999966472387
+        ],
+        [
+          0.06350000202655792,
+          0.07900000151991844,
+          0.19200000280141832
+        ]
+      ],
+      "triangles": 936,
+      "nodes": [
+        "ankle",
+        "heel_pull",
+        "lace_0",
+        "lace_1",
+        "lace_2",
+        "sole",
+        "toe",
+        "tread_0",
+        "tread_1",
+        "tread_2",
+        "tread_3",
+        "tread_4"
+      ],
+      "catalog_id": "gp.boots.grip",
+      "rarity": "uncommon",
+      "visual_ref": "toybox.boots",
+      "binding": "paired slots, attach both once; sole y=-.0945m from ankle"
+    },
+    {
+      "path": "assets/art/characters/ART-010/puff_paddle.glb",
+      "sha256": "44b2b082745a8037ecbd53a2c5df7b3392cd072cfc8767820d5f32211107e984",
+      "joint": "hand_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.22300000488758087,
+          -0.16599999368190765,
+          -0.07000000715255739
+        ],
+        [
+          0.22300000488758087,
+          0.16599999368190765,
+          0.4820000004321337
+        ]
+      ],
+      "triangles": 2816,
+      "nodes": [
+        "contrast_border",
+        "cushion",
+        "grip_ring_0",
+        "grip_ring_1",
+        "grip_ring_2",
+        "paddle_handle",
+        "puff_symbol",
+        "rim"
+      ],
+      "catalog_id": "gp.tool.puff",
+      "rarity": "rare",
+      "visual_ref": "toybox.puff",
+      "sweep_reference": {
+        "shape": "ellipsoid",
+        "center_m": [
+          0,
+          0,
+          0.408
+        ],
+        "radii_m": [
+          0.205,
+          0.149,
+          0.063
+        ],
+        "tip_m": [
+          0,
+          0.014,
+          0.482
+        ]
+      },
+      "binding": "optional new visual for existing item, not duplicate ART007 paddle; retain GP recovery"
+    },
+    {
+      "path": "assets/art/characters/ART-010/spring_slapper.glb",
+      "sha256": "7927962053267db3c58ca618b7467d9e2056626da5d21cfefa471a8c45f0c05c",
+      "joint": "hand_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.14499999582767487,
+          -0.14300000667572021,
+          -0.06499999761581421
+        ],
+        [
+          0.14499999582767487,
+          0.14300000667572021,
+          0.5729999987781048
+        ]
+      ],
+      "triangles": 4272,
+      "nodes": [
+        "grip_flange",
+        "halo",
+        "impact_pad",
+        "slapper_head",
+        "spring_coil",
+        "spring_grip"
+      ],
+      "catalog_id": "gp.tool.spring",
+      "rarity": "legendary",
+      "visual_ref": "toybox.spring",
+      "sweep_reference": {
+        "shape": "ellipsoid",
+        "center_m": [
+          0,
+          0,
+          0.535
+        ],
+        "radii_m": [
+          0.129,
+          0.109,
+          0.038
+        ],
+        "tip_m": [
+          0,
+          0,
+          0.573
+        ]
+      },
+      "binding": "fictional static coil, no actual spring physics or stats"
+    },
+    {
+      "path": "assets/art/characters/ART-010/aurora_blade.glb",
+      "sha256": "725d9ff8355ca2a22ba87b0e9981acbaaa388bbbded551a14a01c60d2bc8da18",
+      "joint": "hand_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.10499999672174454,
+          -0.03799999877810478,
+          -0.08000000208616256
+        ],
+        [
+          0.10499999672174454,
+          0.03799999877810478,
+          0.6600000262260437
+        ]
+      ],
+      "triangles": 184,
+      "nodes": [
+        "energy_blade",
+        "grip",
+        "guard",
+        "light_core"
+      ],
+      "prototype_id": "blade_arc_R",
+      "label": "Ribbon Arc",
+      "rarity": "unassigned",
+      "sweep_reference": {
+        "shape": "abstract tapered visual",
+        "tip_m": [
+          0,
+          0,
+          0.66
+        ]
+      },
+      "binding": "prototype only; no catalog/reward changes, game-only"
+    },
+    {
+      "path": "assets/art/characters/ART-010/pulse_orb.glb",
+      "sha256": "678cce20e9e5b2c0ae3276712622e37e08a18064219272131264f856372cc7b7",
+      "joint": "hand_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.1370000008046627,
+          -0.1370000008046627,
+          -0.07999999672174454
+        ],
+        [
+          0.1370000008046627,
+          0.1370000008046627,
+          0.4299999976158142
+        ]
+      ],
+      "triangles": 1520,
+      "nodes": [
+        "front_energy_ring",
+        "grip",
+        "orb",
+        "petal_0.0",
+        "petal_1.571",
+        "petal_3.142",
+        "petal_4.712",
+        "pulse_core"
+      ],
+      "prototype_id": "pulse_cast_R",
+      "label": "Glow Popper",
+      "rarity": "unassigned",
+      "emitter_m": [
+        0,
+        0,
+        0.43
+      ],
+      "binding": "abstract handheld energy orb, not a firearm; no projectile or gameplay logic"
+    },
+    {
+      "path": "assets/art/characters/ART-010/showboat_crown_cap.glb",
+      "sha256": "a9c5dc564ab80a18a141d19fdf8ba6f1ae29ef8981c7af69605ecaedd3c8abf8",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.23899999260902405,
+          0.02399999862909316,
+          -0.24999999940395357
+        ],
+        [
+          0.23899999260902405,
+          0.31000000020861623,
+          0.32000000059604644
+        ]
+      ],
+      "triangles": 1572,
+      "nodes": [
+        "brim",
+        "crest_0",
+        "crest_1",
+        "crest_2",
+        "crest_3",
+        "crest_4",
+        "crown_band",
+        "crown_cap_shell",
+        "gem_0",
+        "gem_1",
+        "gem_2",
+        "gem_3",
+        "gem_4"
+      ],
+      "catalog_id": "gp.cap.showboat",
+      "rarity": "unique",
+      "visual_ref": "toybox.cap",
+      "binding": "existing rare encounter trophy visual; no reward changes"
+    },
+    {
+      "path": "assets/art/characters/ART-010/rebound_boot_L.glb",
+      "sha256": "76f9ac67fb619da996c950051714ecf7ddec2289832825c86e5f76dfcef8aa8c",
+      "joint": "foot_L",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.08499999971687794,
+          -0.09449999958276749,
+          -0.08900000140070916
+        ],
+        [
+          0.08499999971687794,
+          0.08600000298023223,
+          0.18300000208616257
+        ]
+      ],
+      "triangles": 992,
+      "nodes": [
+        "ankle_shell",
+        "boot_shell",
+        "cushion_0",
+        "cushion_1",
+        "cushion_2",
+        "heel_wing_-1",
+        "heel_wing_1",
+        "sole",
+        "sole_rib_0",
+        "sole_rib_1",
+        "sole_rib_2"
+      ],
+      "catalog_id": "gp.boots.rebound",
+      "rarity": "rare",
+      "visual_ref": "toybox.boots",
+      "binding": "pair, actual boot shell and visible cushioning; no mobility effects"
+    },
+    {
+      "path": "assets/art/characters/ART-010/rebound_boot_R.glb",
+      "sha256": "76f9ac67fb619da996c950051714ecf7ddec2289832825c86e5f76dfcef8aa8c",
+      "joint": "foot_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.08499999971687794,
+          -0.09449999958276749,
+          -0.08900000140070916
+        ],
+        [
+          0.08499999971687794,
+          0.08600000298023223,
+          0.18300000208616257
+        ]
+      ],
+      "triangles": 992,
+      "nodes": [
+        "ankle_shell",
+        "boot_shell",
+        "cushion_0",
+        "cushion_1",
+        "cushion_2",
+        "heel_wing_-1",
+        "heel_wing_1",
+        "sole",
+        "sole_rib_0",
+        "sole_rib_1",
+        "sole_rib_2"
+      ],
+      "catalog_id": "gp.boots.rebound",
+      "rarity": "rare",
+      "visual_ref": "toybox.boots",
+      "binding": "pair, actual boot shell and visible cushioning; no mobility effects"
+    },
+    {
+      "path": "assets/art/characters/ART-010/foam_bopper.glb",
+      "sha256": "ab5877995be69ed7e556da669874147e564a0bd7c32d5815e0daeee651dc69c5",
+      "joint": "hand_R",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.10400000214576721,
+          -0.10199999809265137,
+          -0.06500000298023224
+        ],
+        [
+          0.10400000214576721,
+          0.10199999809265137,
+          0.44899999966472387
+        ]
+      ],
+      "triangles": 960,
+      "nodes": [
+        "end_patch",
+        "foam_head",
+        "grip",
+        "seam"
+      ],
+      "catalog_id": "gp.tool.bopper",
+      "rarity": "common",
+      "visual_ref": "toybox.bopper",
+      "sweep_reference": {
+        "shape": "ellipsoid",
+        "center_m": [
+          0,
+          0,
+          0.3
+        ],
+        "radii_m": [
+          0.104,
+          0.096,
+          0.145
+        ],
+        "tip_m": [
+          0,
+          0,
+          0.449
+        ]
+      },
+      "binding": "existing item only; no catalog/stats edits"
+    },
+    {
+      "path": "assets/art/characters/ART-010/face_brace.glb",
+      "sha256": "3ef88d1729fba714fc9dbd840d31896a02feb83d84f064c557e711ed6c55de89",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.2150000035762787,
+          -0.21199999749660492,
+          0.08570067584514618
+        ],
+        [
+          0.2150000035762787,
+          0.21199999749660492,
+          0.28264743089675903
+        ]
+      ],
+      "triangles": 3088,
+      "nodes": [
+        "brow_-1_0",
+        "brow_-1_1",
+        "brow_-1_2",
+        "brow_-1_3",
+        "brow_1_0",
+        "brow_1_1",
+        "brow_1_2",
+        "brow_1_3",
+        "eye_white_-1",
+        "eye_white_1",
+        "face_cover",
+        "glint_-1",
+        "glint_1",
+        "iris_-1",
+        "iris_1",
+        "mouth_0",
+        "mouth_1",
+        "mouth_2",
+        "mouth_3",
+        "mouth_4",
+        "mouth_5"
+      ],
+      "expression_id": "brace",
+      "skin_material_override": "skin",
+      "binding": "exclusive face_cover; inherit original skin color; suppress previous face cover; fit checked against ART009 base face but cap clipping needs runtime"
+    },
+    {
+      "path": "assets/art/characters/ART-010/face_rebound.glb",
+      "sha256": "59982ee4d02dd97f375a45198436788205167a6ef16929449440298aac778a21",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.2150000035762787,
+          -0.21199999749660492,
+          0.08570067584514618
+        ],
+        [
+          0.2150000035762787,
+          0.21199999749660492,
+          0.28264743089675903
+        ]
+      ],
+      "triangles": 3088,
+      "nodes": [
+        "brow_-1_0",
+        "brow_-1_1",
+        "brow_-1_2",
+        "brow_-1_3",
+        "brow_1_0",
+        "brow_1_1",
+        "brow_1_2",
+        "brow_1_3",
+        "eye_white_-1",
+        "eye_white_1",
+        "face_cover",
+        "glint_-1",
+        "glint_1",
+        "iris_-1",
+        "iris_1",
+        "mouth_0",
+        "mouth_1",
+        "mouth_2",
+        "mouth_3",
+        "mouth_4",
+        "mouth_5"
+      ],
+      "expression_id": "rebound",
+      "skin_material_override": "skin",
+      "binding": "exclusive face_cover; inherit original skin color; suppress previous face cover; fit checked against ART009 base face but cap clipping needs runtime"
+    },
+    {
+      "path": "assets/art/characters/ART-010/face_showboat.glb",
+      "sha256": "2b596a46139b0ac079af2e80019dcf4871f149b2f7b18700311b92957cef43aa",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.2150000035762787,
+          -0.21199999749660492,
+          0.08570067584514618
+        ],
+        [
+          0.2150000035762787,
+          0.21199999749660492,
+          0.28240928053855896
+        ]
+      ],
+      "triangles": 3088,
+      "nodes": [
+        "brow_-1_0",
+        "brow_-1_1",
+        "brow_-1_2",
+        "brow_-1_3",
+        "brow_1_0",
+        "brow_1_1",
+        "brow_1_2",
+        "brow_1_3",
+        "eye_white_-1",
+        "eye_white_1",
+        "face_cover",
+        "glint_-1",
+        "glint_1",
+        "iris_-1",
+        "iris_1",
+        "mouth_0",
+        "mouth_1",
+        "mouth_2",
+        "mouth_3",
+        "mouth_4",
+        "mouth_5"
+      ],
+      "expression_id": "showboat",
+      "skin_material_override": "skin",
+      "binding": "exclusive face_cover; inherit original skin color; suppress previous face cover; fit checked against ART009 base face but cap clipping needs runtime"
+    },
+    {
+      "path": "assets/art/characters/ART-010/face_startled.glb",
+      "sha256": "0d06236592a7ee556b908d13f3e3d8ed5772e60e7f4d5f045cd7c4bae10bd0c3",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.2150000035762787,
+          -0.21199999749660492,
+          0.08570067584514618
+        ],
+        [
+          0.2150000035762787,
+          0.21199999749660492,
+          0.28264743089675903
+        ]
+      ],
+      "triangles": 3184,
+      "nodes": [
+        "brow_-1_0",
+        "brow_-1_1",
+        "brow_-1_2",
+        "brow_-1_3",
+        "brow_1_0",
+        "brow_1_1",
+        "brow_1_2",
+        "brow_1_3",
+        "eye_white_-1",
+        "eye_white_1",
+        "face_cover",
+        "glint_-1",
+        "glint_1",
+        "iris_-1",
+        "iris_1",
+        "mouth"
+      ],
+      "expression_id": "startled",
+      "skin_material_override": "skin",
+      "binding": "exclusive face_cover; inherit original skin color; suppress previous face cover; fit checked against ART009 base face but cap clipping needs runtime"
+    },
+    {
+      "path": "assets/art/characters/ART-010/face_focused.glb",
+      "sha256": "f7b8272af9485c2d188f221924183dcf8c2cbaea1f9c62e7825edd0c358ef9ae",
+      "joint": "head",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "bounds_m": [
+        [
+          -0.2150000035762787,
+          -0.21199999749660492,
+          0.08570067584514618
+        ],
+        [
+          0.2150000035762787,
+          0.21199999749660492,
+          0.28264743089675903
+        ]
+      ],
+      "triangles": 3088,
+      "nodes": [
+        "brow_-1_0",
+        "brow_-1_1",
+        "brow_-1_2",
+        "brow_-1_3",
+        "brow_1_0",
+        "brow_1_1",
+        "brow_1_2",
+        "brow_1_3",
+        "eye_white_-1",
+        "eye_white_1",
+        "face_cover",
+        "glint_-1",
+        "glint_1",
+        "iris_-1",
+        "iris_1",
+        "mouth_0",
+        "mouth_1",
+        "mouth_2",
+        "mouth_3",
+        "mouth_4",
+        "mouth_5"
+      ],
+      "expression_id": "focused",
+      "skin_material_override": "skin",
+      "binding": "exclusive face_cover; inherit original skin color; suppress previous face cover; fit checked against ART009 base face but cap clipping needs runtime"
+    }
+  ],
+  "catalog_semantics": "Existing IDs and exact rarity from GP001 PR37; select by item id, not visual_ref alone. Blade/orb only staged prototypes. No inventory, damage or rarity mutation.",
+  "provenance": "Original project geometry; intended commercial redistribution; no external IP.",
+  "limitations": "Rigid bone-local meshes, single LOD0; arbitrary-pose/gear clipping, face cover seam/material tint, engine import and performance untested."
+}

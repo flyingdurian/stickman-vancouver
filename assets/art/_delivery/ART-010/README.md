@@ -1,0 +1,30 @@
+# ART-010 | Yard07 equipment identity and expressive motion
+
+Issue #91 under ENGINE-014 #90. Status: delivered / offline tested / lead integration pending. No creative acceptance. Review exact Yard06 b9c9ae400b0029499c223314cc0135ed5abfbcb3 and director ratings (identity 5, fluidity 4, combat 7.5). This is an additive art-only delivery, not a replacement rig or gameplay code.
+
+## Loadable runtime files
+- `assets/art/characters/ART-010/ART-010_visual_map.json` is the shared sidecar for 18 actual bone-local GLBs. All existing GP001 wearable/tool item IDs are represented: common Canvas Cap/Padded Vest/Foam Bopper; uncommon Grip Boots (pair); rare Puff Paddle/Rebound Boots (pair); epic Breakwater Vest; legendary Spring Slapper; unique Showboat Crown Cap. Select by exact item ID, not shared visual_ref; never attach multiple cosmetics for one slot. Existing GP001 stats/rarities/rewards untouched. `aurora_blade` / `pulse_orb` are abstract fictional prototype props for GP005 `blade_arc_R` (Ribbon Arc) / `pulse_cast_R` (Glow Popper) only; no new catalogue entries or real weapon mechanism. Five exclusive head-local face covers (Brace, Rebound, Showboat, startled, focused). Match `skin` material to actor's existing face color, suppress older overlays, keep actual ART009 joint positions. Existing face/gear slot suppression is lead-owned.
+- `assets/art/characters/motion/ART-010/ART-010_motion.json` contains 26 original/mirrored ART005-format clips, 823 poses on the exact existing 18-joint skeleton. `ART-010_action_map.json` contains exact timings, reference foot/root paths and posed contact joints. Preserve earlier ART005/006/007/009 clips, including high kick and Paddle. Use GP005 final #97 @959f10f23a0cb8d5fd56f562520de7af0f8200fa; fixture times are not authority. Use actual authored markers after lead validation; GP's recovery/commit/cost is authoritative and may be longer. L is +X, forward +Z, pose times seconds, local displacement metres; GP ms/mm. Apply successive root deltas against collision at committed heading, not input drift or target homing.
+- `assets/art/effects/ART-010/impact_presets.json`: six deterministic parameterized effects with explicit confirmation gates (parry_success, critical, charge_ready, charge_release, boss_warning, power_contact). No fullscreen strobe, no hit authority, cap simultaneous instances. Existing critical chance is not guaranteed; effects consume actual crit/parry flags. Audio consumes actual confirmed markers/contacts and cancel/launch/land edges.
+
+## Key motion bindings (seconds, exact values in JSON)
+|Action|Clip(s)|Active|Ready|
+|---|---|---|---|
+|sprint|sprint|gait, 28% stance per leg, two flight intervals|.48 loop at 6.2 m/s|
+|evade_back|fight_bob|planted bob|.52|
+|evade_L/R|fight_weave_L/R or fight_step_L/R|planted weave or .34m collision-resolved lateral step|.55/.60|
+|charge_L/R|charge_prepare_L/R then charge_L/R|.28–.42 release phase; .35 prepare then hold|.90 release|
+|spin_L/R|spin_L/R|.30–.62, supporting ankle pivot and trailing foot raised|1.05|
+|burst_L/R|burst_L/R|.45–.54; both arms visible|1.25|
+|grapple_L/R|grapple_L/R|.22–.34 grip cue .27|.65|
+|throw_L/R|throw_L/R|.25–.42 release cue .34|.90|
+|shoulder_rush_L/R|shoulder_rush_L/R|.32–.46, .18m root complete .30, chest source|.98|
+|rebound_spin_L/R|rebound_spin_L/R|.33–.74|1.20|
+|showboat_burst_L/R|showboat_burst_L/R|.54–.72|1.50|
+|blade_arc_R|blade_arc_R|.30–.43|.84|
+|pulse_cast_R|pulse_cast_R|.36–.40 release .38|.83|
+
+GP005 alias launch_R uses prior high_kick_R; no second unapproved action or force. Charge prepare has no hit window, hold last pose until legal release/cancel. Throw requires actual unique confirmed paired constraint; no victim pose/teleport baked. Additional hand sweep listed for paired and burst actions; art has no area radius, damage or target authority. Spin visual skeleton pivots around support ankle; foot yaw pivots, not fully rigid contact lock. Mirrored actions need mirrored guard/appropriate blend. Boss warnings only actual accepted visible telegraph. Exact action timing supplied in JSON; shoulder/rebound/showboat and prototypes differ from GP fixture windows, so lead must bind actual markers and verify cooldown/guard/interrupt/chain behavior rather than silently use fixture values.
+
+## Reproduce and inspect
+Extract exact ART001, ART005, ART006, ART007, ART009 deliverables into separate prior_repo (check source hashes in maps). Python 3 / numpy / scipy / trimesh / Pillow / ffmpeg. From this directory run `python build_assets.py prior_repo output_repo`, `python build_motion.py prior_repo output_repo`, `python validate.py prior_repo output_repo`, `python preview.py prior_repo output_repo`. Paths absolute or cwd-relative; this writes only the new ART010 files. Verify `sha256sum -c assets/art/_delivery/ART-010/SHA256SUMS` from output repo. Manifest records exact payload paths and SHA256; original authored project geometry and clips, commercial project redistribution, no external copied assets. `validation.json` 391/391 checks, actual GLB reimport, exact source rig and motion pins, source/prototype skin interpolation and marker/contact parity. First 366/371 found eyebrow underlay overlap, fixed cover surface; final 391/391 includes expanded equipment. Reference sprint changed from initial 4.4m/s to GP005 6.2m/s; max IK target clamp 7.75mm, max support ankle drift 14.49mm (<=35mm GP005 limit), min interpolated source/prototype skin -14.48mm (20mm offline tolerance), max adjacent rotation ~51.21 degrees (throw); runtime inspect. Face covers tested for old ART009 facial feature occlusion, not arbitrary skin/accessory/clipping. No full garment deformation, true face skeletal animation, physical sprint at variable speeds, actual paired grip/throw, collision/AI, audio, GPU, Windows or Godot import test. Reusable color-matched overlays may show seams, wide shoulders and footwear require live fit. Single LOD0; use existing lower-detail fallback, benchmark actual draw calls. Contact sheets and 24fps MP4 are offline actual mesh renders, not gameplay footage. No self-merge. Lead approves integration and adapter semantics.

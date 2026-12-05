@@ -1,0 +1,136 @@
+{
+  "sprint": {
+    "frames": 19,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_ik_clamp_m": 0.007745840918934044,
+    "max_key_rotation_step_deg": 41.81733053384863
+  },
+  "fight_bob": {
+    "frames": 19,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 16.526585448209335
+  },
+  "fight_weave_R": {
+    "frames": 20,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 19.19764466572089
+  },
+  "fight_step_R": {
+    "frames": 23,
+    "min_key_skin_y_m": -3.3306690738754696e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 10.276270372413506
+  },
+  "charge_prepare_R": {
+    "frames": 12,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 13.181703832225725
+  },
+  "charge_R": {
+    "frames": 33,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 35.854647900211326
+  },
+  "spin_R": {
+    "frames": 39,
+    "min_key_skin_y_m": -3.7470027081099033e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 29.793528710196295
+  },
+  "rebound_spin_R": {
+    "frames": 44,
+    "min_key_skin_y_m": -3.7470027081099033e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 26.12607969352344
+  },
+  "burst_R": {
+    "frames": 44,
+    "min_key_skin_y_m": -3.3306690738754696e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 33.576479053104414
+  },
+  "showboat_burst_R": {
+    "frames": 50,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 23.661548379040752
+  },
+  "grapple_R": {
+    "frames": 25,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 14.58593509330358
+  },
+  "throw_R": {
+    "frames": 33,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 51.20535088613285
+  },
+  "shoulder_rush_R": {
+    "frames": 39,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 25.489829137230114
+  },
+  "blade_arc_R": {
+    "frames": 31,
+    "min_key_skin_y_m": -3.3306690738754696e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 36.15469683472795
+  },
+  "pulse_cast_R": {
+    "frames": 30,
+    "min_key_skin_y_m": -2.220446049250313e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 25.931939386872884
+  },
+  "fight_weave_L": {
+    "frames": 20,
+    "derived_mirror_of": "fight_weave_R"
+  },
+  "fight_step_L": {
+    "frames": 23,
+    "derived_mirror_of": "fight_step_R"
+  },
+  "charge_prepare_L": {
+    "frames": 12,
+    "derived_mirror_of": "charge_prepare_R"
+  },
+  "charge_L": {
+    "frames": 33,
+    "derived_mirror_of": "charge_R"
+  },
+  "spin_L": {
+    "frames": 39,
+    "derived_mirror_of": "spin_R"
+  },
+  "rebound_spin_L": {
+    "frames": 44,
+    "derived_mirror_of": "rebound_spin_R"
+  },
+  "burst_L": {
+    "frames": 44,
+    "derived_mirror_of": "burst_R"
+  },
+  "showboat_burst_L": {
+    "frames": 50,
+    "derived_mirror_of": "showboat_burst_R"
+  },
+  "grapple_L": {
+    "frames": 25,
+    "derived_mirror_of": "grapple_R"
+  },
+  "throw_L": {
+    "frames": 33,
+    "derived_mirror_of": "throw_R"
+  },
+  "shoulder_rush_L": {
+    "frames": 39,
+    "derived_mirror_of": "shoulder_rush_R"
+  }
+}
