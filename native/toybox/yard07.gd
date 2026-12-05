@@ -597,7 +597,7 @@ func commit_throw(tip:Vector3) -> void:
 	var rule:Dictionary=gp5.powers.throw
 	var profile:Dictionary=combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
 	var affinity:=int(profile.affinity.get("heavy",1000))
-	var crit:=critical_roll(a.id)<int(rule.critical_bp) and not ("heavy" in profile.immune)
+	var crit:bool=critical_roll(a.id)<int(rule.critical_bp) and not ("heavy" in profile.immune)
 	var raw:=float(rule.hp)*float(stats.strength)/100*limb_power(actors[0],"arm_"+active_side)*float(affinity)/1000*(1.5 if crit else 1.0)
 	var actual:=0 if "heavy" in profile.immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
 	release_grip("throw")
