@@ -145,4 +145,8 @@ if grep -E 'SCRIPT ERROR|Parse Error' "$out/runtime.log"; then exit 1; fi
 "$engine" --headless --path "$work/project" --script res://test_yard06_condition.gd 2>&1 | tee "$out/condition.log"
 grep -q 'RY06_FOUNDATION_RESULT passed=19 total=19' "$out/condition.log"
 if grep -E 'SCRIPT ERROR|Parse Error' "$out/condition.log"; then exit 1; fi
-echo "ENGINE013_INTEGRATION_IMPORT_ONLY no export, no normal-control or creative gate claimed"
+if [ "${ENGINE013_GRAPHICAL:-0}" = 1 ]; then
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_internal.py" "$engine" "$work/project" "$out" 2>&1 | tee "$out/graphical.log"
+else
+  echo "ENGINE013_INTEGRATION_IMPORT_ONLY no export, no normal-control or creative gate claimed"
+fi
