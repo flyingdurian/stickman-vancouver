@@ -1,0 +1,82 @@
+{
+  "id": "QA-004",
+  "version": "0.9",
+  "candidate": "Rainline Yard 06",
+  "revision": "b9c9ae400b0029499c223314cc0135ed5abfbcb3",
+  "ci_run": 47494223455,
+  "lead_combined_checks": "144/144",
+  "disposition": "Targeted standalone Linux pass; full independent acceptance HOLD",
+  "report": "reports/qa004-rainline-06-b9c9ae40-review.md",
+  "evidence": {
+    "library_path": "/STICKMAN VANCOUVER Engineering Evidence/QA004_Rainline_Yard_06_b9c9ae40_evidence.zip",
+    "bytes": 7847521,
+    "entries": 86,
+    "sha256": "bb61fa28bda51c8af01ab672f9b4f56c62c4b0105a23ca385ef4a4a1b19bf7d5",
+    "runner": "evidence/qa06.py",
+    "runner_sha256": "d4c4c9d98f0fdb4d82993b684cac73c8c92410be5d4f945bc53a4ef5fccdbf48",
+    "crc_pass": true
+  },
+  "input_packages": {
+    "windows_sha256": "477f15b3548d4e8eacc55fc3d001f7d576f6b73df327d820565e7365992052a4",
+    "engineering_tar_sha256": "629902b1f37d1aed16c2f330685b325e1d5d83f580ddf24b2e5aede61d3739b1",
+    "manifest_entries_verified": 91
+  },
+  "independent": {
+    "graphical_sessions": 8,
+    "clean_exits": 8,
+    "headless_smoke": "5/5",
+    "screenshots": 45,
+    "player_contacts": 45,
+    "paired_resolver": 45,
+    "npc_contacts": 45,
+    "parries": 2,
+    "ordinary_combos": 2,
+    "grounded_contacts": 8,
+    "front_crush_stages": [
+      2,
+      3,
+      4,
+      4,
+      5
+    ],
+    "rear_max_stage": 5,
+    "left_max_stage": 4,
+    "right_max_stage": 1,
+    "detached_component_ids": 12,
+    "post_cutout_thrust_N": 0,
+    "late_sled_integrity": [
+      16,
+      8
+    ],
+    "mobility_mps": [
+      4,
+      2.56
+    ],
+    "free_root_m": 0.139921,
+    "blocked_root_m": 0,
+    "paddle_recovery_ms": 175,
+    "internal_peak_dbfs": -8.7767658,
+    "fps_samples": 914,
+    "median_fps": 10
+  },
+  "residuals": [
+    "QA004-RY04-V01 reduced-scope requested-face visibility; labeled alternative view",
+    "Severe right-side door/wheel detachment not independently achieved",
+    "Native Windows execution unavailable; physical listening/GPU/hardware benchmark/20min soak incomplete",
+    "Full defensive and AI boundary matrix incomplete"
+  ],
+  "provenance": "Independent original XTEST scripts, logs, screenshots and measurements; authenticated Lead CI/manifest/video metadata separately identified",
+  "license": "Repository project terms; no separate license grant",
+  "units": [
+    "m",
+    "m/s",
+    "N s",
+    "N",
+    "HP",
+    "ticks",
+    "ms",
+    "dBFS",
+    "FPS"
+  ],
+  "compatibility": "Exact standalone Linux ELF, X11/XTEST, Dummy audio, software GL; Windows PE structure only"
+}
