@@ -410,11 +410,13 @@ try:
  finally:key("keyup","w")
  steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
  report("step_heavy_collision_clipped",any(math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<.025 and math.hypot(vec(l,"requested_root_m")[0],vec(l,"requested_root_m")[2])>=.10 for l in steps))
- # Use the actual lower-impulse step-heavy knockdown. After the active
- # clip ends, follow the live ragdoll using ordinary WASD BEFORE requesting
- # another attack. A near but airborne/receding proxy is not a grounded
- # opportunity: CI47488687812 selected standing attacks after the proxy
- # crossed 1.65 m during planting. Do not change runtime reach or recovery.
+ # Normal held-forward step-heavy, then pursue through recovery.
+ # CI47490953131: 20/22 trials never requested a follow-up. In most
+ # failed trials the player stayed at z=-1.20 after root end while the
+ # ragdoll receded to range >2m. Both successful trials physically moved.
+ # Avoid a same-frame W-up/W-down transition: maintain one continuous
+ # movement key across the committed strike and its normal recovery.
+ # The runtime still forbids voluntary translation during commitment.
  variants={"grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike"}
  found=set()
  for i in range(24):
@@ -424,67 +426,78 @@ try:
   if i%4>=2:tap("j");wait_ticks(45) # alternate limb via real whiff
   approach_ticks=(41,43,45,41,43,45)[i//4]
   tap("f");wait_ticks(6);hold(["w"],approach_ticks);wait_ticks(15)
-  n=len(rows("FEEL_FALL "));base=len(rows("RY06_LIVE_GROUND "));ended=len(rows("RY06_ROOT_END "))
-  key("keydown","w");wait_ticks(9)
-  try:
-   tap("k")
-   wait_for(lambda:any("id=toybox.brace " in l for l in rows("FEEL_FALL ")[n:]),timeout=3)
-   wait_for(lambda:any("clip=step_heavy_" in l for l in rows("RY06_ROOT_END ")[ended:]),timeout=3)
-  except RuntimeError:
-   print("GROUND_TRIAL",i,wanted_variant,"no completed step knockdown",flush=True)
-   continue
-  finally:key("keyup","w")
-  # Pursue even if the initial (airborne) anchor is inside nominal reach.
-  # At the successful previous contact, the approach and normal braking
-  # reduced 1.46 m at input to 1.20 m at commit, with .43 s still down.
-  direction=None;start=tick();requested=False
-  request_range=(1.46,1.35,1.52,1.26,1.42,1.38)[i//4]
-  button="l" if i%2==0 else "k"
+  # Read only the current trial's appended trace, not the multi-MB log
+  # repeatedly during a short input window. All observations are public
+  # gameplay traces; control is exclusively ordinary keyboard input.
   segment_offset=log.stat().st_size
-  request_tick=None
-  last_range=None
+  def trial_lines():
+   with log.open("rb") as evidence:
+    evidence.seek(segment_offset)
+    return evidence.read().decode(errors="replace").splitlines()
+  def trial_tick():
+   frames=[l for l in trial_lines() if l.startswith("FEEL_WALK ")]
+   return int(num(frames[-1],"tick")) if frames else 0
+  direction="w";requested=False;request_tick=None;last_range=None
+  request_range=(1.46,1.52,1.42,1.46,1.35,1.26)[i//4]
+  button="l" if i%2==0 else "k"
+  samples=[]
+  key("keydown",direction)
   try:
-   while tick()-start<48:
-    live=[l for l in rows("RY06_LIVE_GROUND ")[base:] if "target=toybox.brace " in l]
-    if not live or tick()-int(num(live[-1],"tick"))>12:break
-    l=live[-1]
+   wait_ticks(9)
+   tap("k")
+   try:
+    wait_for(lambda:any(l.startswith("FEEL_FALL ") and "id=toybox.brace " in l for l in trial_lines()),timeout=3)
+    root_end=wait_for(lambda:next((l for l in trial_lines() if l.startswith("RY06_ROOT_END ") and "clip=step_heavy_" in l),None),timeout=3)
+   except RuntimeError:
+    print("GROUND_TRIAL",i,wanted_variant,"no completed step knockdown",flush=True)
+    continue
+   start=int(num(root_end,"tick"))
+   # W is still held. The game controls braking, authored root and
+   # cooldown; there is no new key transition at the recovery boundary.
+   while trial_tick()-start<48:
+    segment=trial_lines()
+    live=[l for l in segment if l.startswith("RY06_LIVE_GROUND ") and "target=toybox.brace " in l]
+    frames=[l for l in segment if l.startswith("FEEL_WALK ")]
+    if not live or not frames:break
+    l=live[-1];frame=frames[-1];frame_tick=int(num(frame,"tick"))
+    if frame_tick-int(num(l,"tick"))>12:break
     remaining=num(l,"remaining_s")
-    target=vec(l,"pos");player=walk_row()
+    target=vec(l,"pos");player=vec(frame,"pos")
     dx=target[0]-player[0];dz=target[2]-player[2]
     d=math.hypot(dx,dz)
     closing=last_range is not None and d<last_range-.015
     last_range=d
+    samples.append((frame_tick,round(player[0],3),round(player[2],3),round(d,3),round(remaining,3),round(target[1],3),direction))
     if remaining<.56:break
-    if direction and target[1]<=.48 and d<=request_range and (closing or d<1.12):
-     request_tick=tick()
+    if target[1]<=.48 and d<=request_range and (closing or d<1.12):
+     request_tick=frame_tick
      print("GROUND_REQUEST",button,"trial",i,"wanted",wanted_variant,"tick",request_tick,"range",d,"remaining",remaining,"height",target[1],flush=True)
-     # Keep movement through request acknowledgement: the actual pending
-     # action brakes and plants. No wall-clock guess at key delivery.
-     nbuf=len(rows("RY04_BUFFER "))
+     nbuf=sum(q.startswith("RY04_BUFFER ") for q in segment)
      key("keydown",button)
      try:
-      wait_for(lambda:len(rows("RY04_BUFFER "))>nbuf,timeout=2)
+      wait_for(lambda:sum(q.startswith("RY04_BUFFER ") for q in trial_lines())>nbuf,timeout=2)
       requested=True
      except RuntimeError:
       print("GROUND_TRIAL",i,wanted_variant,"input not acknowledged",flush=True)
      finally:key("keyup",button)
      break
-    wanted=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
+    # Correct only material off-axis drift; keep forward held for the
+    # normal near-straight knockdown. Avoid twitching on proxy changes.
+    wanted=("a" if dx>0 else "d") if abs(dx)>max(.35,abs(dz)) else ("w" if dz>0 else "s")
     if wanted!=direction:
-     if direction:key("keyup",direction)
-     key("keydown",wanted);direction=wanted
-    wait_ticks(3)
-  finally:
-   if direction:key("keyup",direction)
+     key("keyup",direction)
+     direction=wanted
+     key("keydown",direction)
+    wait_for(lambda:trial_tick()>=frame_tick+3,timeout=3)
+  finally:key("keyup",direction)
+  print("GROUND_APPROACH",i,wanted_variant,"samples(tick,x,z,range,down_s,height,key)",samples,flush=True)
   if not requested:
    print("GROUND_TRIAL",i,wanted_variant,"no timely close approach",flush=True)
    continue
-  wait_ticks(64)
-  # Tie the actual focused selection to its committed clip and the same
-  # Brace contact in this trial, not an unrelated hit or a previous reset.
-  with log.open("rb") as evidence:
-   evidence.seek(segment_offset)
-   segment=evidence.read().decode(errors="replace").splitlines()
+  wait_for(lambda:trial_tick()>=request_tick+64,timeout=5)
+  # Exact same-trial focused selection, matching committed clip and
+  # actual Brace ragdoll contact. Neither a standing hit nor a whiff counts.
+  segment=trial_lines()
   selects=[l for l in segment if l.startswith("RY05_GROUNDED_SELECT ") and "actor=toybox.brace " in l and "focus=true" in l and num(l,"tick")>=request_tick]
   commits=[l for l in segment if l.startswith("RY06_COMMIT ") and num(l,"tick")>=request_tick]
   proof=None
