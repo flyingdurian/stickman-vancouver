@@ -156,6 +156,11 @@ func detach_component(key:String,dir:Vector3) -> void:
 	arena.add_child(body)
 	body.name="WreckPart_"+key
 	body.mass=8.0 if key.begins_with("wheel") else (5.0 if key.begins_with("door") else (3.0 if "hood" in key or "trunk" in key or "bumper" in key else .6))
+	var material:=PhysicsMaterial.new()
+	material.friction=.22
+	material.bounce=.14
+	body.physics_material_override=material
+	body.continuous_cd=true
 	body.global_transform=Transform3D(first.global_basis.orthonormalized(),first.global_position)
 	var count:=0
 	for node_id in live:
@@ -166,6 +171,7 @@ func detach_component(key:String,dir:Vector3) -> void:
 			var local_transform:=body.global_transform.affine_inverse()*node.global_transform
 			var shape:=BoxShape3D.new()
 			shape.size=v_from(proxy.size_m).abs().max(Vector3.ONE*.025)
+			# Decorative submeshes are still rendered; their compound proxy stays physical.
 			var collision:=CollisionShape3D.new()
 			collision.shape=shape
 			body.add_child(collision)
@@ -184,9 +190,17 @@ func detach_component(key:String,dir:Vector3) -> void:
 		shape_box(body,Vector3(.12,.12,.12))
 	body.add_collision_exception_with(car)
 	car.add_collision_exception_with(body)
-	separated_fragments.append(body)
-	body.linear_velocity=car.linear_velocity+dir*1.8+Vector3.UP*1.1
+	# Thin sheet-metal parts cannot be overrun by the current solid chassis
+	# proxy (it has no wheel/underbody clearance). Keep an owner-only exception
+	# for these parts, not for walls, crates, other actors or future vehicles.
+	# Wheels retain ordinary collision after actual separation.
+	if key.begins_with("wheel"):
+		separated_fragments.append(body)
+	var tangent:=Vector3(dir.z,0,-dir.x).normalized()
+	var lateral_sign:=1.0 if key.ends_with("_L") or part_debris.size()%2==0 else -1.0
+	body.linear_velocity=car.linear_velocity+dir*.65+tangent*lateral_sign*2.2+Vector3.UP*1.8
 	body.angular_velocity=Vector3(.8,1.2,.5)
+	print("RY06_DEBRIS_POLICY id=",key," owner_exception=",not key.begins_with("wheel")," mass=",body.mass," layer=",body.collision_layer," mask=",body.collision_mask)
 	part_debris.append(body)
 	print("RY06_DETACH component=",key," body=",body.name," tick=",tick," shapes=",count)
 	print("RY04_DETACH part=",key," count=",part_debris.size())
