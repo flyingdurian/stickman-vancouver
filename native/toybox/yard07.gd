@@ -835,6 +835,24 @@ func commit_throw(tip:Vector3) -> void:
 	print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
 	print("RY07_POWER_CONTACT action=throw serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
 
+func wreck_contact_entered(body:Node) -> void:
+	if is_instance_valid(kinetic_field) and is_instance_valid(body):
+		var group:Dictionary=kinetic_field.call("car_group_enter",body)
+		if not group.is_empty():
+			if bool(group.edge):
+				super.wreck_contact_entered(group.token)
+			return
+	super.wreck_contact_entered(body)
+
+func wreck_contact_exited(body:Node) -> void:
+	if is_instance_valid(kinetic_field) and is_instance_valid(body):
+		var group:Dictionary=kinetic_field.call("car_group_exit",body)
+		if not group.is_empty():
+			if bool(group.edge):
+				super.wreck_contact_exited(group.token)
+			return
+	super.wreck_contact_exited(body)
+
 func process_impacts() -> void:
 	# Do not award damage or apply a second force. Underbody sound requires
 	# an actual upward-normal chassis contact, moving sedan, and missing wheel.
@@ -854,6 +872,37 @@ func process_impacts() -> void:
 				underbody_logged_tick=tick
 				print("RY07_UNDERBODY_CONTACT tick=",tick," missing=",wreck.missing_wheels.size()," impulse_Ns=",absf(Vector3(e.impulse).dot(normal))," speed=",planar(car.linear_velocity).length()," local_y=",car.to_local(point).y)
 			break
+	# Mounted convex cells are one fixed authored module, not six impacts.
+	# Select the strongest real contact sample; never sum replicated cell
+	# manifolds. Only the inherited Yard06 resolver can spend vehicle HP.
+	if is_instance_valid(kinetic_field) and not impact_queue.is_empty():
+		var merged:Dictionary={}
+		var counts:Dictionary={}
+		var retained:Array=[]
+		for e in impact_queue:
+			if not is_instance_id_valid(int(e.body)):
+				continue
+			var body:=instance_from_id(int(e.body)) as Node
+			if not is_instance_valid(body):
+				continue
+			var token:Node=kinetic_field.call("canonical_car_contact",body)
+			if not is_instance_valid(token):
+				retained.append(e)
+				continue
+			var id:=token.get_instance_id()
+			var strength:=planar(Vector3(e.impulse)).length_squared()
+			counts[id]=int(counts.get(id,0))+1
+			if not merged.has(id) or strength>planar(Vector3(merged[id].impulse)).length_squared():
+				var sample:Dictionary=e.duplicate()
+				sample.body=id
+				sample.actual_body=body.get_instance_id()
+				merged[id]=sample
+		for id in merged:
+			var sample:Dictionary=merged[id]
+			retained.append(sample)
+			if trace_mode and int(counts[id])>1:
+				print("RY07_CAR_MODULE_GROUP tick=",tick," token=",id," samples=",counts[id]," actual_body=",sample.actual_body," impulse_Ns=",Vector3(sample.impulse).length())
+		impact_queue.assign(retained)
 	super.process_impacts()
 
 func update_yard_audio(dt:float) -> void:

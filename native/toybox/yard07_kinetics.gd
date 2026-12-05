@@ -16,6 +16,9 @@ var dynamic_count:=0
 var car_id:=0
 var weight:RigidBody3D
 var observed_count:=0
+var car_group_tokens:Dictionary={}
+var car_group_members:Dictionary={}
+var car_group_touches:Dictionary={}
 
 func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool) -> void:
 	host=owner_node
@@ -124,6 +127,50 @@ func add_module(family:String,id:String,origin:Vector3,total_mass:float) -> void
 		cells[str(row.fragment_id)]={"body":b,"visual":visual,"shape":c,"eligible":bool(row.eligible_detach),"detached":false}
 	scene.queue_free()
 	modules[id]={"family":family,"origin":origin,"energy":0.0,"stage":"intact","cells":cells}
+	# A non-colliding ledger key represents the stationary authored module,
+	# not a new physics body. Actual impulse/point/normal still come from solver.
+	var token:=Node3D.new()
+	add_child(token)
+	token.name="KineticModule_"+id.replace(".","_")
+	token.set_meta("weak_panel",true)
+	car_group_tokens[id]=token
+	car_group_touches[id]={}
+
+# The existing vehicle resolver receives one logical mounted-module episode.
+# A detached cell still touching the sedan retains its old logical key until
+# a genuine exit. On subsequent separate contact it is an independent body.
+func car_group_key(body:Node) -> String:
+	var id:=body.get_instance_id()
+	if car_group_members.has(id):
+		return str(car_group_members[id])
+	if bool(body.get_meta("ry07_mounted",false)):
+		return str(body.get_meta("ry07_module",""))
+	return ""
+
+func car_group_enter(body:Node) -> Dictionary:
+	var group:=car_group_key(body)
+	if group.is_empty() or not car_group_tokens.has(group):
+		return {}
+	var touches:Dictionary=car_group_touches[group]
+	var first:=touches.is_empty()
+	var id:=body.get_instance_id()
+	touches[id]=true
+	car_group_members[id]=group
+	return {"token":car_group_tokens[group],"edge":first}
+
+func car_group_exit(body:Node) -> Dictionary:
+	var id:=body.get_instance_id()
+	if not car_group_members.has(id):
+		return {}
+	var group:String=car_group_members[id]
+	car_group_members.erase(id)
+	var touches:Dictionary=car_group_touches[group]
+	touches.erase(id)
+	return {"token":car_group_tokens[group],"edge":touches.is_empty()}
+
+func canonical_car_contact(body:Node) -> Node:
+	var group:=car_group_key(body)
+	return car_group_tokens.get(group)
 
 func mounted_count() -> int:
 	var count:=0

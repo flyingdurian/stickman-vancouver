@@ -363,6 +363,13 @@ try:
  episodes=rows("RY07_ENV_EPISODE ")[episode_n:];stages=rows("RY07_ENV_STAGE ")[stage_n:];detaches=rows("RY07_ENV_DETACH ")[detach_n:]
  report("kinetic_wall_contact",any("kinetic.wall.01" in l and "source=sedan " in l and float(re.search(r"credit_J=([\d.eE+-]+)",l)[1])>0 for l in episodes))
  report("kinetic_wall_fracture",any("module=kinetic.wall.01 state=fractured " in l and int(re.search(r"released=(\d+)",l)[1])>0 for l in stages))
+ # Car damage and module energy are independent accounting paths, both
+ # tied to real solver contacts. A logical mounted-module episode may
+ # consume exactly once even when several convex cells touch the sedan.
+ module_damage=[l for l in rows("RY03_IMPACT ") if "body=KineticModule_kinetic_wall_01 " in l]
+ grouped_samples=[l for l in rows("RY07_CAR_MODULE_GROUP ") if int(re.search(r"samples=(\d+)",l)[1])>1]
+ starts=[re.search(r"episode_start=(\d+)",l)[1] for l in module_damage]
+ report("mounted_module_single_vehicle_damage",bool(grouped_samples) and bool(module_damage) and len(starts)==len(set(starts)))
  episode_keys=[(re.search(r"epoch=(\d+)",l)[1],re.search(r"pair=(\S+)",l)[1],re.search(r"seq=(\d+)",l)[1]) for l in episodes]
  fragment_keys=[(re.search(r"epoch=(\d+)",l)[1],re.search(r"module=(\S+)",l)[1],re.search(r"fragment=(\S+)",l)[1]) for l in detaches]
  report("kinetic_episode_debris_bounds",bool(episodes) and bool(detaches) and len(set(episode_keys))==len(episode_keys) and len(set(fragment_keys))==len(fragment_keys) and all(int(re.search(r"dynamic=(\d+)",l)[1])<=24 for l in detaches) and len(detaches)<=6)
@@ -435,4 +442,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==43 and all(results.values()) else 1)
+sys.exit(0 if len(results)==44 and all(results.values()) else 1)
