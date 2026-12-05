@@ -161,6 +161,26 @@ def power_trial(kind,button,charged=False):
    print("RY07_POWER_TRIAL",kind,attempt,str(e),flush=True)
  return False
 
+def prototype_trial(kind,selector):
+ # No granted equipment, HP, or damage. Test with normal selection and key 5.
+ for steps in (25,31,20,36,15):
+  reset();tap("f");wait_ticks(6)
+  tap(selector);wait_ticks(8)
+  hold(["w"],steps);wait_ticks(15)
+  c=len(rows("RY07_POWER_COMMIT "));h=len(rows("RY07_POWER_CONTACT "));e=len(rows("RY07_POWER_END "))
+  tap("5")
+  try:
+   start=wait_for(lambda:rows("RY07_POWER_COMMIT ")[-1] if len(rows("RY07_POWER_COMMIT "))>c else None,timeout=5)
+   if "kind="+kind+" " not in start:continue
+   done=wait_power_end(kind,e)
+   hits=[l for l in rows("RY07_POWER_CONTACT ")[h:] if "action="+kind+" " in l]
+   print("RY07_PROTOTYPE_TRIAL",kind,steps,start,done,hits,flush=True)
+   if any(re.search(r"damage=[1-9]\d*",l) for l in hits) and len({re.search(r"target=(\S+)",l)[1] for l in hits})==len(hits) and len(hits)<=(2 if kind=="blade_arc" else 1):
+    shot(kind);return True
+  except RuntimeError as exc:
+   print("RY07_PROTOTYPE_TRIAL",kind,steps,str(exc),flush=True)
+ return False
+
 def wait_power_end(kind,n):
  return wait_for(lambda:next((l for l in rows("RY07_POWER_END ")[n:] if "kind="+kind+" " in l),None),timeout=8)
 def grip_trial(do_throw):
@@ -381,6 +401,21 @@ try:
  shot("floor_fracture")
  reset()
  report("floor_reset","modules=2 mounted=20" in rows("RY07_ENV_READY ")[-1])
+ # Back to ordinary arena. Verify actual support and loadout control boundaries.
+ tap("p");wait_ticks(60)
+ report("vehicle_support_actual",any("supported=4 attached=4 " in l and "failed=false" in l and float(re.search(r"thrust_N=([-\d.eE+]+)",l)[1])>0 for l in rows("RY07_TRACTION ")))
+ n=len(rows("RY07_POWER_COMMIT "));tap("5");wait_ticks(60)
+ report("prototype_requires_loadout",len(rows("RY07_POWER_COMMIT "))==n)
+ selection_n=len(rows("RY07_PROTOTYPE "))
+ report("blade_contact",prototype_trial("blade_arc","2"))
+ report("pulse_contact",prototype_trial("pulse_cast","3"))
+ reset();tap("1");wait_ticks(15)
+ selections=rows("RY07_PROTOTYPE ")[selection_n:]
+ inventories={(re.search(r"equipped_tool=(\S+)",l)[1],re.search(r"cash=(\d+)",l)[1]) for l in selections}
+ report("prototype_inventory_unchanged",len(inventories)==1 and any("mode=standard " in l for l in selections) and any("mode=blade_arc " in l for l in selections) and any("mode=pulse_cast " in l for l in selections))
+ mark_n=len(rows("RY07_MARK_SETTING "));tap("4");wait_ticks(12);tap("4");wait_ticks(12)
+ marks=rows("RY07_MARK_SETTING ")[mark_n:]
+ report("optional_mark_toggle",len(marks)==2 and "enabled=true " in marks[0] and "enabled=false " in marks[1])
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -400,4 +435,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==37 and all(results.values()) else 1)
+sys.exit(0 if len(results)==43 and all(results.values()) else 1)

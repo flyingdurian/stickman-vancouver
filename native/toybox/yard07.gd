@@ -215,7 +215,7 @@ func install_prototype_visual() -> void:
 			break
 
 func set_prototype(kind:String) -> void:
-	if not can_power() or not grip_target.is_empty() or charge_tick>=0:
+	if not can_power() or not grip_target.is_empty() or charge_tick>=0 or visual_look!="stylized":
 		return
 	prototype_mode=kind
 	rebuild_player_gear()
@@ -547,6 +547,17 @@ func attack_step(dt:float) -> void:
 		elif power_active=="throw":
 			if phase>=float(clip.markers_s.get("throw_release",.34)) and not grip_target.is_empty():
 				commit_throw(tip)
+		elif power_active=="blade_arc":
+			var sk:Skeleton3D=actors[0].sk
+			var hand:Vector3=sk.global_transform*sk.get_bone_global_pose(sk.find_bone("hand_R")).origin
+			for n in range(7):
+				if power_targets.size()>=cap:
+					break
+				resolve_contact(previous_tip.lerp(tip,float(n)/6.0))
+			for n in range(5):
+				if power_targets.size()>=cap:
+					break
+				resolve_contact(hand.lerp(tip,.2+float(n)/5.0))
 		elif power_active=="pulse_cast":
 			if not strike_done and phase>=float(clip.markers_s.get("cast_release",.38)):
 				strike_done=true

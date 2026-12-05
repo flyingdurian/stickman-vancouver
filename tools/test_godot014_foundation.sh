@@ -206,6 +206,10 @@ if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/runtime.log"; then exit 1; f
 grep -q 'RY06_FOUNDATION_RESULT passed=26 total=26' "$out/condition.log"
 if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/condition.log"; then exit 1; fi
 
+"$engine" --headless --path "$work/project" --script res://test_yard07_support.gd 2>&1 | tee "$out/support.log"
+grep -q 'RY07_SUPPORT_RESULT passed=8 total=8' "$out/support.log"
+if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/support.log"; then exit 1; fi
+
 # Stage-specific actual normal-input proof; not a release or full acceptance.
 mkdir -p "$out/yard07"
 xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot014_controls.py" "$engine" "$work/project" "$out/yard07" 2>&1 | tee "$out/yard07/graphical.log"
