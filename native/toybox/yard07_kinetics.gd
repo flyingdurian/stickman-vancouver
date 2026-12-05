@@ -14,8 +14,10 @@ var episodes:Dictionary={}
 var queue:Array=[]
 var dynamic_count:=0
 var car_id:=0
+var weight:RigidBody3D
+var observed_count:=0
 
-func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool) -> void:
+func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool) -> void:
 	host=owner_node
 	maps=manifest.modules
 	policy=sim
@@ -23,9 +25,44 @@ func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,
 	car_id=vehicle.get_instance_id()
 	# Isolated from the existing sparring/chain/forward-crash test routes.
 	add_module("wall_panel","kinetic.wall.01",Vector3(7,0,7.6) if lane_mode else Vector3(-6,0,9.5),26.0)
-	add_module("floor_tile","kinetic.floor.01",Vector3(-6,.22,7.5),16.0)
+	add_module("floor_tile","kinetic.floor.01",Vector3(0,.22,.8) if floor_bay else Vector3(-6,.22,7.5),16.0)
+	if floor_bay:
+		setup_weight()
 	register_source(vehicle,"sedan")
 	print("RY07_ENV_READY epoch=",epoch," modules=",modules.size()," mounted=",mounted_count())
+
+# Ordinary-control, gravity-only fixture. No impulse is applied by this path.
+func setup_weight() -> void:
+	weight=SENSOR.new()
+	add_child(weight)
+	weight.name="FloorTestWeight"
+	weight.position=Vector3(0,4.5,.8)
+	weight.mass=100.0
+	weight.freeze=true
+	weight.continuous_cd=true
+	weight.set("min_impulse",.05)
+	var c:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=Vector3(.72,.55,.72)
+	c.shape=box
+	weight.add_child(c)
+	var mesh:=MeshInstance3D.new()
+	var cube:=BoxMesh.new()
+	cube.size=box.size
+	mesh.mesh=cube
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=Color("#e9a64b")
+	mesh.material_override=material
+	weight.add_child(mesh)
+	register_source(weight,"gravity_weight")
+
+func release_weight() -> void:
+	if not is_instance_valid(weight) or not weight.freeze:
+		return
+	weight.freeze=false
+	weight.sleeping=false
+	print("RY07_FLOOR_WEIGHT_RELEASE epoch=",epoch," tick=",tick," mass=",weight.mass," height=",weight.position.y)
+	host.call("notify","Gravity weight released • solver contact determines damage")
 
 func v3(row:Array) -> Vector3:
 	return Vector3(float(row[0]),float(row[1]),float(row[2]))
@@ -113,12 +150,12 @@ func pair_key(source:int,module_id:String) -> String:
 	return str(source)+":"+module_id
 
 func new_pair() -> Dictionary:
-	return {"touching":{},"left":-999,"seq":1,"consumed":false}
+	return {"touching":{},"left":-999,"seq":1,"consumed":false,"observed":false}
 
 func entered(other:Node,source:int) -> void:
-	if not is_instance_valid(other) or not other.has_meta("ry07_module"):
+	if not is_instance_valid(other) or (not other.has_meta("ry07_module") and other.get_instance_id()!=car_id):
 		return
-	var id:String=str(other.get_meta("ry07_module"))
+	var id:String=str(other.get_meta("ry07_module",""))
 	var key:=pair_key(source,id)
 	if not episodes.has(key) and episodes.size()>=int(policy.kinetic.max_epoch_records):
 		return
@@ -126,13 +163,14 @@ func entered(other:Node,source:int) -> void:
 	if row.touching.is_empty() and int(row.left)>=0 and tick-int(row.left)>=5:
 		row.seq=int(row.seq)+1
 		row.consumed=false
+		row.observed=false
 	row.touching[other.get_instance_id()]=true
 	episodes[key]=row
 
 func exited(other:Node,source:int) -> void:
-	if not is_instance_valid(other) or not other.has_meta("ry07_module"):
+	if not is_instance_valid(other) or (not other.has_meta("ry07_module") and other.get_instance_id()!=car_id):
 		return
-	var key:=pair_key(source,str(other.get_meta("ry07_module")))
+	var key:=pair_key(source,str(other.get_meta("ry07_module","")))
 	if not episodes.has(key):
 		return
 	var row:Dictionary=episodes[key]
@@ -171,17 +209,23 @@ func step(now:int) -> void:
 		var other:=instance_from_id(int(e.other)) as Node3D
 		if not is_instance_valid(source) or not is_instance_valid(other):
 			continue
-		if str(e.module).is_empty():
-			if Vector3(e.impulse).length()>.5:
-				print("RY07_ENV_VEHICLE_CONTACT epoch=",epoch," tick=",tick," source=",source.get_meta("ry07_source_kind","unknown")," impulse_Ns=",Vector3(e.impulse).length()," existing_resolver=true")
-			continue
-		if not bool(other.get_meta("ry07_mounted",false)) or not modules.has(e.module):
+		var is_vehicle:bool=str(e.module).is_empty()
+		if not is_vehicle and (not bool(other.get_meta("ry07_mounted",false)) or not modules.has(e.module)):
 			continue
 		if not episodes.has(key):
 			if episodes.size()>=int(policy.kinetic.max_epoch_records):
 				continue
 			episodes[key]=new_pair()
 		var pair:Dictionary=episodes[key]
+		# Contact observations are distinct from accepted damage energy. A low
+		# mass ragdoll can transfer real impulse without earning a fracture.
+		if not bool(pair.observed) and Vector3(e.impulse).length()>.05 and observed_count<int(policy.kinetic.max_epoch_records):
+			pair.observed=true
+			pair.touching[int(e.other)]=true
+			observed_count+=1
+			print("RY07_KINETIC_CONTACT epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," target=",("sedan" if is_vehicle else str(e.module))," source=",source.get_meta("ry07_source_kind","unknown")," actor=",source.get_meta("actor_id","none")," launch=",source.get_meta("ry07_launch_id","none")," impulse_Ns=",Vector3(e.impulse).length())
+		if is_vehicle:
+			continue
 		if bool(pair.consumed):
 			continue
 		# A manifold's strongest resolved normal contact is counted once for

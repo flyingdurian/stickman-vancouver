@@ -350,6 +350,37 @@ try:
  shot("modular_wall")
  reset()
  report("kinetic_reset",any("modules=2 mounted=20" in l for l in rows("RY07_ENV_READY ")[-1:]) and "lane=true" in rows("RY07_ENV_MODE ")[-1])
+ # P changes layout only at reset. Z releases a real gravity-driven weight.
+ tap("p");wait_ticks(60)
+ report("floor_bay_loaded","floor_bay=true" in rows("RY07_ENV_MODE ")[-1])
+ contact_n=len(rows("RY07_KINETIC_CONTACT "));throw_n=len(rows("RY07_THROW "))
+ floor_contact=False;car_contact=False
+ for attempt in range(3):
+  if grip_trial(True):
+   wait_ticks(100)
+   throws=rows("RY07_THROW ")[throw_n:]
+   ids={re.search(r"id=(\S+)",l)[1] for l in throws}
+   contacts=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "source=ragdoll " in l and re.search(r"launch=(\S+)",l)[1] in ids and float(re.search(r"impulse_Ns=([\d.eE+-]+)",l)[1])>0]
+   floor_contact=floor_contact or any("target=kinetic.floor.01 " in l for l in contacts)
+   car_contact=car_contact or any("target=sedan " in l for l in contacts)
+   print("RY07_CHARACTER_CHAIN",attempt,contacts,flush=True)
+   if floor_contact and car_contact:break
+ report("character_floor_contact",floor_contact)
+ report("character_vehicle_contact",car_contact)
+ shot("character_chain")
+ reset();st=len(rows("RY07_ENV_STAGE "));ep=len(rows("RY07_ENV_EPISODE "));de=len(rows("RY07_ENV_DETACH "));weight_n=len(rows("RY07_FLOOR_WEIGHT_RELEASE "))
+ wait_ticks(30)
+ report("floor_no_scripted_damage",len(rows("RY07_ENV_STAGE "))==st and len(rows("RY07_FLOOR_WEIGHT_RELEASE "))==weight_n)
+ tap("z");wait_ticks(135)
+ floor_ep=[l for l in rows("RY07_ENV_EPISODE ")[ep:] if "kinetic.floor.01" in l and "source=gravity_weight " in l]
+ floor_st=[l for l in rows("RY07_ENV_STAGE ")[st:] if "module=kinetic.floor.01 " in l]
+ floor_de=[l for l in rows("RY07_ENV_DETACH ")[de:] if "module=kinetic.floor.01 " in l]
+ report("floor_solver_fracture",len(rows("RY07_FLOOR_WEIGHT_RELEASE "))==weight_n+1 and bool(floor_ep) and any("state=fractured " in l for l in floor_st) and 0<len(floor_de)<=5)
+ report("floor_eligible_fragments",bool(floor_de) and len({re.search(r"fragment=(\S+)",l)[1] for l in floor_de})==len(floor_de) and all(re.search(r"fragment=(\S+)",l)[1] in {"floor_tile.f01","floor_tile.f03","floor_tile.f04","floor_tile.f05","floor_tile.f07"} for l in floor_de))
+ print("RY07_FLOOR_TRIAL",floor_ep,floor_st,floor_de,flush=True)
+ shot("floor_fracture")
+ reset()
+ report("floor_reset","modules=2 mounted=20" in rows("RY07_ENV_READY ")[-1])
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -369,4 +400,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==30 and all(results.values()) else 1)
+sys.exit(0 if len(results)==37 and all(results.values()) else 1)
