@@ -7,14 +7,17 @@ on:
       - 'native/toybox/yard06*'
       - 'native/toybox/test_yard06*'
       - 'tools/test_godot013_foundation.sh'
+      - 'tools/test_godot013_internal.py'
       - '.github/workflows/engine013-foundation.yml'
 permissions:
   contents: read
 jobs:
   foundation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Import and validate actual Godot source and deterministic fixtures
-        run: bash tools/test_godot013_foundation.sh
+      - name: Install internal graphical test dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
+      - name: Import and validate actual Godot source, fixtures and keyboard controls
+        run: ENGINE013_GRAPHICAL=1 bash tools/test_godot013_foundation.sh
