@@ -1,0 +1,22 @@
+{
+  "high_kick_R": {
+    "frames": 37,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 54.69570393242116
+  },
+  "step_heavy_R": {
+    "frames": 30,
+    "min_key_skin_y_m": -2.7755575615628914e-16,
+    "max_ik_clamp_m": 0,
+    "max_key_rotation_step_deg": 54.56223393057599
+  },
+  "high_kick_L": {
+    "derived_mirror_of": "high_kick_R",
+    "frames": 37
+  },
+  "step_heavy_L": {
+    "derived_mirror_of": "step_heavy_R",
+    "frames": 30
+  }
+}
