@@ -354,6 +354,25 @@ try:
   touched={re.search(r"region=(\S+)",l)[1] for l in actual}
   mixed=mixed or ({"front","rear"}.issubset(touched) and bool(touched&{"side_L","side_R"}))
   set_view("left" if region=="side_L" else "right");wait_ticks(18);shot("severe_"+region)
+ # Keep mixed-region validation separate from the severe side destruction
+ # trial: deliberately destroying a side first can consume the HP budget.
+ # A fresh sedan must still demonstrate all three actual regions without
+ # resetting between the contacts. No impact or state injection.
+ if not mixed:
+  for steer in ("d","a"):
+   reset();enter();n=len(rows("RY06_CRUSH "))
+   hold(["w",steer],126);hold(["w"],40);hold(["space"],60)
+   for direction,x,z in [("s",7,-15.3),("w",7,9)]:
+    if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
+    drive_toward(direction,x,z,540,True)
+    if any("failed_after=true" in l for l in rows("RY06_CRUSH ")[n:]):
+     wait_ticks(90) # genuine post-cutout coast, no forced brake/velocity
+     break
+    hold(["space"],60)
+   touched={re.search(r"region=(\S+)",l)[1] for l in rows("RY06_CRUSH ")[n:]}
+   mixed={"front","rear"}.issubset(touched) and bool(touched&{"side_L","side_R"})
+   print("MIXED_ROUTE",steer,sorted(touched),"passed",mixed,flush=True)
+   if mixed:shot("mixed_regions");break
  report("severe_side_door_detach",doors)
  report("damaged_wheel_detach",wheels)
  report("mixed_region_same_vehicle",mixed)
@@ -387,10 +406,15 @@ try:
  # keep that attack's intended commitment instead of extending ragdoll time.
  variants={"grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike"}
  found=set()
- for i in range(12):
+ for i in range(20):
+  wanted_variant=("grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike")[i%4]
+  if i>=12 and wanted_variant in found:continue
   reset()
   if i%4>=2:tap("j");wait_ticks(45) # alternate limb via real whiff
-  tap("f");wait_ticks(6);hold(["w"],41);wait_ticks(15)
+  # Additional ordinary-input trials vary initial spacing by 2-4 ticks;
+  # the previous run demonstrated 3/4 but never committed the left kick.
+  approach_ticks=41 if i<12 else (43 if i<16 else 45)
+  tap("f");wait_ticks(6);hold(["w"],approach_ticks);wait_ticks(15)
   n=len(rows("FEEL_FALL "));base=len(rows("RY06_LIVE_GROUND "));ended=len(rows("RY06_ROOT_END "))
   key("keydown","w");wait_ticks(9)
   try:
@@ -405,7 +429,7 @@ try:
   # after which the authored .28-.32 s active frame hit a recovering pose.
   # Sweep three ordinary approach timings, never modify target recovery.
   direction=None;start=tick();requested=False
-  request_range=(1.55,1.75,1.35)[i//4]
+  request_range=(1.55,1.75,1.35,1.50,1.60)[i//4]
   button="l" if i%2==0 else "k"
   try:
    while tick()-start<36:
