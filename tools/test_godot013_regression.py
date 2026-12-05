@@ -258,37 +258,45 @@ try:
  finally:key("keyup","w")
  steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
  report("step_heavy_collision_clipped",any(math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<.025 and math.hypot(vec(l,"requested_root_m")[0],vec(l,"requested_root_m")[2])>=.10 for l in steps))
- # Use actual high-kick knockdown; navigate to the live rag anchor using
- # ordinary directional keys. Standing heavies do not always exceed poise.
+ # Use the actual lower-impulse step-heavy knockdown demonstrated above.
+ # A high launch creates too much separation for a guaranteed grounded followup;
+ # keep that attack's intended commitment instead of extending ragdoll time.
  variants={"grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike"}
  found=set()
  for i in range(12):
-  engage()
-  if i%4>=2:
-   tap("j");wait_ticks(30)
-  if i%3==1:hold(["w"],6);wait_ticks(8)
-  if i%3==2:hold(["s"],6);wait_ticks(8)
-  n=len(rows("RY06_LAUNCH "));base=len(rows("RY06_LIVE_GROUND "))
+  reset()
+  if i%4>=2:tap("j");wait_ticks(45) # alternate limb via real whiff
+  tap("f");wait_ticks(6);hold(["w"],41);wait_ticks(15)
+  n=len(rows("FEEL_FALL "));base=len(rows("RY06_LIVE_GROUND "));ended=len(rows("RY06_ROOT_END "))
+  key("keydown","w");wait_ticks(9)
   try:
-   launch_key("l",shift=True)
-   wait_for(lambda:any("target=toybox.brace action=" in l for l in rows("RY06_LAUNCH ")[n:]),timeout=3)
+   tap("k")
+   wait_for(lambda:any("id=toybox.brace " in l for l in rows("FEEL_FALL ")[n:]),timeout=3)
+   wait_for(lambda:len(rows("RY06_ROOT_END "))>ended,timeout=3)
   except RuntimeError:continue
-  # Wait only for the remaining high-kick animation; do not wait through recovery.
-  try:
-   wait_for(lambda:rows("RY06_ROOT_END ")[-1:] and "clip=high_kick_" in rows("RY06_ROOT_END ")[-1],timeout=3)
-  except RuntimeError:continue
+  finally:key("keyup","w")
   n=len(rows("RY03_HIT "));focus=len(rows("RY05_GROUNDED_SELECT "))
-  for _ in range(6):
-   live=rows("RY06_LIVE_GROUND ")[base:]
-   if not live or tick()-int(num(live[-1],"tick"))>12:break
-   l=live[-1]
-   if num(l,"remaining_s")<.30:break
-   target=vec(l,"pos");player=walk_row()
-   dx=target[0]-player[0];dz=target[2]-player[2]
-   d=math.hypot(dx,dz)
-   if d<=1.04:break
-   direction=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
-   hold([direction],6);wait_ticks(3)
+  # Continuous movement accelerates normally; do not repeatedly stop and
+  # restart as in the earlier high-launch test. Request attack during the
+  # ordinary approach and let its authored brake/plant preparation run.
+  direction=None;start=tick()
+  try:
+   while tick()-start<48:
+    live=rows("RY06_LIVE_GROUND ")[base:]
+    if not live or tick()-int(num(live[-1],"tick"))>12:break
+    l=live[-1]
+    if num(l,"remaining_s")<.38:break
+    target=vec(l,"pos");player=walk_row()
+    dx=target[0]-player[0];dz=target[2]-player[2]
+    d=math.hypot(dx,dz)
+    if d<=1.08:break
+    wanted=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
+    if wanted!=direction:
+     if direction:key("keyup",direction)
+     key("keydown",wanted);direction=wanted
+    wait_ticks(6)
+  finally:
+   if direction:key("keyup",direction)
   tap("l" if i%2==0 else "k");wait_ticks(58)
   for l in rows("RY03_HIT ")[n:]:
    m=re.search(r"grounded=true.*clip=(\S+)",l)
