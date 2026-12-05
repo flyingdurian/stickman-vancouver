@@ -858,7 +858,7 @@ func process_impacts() -> void:
 
 func update_yard_audio(dt:float) -> void:
 	super.update_yard_audio(dt)
-	var scrape:=not wreck.missing_wheels.is_empty() and planar(car.linear_velocity).length()>.55 and tick-last_underbody_tick<=6
+	var scrape:bool=not wreck.missing_wheels.is_empty() and planar(car.linear_velocity).length()>.55 and tick-last_underbody_tick<=6
 	kinetic_loop("wheel_scrape",scrape)
 	if scrape:
 		state_loop("drag_loop",false,-25.0)
