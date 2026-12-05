@@ -1,0 +1,55 @@
+{
+  "id": "GAMEPLAY-005",
+  "version": "1.0.0",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original fictional project-authored code/data; commercial redistribution and modification permitted for project",
+  "compatibility": {
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "gp002": "365370afe523c475620e1acc484d294a56c5171f",
+    "gp003": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+    "gp004": "7a32559c0f271a711fc3b0280039fc34ad7e5110"
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "reach": "mm fictional rig envelope",
+    "resource": "milli-points",
+    "scale": "per mille",
+    "heading": "actor-local millidegrees",
+    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless",
+    "launch": "N s only from existing engine-calibrated impulse budgets; dimensionless intensity/lift multipliers; no fixed velocity",
+    "kinetic": "engine-resolved N s, kg, m/s, J; no authored real-world weapon model"
+  },
+  "limitations": [
+    "Pinned earlier GP PRs separate from main",
+    "ART/SIM/audio actual runtime bindings pending",
+    "No native gameplay/physics/Node CLI/creative acceptance"
+  ],
+  "evidence": "data/gameplay/combat_v4/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v4/rules.json",
+      "sha256": "bb32f16184abbc5622fb01a9a14df5184d76f5d74f6a96739d69298e18f96abe",
+      "bytes": 15126
+    },
+    {
+      "path": "data/gameplay/combat_v4/reference.cjs",
+      "sha256": "7bb26d7f14d1cfbf85784c2e3410e8c68db0d65a675695eaaf15aae9126a3dfb",
+      "bytes": 30569
+    },
+    {
+      "path": "data/gameplay/combat_v4/tests.cjs",
+      "sha256": "480f586a12677f3bdc4f19e98190cd4852060bcadbe03b2c18102248803c9a7b",
+      "bytes": 18715
+    },
+    {
+      "path": "data/gameplay/combat_v4/README.md",
+      "sha256": "1fcf31848fd425b9cdec1d0cf23b82a4e9d412a984a5ce6860b777a3ef0e7cf3",
+      "bytes": 10134
+    },
+    {
+      "path": "data/gameplay/combat_v4/validation.json",
+      "sha256": "e33976855192c77f2d66f37fb10fcf563ce8a6dffc30581627a9f30663ffdd69",
+      "bytes": 4732
+    }
+  ]
+}
