@@ -90,6 +90,21 @@
     ],
     "bob": [
       "evade_back"
+    ],
+    "launch_R": [
+      "high_kick_R"
+    ],
+    "boss_slam": [
+      "showboat_burst_R"
+    ],
+    "boss_sweep": [
+      "rebound_spin_R"
+    ],
+    "blade_R": [
+      "blade_arc_R"
+    ],
+    "ranged_R": [
+      "pulse_cast_R"
     ]
   },
   "combo": {
@@ -642,7 +657,9 @@
       ],
       "phase_bp": 5500,
       "skill": "shoulder_rush",
-      "style": "slow frontal pressure; punish whiff"
+      "style": "slow frontal pressure; punish whiff",
+      "phase2_cooldown_permille": 850,
+      "phase2_behavior": "shorter skill cooldown, same telegraph and full recovery"
     },
     "toybox.rebound": {
       "hp_target": 105,
@@ -652,7 +669,9 @@
       ],
       "phase_bp": 6500,
       "skill": "rebound_spin",
-      "style": "mobile flank, then broad readable sweep"
+      "style": "mobile flank, then broad readable sweep",
+      "phase2_cooldown_permille": 800,
+      "phase2_behavior": "shorter spin cooldown, same cap/telegraph"
     },
     "toybox.rare_showboat": {
       "hp_target": 140,
@@ -663,7 +682,9 @@
       ],
       "phase_bp": 6000,
       "skill": "showboat_burst",
-      "style": "long warning and area denial; punish recovery"
+      "style": "long warning and area denial; punish recovery",
+      "phase2_cooldown_permille": 1000,
+      "phase2_behavior": "area skill unlocks only below 60% HP, long warning and recovery"
     }
   },
   "controls": {
@@ -714,11 +735,31 @@
     "optional_damage_visuals": true,
     "level_min": 2,
     "cosmetic_only": true,
-    "never_creates_loot": true
+    "never_creates_loot": true,
+    "damage_visuals_default": false
   },
   "kinetic": {
     "terminal_launch": true,
     "env_episodes": "confirmed separated solver episode only; no direct environment damage from combat",
-    "max_episode_ledger": 4096
+    "max_episode_ledger": 4096,
+    "allowed_families": [
+      "yard07.wall_panel",
+      "yard07.floor_tile",
+      "sedan_existing_component"
+    ]
+  },
+  "prototype": {
+    "blade": {
+      "id": "blade_arc_R",
+      "label": "Ribbon Arc",
+      "mode": "explicit sandbox test loadout only",
+      "source": "blade_tip_R"
+    },
+    "pulse": {
+      "id": "pulse_cast_R",
+      "label": "Glow Popper",
+      "mode": "explicit sandbox test loadout only",
+      "source": "pulse_proxy_R"
+    }
   }
 }
