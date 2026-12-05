@@ -225,6 +225,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 	var local_n:=car.global_basis.inverse()*impact_normal
 	var side_contact:=absf(local_n.x)>absf(local_n.z)*1.15 and absf(local.x)>.70
 	var region: String=("side_L" if local.x>0 else "side_R") if side_contact else ("front" if local.z>1.25 else ("rear" if local.z< -1.25 else ("side_L" if local.x>0 else "side_R")))
+	var failed_before:bool=wreck.failed
 	var event:Dictionary=wreck.impact(region,dv,hard,side_contact,car_hp)
 	if event.is_empty():
 		return
@@ -289,7 +290,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 		shape.set_deferred("size",Vector3(1.9-left_loss-right_loss,1.1,4.4-front_loss-rear_loss))
 		vehicle_body_shape.set_deferred("position",Vector3((right_loss-left_loss)*.5,0,(rear_loss-front_loss)*.5))
 	print("RY04_DAMAGE region=",region," score=",score," stage=",stage," point=",local," dv=",dv)
-	print("RY06_CRUSH serial=",event.serial," region=",region," before=",event.before," after=",event.after," stage=",event.stage," hp=",car_hp)
+	print("RY06_CRUSH serial=",event.serial," region=",region," before=",event.before," after=",event.after," stage=",event.stage," hp=",car_hp," tick=",tick," failed_before=",failed_before," failed_after=",wreck.failed)
 	if event.condition.failed and not failure_reported:
 		failure_reported=true
 		notify("POWERTRAIN FAILED • coast, brake and exit")
@@ -1103,6 +1104,8 @@ func step_npc(a:Dictionary,dt:float) -> void:
 				plant_count=0
 				a.telegraph=0.0
 				state="RECOVER"
+				if trace_mode:
+					print("RY06_NPC_END actor=",a.id," tier=",tier," ack=",a.npc_serial," tick=",tick," recovery_ms=",roundi(float(a.cd)*1000))
 		elif a.stagger<=0 and a.blend<=0:
 			var reach_band:=float(gp4.actions.kick.reach)/1000*float(tuning.approach_band_fraction)
 			if motor.length()>.12 and dist<=reach_band+.20:
@@ -1175,8 +1178,14 @@ func step_npc(a:Dictionary,dt:float) -> void:
 	a.plant_count=plant_count
 	a.knock=Vector3(a.knock).move_toward(Vector3.ZERO,dt*6)
 	b.velocity=Vector3(motor.x+Vector3(a.knock).x+root_delta.x/dt,b.velocity.y-18*dt if not b.is_on_floor() else 0,motor.z+Vector3(a.knock).z+root_delta.z/dt)
+	var before_move:=b.position
 	b.move_and_slide()
 	pose(a,dt,motor.length())
+	if trace_mode and a.aggressive and tick%6==0:
+		var active:bool=committed or not str(a.get("npc_clip","")).is_empty()
+		var actual_m:=planar(b.position-before_move).length()
+		var locked:float=Vector3(a.facing).dot(Vector3(a.get("commit_heading",a.facing))) if active else 1.0
+		print("RY06_NPC_PROOF actor=",a.id," tier=",tier," tick=",tick," ack=",a.get("npc_serial",0)," state=",state.split(" ")[0]," committed=",active," range=",dist," mobility=",leg_mobility(a)," motor_mps=",motor.length()," recoil_mps=",planar(Vector3(a.knock)).length()," root_m=",root_delta.length()," actual_m=",actual_m," actual_mps=",actual_m/dt," locked_dot=",locked)
 	a.label.text="%s  %d HP • %s" % [cfg.label,a.hp,state]
 	if trace_mode and tick%30==0:
 		print("RY04_ACTOR tick=",tick," actor=",a.id," tier=",tier," pos=",b.position," hp=",a.hp," mobility=",leg_mobility(a)," state=",state," speed=",planar(b.velocity).length()," light_streak=",a.get("light_streak",0))
