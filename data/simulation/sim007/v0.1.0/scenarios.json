@@ -1,0 +1,5016 @@
+{
+  "task_id": "SIM-007",
+  "asset_version": "0.1.0",
+  "format": "fictional engine-neutral local snapshots; no actual physics or runtime authority",
+  "cases": [
+    {
+      "id": "rotation_and_roles",
+      "kind": "group",
+      "steps": [
+        {
+          "t": 0,
+          "actors": [
+            {
+              "id": "a",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "c",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "d",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        },
+        {
+          "t": 2600,
+          "actors": [
+            {
+              "id": "a",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "c",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": [
+            "a"
+          ]
+        },
+        {
+          "t": 2700,
+          "actors": [
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "c",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        },
+        {
+          "t": 3149,
+          "actors": [
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "c",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        },
+        {
+          "t": 3150,
+          "actors": [
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "c",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        }
+      ],
+      "expected": {
+        "grants": [
+          "a",
+          "a",
+          null,
+          null,
+          "b"
+        ],
+        "first_roles": {
+          "a": "primary",
+          "b": "flank_L",
+          "c": "flank_R",
+          "d": "support"
+        }
+      }
+    },
+    {
+      "id": "conflict_fail_closed",
+      "kind": "group",
+      "steps": [
+        {
+          "t": 0,
+          "actors": [
+            {
+              "id": "a",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "t": 100,
+          "actors": [
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": [
+            "a"
+          ]
+        },
+        {
+          "t": 200,
+          "actors": [
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        },
+        {
+          "t": 650,
+          "actors": [
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        }
+      ],
+      "expected": {
+        "grants": [
+          null,
+          "a",
+          null,
+          "b"
+        ],
+        "conflicts": 1
+      }
+    },
+    {
+      "id": "civilian_never_attack",
+      "kind": "group",
+      "steps": [
+        {
+          "t": 0,
+          "actors": [
+            {
+              "id": "civil",
+              "hostile": false,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "ambient",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true,
+              "ambient": true
+            },
+            {
+              "id": "hidden",
+              "hostile": true,
+              "visible": false,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        }
+      ],
+      "expected": {
+        "grants": [
+          null
+        ],
+        "first_roles": {
+          "ambient": "ambient",
+          "civil": "ambient",
+          "hidden": "support"
+        }
+      }
+    },
+    {
+      "id": "flank_clearance",
+      "kind": "group",
+      "steps": [
+        {
+          "t": 0,
+          "actors": [
+            {
+              "id": "a",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            },
+            {
+              "id": "b",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 1.8,
+              "lateral_clear": false
+            },
+            {
+              "id": "c",
+              "hostile": true,
+              "visible": true,
+              "ready": true,
+              "distance_m": 4,
+              "lateral_clear": true
+            },
+            {
+              "id": "d",
+              "hostile": true,
+              "visible": true,
+              "ready": false,
+              "distance_m": 1.8,
+              "lateral_clear": true
+            }
+          ],
+          "busy": []
+        }
+      ],
+      "expected": {
+        "first_roles": {
+          "a": "primary",
+          "b": "support",
+          "c": "support",
+          "d": "support"
+        }
+      }
+    },
+    {
+      "id": "brace_skill",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          "shoulder_rush_R"
+        ]
+      }
+    },
+    {
+      "id": "rebound_skill",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          "rebound_spin_R"
+        ]
+      }
+    },
+    {
+      "id": "showboat_skill",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "showboat",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "showboat_burst_R",
+              "verified": true,
+              "reach_m": 2.1,
+              "cost_milli": 40000,
+              "startup_ms": 580,
+              "recovery_ms": 800
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          "showboat_burst_R"
+        ]
+      }
+    },
+    {
+      "id": "phase_gate",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "showboat",
+          "phase": 1,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "showboat_burst_R",
+              "verified": true,
+              "reach_m": 2.1,
+              "cost_milli": 40000,
+              "startup_ms": 580,
+              "recovery_ms": 800
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "cue_delay",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 900,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        },
+        {
+          "t": 1100,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 1200,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        },
+        {
+          "t": 2000,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 0,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "boss_plant_slot",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": false,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        },
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": false,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        },
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": false,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        },
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": false,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "boss_cooldown",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 5999,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 5399,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": 1000,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        },
+        {
+          "t": 6000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 5400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": 1000,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          null,
+          "shoulder_rush_R"
+        ]
+      }
+    },
+    {
+      "id": "boss_no_unverified_or_fast",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "showboat",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "showboat_burst_R",
+              "verified": false,
+              "reach_m": 1.1,
+              "cost_milli": 1,
+              "startup_ms": 600,
+              "recovery_ms": 1000
+            }
+          ]
+        },
+        {
+          "t": 1000,
+          "boss": "showboat",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "showboat_burst_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 1,
+              "startup_ms": 100,
+              "recovery_ms": 1000
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "boss_no_hidden_cue",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": false,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        },
+        {
+          "t": 1000,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 2,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        },
+        {
+          "t": 1000,
+          "boss": "rebound",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 0,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "rebound_spin_R",
+              "verified": true,
+              "reach_m": 1.35,
+              "cost_milli": 28000,
+              "startup_ms": 340,
+              "recovery_ms": 520
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "actions": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "chain_resolved_only",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "character.a",
+          "b": "car.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "e1"
+        },
+        {
+          "id": "2",
+          "a": "car.a",
+          "b": "wall.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        },
+        {
+          "id": "3",
+          "a": "character.a",
+          "b": "floor.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.floor_tile",
+          "epoch": "e1",
+          "module_registered": true
+        },
+        {
+          "id": "4",
+          "a": "car.a",
+          "b": "wall.b",
+          "resolved": false,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        }
+      ],
+      "expected": {
+        "accepted": 3,
+        "rejected": 1,
+        "credits": [
+          700,
+          700,
+          700
+        ],
+        "stages": [
+          "wall.a:fractured",
+          "floor.a:damaged"
+        ]
+      }
+    },
+    {
+      "id": "same_contact_replay",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        },
+        {
+          "id": "1",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        },
+        {
+          "id": "2",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": false,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "rejected": 2,
+        "stages": [
+          "b:fractured"
+        ]
+      }
+    },
+    {
+      "id": "separated_repeat_progress",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "wall",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 200,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        },
+        {
+          "id": "2",
+          "a": "a",
+          "b": "wall",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 450,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        }
+      ],
+      "expected": {
+        "accepted": 2,
+        "stages": [
+          "wall:damaged",
+          "wall:fractured"
+        ]
+      }
+    },
+    {
+      "id": "energy_clamp",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 5000,
+          "kind": "physical",
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "credits": [
+          800
+        ]
+      }
+    },
+    {
+      "id": "impulse_envelope",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 900,
+          "impulse_ns": [
+            900,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "epoch": "e1"
+        },
+        {
+          "id": "2",
+          "a": "a",
+          "b": "c",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            10,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 0,
+        "rejected": 2
+      }
+    },
+    {
+      "id": "invalid_evidence",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "epoch": "e1"
+        },
+        {
+          "id": "2",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 0,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "epoch": "e1"
+        },
+        {
+          "id": "3",
+          "a": "a",
+          "b": "c",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": -1,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "epoch": "e1"
+        },
+        {
+          "id": "4",
+          "a": "a",
+          "b": "d",
+          "resolved": true,
+          "new_episode": false,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "epoch": "e1"
+        },
+        {
+          "id": "5",
+          "a": "a",
+          "b": "e",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": -1,
+          "kind": "physical",
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 0,
+        "rejected": 5
+      }
+    },
+    {
+      "id": "area_dedupe",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "boss",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "2",
+          "a": "boss",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "3",
+          "a": "boss",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "4",
+          "a": "boss",
+          "b": "c",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "5",
+          "a": "boss",
+          "b": "d",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "6",
+          "a": "boss",
+          "b": "e",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "7",
+          "a": "a",
+          "b": "wall",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "epoch": "e1",
+          "module_registered": true
+        }
+      ],
+      "expected": {
+        "accepted": 5,
+        "rejected": 2,
+        "stages": [
+          "wall:fractured"
+        ]
+      }
+    },
+    {
+      "id": "activation_scoped_actor",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "boss1",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "2",
+          "a": "boss2",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "activation": "x",
+          "epoch": "e1",
+          "action_id": "burst_R"
+        },
+        {
+          "id": "3",
+          "a": "a",
+          "b": "floor",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.floor_tile",
+          "epoch": "e1",
+          "module_registered": true
+        }
+      ],
+      "expected": {
+        "accepted": 3
+      }
+    },
+    {
+      "id": "bilateral_regions",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "car",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "component": "door_front_L",
+          "epoch": "e1"
+        },
+        {
+          "id": "2",
+          "a": "b",
+          "b": "car",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_R",
+          "component": "door_front_R",
+          "epoch": "e1"
+        },
+        {
+          "id": "3",
+          "a": "a",
+          "b": "car",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "component": "wheel_front_L",
+          "epoch": "e1"
+        },
+        {
+          "id": "4",
+          "a": "b",
+          "b": "car",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_R",
+          "component": "wheel_front_R",
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 4,
+        "components": [
+          "door_front_L",
+          "door_front_R",
+          "wheel_front_L",
+          "wheel_front_R"
+        ]
+      }
+    },
+    {
+      "id": "terminal_secondary_contact",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "failed_car",
+          "b": "wall",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.wall_panel",
+          "terminal": true,
+          "epoch": "e1",
+          "module_registered": true
+        },
+        {
+          "id": "2",
+          "a": "failed_car",
+          "b": "floor",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "yard07.floor_tile",
+          "terminal": true,
+          "epoch": "e1",
+          "module_registered": true
+        }
+      ],
+      "expected": {
+        "accepted": 2
+      }
+    },
+    {
+      "id": "no_fracture_for_unknown_family",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "1",
+          "a": "a",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "family": "unregistered",
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "stages": []
+      }
+    },
+    {
+      "id": "bounded_debris",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f2",
+          "t": 1,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f2.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f3",
+          "t": 2,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f3.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f4",
+          "t": 3,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f4.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f5",
+          "t": 4,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f5.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 24,
+        "admitted": 24,
+        "suppressed": 16
+      }
+    },
+    {
+      "id": "debris_replay",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f1",
+          "t": 10,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 6,
+        "admitted": 6,
+        "suppressed": 2
+      }
+    },
+    {
+      "id": "debris_confirmed_only",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": false,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 0,
+        "admitted": 0,
+        "suppressed": 0
+      }
+    },
+    {
+      "id": "debris_cleanup",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "t": 1500,
+          "retire": [
+            {
+              "id": "f1.0",
+              "settled_ms": 1500,
+              "distance_m": 20,
+              "occupied": false,
+              "authorized": true
+            },
+            {
+              "id": "f1.1",
+              "settled_ms": 1499,
+              "distance_m": 20,
+              "occupied": false,
+              "authorized": true
+            },
+            {
+              "id": "f1.2",
+              "settled_ms": 1500,
+              "distance_m": 20,
+              "occupied": true,
+              "authorized": true
+            },
+            {
+              "id": "f1.3",
+              "settled_ms": 1500,
+              "distance_m": 17,
+              "occupied": false,
+              "authorized": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f2",
+          "t": 1600,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f2.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 11,
+        "retired": 1
+      }
+    },
+    {
+      "id": "functional_detach_not_budgeted",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "wheel_front_L",
+              "mass_kg": 20,
+              "cosmetic": false
+            },
+            {
+              "id": "frag",
+              "mass_kg": 13,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "t": 2000,
+          "retire": [
+            {
+              "id": "wheel_front_L",
+              "settled_ms": 2000,
+              "distance_m": 30,
+              "occupied": false,
+              "authorized": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 0,
+        "functional": 1,
+        "retired": 0,
+        "suppressed": 1
+      }
+    },
+    {
+      "id": "vehicle_healthy_boost",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 300,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          1000,
+          1450,
+          1450,
+          1000
+        ],
+        "boost": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1400,
+          1400
+        ]
+      }
+    },
+    {
+      "id": "three_wheels_left",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 800,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 800,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          520,
+          754
+        ],
+        "boost": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "three_wheels_right",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 800,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 800,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          520,
+          754
+        ]
+      }
+    },
+    {
+      "id": "two_wheels_limp",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_R",
+            "wheel_rear_L"
+          ],
+          "throttle": -1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": true,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          330,
+          -330
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "no_traction",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": false,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "terminal_latches",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": true,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": -1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 300,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": true,
+          "speed_mps": 4
+        }
+      ],
+      "expected": {
+        "drive": [
+          1000,
+          0,
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "zero_health_and_failure",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 0,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 200,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": false,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5,
+          "reset_authorized": true
+        },
+        {
+          "t": 300,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "reset_only_authorized",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": true,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 200,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5,
+          "reset_authorized": true
+        },
+        {
+          "t": 300,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "terminal": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "reverse_no_boost",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": -1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": -1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          -1000,
+          -1000
+        ],
+        "boost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "stale_and_long_tick",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1000,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          1000,
+          1450,
+          0,
+          0,
+          1450
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1500,
+          1500,
+          1400
+        ]
+      }
+    },
+    {
+      "id": "duplicate_wheel_ids",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_L",
+            "wheel_front_R",
+            "fake"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          330
+        ]
+      }
+    },
+    {
+      "id": "boost_exhaustion_and_recharge",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 300,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 400,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 500,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 600,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 700,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 800,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 900,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1000,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1200,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1300,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1400,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1500,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1600,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1700,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1800,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 1900,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2000,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2200,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2300,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2400,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2500,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2600,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2700,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2800,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 2900,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 3000,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 3100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "last_remaining": 0,
+        "last_boost": true
+      }
+    },
+    {
+      "id": "boss_consumed_cue_terminal",
+      "kind": "boss",
+      "steps": [
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ],
+          "cue_consumed": true
+        },
+        {
+          "t": 1000,
+          "boss": "brace",
+          "phase": 2,
+          "visible": true,
+          "cue_t": 400,
+          "ready": true,
+          "plant": true,
+          "slot": true,
+          "clear": true,
+          "stamina_milli": 100000,
+          "distance_m": 0.8,
+          "last_skill_ms": null,
+          "options": [
+            {
+              "id": "shoulder_rush_R",
+              "verified": true,
+              "reach_m": 1.1,
+              "cost_milli": 30000,
+              "startup_ms": 380,
+              "recovery_ms": 670
+            }
+          ],
+          "terminal": true
+        }
+      ],
+      "expected": {
+        "actions": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "single_target_throw_cap",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "t0",
+          "a": "actor",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": null,
+          "epoch": "e1",
+          "activation": "throw1",
+          "action_id": "throw_R"
+        },
+        {
+          "id": "t1",
+          "a": "actor",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": null,
+          "epoch": "e1",
+          "activation": "throw1",
+          "action_id": "throw_R"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "rejected": 1
+      }
+    },
+    {
+      "id": "spin_three_cap",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "s0",
+          "a": "actor",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": null,
+          "epoch": "e1",
+          "activation": "spin1",
+          "action_id": "spin_R"
+        },
+        {
+          "id": "s1",
+          "a": "actor",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": null,
+          "epoch": "e1",
+          "activation": "spin1",
+          "action_id": "spin_R"
+        },
+        {
+          "id": "s2",
+          "a": "actor",
+          "b": "c",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": null,
+          "epoch": "e1",
+          "activation": "spin1",
+          "action_id": "spin_R"
+        },
+        {
+          "id": "s3",
+          "a": "actor",
+          "b": "d",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": null,
+          "epoch": "e1",
+          "activation": "spin1",
+          "action_id": "spin_R"
+        }
+      ],
+      "expected": {
+        "accepted": 3,
+        "rejected": 1
+      }
+    },
+    {
+      "id": "activation_action_cannot_change",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "a",
+          "a": "actor",
+          "b": "a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": "side_L",
+          "epoch": "e1",
+          "activation": "one",
+          "action_id": "spin_R"
+        },
+        {
+          "id": "b",
+          "a": "actor",
+          "b": "b",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "ability",
+          "region": "side_L",
+          "epoch": "e1",
+          "activation": "one",
+          "action_id": "burst_R"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "rejected": 1
+      }
+    },
+    {
+      "id": "stale_impact_epoch",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "a",
+          "a": "character.a",
+          "b": "car.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "e1"
+        },
+        {
+          "id": "b",
+          "a": "character.a",
+          "b": "car.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "old"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "rejected": 1
+      }
+    },
+    {
+      "id": "reversed_pair_not_new",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "a",
+          "a": "character.a",
+          "b": "car.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "e1"
+        },
+        {
+          "id": "b",
+          "a": "car.a",
+          "b": "character.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": false,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "rejected": 1
+      }
+    },
+    {
+      "id": "unknown_component_no_route",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "a",
+          "a": "character.a",
+          "b": "car.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "e1",
+          "component": "unknown"
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "components": []
+      }
+    },
+    {
+      "id": "fragment_no_respawn",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "epoch": "e1",
+          "t": 2000,
+          "retire": [
+            {
+              "id": "f1.0",
+              "settled_ms": 1500,
+              "distance_m": 20,
+              "occupied": false,
+              "authorized": true
+            }
+          ]
+        },
+        {
+          "id": "new_edge",
+          "t": 2100,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 5,
+        "admitted": 6,
+        "retired": 1,
+        "suppressed": 10
+      }
+    },
+    {
+      "id": "stale_epoch_reset_rejected",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": true,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5,
+          "reset_authorized": true
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5,
+          "reset_authorized": true
+        },
+        {
+          "t": 300,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 400,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          1000,
+          0,
+          0,
+          1000
+        ],
+        "terminal": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "zero_throttle_no_boost",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 0,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 0,
+          "boost": true,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ]
+      }
+    },
+    {
+      "id": "two_wheel_no_traction",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": false,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        }
+      ],
+      "expected": {
+        "drive": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "latched_failed_reverse_and_reset",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": false,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": 1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": -1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5
+        },
+        {
+          "t": 200,
+          "epoch": "e2",
+          "health": 100,
+          "terminal": false,
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "wheels": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "throttle": -1,
+          "boost": false,
+          "base_drive_permille": 1000,
+          "damage_permille": 1000,
+          "scrape_contact": false,
+          "speed_mps": 5,
+          "reset_authorized": true
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0,
+          -1000
+        ],
+        "terminal": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "unregistered_module_no_stage",
+      "kind": "impact",
+      "steps": [
+        {
+          "id": "m",
+          "a": "character.a",
+          "b": "wall",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 700,
+          "kind": "physical",
+          "region": "side_L",
+          "epoch": "e1",
+          "family": "yard07.wall_panel",
+          "module_registered": false
+        }
+      ],
+      "expected": {
+        "accepted": 1,
+        "stages": []
+      }
+    },
+    {
+      "id": "optional_ledger_saturation",
+      "kind": "impact",
+      "recipe": "ledger_saturation",
+      "steps": [
+        {
+          "id": "1",
+          "a": "character.a",
+          "b": "car.a",
+          "resolved": true,
+          "new_episode": true,
+          "separated": true,
+          "mass_kg": 100,
+          "closing_mps": 4,
+          "normal_impulse_ns": 300,
+          "impulse_ns": [
+            300,
+            0,
+            0
+          ],
+          "dissipated_j": 0,
+          "kind": "physical",
+          "region": null,
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "accepted": 2048,
+        "rejected": 1
+      }
+    },
+    {
+      "id": "debris_stale_snapshot",
+      "kind": "debris",
+      "steps": [
+        {
+          "id": "f1",
+          "t": 0,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        },
+        {
+          "id": "f2",
+          "t": -1,
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "new.f1.0",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.1",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.2",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.3",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.4",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.5",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.6",
+              "mass_kg": 2,
+              "cosmetic": true
+            },
+            {
+              "id": "new.f1.7",
+              "mass_kg": 2,
+              "cosmetic": true
+            }
+          ],
+          "epoch": "e1"
+        }
+      ],
+      "expected": {
+        "active": 6,
+        "admitted": 6,
+        "suppressed": 2
+      }
+    },
+    {
+      "id": "isolated_character_vehicle_transfer",
+      "kind": "transfer",
+      "steps": [
+        {
+          "resolved": true,
+          "isolated": true,
+          "dynamic_pair": true,
+          "a_mass_kg": 80,
+          "b_mass_kg": 800,
+          "a_before": [
+            4,
+            0,
+            0
+          ],
+          "a_after": [
+            0,
+            0,
+            0
+          ],
+          "b_before": [
+            0,
+            0,
+            0
+          ],
+          "b_after": [
+            0.4,
+            0,
+            0
+          ],
+          "impulse_ns": [
+            320,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "status": [
+          "consistent"
+        ],
+        "residual_ns": [
+          0
+        ],
+        "energy_loss_j": [
+          576
+        ]
+      }
+    },
+    {
+      "id": "no_double_impulse_audit",
+      "kind": "transfer",
+      "steps": [
+        {
+          "resolved": true,
+          "isolated": true,
+          "dynamic_pair": true,
+          "a_mass_kg": 80,
+          "b_mass_kg": 800,
+          "a_before": [
+            4,
+            0,
+            0
+          ],
+          "a_after": [
+            0,
+            0,
+            0
+          ],
+          "b_before": [
+            0,
+            0,
+            0
+          ],
+          "b_after": [
+            0.8,
+            0,
+            0
+          ],
+          "impulse_ns": [
+            320,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "status": [
+          "flag_optional_audit"
+        ],
+        "residual_ns": [
+          320
+        ]
+      }
+    },
+    {
+      "id": "static_wall_or_complex_floor_skip",
+      "kind": "transfer",
+      "steps": [
+        {
+          "resolved": true,
+          "isolated": true,
+          "dynamic_pair": false,
+          "a_mass_kg": 80,
+          "b_mass_kg": 800,
+          "a_before": [
+            4,
+            0,
+            0
+          ],
+          "a_after": [
+            0,
+            0,
+            0
+          ],
+          "b_before": [
+            0,
+            0,
+            0
+          ],
+          "b_after": [
+            0.4,
+            0,
+            0
+          ],
+          "impulse_ns": [
+            320,
+            0,
+            0
+          ]
+        },
+        {
+          "resolved": true,
+          "isolated": false,
+          "dynamic_pair": true,
+          "a_mass_kg": 80,
+          "b_mass_kg": 800,
+          "a_before": [
+            4,
+            0,
+            0
+          ],
+          "a_after": [
+            0,
+            0,
+            0
+          ],
+          "b_before": [
+            0,
+            0,
+            0
+          ],
+          "b_after": [
+            0.4,
+            0,
+            0
+          ],
+          "impulse_ns": [
+            320,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "status": [
+          "not_applicable",
+          "not_applicable"
+        ],
+        "residual_ns": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "energy_gain_flag",
+      "kind": "transfer",
+      "steps": [
+        {
+          "resolved": true,
+          "isolated": true,
+          "dynamic_pair": true,
+          "a_mass_kg": 80,
+          "b_mass_kg": 800,
+          "a_before": [
+            4,
+            0,
+            0
+          ],
+          "a_after": [
+            -4,
+            0,
+            0
+          ],
+          "b_before": [
+            0,
+            0,
+            0
+          ],
+          "b_after": [
+            0.8,
+            0,
+            0
+          ],
+          "impulse_ns": [
+            640,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "status": [
+          "flag_optional_audit"
+        ],
+        "residual_ns": [
+          0
+        ],
+        "energy_loss_j": [
+          -256
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2612 @@
+{
+  "result": "PASS",
+  "cases": 60,
+  "expected_fields": 123,
+  "metamorphic_checks": 81,
+  "dependencies_verified": {
+    "yard06": true,
+    "gp005_draft": true
+  },
+  "detail": [
+    {
+      "id": "rotation_and_roles",
+      "result": "PASS",
+      "actual": {
+        "grants": [
+          "a",
+          "a",
+          null,
+          null,
+          "b"
+        ],
+        "conflicts": 0,
+        "first_roles": {
+          "a": "primary",
+          "b": "flank_L",
+          "c": "flank_R",
+          "d": "support"
+        },
+        "roles": [
+          {
+            "a": "primary",
+            "b": "flank_L",
+            "c": "flank_R",
+            "d": "support"
+          },
+          {
+            "a": "primary",
+            "b": "flank_L",
+            "c": "flank_R"
+          },
+          {
+            "b": "flank_L",
+            "c": "flank_R"
+          },
+          {
+            "b": "flank_L",
+            "c": "flank_R"
+          },
+          {
+            "b": "primary",
+            "c": "flank_L"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conflict_fail_closed",
+      "result": "PASS",
+      "actual": {
+        "grants": [
+          null,
+          "a",
+          null,
+          "b"
+        ],
+        "conflicts": 1,
+        "first_roles": {},
+        "roles": [
+          {},
+          {
+            "b": "flank_L"
+          },
+          {
+            "b": "flank_L"
+          },
+          {
+            "b": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "civilian_never_attack",
+      "result": "PASS",
+      "actual": {
+        "grants": [
+          null
+        ],
+        "conflicts": 0,
+        "first_roles": {
+          "ambient": "ambient",
+          "civil": "ambient",
+          "hidden": "support"
+        },
+        "roles": [
+          {
+            "ambient": "ambient",
+            "civil": "ambient",
+            "hidden": "support"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flank_clearance",
+      "result": "PASS",
+      "actual": {
+        "grants": [
+          "a"
+        ],
+        "conflicts": 0,
+        "first_roles": {
+          "a": "primary",
+          "b": "support",
+          "c": "support",
+          "d": "support"
+        },
+        "roles": [
+          {
+            "a": "primary",
+            "b": "support",
+            "c": "support",
+            "d": "support"
+          }
+        ]
+      }
+    },
+    {
+      "id": "brace_skill",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          "shoulder_rush_R"
+        ],
+        "trace": [
+          {
+            "preferred_action": "shoulder_rush_R",
+            "minimum_extra_recovery_ms": 650,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rebound_skill",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          "rebound_spin_R"
+        ],
+        "trace": [
+          {
+            "preferred_action": "rebound_spin_R",
+            "minimum_extra_recovery_ms": 500,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "showboat_skill",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          "showboat_burst_R"
+        ],
+        "trace": [
+          {
+            "preferred_action": "showboat_burst_R",
+            "minimum_extra_recovery_ms": 900,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "phase_gate",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cue_delay",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null,
+          null,
+          null
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss_plant_slot",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss_cooldown",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null,
+          "shoulder_rush_R"
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": "shoulder_rush_R",
+            "minimum_extra_recovery_ms": 650,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss_no_unverified_or_fast",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null,
+          null
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss_no_hidden_cue",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null,
+          null,
+          null
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain_resolved_only",
+      "result": "PASS",
+      "actual": {
+        "accepted": 3,
+        "rejected": 1,
+        "credits": [
+          700,
+          700,
+          700
+        ],
+        "stages": [
+          "wall.a:fractured",
+          "floor.a:damaged"
+        ],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "4",
+            "accepted": false,
+            "reason": "not_new_resolved_episode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "same_contact_replay",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 2,
+        "credits": [
+          700
+        ],
+        "stages": [
+          "b:fractured"
+        ],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "1",
+            "accepted": false,
+            "reason": "duplicate_or_ledger_full"
+          },
+          {
+            "id": "2",
+            "accepted": false,
+            "reason": "not_new_resolved_episode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "separated_repeat_progress",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2,
+        "rejected": 0,
+        "credits": [
+          200,
+          450
+        ],
+        "stages": [
+          "wall:damaged",
+          "wall:fractured"
+        ],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 200,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "accepted": true,
+            "credited_j": 450,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "energy_clamp",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 0,
+        "credits": [
+          800
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 800,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "impulse_envelope",
+      "result": "PASS",
+      "actual": {
+        "accepted": 0,
+        "rejected": 2,
+        "credits": [],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": false,
+            "reason": "invalid_optional_energy_envelope"
+          },
+          {
+            "id": "2",
+            "accepted": false,
+            "reason": "invalid_optional_energy_envelope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid_evidence",
+      "result": "PASS",
+      "actual": {
+        "accepted": 0,
+        "rejected": 5,
+        "credits": [],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": false,
+            "reason": "not_new_resolved_episode"
+          },
+          {
+            "id": "2",
+            "accepted": false,
+            "reason": "invalid_optional_energy_envelope"
+          },
+          {
+            "id": "3",
+            "accepted": false,
+            "reason": "invalid_optional_energy_envelope"
+          },
+          {
+            "id": "4",
+            "accepted": false,
+            "reason": "not_new_resolved_episode"
+          },
+          {
+            "id": "5",
+            "accepted": false,
+            "reason": "invalid_optional_energy_envelope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "area_dedupe",
+      "result": "PASS",
+      "actual": {
+        "accepted": 5,
+        "rejected": 2,
+        "credits": [
+          700,
+          700,
+          700,
+          700,
+          700
+        ],
+        "stages": [
+          "wall:fractured"
+        ],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "accepted": false,
+            "reason": "activation_target_cap"
+          },
+          {
+            "id": "3",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "4",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "5",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "6",
+            "accepted": false,
+            "reason": "activation_target_cap"
+          },
+          {
+            "id": "7",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "activation_scoped_actor",
+      "result": "PASS",
+      "actual": {
+        "accepted": 3,
+        "rejected": 0,
+        "credits": [
+          700,
+          700,
+          700
+        ],
+        "stages": [
+          "floor:damaged"
+        ],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bilateral_regions",
+      "result": "PASS",
+      "actual": {
+        "accepted": 4,
+        "rejected": 0,
+        "credits": [
+          700,
+          700,
+          700,
+          700
+        ],
+        "stages": [],
+        "components": [
+          "door_front_L",
+          "door_front_R",
+          "wheel_front_L",
+          "wheel_front_R"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": "door_front_L",
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_R",
+            "component": "door_front_R",
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": "wheel_front_L",
+            "physics_unchanged": true
+          },
+          {
+            "id": "4",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_R",
+            "component": "wheel_front_R",
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_secondary_contact",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2,
+        "rejected": 0,
+        "credits": [
+          700,
+          700
+        ],
+        "stages": [
+          "wall:fractured",
+          "floor:damaged"
+        ],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_fracture_for_unknown_family",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 0,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bounded_debris",
+      "result": "PASS",
+      "actual": {
+        "active": 24,
+        "admitted": 24,
+        "suppressed": 16,
+        "retired": 0,
+        "functional": 0,
+        "active_ids": [
+          "f1.0",
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5",
+          "f2.0",
+          "f2.1",
+          "f2.2",
+          "f2.3",
+          "f2.4",
+          "f2.5",
+          "f3.0",
+          "f3.1",
+          "f3.2",
+          "f3.3",
+          "f3.4",
+          "f3.5",
+          "f4.0",
+          "f4.1",
+          "f4.2",
+          "f4.3",
+          "f4.4",
+          "f4.5"
+        ]
+      }
+    },
+    {
+      "id": "debris_replay",
+      "result": "PASS",
+      "actual": {
+        "active": 6,
+        "admitted": 6,
+        "suppressed": 2,
+        "retired": 0,
+        "functional": 0,
+        "active_ids": [
+          "f1.0",
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5"
+        ]
+      }
+    },
+    {
+      "id": "debris_confirmed_only",
+      "result": "PASS",
+      "actual": {
+        "active": 0,
+        "admitted": 0,
+        "suppressed": 0,
+        "retired": 0,
+        "functional": 0,
+        "active_ids": []
+      }
+    },
+    {
+      "id": "debris_cleanup",
+      "result": "PASS",
+      "actual": {
+        "active": 11,
+        "admitted": 12,
+        "suppressed": 4,
+        "retired": 1,
+        "functional": 0,
+        "active_ids": [
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5",
+          "f2.0",
+          "f2.1",
+          "f2.2",
+          "f2.3",
+          "f2.4",
+          "f2.5"
+        ]
+      }
+    },
+    {
+      "id": "functional_detach_not_budgeted",
+      "result": "PASS",
+      "actual": {
+        "active": 0,
+        "admitted": 0,
+        "suppressed": 1,
+        "retired": 0,
+        "functional": 1,
+        "active_ids": []
+      }
+    },
+    {
+      "id": "vehicle_healthy_boost",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          1450,
+          1450,
+          1000
+        ],
+        "boost": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1400,
+          1400
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 1400,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_wheels_left",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          520,
+          754
+        ],
+        "boost": [
+          false,
+          true
+        ],
+        "remaining": [
+          1600,
+          1500
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false
+        ],
+        "last_remaining": 1500,
+        "last_boost": true,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 520,
+            "steer_permille": 700,
+            "brake_permille": 750,
+            "speed_factor_permille": 650,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 754,
+            "steer_permille": 700,
+            "brake_permille": 750,
+            "speed_factor_permille": 650,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_wheels_right",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          520,
+          754
+        ],
+        "boost": [
+          false,
+          true
+        ],
+        "remaining": [
+          1600,
+          1500
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false
+        ],
+        "last_remaining": 1500,
+        "last_boost": true,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 520,
+            "steer_permille": 700,
+            "brake_permille": 750,
+            "speed_factor_permille": 650,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 754,
+            "steer_permille": 700,
+            "brake_permille": 750,
+            "speed_factor_permille": 650,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "two_wheels_limp",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          330,
+          -330
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          true
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 330,
+            "steer_permille": 450,
+            "brake_permille": 500,
+            "speed_factor_permille": 350,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": -330,
+            "steer_permille": 450,
+            "brake_permille": 500,
+            "speed_factor_permille": 350,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_traction",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 250,
+            "brake_permille": 300,
+            "speed_factor_permille": 150,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_latches",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          0,
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "terminal": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero_health_and_failure",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "terminal": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "reset_only_authorized",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "terminal": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 200,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "reverse_no_boost",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          -1000,
+          -1000
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": -1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": -1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale_and_long_tick",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          1450,
+          0,
+          0,
+          1450
+        ],
+        "boost": [
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1500,
+          1500,
+          1400
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 1400,
+        "last_boost": true,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 1000,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 1100,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate_wheel_ids",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          330
+        ],
+        "boost": [
+          false
+        ],
+        "remaining": [
+          1600
+        ],
+        "terminal": [
+          false
+        ],
+        "scrape": [
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 330,
+            "steer_permille": 450,
+            "brake_permille": 500,
+            "speed_factor_permille": 350,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "boost_exhaustion_and_recharge",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1450
+        ],
+        "boost": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1400,
+          1300,
+          1200,
+          1100,
+          1000,
+          900,
+          800,
+          700,
+          600,
+          500,
+          400,
+          300,
+          200,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          50,
+          100,
+          0
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 0,
+        "last_boost": true,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 400,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 500,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 600,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 700,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 800,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 900,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1000,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1100,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1200,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1300,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1400,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1500,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1600,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1700,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1800,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1900,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2000,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2100,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2200,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2300,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2400,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2500,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2600,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2700,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2800,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 2900,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 3000,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 3100,
+            "drive_permille": 1450,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss_consumed_cue_terminal",
+      "result": "PASS",
+      "actual": {
+        "actions": [
+          null,
+          null
+        ],
+        "trace": [
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          },
+          {
+            "preferred_action": null,
+            "minimum_extra_recovery_ms": 0,
+            "delegate": "SIM006_and_GP005_authoritative_gates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "single_target_throw_cap",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 1,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "t0",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "t1",
+            "accepted": false,
+            "reason": "activation_target_cap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spin_three_cap",
+      "result": "PASS",
+      "actual": {
+        "accepted": 3,
+        "rejected": 1,
+        "credits": [
+          700,
+          700,
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "s0",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "s1",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "s2",
+            "accepted": true,
+            "credited_j": 700,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "s3",
+            "accepted": false,
+            "reason": "activation_target_cap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "activation_action_cannot_change",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 1,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "a",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "b",
+            "accepted": false,
+            "reason": "activation_target_cap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale_impact_epoch",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 1,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "a",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "b",
+            "accepted": false,
+            "reason": "duplicate_or_ledger_full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reversed_pair_not_new",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 1,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "a",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "b",
+            "accepted": false,
+            "reason": "not_new_resolved_episode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown_component_no_route",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 0,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "a",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": "unknown",
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fragment_no_respawn",
+      "result": "PASS",
+      "actual": {
+        "active": 5,
+        "admitted": 6,
+        "suppressed": 10,
+        "retired": 1,
+        "functional": 0,
+        "active_ids": [
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5"
+        ]
+      }
+    },
+    {
+      "id": "stale_epoch_reset_rejected",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          1000,
+          0,
+          0,
+          1000
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "terminal": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 300,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 400,
+            "drive_permille": 1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero_throttle_no_boost",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "scrape": [
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "two_wheel_no_traction",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0
+        ],
+        "boost": [
+          false
+        ],
+        "remaining": [
+          1600
+        ],
+        "terminal": [
+          false
+        ],
+        "scrape": [
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 450,
+            "brake_permille": 500,
+            "speed_factor_permille": 350,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "latched_failed_reverse_and_reset",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0,
+          -1000
+        ],
+        "boost": [
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600
+        ],
+        "terminal": [
+          true,
+          true,
+          false
+        ],
+        "scrape": [
+          false,
+          false,
+          false
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": -1000,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "speed_factor_permille": 1000,
+            "coasting_physics_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "unregistered_module_no_stage",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "rejected": 0,
+        "credits": [
+          700
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "m",
+            "accepted": true,
+            "credited_j": 700,
+            "region": "side_L",
+            "component": null,
+            "physics_unchanged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "optional_ledger_saturation",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2048,
+        "rejected": 1,
+        "credits": [
+          0,
+          0
+        ],
+        "stages": [],
+        "components": [],
+        "trace": [
+          {
+            "id": "stress.0",
+            "accepted": true,
+            "credited_j": 0,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "stress.1",
+            "accepted": true,
+            "credited_j": 0,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "stress.2047",
+            "accepted": true,
+            "credited_j": 0,
+            "region": null,
+            "component": null,
+            "physics_unchanged": true
+          },
+          {
+            "id": "stress.2048",
+            "accepted": false,
+            "reason": "duplicate_or_ledger_full"
+          }
+        ],
+        "credits_count": 2048,
+        "trace_truncated": true
+      }
+    },
+    {
+      "id": "debris_stale_snapshot",
+      "result": "PASS",
+      "actual": {
+        "active": 6,
+        "admitted": 6,
+        "suppressed": 2,
+        "retired": 0,
+        "functional": 0,
+        "active_ids": [
+          "f1.0",
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5"
+        ]
+      }
+    },
+    {
+      "id": "isolated_character_vehicle_transfer",
+      "result": "PASS",
+      "actual": {
+        "status": [
+          "consistent"
+        ],
+        "residual_ns": [
+          0
+        ],
+        "energy_loss_j": [
+          576
+        ]
+      }
+    },
+    {
+      "id": "no_double_impulse_audit",
+      "result": "PASS",
+      "actual": {
+        "status": [
+          "flag_optional_audit"
+        ],
+        "residual_ns": [
+          320
+        ],
+        "energy_loss_j": [
+          384
+        ]
+      }
+    },
+    {
+      "id": "static_wall_or_complex_floor_skip",
+      "result": "PASS",
+      "actual": {
+        "status": [
+          "not_applicable",
+          "not_applicable"
+        ],
+        "residual_ns": [
+          null,
+          null
+        ],
+        "energy_loss_j": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "energy_gain_flag",
+      "result": "PASS",
+      "actual": {
+        "status": [
+          "flag_optional_audit"
+        ],
+        "residual_ns": [
+          0
+        ],
+        "energy_loss_j": [
+          -256
+        ]
+      }
+    }
+  ],
+  "prior_sim006": {
+    "cases": 54,
+    "expected_fields": 87,
+    "metamorphic_checks": 104,
+    "result": "PASS"
+  },
+  "execution": "V8 reference functions actually executed against exact Yard06 SIM006/GP004/ART008, pinned GP005 draft, and original specialist SIM006 reference/fixtures, SIM005 and GP003. Initial regression dependency lookup at Yard06 returned 404; original commits retrieved successfully. Saturation trace abbreviated only in evidence; all 2049 events evaluated. Node CLI wrapper not executed.",
+  "scope": "Offline synthetic policy/reference only, not actual solver, motor, native gameplay, hardware or creative acceptance."
+}
