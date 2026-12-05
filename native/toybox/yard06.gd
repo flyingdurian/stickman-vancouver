@@ -495,7 +495,7 @@ func _physics_process(dt:float) -> void:
 		bottom_line.text="Inspection: "+inspection_mode+" • "+str(inspection_visible)+"/"+str(inspection_total)+" clear samples • X next view"
 	if seated:
 		toast.text="FRONT %d  |  REAR %d\nLEFT %d  |  RIGHT %d" % [last_stage.get("front",0),last_stage.get("rear",0),last_stage.get("side_L",0),last_stage.get("side_R",0)]
-	if seated and wreck.failed:
+	if seated and wreck.failed and not inspect_car:
 		bottom_line.text="WRECKED • NO PROPULSION • Brake + E exit • T reset"
 	elif not seated and tick<=combo_deadline and not combo_hits.is_empty():
 		if combo_hits==["light"]:
@@ -605,6 +605,12 @@ func step_core(dt: float) -> void:
 	if player_hp <= 0:
 		status_line.text = "Knocked out — T resets the arena"
 	if trace_mode and tick%6==0 and not seated:
+		if combat_focus and not focus_actor_id.is_empty():
+			for actor in actors:
+				if actor.id==focus_actor_id and actor.down>0:
+					var anchor:=live_focus_anchor(actor)
+					if not anchor.is_empty():
+						print("RY06_LIVE_GROUND tick=",tick," target=",actor.id," pos=",anchor.point," range=",anchor.distance," remaining_s=",actor.down," proxy=",anchor.proxy)
 		print("FEEL_WALK tick=",tick," pos=",player.position," hp=",player_hp," brace=",actors[1].body.position," brace_hp=",actors[1].hp," wall=",wall_hp," car=",car_hp," hits=",hit_count)
 	if tick % 180 == 0:
 		print("TOYBOX_METRICS attacks=",attack_count," hits=",hit_count," npc_hits=",enemy_hits," cash=",cash," drops=",drops.size()," wall=",wall_hp," car=",car_hp," audio=",audio_starts," fps=",Engine.get_frames_per_second())
@@ -725,7 +731,7 @@ func attack_step(dt: float) -> void:
 		completed_attack_tick=tick
 		completed_attack_serial=attack_count
 		completed_attack_kind="grounded" if grounded_action else ("high_kick" if high_active else ("kick" if kicking else ("heavy" if attack_heavy else "light")))
-		print("RY06_ROOT_END clip=",active_clip," actual_root_m=",root_applied," tick=",tick)
+		print("RY06_ROOT_END clip=",active_clip," actual_root_m=",root_applied," requested_root_m=",authored_root(active_clip,float(clip.duration_s))," tick=",tick)
 		if can_chain:
 			print("RY04_CHAIN_TRANSITION tick=",tick," clip=",active_clip," cut_ms=",roundi((float(clip.duration_s)-phase)*1000)," next=",next_kind)
 		if not strike_done or not last_hit_positive:
