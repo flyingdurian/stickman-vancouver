@@ -36,7 +36,7 @@ for spec in "test_godot014_controls.py:yard07" "test_godot013_internal.py:legacy
  tool="${spec%%:*}"; folder="${spec#*:}"
  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/$tool" "$exe" - "$exported/$folder" 2>&1 | tee "$exported/$folder/graphical.log"
 done
-# Chain harness intentionally mandatory, not yet delivered.
+# Replay the actual detached-debris chain gate on the standalone executable.
 xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot014_chain.py" "$exe" - "$exported" 2>&1 | tee "$exported/chain.log"
 python3 "$root/tools/check_engine014_candidate.py" "$exported" exported_linux
 printf '%s\n' "$ENGINE014_APPROVED_SOURCE" > "$out/CANDIDATE_SOURCE"

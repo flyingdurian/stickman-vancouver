@@ -91,7 +91,9 @@ V releases the one-shot independent impact sled in the reinforced test bay.
 Hold Shift+K to charge, release after ready. U spin, O burst, G grapple/throw, Q release grip.
 1 standard loadout, 2 Ribbon Arc, 3 Glow Popper, 5 activate equipped prototype.
 4 toggles optional severity marks. N modular wall bay, P floor bay, Z gravity fixture.
-6 symmetric handling bay, 7 debris transfer bay (Z release). Each bay switch resets the yard. M group sparring.
+6 symmetric handling bay; 8 places/releases the one-shot rear-axle test sled
+while parked with clear side space and one front wheel detached.
+7 debris transfer bay (Z release). Each bay switch resets the yard. M group sparring.
 Escape quit.
 
 Playtest targets: deep front/rear/side damage, detachable doors/wheels and
