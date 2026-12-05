@@ -1,0 +1,77 @@
+{
+  "id": "QA-004",
+  "version": "0.8",
+  "candidate": "Rainline Yard 05",
+  "source": "f2eb7fd97a287972cccd215ca6a86ce2334e9bcd",
+  "ci": "47448296076",
+  "status": "delivered; limited independent targeted engineering pass; HOLD",
+  "report": "reports/qa004-rainline-05-review.md",
+  "archive": {
+    "library_path": "/STICKMAN VANCOUVER Builds/QA004_Rainline_Yard_05_evidence.zip",
+    "bytes": 9950314,
+    "files": 112,
+    "zip_entries": 113,
+    "sha256": "7a10a2d3f29563ca0f8289698d39a6423756cf763075b288d7291d8b9525a0b7",
+    "crc_pass": true,
+    "scripts": [
+      {
+        "path": "evidence/qa05_initial.py",
+        "sha256": "acc08d72c83a15ce31b2455fa38e8e43c8e2e93cdc2c05c44b2f92cf1b7fc5d4"
+      },
+      {
+        "path": "evidence/qa05.py",
+        "sha256": "d2909d46cd95b6a3e3781615e2a876a18232bc1e6f15a73c393c2cba44ee1617"
+      }
+    ]
+  },
+  "packages": {
+    "windows_sha256": "e2c4ee003d210498edacf96bb0fe91c299f2e3996008479febaf7e5d9b293a93",
+    "qa_internal_sha256": "69cac9891b434e15c49b34a121a4897cac99103fe82b70d2842336d0272f9ee3",
+    "manifest_entries_verified": 27
+  },
+  "independent": {
+    "graphical_sessions": 14,
+    "clean_exits": 14,
+    "headless_smoke": "5/5",
+    "screenshots": 56,
+    "player_contacts": 43,
+    "paired_resolver": 43,
+    "npc_contacts": 47,
+    "critical_resisted_compound_events": 2,
+    "parries": 5,
+    "combos": 2,
+    "grounded_focus_contacts": 4,
+    "guard_break_rearm": true,
+    "inspection_logged_samples": "14/14 six rays; framing partial FAIL",
+    "parked_cycles": 2,
+    "stable_crash_exits": 3,
+    "mobility_healthy_mps": 3.999996,
+    "mobility_injured_mps": 2.559996,
+    "bopper_next_start_ticks": 2,
+    "paddle_next_start_ticks": 11,
+    "paddle_extra_ms": 150,
+    "peak_dbfs": -12.25214
+  },
+  "residual_defects": [
+    "QA004-RY04-V01 partial correction: actual lower body inspection framing inadequate"
+  ],
+  "provenance": "Original independent QA scripts, logs and screenshots; authenticated lead metadata separately identified",
+  "license": "Repository project terms; no separate license grant",
+  "units": [
+    "metres",
+    "m/s",
+    "HP",
+    "ticks",
+    "ms",
+    "credits",
+    "dBFS",
+    "FPS"
+  ],
+  "compatibility": "Exact packaged Linux Yard05, X11/XTEST, software GL, Dummy audio",
+  "limitations": [
+    "Not an independent 51/51 suite rerun",
+    "Windows, physical listening, hardware GPU, extended soak and creative approval pending",
+    "Full guard/parry/obstruction/AI/limb matrix not run",
+    "Camera six-ray visibility does not establish complete screen-space framing"
+  ]
+}
