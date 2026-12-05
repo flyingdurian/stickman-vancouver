@@ -141,20 +141,21 @@ try:
   except RuntimeError:continue
   if any("clip=high_kick_" in l for l in rows("RY03_HIT ")[n:]):break
  report("high_kick_contact",any("clip=high_kick_" in l for l in rows("RY03_HIT ")[n:]))
- report("high_kick_physical_launch",len(rows("RY06_LAUNCH "))>launches)
+ report("high_kick_physical_launch",any("target=toybox.brace action=" in l for l in rows("RY06_LAUNCH ")[launches:]))
  shot("high_kick")
  # Genuine crash, separation, rear impact, repeated front / rear until failed.
  reset();tap("c");wait_ticks(60);enter();shot("car_intact")
  start=len(rows("RY06_CRUSH "));stages=len(rows("RY04_STAGE "))
  for attempt in range(6):
-  hold(["w"],180);hold(["space"],72)
-  hold(["s"],180);hold(["space"],72)
+  for direction in ("w","s"):
+   hold([direction],360 if attempt<2 else 480);hold(["space"],72)
+   if drive_row()["hp"]<=0 or any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
   if drive_row()["hp"]<=0 or any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
  report("genuine_deep_stage",any(re.search(r"stage=[345] ",l) for l in rows("RY04_STAGE ")[stages:]))
  report("glass_transition",any("windshield" in l or "rear_window" in l for l in rows("RY06_COMPONENT ")))
  report("wheel_transition",any("id=wheel_" in l for l in rows("RY06_COMPONENT ")))
  report("genuine_component_debris",bool(rows("RY06_DETACH ")))
- report("new_audio_contact_events",bool(rows("RY06_AUDIO_START ")))
+ report("new_audio_contact_events",any(any(c in l for c in ("buckle","glass","detach","engine_cutout")) for l in rows("RY06_AUDIO_START ")))
  set_view("front");wait_ticks(18);shot("wreck_front")
  set_view("rear");wait_ticks(18);shot("wreck_rear")
  set_view("chase")

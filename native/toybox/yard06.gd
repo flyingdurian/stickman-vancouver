@@ -27,6 +27,7 @@ var support_anchors:Dictionary={}
 var state_audio:Dictionary={}
 var last_scrape_tick:=-999
 var inspection_fov:=75.0
+var impact_episode:Dictionary={}
 
 func _ready() -> void:
 	art8=read_json("res://assets/sedan_wreckage_map.json")
@@ -51,6 +52,7 @@ func _ready() -> void:
 
 func reset_arena() -> void:
 	wreck.reset()
+	impact_episode.clear()
 	walk_command=Vector3.ZERO
 	failure_reported=false
 	component_state.clear()
@@ -334,6 +336,55 @@ func play_new(cue:String) -> void:
 	else:
 		print("RY06_AUDIO_DROPPED cue=",cue," tick=",tick)
 
+func process_impacts() -> void:
+	# Sum the contact manifold for each collider per solver observation.
+	var groups:Dictionary={}
+	for e in impact_queue:
+		var id:=int(e.body)
+		if not groups.has(id):
+			groups[id]=e.duplicate()
+		else:
+			groups[id].impulse=Vector3(groups[id].impulse)+Vector3(e.impulse)
+	for id in groups:
+		var e:Dictionary=groups[id]
+		var body:=instance_from_id(id) as Node3D
+		if not is_instance_valid(body) or body.has_meta("ground"):
+			continue
+		var impulse:Vector3=e.impulse
+		var dv:=planar(impulse).length()/car.mass
+		var normal:Vector3=e.normal
+		var other_velocity:Vector3=body.linear_velocity if body is RigidBody3D else Vector3.ZERO
+		var normal_speed:=maxf(absf(Vector3(e.relative).dot(normal)),absf((car_pre_velocity-other_velocity).dot(normal)))
+		var previous:=int(last_impact_seen.get(id,-999))
+		last_impact_seen[id]=tick
+		if tick-previous>=5:
+			impact_episode[id]={"start":tick,"consumed":false}
+		var episode:Dictionary=impact_episode.get(id,{"start":tick,"consumed":false})
+		if bool(episode.consumed) or tick-int(episode.start)>4 or dv<.10 or normal_speed<1.25 or absf(normal.y)>.75 or tick-int(last_contact_tick.get(id,-999))<12:
+			continue
+		episode.consumed=true
+		impact_episode[id]=episode
+		last_contact_tick[id]=tick
+		var weak:=body.has_meta("weak_panel")
+		var hard:=body is StaticBody3D
+		var loss:=clampi(roundi(dv*(4.5 if hard else (2.0 if weak else 3.0))),1,45)
+		car_hp=maxi(0,car_hp-loss)
+		crash_count+=1
+		crash_audio(maxf(dv,.6))
+		camera_kick=maxf(camera_kick,clampf(dv*.045,.04,.32))
+		var point:Vector3=e.point
+		# Local contact position accessor is world-space in Godot's direct state;
+		# reject an implausible point instead of deforming the wrong end.
+		if point.distance_to(car.global_position)>4:
+			point=car.global_position-Vector3(e.normal)*1.8
+		impact_normal=Vector3(e.normal)
+		region_deform(point,dv,hard)
+		print("RY03_IMPACT body=",body.name," weak=",weak," hard=",hard," dv=",dv," impulse=",impulse," speed=",planar(car.linear_velocity).length()," hp=",car_hp)
+		print("TOYBOX_CAR_DAMAGE hp=",car_hp," pre_speed=",absf(Vector3(e.relative).dot(Vector3(e.normal)))," body=",body.name)
+		if dv>1.8:
+			impact_mark(point,true)
+	impact_queue.clear()
+
 func drive(dt:float,move:Vector3) -> void:
 	# Single force controller; no inherited positive thrust and no forced velocity zero.
 	var forward:=planar(car.global_basis.z).normalized()
@@ -491,6 +542,28 @@ func step_core(dt: float) -> void:
 	if test_mode:
 		run_test()
 
+
+# ART-009 explicitly binds the legacy and new authored contact trajectories.
+func authored_contact_tip(a:Dictionary,clip_id:String,paddle:bool=false) -> Vector3:
+	var adapter:Dictionary=art9.get("clip_adapters",{}).get(clip_id,{})
+	var trajectory:Dictionary=clips.get(clip_id,{}).get("contact_trajectory",{})
+	var joint_name:=str(adapter.get("contact_joint",trajectory.get("joint","hand_R")))
+	var offset:=v_from(adapter.get("nominal_contact_offset_m",trajectory.get("contact_offset_joint_local_m",[0,0,.12])))
+	if paddle:
+		joint_name="hand_R"
+		offset=Vector3(0,0,.410)
+	var sk:Skeleton3D=a.sk
+	var bone:=sk.find_bone(joint_name)
+	if bone<0:
+		push_error("Missing authored contact bone "+joint_name+" for "+clip_id)
+		return Vector3(100000,100000,100000)
+	return sk.global_transform*sk.get_bone_global_pose(bone)*offset
+
+func attack_tip(a:Dictionary) -> Vector3:
+	return authored_contact_tip(a,active_clip,a.is_player and equipped.tool==gp3.tool.id and active_clip=="heavy_swing" and not grounded_action)
+
+func npc_tip(a:Dictionary) -> Vector3:
+	return authored_contact_tip(a,str(a.get("npc_clip","")))
 
 func attack_step(dt: float) -> void:
 	if attack_buffer>0 and tick>input_expiry:
@@ -689,6 +762,8 @@ func resolve_contact(tip:Vector3) -> bool:
 	a.aggressive=true
 	a.expiry=float(archetypes[a.id].retaliation_ms)/1000
 	var old_telegraph: float=a.telegraph
+	var old_stagger:float=a.stagger
+	var old_cd:float=a.cd
 	if actual>0:
 		if grounded:
 			a.hp=maxi(0,int(a.hp)-actual)
@@ -708,12 +783,15 @@ func resolve_contact(tip:Vector3) -> bool:
 			if not a.terminal:
 				if protected:
 					a.telegraph=old_telegraph
-					a.stagger=0
+					a.stagger=old_stagger
+					a.cd=maxf(float(a.cd),old_cd)
 					a.knock=Vector3(a.knock)*recoil
 				elif not down:
 					a.npc_clip=""
 					release_npc_slot(a)
 					a.stagger=float(combat_rules.poise.stagger_ms)/1000
+					var hit_tier:String=sim5.encounter_mapping.get(a.id,"brawler")
+					a.cd=maxf(float(a.cd),float(a.stagger)+float(sim6.tier_overrides[hit_tier].extra_exposure_ms)/1000)
 					a.protected_tick=tick+ceili(float(combat_rules.poise.stagger_ms+combat_rules.poise.protected_after_ms)*.06)
 		var points: Dictionary=a.get("injury_points",{})
 		points[region]=mini(100,int(points.get(region,0))+maxi(1,roundi(float(rule.injury)*float(affinity)/1000*(.65 if guard else 1.45))))
