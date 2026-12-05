@@ -38,6 +38,7 @@ var grip_start:=0
 var grip_until:=0
 var grip_id:=""
 var grip_escape_checked:=false
+var kinetic_field:Node3D
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -77,6 +78,7 @@ func _ready() -> void:
 
 func reset_arena() -> void:
 	release_grip("reset")
+	kinetic_field=null
 	power_pending=""
 	power_active=""
 	power_targets.clear()
@@ -94,10 +96,30 @@ func reset_arena() -> void:
 	sprint_phase=0.0
 	sprint_visible=false
 	super.reset_arena()
+	kinetic_field=preload("res://yard07_kinetics.gd").new()
+	arena.add_child(kinetic_field)
+	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car)
+	sign_at(Vector3(-6,2.65,9.5),"04 / KINETIC • MASONRY + FLOOR",30,Color("#ffdb9b"),true)
 	for actor in actors:
 		if not actor.is_player and gp5.get("bosses",{}).has(actor.id):
 			actor.hp=int(gp5.bosses[actor.id].hp_target)
 			print("RY07_BOSS_HP actor=",actor.id," hp=",actor.hp)
+
+# Same ragdoll shapes/mass/solver as Yard06; add contact monitoring only.
+func doll_part(pose_world:Transform3D,size:Vector3,offset:Vector3) -> RigidBody3D:
+	var b:RigidBody3D=preload("res://impact_car.gd").new()
+	arena.add_child(b)
+	b.global_transform=pose_world
+	b.mass=1.5
+	b.collision_layer=2
+	b.collision_mask=1
+	b.linear_damp=.5
+	b.angular_damp=1.0
+	shape_box(b,size,offset)
+	b.set("min_impulse",.05)
+	if is_instance_valid(kinetic_field):
+		kinetic_field.call("register_source",b,"ragdoll")
+	return b
 
 func gear_mesh(a:Dictionary,row:Dictionary) -> Node3D:
 	var scene:=load("res://assets/ry07/"+str(row.path).get_file()) as PackedScene
@@ -681,6 +703,8 @@ func _physics_process(dt:float) -> void:
 	if not presentation_ready or quitting or actors.is_empty():
 		return
 	update_grip(dt)
+	if is_instance_valid(kinetic_field):
+		kinetic_field.call("step",tick)
 	if parry_count>old_parry:
 		play_kinetic("parry_confirm")
 	if charge_tick>=0:
