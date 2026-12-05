@@ -230,22 +230,50 @@ def approach_actor(actor,radius):
   wait_ticks(6)
  return False
 
+def boss_parry(actor):
+ # React to an actual emitted telegraph using only ordinary B input.
+ n=len(rows("RY04_PARRY_SUCCESS "))
+ start=tick()
+ while tick()-start<180 and player_hp_now()>0:
+  cues=[]
+  for l in rows("RY03_AI "):
+   if "actor="+actor+" " not in l or "contact_at=" not in l:continue
+   at=int(re.search(r"contact_at=(\d+)",l)[1])
+   if tick()+4<=at<=tick()+40:cues.append(at)
+  if cues:
+   at=min(cues)
+   if tick()<at-8:wait_for(lambda:tick()>=at-8)
+   hold(["b"],14)
+   if any("actor="+actor+" " in l for l in rows("RY04_PARRY_SUCCESS ")[n:]):return True
+  else:wait_ticks(6)
+ return False
+
 def showboat_trial():
  actor="toybox.rare_showboat"
  phase_ok=False;skill_ok=False;resolved=False;all_phase=True
- for attempt in range(3):
-  reset();tap("f");hold(["a"],45+attempt*3);wait_ticks(10)
+ for attempt in range(5):
+  reset();tap("f");hold(["a"],45+(attempt%3)*3);wait_ticks(10)
   phase_n=len(rows("RY07_BOSS_PHASE ")); skill_n=len(rows("RY07_BOSS_COMMIT ")); area_n=len(rows("RY07_BOSS_AREA "))
   for j in range(15):
    if player_hp_now()<=0:break
    q=actor_row(actor)
    if q and q[1]<=0:break
-   if not approach_actor(actor,1.15):
+   if not approach_actor(actor,.98 if j else 1.15):
     continue
-   button=("o","u","k","l","j")[j%5]
-   tap(button);wait_ticks(78 if button=="o" else 65)
-   # Give ordinary recovery and stamina regeneration a chance; do not inject HP.
-   hold(["b"],42 if button=="o" else 24);wait_ticks(12)
+   # The earlier blind attack cycle was vulnerable to repeatedly attacking
+   # just before the heavy NPC contact. Use a successful timed parry to
+   # create a legitimate opening, then counter at actual melee distance.
+   if j and attempt>=1:
+    if boss_parry(actor):
+     button="k" if j%2 else "j"
+     tap(button);wait_ticks(58 if button=="k" else 42)
+    else:
+     tap("q");wait_ticks(45)
+     continue
+   else:
+    button=("o","u","k","l","j")[j%5]
+    tap(button);wait_ticks(78 if button=="o" else 65)
+    hold(["b"],42 if button=="o" else 24);wait_ticks(12)
    phases=[l for l in rows("RY07_BOSS_PHASE ")[phase_n:] if "actor="+actor+" " in l and "phase=2 " in l]
    skills=[l for l in rows("RY07_BOSS_COMMIT ")[skill_n:] if "actor="+actor+" " in l and "skill=showboat_burst " in l]
    areas=[l for l in rows("RY07_BOSS_AREA ")[area_n:] if "actor="+actor+" " in l]

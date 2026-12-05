@@ -42,6 +42,9 @@ var kinetic_field:Node3D
 var kinetic_lane:=false
 var kinetic_floor_bay:=false
 var handling_bay:=false
+var rear_test_sled:RigidBody3D
+var rear_sled_direction:=Vector3.ZERO
+var rear_sled_spent:=false
 var chain_bay:=false
 var support_visual7:Dictionary={}
 var support_nodes7:Dictionary={}
@@ -92,6 +95,8 @@ func _ready() -> void:
 
 func reset_arena() -> void:
 	release_grip("reset")
+	rear_test_sled=null
+	rear_sled_spent=false
 	kinetic_field=null
 	support_nodes7.clear()
 	last_underbody_tick=-999
@@ -131,7 +136,7 @@ func reset_arena() -> void:
 		mirrored.name="HandlingMirrorCorner"
 		var rail:=static_box(Vector3(2,.43,5.6),Vector3(.35,.86,16.8),Color("#34434b"))
 		rail.name="HandlingMirrorRail"
-		sign_at(Vector3(2,1.5,8),"06 / SYMMETRIC HANDLING BAY",24,Color("#ffdb9b"),true)
+		sign_at(Vector3(2,1.5,8),"06 / HANDLING BAY • 8 REAR SLED",24,Color("#ffdb9b"),true)
 		print("RY07_HANDLING_BAY enabled=true tick=",tick)
 	kinetic_field=preload("res://yard07_kinetics.gd").new()
 	arena.add_child(kinetic_field)
@@ -450,6 +455,9 @@ func _unhandled_key_input(e:InputEvent) -> void:
 		if e.keycode==KEY_Z and chain_bay:
 			if is_instance_valid(kinetic_field):
 				kinetic_field.call("release_chain_weights")
+			return
+		if e.keycode==KEY_8 and handling_bay:
+			operate_rear_test_sled()
 			return
 		if e.keycode==KEY_6:
 			chain_bay=false
@@ -885,6 +893,53 @@ func commit_throw(tip:Vector3) -> void:
 	notify("THROW • -%d HP" % actual)
 	print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
 	print("RY07_POWER_CONTACT action=throw serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
+
+# Explicit optional test instrument: place a visible frozen ram next to a
+# parked sedan, then release it with a second key press. It acts on its own
+# rigid body only. Damage and wheel loss remain entirely contact-driven.
+func operate_rear_test_sled() -> void:
+	if not seated or rear_sled_spent or wreck.failed or planar(car.linear_velocity).length()>.45:
+		return
+	if is_instance_valid(rear_test_sled):
+		rear_sled_spent=true
+		rear_test_sled.freeze=false
+		rear_test_sled.sleeping=false
+		rear_test_sled.apply_central_impulse(rear_sled_direction*700.0)
+		print("RY07_REAR_SLED_RELEASE tick=",tick," mass=",rear_test_sled.mass," impulse_Ns=700")
+		return
+	# Select the opposite axle on the side that has already lost a wheel.
+	# No region/HP/stage writes: this merely positions a physical test rig.
+	var side:float=-1.0 if wreck.missing_wheels.has("wheel_front_R") else 1.0
+	if wreck.missing_wheels.size()!=1 or not (wreck.missing_wheels.has("wheel_front_R") or wreck.missing_wheels.has("wheel_front_L")):
+		return
+	var right:=planar(car.global_basis.x).normalized()
+	var forward:=planar(car.global_basis.z).normalized()
+	var target:=car.global_position-forward*1.38+right*side*.92
+	var start:=target+right*side*1.85
+	var query:=PhysicsRayQueryParameters3D.create(target,start,3,[car.get_rid(),player.get_rid()])
+	if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
+		notify("Rear sled needs clear side space")
+		return
+	var check_shape:=BoxShape3D.new()
+	check_shape.size=Vector3(.72,.80,.72)
+	var shape_query:=PhysicsShapeQueryParameters3D.new()
+	shape_query.shape=check_shape
+	shape_query.transform=Transform3D(Basis.IDENTITY,start)
+	shape_query.collision_mask=3
+	shape_query.exclude=[car.get_rid(),player.get_rid()]
+	if not get_world_3d().direct_space_state.intersect_shape(shape_query,8).is_empty():
+		return
+	rear_test_sled=rigid_box(start,Vector3(.62,.70,.62),Color("#e9a64b"),100.0)
+	rear_test_sled.name="RearAxleTestSled"
+	rear_test_sled.freeze=true
+	rear_test_sled.continuous_cd=true
+	rear_test_sled.axis_lock_linear_y=true
+	rear_test_sled.axis_lock_angular_x=true
+	rear_test_sled.axis_lock_angular_y=true
+	rear_test_sled.axis_lock_angular_z=true
+	rear_sled_direction=-right*side
+	print("RY07_REAR_SLED_READY tick=",tick," side=",side," target=",target," start=",start)
+	notify("Rear axle test sled ready • 8 releases")
 
 func wreck_contact_entered(body:Node) -> void:
 	if is_instance_valid(kinetic_field) and is_instance_valid(body):

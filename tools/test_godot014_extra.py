@@ -310,8 +310,20 @@ try:
   if right:
    right_visual=right_visual or any("key=wheel_" in l and "_R " in l and "detached=true" in l for l in rows("RY07_WRECK_VISUAL ")[vis:])
    hold(["s"],60);hold(["space"],30);hold(["Shift_L","w"],65);hold(["space"],30)
-   # Continue on the same car; no reset or injected missing wheels.
+   # Use the optional visible rear axle fixture on the same car, with
+   # no state injection. Reverse away from obstructions before deployment.
+   for back in (55,35,35):
+    if any("failed=true" in l for l in rows("RY07_TRACTION ")[-3:]):break
+    hold(["s"],back);hold(["space"],65)
+    ready=len(rows("RY07_REAR_SLED_READY "))
+    tap("8");wait_ticks(12)
+    if len(rows("RY07_REAR_SLED_READY "))>ready:
+     tap("8");wait_ticks(65)
+     hold(["Shift_L","w"],60);hold(["space"],30)
+     break
+   # Retain original normal-driving route if the optional fixture does not yield proof.
    for direction,edge,goal in [("s",2,-1),("w",2,8),("s",2,-4),("w",12,5),("s",12,-4)]:
+    if any("supported=2 attached=2 " in l and "failed=false" in l and "boost=false" in l and num(l,"thrust_N")>0 for l in rows("RY07_TRACTION ")[force:]):break
     if any("failed=true" in l for l in rows("RY07_TRACTION ")[-3:]):break
     drive_toward("w" if direction=="s" else "s",7,7 if direction=="s" else -6,480);hold(["space"],30)
     drive_toward(direction,edge,goal,420,True);hold(["space"],30)
