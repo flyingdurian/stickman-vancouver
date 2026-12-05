@@ -161,6 +161,84 @@ def power_trial(kind,button,charged=False):
    print("RY07_POWER_TRIAL",kind,attempt,str(e),flush=True)
  return False
 
+def wait_power_end(kind,n):
+ return wait_for(lambda:next((l for l in rows("RY07_POWER_END ")[n:] if "kind="+kind+" " in l),None),timeout=8)
+def grip_trial(do_throw):
+ for attempt in range(4):
+  engage()
+  if attempt:
+   hold(["w"],4+attempt*2);wait_ticks(12)
+  n=len(rows("RY07_GRIP_ACQUIRED ")); proof=len(rows("RY07_GRIP_PROOF ")); end=len(rows("RY07_POWER_END ")); release=len(rows("RY07_GRIP_RELEASE ")); thrown=len(rows("RY07_THROW "))
+  tap("g")
+  try:
+   done=wait_power_end("grapple",end)
+   if "targets=1" not in done or len(rows("RY07_GRIP_ACQUIRED "))<=n:continue
+   line=rows("RY07_GRIP_ACQUIRED ")[n]
+   gid=re.search(r"id=(\S+)",line)[1]
+   if not any("id="+gid+" " in l and "joint_valid=true" in l for l in rows("RY07_GRIP_PROOF ")[proof:]):continue
+   if "hp=110 " not in line:continue
+   wait_ticks(9)
+   if do_throw:
+    tap("g")
+    hit=wait_for(lambda:next((l for l in rows("RY07_THROW ")[thrown:] if "id="+gid+" " in l),None),timeout=8)
+    shot("throw")
+    return bool(re.search(r"damage=[1-9]\d*",hit) and len([l for l in rows("RY07_THROW ")[thrown:] if "id="+gid+" " in l])==1 and any("id="+gid+" " in l and "reason=throw " in l for l in rows("RY07_GRIP_RELEASE ")[release:]))
+   tap("q");wait_ticks(85)
+   shot("grip_release")
+   return any("id="+gid+" " in l and "reason=player_release " in l for l in rows("RY07_GRIP_RELEASE ")[release:]) and len(rows("RY07_THROW "))==thrown
+  except RuntimeError as exc:
+   print("RY07_GRIP_TRIAL",do_throw,attempt,str(exc),flush=True)
+ return False
+
+def actor_row(actor):
+ lines=[l for l in rows("RY04_ACTOR ") if "actor="+actor+" " in l]
+ if not lines:return None
+ l=lines[-1]
+ xyz=tuple(map(float,re.search(r"pos=\(([^)]+)\)",l)[1].split(",")))
+ hp=int(re.search(r" hp=(\d+)",l)[1])
+ return xyz,hp
+def player_hp_now():
+ return int(re.search(r" hp=(\d+)",rows("FEEL_WALK ")[-1])[1])
+def approach_actor(actor,radius):
+ for i in range(22):
+  q=actor_row(actor)
+  if not q or player_hp_now()<=0:return False
+  p=walk_row();dx=q[0][0]-p[0];dz=q[0][2]-p[2]
+  if math.hypot(dx,dz)<=radius:return True
+  k=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
+  hold([k],max(6,min(18,int((math.hypot(dx,dz)-radius)*12))))
+  wait_ticks(6)
+ return False
+
+def showboat_trial():
+ actor="toybox.rare_showboat"
+ phase_ok=False;skill_ok=False;resolved=False;all_phase=True
+ for attempt in range(3):
+  reset();tap("f");hold(["a"],45+attempt*3);wait_ticks(10)
+  phase_n=len(rows("RY07_BOSS_PHASE ")); skill_n=len(rows("RY07_BOSS_COMMIT ")); area_n=len(rows("RY07_BOSS_AREA "))
+  for j in range(15):
+   if player_hp_now()<=0:break
+   q=actor_row(actor)
+   if q and q[1]<=0:break
+   if not approach_actor(actor,1.15):
+    continue
+   button=("o","u","k","l","j")[j%5]
+   tap(button);wait_ticks(78 if button=="o" else 65)
+   # Give ordinary recovery and stamina regeneration a chance; do not inject HP.
+   hold(["b"],42 if button=="o" else 24);wait_ticks(12)
+   phases=[l for l in rows("RY07_BOSS_PHASE ")[phase_n:] if "actor="+actor+" " in l and "phase=2 " in l]
+   skills=[l for l in rows("RY07_BOSS_COMMIT ")[skill_n:] if "actor="+actor+" " in l and "skill=showboat_burst " in l]
+   areas=[l for l in rows("RY07_BOSS_AREA ")[area_n:] if "actor="+actor+" " in l]
+   phase_ok=phase_ok or any(int(re.search(r"hp=(\d+)",l)[1])<=84 for l in phases)
+   all_phase=all_phase and all("phase=2 " in l and int(re.search(r"warning_ms=(\d+)",l)[1])>=580 for l in skills)
+   skill_ok=skill_ok or bool(skills)
+   resolved=resolved or bool(areas)
+   if phase_ok and skill_ok and resolved:break
+  print("RY07_SHOWBOAT_TRIAL",attempt,"phase",phase_ok,"skill",skill_ok,"resolved",resolved,"hp",actor_row(actor),flush=True)
+  if phase_ok and skill_ok and resolved:
+   shot("showboat_phase2");break
+ return phase_ok,skill_ok and all_phase,resolved
+
 try:
  wait_for(lambda:rows("TOYBOX_READY"))
  window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
@@ -225,6 +303,28 @@ try:
  report("group_slot_exclusive",len(group_seen)>=3 and group_slots)
  report("burst_three_targets",group_hits)
  report("boss_distinct_skills",len(group_skills)>=2)
+ # Ordinary whiff must not acquire a distant target.
+ reset();n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
+ tap("g")
+ try:
+  done=wait_power_end("grapple",end)
+  report("grapple_whiff",len(rows("RY07_GRIP_ACQUIRED "))==n and "targets=0" in done)
+ except RuntimeError:
+  report("grapple_whiff",False)
+ report("grapple_release",grip_trial(False))
+ report("grapple_throw",grip_trial(True))
+ phase_ok,skill_ok,area_ok=showboat_trial()
+ report("showboat_phase2",phase_ok)
+ report("showboat_warning",skill_ok)
+ report("showboat_area_resolved",area_ok)
+ # Audit all activations, including group and new throw contact, after trials.
+ groups={}
+ for l in rows("RY07_POWER_CONTACT "):
+  m=re.search(r"action=(\S+) serial=(\d+) target=(\S+) count=(\d+) damage=(\d+) tick=\d+ epoch=(\d+)",l)
+  if m:
+   kind,serial,target,count,damage,epoch=m.groups()
+   groups.setdefault((kind,epoch,serial),[]).append((target,int(count)))
+ report("all_power_caps",bool(groups) and all(len({t for t,_ in v})==len(v) and max(n for _,n in v)<={"charge":1,"spin":3,"burst":4,"throw":1,"grapple":1}[k[0]] for k,v in groups.items()))
  reset();enter();n=len(rows("RY07_CAMERA "))
  set_view("front");wait_ticks(36);shot("inspection_front")
  set_view("left");wait_ticks(36);shot("inspection_left")
@@ -254,4 +354,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==18 and all(results.values()) else 1)
+sys.exit(0 if len(results)==25 and all(results.values()) else 1)
