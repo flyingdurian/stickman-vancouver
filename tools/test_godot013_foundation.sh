@@ -146,7 +146,15 @@ if grep -E 'SCRIPT ERROR|Parse Error' "$out/runtime.log"; then exit 1; fi
 grep -q 'RY06_FOUNDATION_RESULT passed=19 total=19' "$out/condition.log"
 if grep -E 'SCRIPT ERROR|Parse Error' "$out/condition.log"; then exit 1; fi
 if [ "${ENGINE013_GRAPHICAL:-0}" = 1 ]; then
+  set +e
   xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_internal.py" "$engine" "$work/project" "$out" 2>&1 | tee "$out/graphical.log"
+  main_rc=${PIPESTATUS[0]}
+  mkdir -p "$out/regression"
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_regression.py" "$engine" "$work/project" "$out/regression" 2>&1 | tee "$out/regression/graphical.log"
+  regression_rc=${PIPESTATUS[0]}
+  set -e
+  echo "ENGINE013_GRAPHICAL_GATE main=$main_rc regression=$regression_rc"
+  test "$main_rc" = 0 && test "$regression_rc" = 0
 else
   echo "ENGINE013_INTEGRATION_IMPORT_ONLY no export, no normal-control or creative gate claimed"
 fi
