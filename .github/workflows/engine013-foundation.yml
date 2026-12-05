@@ -8,6 +8,7 @@ on:
       - 'native/toybox/test_yard06*'
       - 'tools/test_godot013_foundation.sh'
       - 'tools/test_godot013_internal.py'
+      - 'tools/transfer_pub_013_internal.pem'
       - '.github/workflows/engine013-foundation.yml'
 permissions:
   contents: read
@@ -21,3 +22,23 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
       - name: Import and validate actual Godot source, fixtures and keyboard controls
         run: ENGINE013_GRAPHICAL=1 bash tools/test_godot013_foundation.sh
+      - name: Encrypt private engineering evidence
+        if: always()
+        run: |
+          if [ ! -d builds/engine013-foundation ]; then exit 0; fi
+          mkdir -p builds/private013
+          (cd builds/engine013-foundation && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          tar -czf builds/evidence013.tar.gz -C builds engine013-foundation
+          sha256sum builds/evidence013.tar.gz > builds/private013/plaintext.sha256
+          openssl rand -hex 32 > builds/password013
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in builds/evidence013.tar.gz -out builds/private013/evidence013.enc -pass file:builds/password013
+          openssl pkeyutl -encrypt -pubin -inkey tools/transfer_pub_013_internal.pem -in builds/password013 -out builds/private013/key.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          rm -f builds/password013 builds/evidence013.tar.gz
+          sha256sum builds/private013/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: private-engine013-internal-evidence
+          path: builds/private013/*
+          retention-days: 1
+          if-no-files-found: ignore
