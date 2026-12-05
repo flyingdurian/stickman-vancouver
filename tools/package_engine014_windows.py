@@ -64,7 +64,7 @@ def main():
     for label,folder in [("source",out),("exported_linux",out/"exported_controls")]:
         subprocess.run([sys.executable,str(Path(__file__).with_name("check_engine014_candidate.py")),str(folder),label],check=True)
         summaries[label]={}
-        for name,rel in [("yard07","yard07/controls-results.json"),("main","legacy/controls-results.json"),("regression","legacy/regression/controls-results.json"),("extra","extra/controls-results.json")]:
+        for name,rel in [("yard07","yard07/controls-results.json"),("main","legacy/controls-results.json"),("regression","legacy/regression/controls-results.json"),("extra","extra/controls-results.json"),("chain","kinetic-chain-results.json")]:
             raw=json.loads((folder/rel).read_text())
             require(isinstance(raw,dict) and raw and all(v is True for v in raw.values()),f"incomplete {label}/{name}")
             summaries[label][name]={"passed":len(raw),"total":len(raw),"evidence_sha256":digest(folder/rel)}
@@ -91,7 +91,7 @@ V releases the one-shot independent impact sled in the reinforced test bay.
 Hold Shift+K to charge, release after ready. U spin, O burst, G grapple/throw, Q release grip.
 1 standard loadout, 2 Ribbon Arc, 3 Glow Popper, 5 activate equipped prototype.
 4 toggles optional severity marks. N modular wall bay, P floor bay, Z gravity fixture.
-6 symmetric handling bay. Each bay switch resets the yard. M group sparring.
+6 symmetric handling bay, 7 debris transfer bay (Z release). Each bay switch resets the yard. M group sparring.
 Escape quit.
 
 Playtest targets: deep front/rear/side damage, detachable doors/wheels and

@@ -239,7 +239,11 @@ if [ "${ENGINE014_FULL:-0}" = 1 ]; then
   set -e
   echo "ENGINE014_FULL_SOURCE_STATUS slice=$slice_rc legacy_main=$legacy_main legacy_regression=$legacy_regression legacy_gate=$legacy_gate extra=$extra_rc chain=$chain_rc"
   if [ "$slice_rc" != 0 ] || [ "$legacy_main" != 0 ] || [ "$legacy_regression" != 0 ] || [ "$legacy_gate" != 0 ] || [ "$extra_rc" != 0 ] || [ "$chain_rc" != 0 ]; then exit 1; fi
-  echo 'ENGINE014_FULL_SOURCE_REGRESSION_PASS (export, additional targeted and creative gates pending)'
+  python3 "$root/tools/check_engine014_candidate.py" "$out" source
+  echo 'ENGINE014_FULL_SOURCE_REGRESSION_PASS (standalone export and creative gates pending)'
+  if [ "${ENGINE014_EXPORT:-0}" = 1 ]; then
+    source "$root/tools/export_engine014_candidate.sh"
+  fi
 elif [ "${ENGINE014_EXTRA:-0}" = 1 ]; then
   mkdir -p "$out/extra"
   set +e

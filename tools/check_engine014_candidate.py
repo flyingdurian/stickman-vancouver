@@ -11,7 +11,7 @@ required={
 }
 # Additional contact-damage proof must be delivered by actual normal-control
 # validation. Low-mass contact-only markers do not satisfy this gate.
-required["kinetic-chain-results.json"]=["character_or_debris_module_damage","character_or_debris_vehicle_damage","single_vehicle_damage_authority"]
+required["kinetic-chain-results.json"]=["character_or_debris_module_damage","character_or_debris_vehicle_damage","single_vehicle_damage_authority","clean_exit","strict_diagnostics"]
 errors=[]
 for rel,keys in required.items():
  try:

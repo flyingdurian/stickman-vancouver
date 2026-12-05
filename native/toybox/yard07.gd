@@ -115,6 +115,12 @@ func reset_arena() -> void:
 	sprint_visible=false
 	super.reset_arena()
 	if handling_bay:
+		# Keep actual NPCs in the western spectator area only in this optional
+		# reset layout; do not disable their collisions or alter combat values.
+		for a in actors:
+			if a.id=="toybox.rare_showboat":
+				a.home=Vector3(-1.6,0,6.2)
+				a.body.position=a.home
 		# Mirror the proven east-side rail and corner in an explicit optional
 		# handling layout. Keep the approach from the spawn to the sedan open.
 		var corner:=arena.find_child("SideTestCornerRight",true,false) as StaticBody3D
