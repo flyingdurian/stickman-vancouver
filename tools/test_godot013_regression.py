@@ -398,20 +398,37 @@ try:
    bowled=True;shot("bowling");break
  report("bowling_chain",bowled)
  # Distinguish genuine free-space root movement from correct collision clipping.
- reset();base=len(rows("RY06_ROOT_END "))
- key("keydown","w");wait_ticks(9)
- try:tap("k");wait_ticks(48)
- finally:key("keyup","w")
- steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
- report("step_heavy_bounded_root",any(.10<=math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<=.18 for l in steps));shot("step_heavy")
- engage();base=len(rows("RY06_ROOT_END "))
- key("keydown","w");wait_ticks(9)
- try:tap("k");wait_ticks(48)
- finally:key("keyup","w")
- steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
- report("step_heavy_collision_clipped",any(math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<.025 and math.hypot(vec(l,"requested_root_m")[0],vec(l,"requested_root_m")[2])>=.10 for l in steps))
+ # CI47492039883: commit at10573, still active through10608, reset10614
+ # before the completion record could be observed. Await the actual matching
+ # completion rather than an elapsed guess that includes braking and planting.
+ def completed_step_heavy(label):
+  offset=log.stat().st_size
+  def step_trace():
+   with log.open("rb") as evidence:
+    evidence.seek(offset)
+    return evidence.read().decode(errors="replace").splitlines()
+  key("keydown","w")
+  try:
+   wait_ticks(9)
+   tap("k")
+   commit=wait_for(lambda:next((l for l in step_trace() if l.startswith("RY06_COMMIT ") and "clip=step_heavy_" in l),None),timeout=5)
+   clip=re.search(r"clip=(\S+)",commit)[1]
+   committed_tick=num(commit,"tick")
+   done=wait_for(lambda:next((l for l in step_trace() if l.startswith("RY06_ROOT_END ") and "clip="+clip+" " in l and num(l,"tick")>committed_tick),None),timeout=5)
+   print("STEP_ROOT_PROOF",label,commit,done,flush=True)
+   return done
+  except RuntimeError as e:
+   print("STEP_ROOT_PROOF",label,"missing completion",str(e),flush=True)
+   return None
+  finally:key("keyup","w")
+ reset()
+ step=completed_step_heavy("free")
+ report("step_heavy_bounded_root",bool(step and .10<=math.hypot(vec(step,"actual_root_m")[0],vec(step,"actual_root_m")[2])<=.18));shot("step_heavy")
+ engage()
+ step=completed_step_heavy("blocked")
+ report("step_heavy_collision_clipped",bool(step and math.hypot(vec(step,"actual_root_m")[0],vec(step,"actual_root_m")[2])<.025 and math.hypot(vec(step,"requested_root_m")[0],vec(step,"requested_root_m")[2])>=.10))
  # Normal held-forward step-heavy, then pursue through recovery.
- # CI47490953131: 20/22 trials never requested a follow-up. In most
+ # CI47490953131: 19/21 trials never requested a follow-up. In most
  # failed trials the player stayed at z=-1.20 after root end while the
  # ragdoll receded to range >2m. Both successful trials physically moved.
  # Avoid a same-frame W-up/W-down transition: maintain one continuous
