@@ -431,7 +431,11 @@
     "K": "heavy_or_grounded_hand",
     "L": "kick_or_grounded_foot",
     "Shift_L": "high_kick_or_grounded_foot",
-    "grounded_priority": true
+    "grounded_priority": true,
+    "charge": "Shift+K",
+    "spin": "U",
+    "burst": "I",
+    "grapple": "G"
   },
   "runtime_baseline": "b9c9ae400b0029499c223314cc0135ed5abfbcb3",
   "powers": {
@@ -646,7 +650,9 @@
     "escape_after_ms": 240,
     "escape_cost": 12,
     "requires_constraint": true,
-    "throw_window_extension_ms": 550
+    "throw_window_extension_ms": 550,
+    "throw_earliest_ms": 200,
+    "constraint_ids_unique_per_epoch": true
   },
   "bosses": {
     "toybox.brace": {
@@ -664,6 +670,7 @@
     "toybox.rebound": {
       "hp_target": 105,
       "loadout": [
+        "gp.cap.canvas",
         "gp.boots.rebound",
         "gp.tool.bopper"
       ],
@@ -689,7 +696,7 @@
   },
   "controls": {
     "J": "light",
-    "K": "tap heavy / hold 350ms then release charge",
+    "K": "heavy / grounded hand",
     "L": "kick_or_grounded_foot",
     "Shift_L": "high_kick_or_grounded_foot",
     "grounded_priority": true,
@@ -702,12 +709,15 @@
     "hints": [
       "J-J-K / J-L",
       "Shift+L high kick",
-      "Hold K then release: charge",
+      "Hold Shift+K then release: charge",
       "U spin / I burst",
       "G grab / G throw",
       "Q + direction evade",
       "B timed parry"
-    ]
+    ],
+    "Shift+K": "hold 350–1000ms then release: charged strike",
+    "rebind_required": true,
+    "hint_policy": "persistent compact overlay and contextual prompt; no forced tutorial"
   },
   "evadeVariants": {
     "bob": {
