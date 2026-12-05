@@ -15,14 +15,14 @@ var queue:Array=[]
 var dynamic_count:=0
 var car_id:=0
 
-func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D) -> void:
+func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool) -> void:
 	host=owner_node
 	maps=manifest.modules
 	policy=sim
 	epoch=run_epoch
 	car_id=vehicle.get_instance_id()
 	# Isolated from the existing sparring/chain/forward-crash test routes.
-	add_module("wall_panel","kinetic.wall.01",Vector3(-6,0,9.5),26.0)
+	add_module("wall_panel","kinetic.wall.01",Vector3(7,0,7.6) if lane_mode else Vector3(-6,0,9.5),26.0)
 	add_module("floor_tile","kinetic.floor.01",Vector3(-6,.22,7.5),16.0)
 	register_source(vehicle,"sedan")
 	print("RY07_ENV_READY epoch=",epoch," modules=",modules.size()," mounted=",mounted_count())

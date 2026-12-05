@@ -335,6 +335,21 @@ try:
  hold(["Shift_L","w"],40);wait_ticks(12)
  report("boost_actual",any("active=true" in l and float(re.search(r"thrust_N=([-\d.eE+]+)",l)[1])>0 and "failed=false" in l for l in rows("RY07_BOOST ")))
  shot("boost")
+ # The ordinary N control switches the modular wall into the forward crash lane.
+ reset();n=len(rows("RY07_ENV_MODE "));tap("n");wait_ticks(60)
+ report("kinetic_modules_loaded",len(rows("RY07_ENV_MODE "))>n and "lane=true" in rows("RY07_ENV_MODE ")[-1] and any("modules=2 mounted=20" in l for l in rows("RY07_ENV_READY ")))
+ episode_n=len(rows("RY07_ENV_EPISODE "));stage_n=len(rows("RY07_ENV_STAGE "));detach_n=len(rows("RY07_ENV_DETACH "))
+ enter();hold(["Shift_L","w"],180);wait_ticks(30)
+ episodes=rows("RY07_ENV_EPISODE ")[episode_n:];stages=rows("RY07_ENV_STAGE ")[stage_n:];detaches=rows("RY07_ENV_DETACH ")[detach_n:]
+ report("kinetic_wall_contact",any("kinetic.wall.01" in l and "source=sedan " in l and float(re.search(r"credit_J=([\d.eE+-]+)",l)[1])>0 for l in episodes))
+ report("kinetic_wall_fracture",any("module=kinetic.wall.01 state=fractured " in l and int(re.search(r"released=(\d+)",l)[1])>0 for l in stages))
+ episode_keys=[(re.search(r"epoch=(\d+)",l)[1],re.search(r"pair=(\S+)",l)[1],re.search(r"seq=(\d+)",l)[1]) for l in episodes]
+ fragment_keys=[(re.search(r"epoch=(\d+)",l)[1],re.search(r"module=(\S+)",l)[1],re.search(r"fragment=(\S+)",l)[1]) for l in detaches]
+ report("kinetic_episode_debris_bounds",bool(episodes) and bool(detaches) and len(set(episode_keys))==len(episode_keys) and len(set(fragment_keys))==len(fragment_keys) and all(int(re.search(r"dynamic=(\d+)",l)[1])<=24 for l in detaches) and len(detaches)<=6)
+ print("RY07_ENV_TRIAL",episodes,stages,detaches,flush=True)
+ shot("modular_wall")
+ reset()
+ report("kinetic_reset",any("modules=2 mounted=20" in l for l in rows("RY07_ENV_READY ")[-1:]) and "lane=true" in rows("RY07_ENV_MODE ")[-1])
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -354,4 +369,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==25 and all(results.values()) else 1)
+sys.exit(0 if len(results)==30 and all(results.values()) else 1)

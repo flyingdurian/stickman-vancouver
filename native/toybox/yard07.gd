@@ -39,6 +39,7 @@ var grip_until:=0
 var grip_id:=""
 var grip_escape_checked:=false
 var kinetic_field:Node3D
+var kinetic_lane:=false
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -72,7 +73,7 @@ func _ready() -> void:
 			label.text="RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
-			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • I shop"
+			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N modular lane • I shop"
 			label.add_theme_font_size_override("font_size",12)
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
 
@@ -98,8 +99,9 @@ func reset_arena() -> void:
 	super.reset_arena()
 	kinetic_field=preload("res://yard07_kinetics.gd").new()
 	arena.add_child(kinetic_field)
-	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car)
-	sign_at(Vector3(-6,2.65,9.5),"04 / KINETIC • MASONRY + FLOOR",30,Color("#ffdb9b"),true)
+	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car,kinetic_lane)
+	sign_at(Vector3(7,2.65,7.6) if kinetic_lane else Vector3(-6,2.65,9.5),"04 / KINETIC • MASONRY + FLOOR",30,Color("#ffdb9b"),true)
+	print("RY07_ENV_MODE lane=",kinetic_lane," tick=",tick)
 	for actor in actors:
 		if not actor.is_player and gp5.get("bosses",{}).has(actor.id):
 			actor.hp=int(gp5.bosses[actor.id].hp_target)
@@ -307,6 +309,11 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			notify("Charge canceled • hold at least 0.35 s")
 		return
 	if e is InputEventKey and e.pressed and not e.echo and not actors.is_empty():
+		if e.keycode==KEY_N:
+			kinetic_lane=not kinetic_lane
+			reset_arena()
+			notify("Modular crash lane "+("ON" if kinetic_lane else "OFF"))
+			return
 		if e.keycode==KEY_G:
 			if not grip_target.is_empty():
 				if tick-grip_start>=ceili(float(gp5.grapple.throw_earliest_ms)*.06):
@@ -716,9 +723,9 @@ func _physics_process(dt:float) -> void:
 			play_kinetic("charge_ready")
 			notify("CHARGE READY • release K")
 	if seated and not wreck.failed and not inspect_car:
-		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • Brake+E exit" % roundi(boost_ms/16)
+		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • N modular lane • Brake+E exit" % roundi(boost_ms/16)
 	elif not seated and message_time<=0:
-		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • B parry"
+		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N modular lane • B parry"
 	kinetic_loop("charge_loop",charge_tick>=0)
 	if (not seated or wreck.failed) and boost_active:
 		boost_active=false
