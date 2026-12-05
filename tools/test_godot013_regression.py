@@ -410,49 +410,65 @@ try:
  finally:key("keyup","w")
  steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
  report("step_heavy_collision_clipped",any(math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<.025 and math.hypot(vec(l,"requested_root_m")[0],vec(l,"requested_root_m")[2])>=.10 for l in steps))
- # Use the actual lower-impulse step-heavy knockdown demonstrated above.
- # A high launch creates too much separation for a guaranteed grounded followup;
- # keep that attack's intended commitment instead of extending ragdoll time.
+ # Use the actual lower-impulse step-heavy knockdown. After the active
+ # clip ends, follow the live ragdoll using ordinary WASD BEFORE requesting
+ # another attack. A near but airborne/receding proxy is not a grounded
+ # opportunity: CI47488687812 selected standing attacks after the proxy
+ # crossed 1.65 m during planting. Do not change runtime reach or recovery.
  variants={"grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike"}
  found=set()
- for i in range(20):
+ for i in range(24):
   wanted_variant=("grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike")[i%4]
-  if i>=12 and wanted_variant in found:continue
+  if wanted_variant in found:continue
   reset()
   if i%4>=2:tap("j");wait_ticks(45) # alternate limb via real whiff
-  # Additional ordinary-input trials vary initial spacing by 2-4 ticks;
-  # the previous run demonstrated 3/4 but never committed the left kick.
-  approach_ticks=41 if i<12 else (43 if i<16 else 45)
+  approach_ticks=(41,43,45,41,43,45)[i//4]
   tap("f");wait_ticks(6);hold(["w"],approach_ticks);wait_ticks(15)
   n=len(rows("FEEL_FALL "));base=len(rows("RY06_LIVE_GROUND "));ended=len(rows("RY06_ROOT_END "))
   key("keydown","w");wait_ticks(9)
   try:
    tap("k")
    wait_for(lambda:any("id=toybox.brace " in l for l in rows("FEEL_FALL ")[n:]),timeout=3)
-   wait_for(lambda:len(rows("RY06_ROOT_END "))>ended,timeout=3)
-  except RuntimeError:continue
+   wait_for(lambda:any("clip=step_heavy_" in l for l in rows("RY06_ROOT_END ")[ended:]),timeout=3)
+  except RuntimeError:
+   print("GROUND_TRIAL",i,wanted_variant,"no completed step knockdown",flush=True)
+   continue
   finally:key("keyup","w")
-  n=len(rows("RY03_HIT "));focus=len(rows("RY05_GROUNDED_SELECT "))
-  # Request the strike BEFORE braking to close range: the pending attack
-  # itself brakes and plants. CI47483553523 selected at ~.2 s remaining,
-  # after which the authored .28-.32 s active frame hit a recovering pose.
-  # Sweep three ordinary approach timings, never modify target recovery.
+  # Pursue even if the initial (airborne) anchor is inside nominal reach.
+  # At the successful previous contact, the approach and normal braking
+  # reduced 1.46 m at input to 1.20 m at commit, with .43 s still down.
   direction=None;start=tick();requested=False
-  request_range=(1.55,1.75,1.35,1.50,1.60)[i//4]
+  request_range=(1.46,1.35,1.52,1.26,1.42,1.38)[i//4]
   button="l" if i%2==0 else "k"
+  segment_offset=log.stat().st_size
+  request_tick=None
+  last_range=None
   try:
-   while tick()-start<36:
-    live=rows("RY06_LIVE_GROUND ")[base:]
+   while tick()-start<48:
+    live=[l for l in rows("RY06_LIVE_GROUND ")[base:] if "target=toybox.brace " in l]
     if not live or tick()-int(num(live[-1],"tick"))>12:break
     l=live[-1]
     remaining=num(l,"remaining_s")
     target=vec(l,"pos");player=walk_row()
     dx=target[0]-player[0];dz=target[2]-player[2]
     d=math.hypot(dx,dz)
-    if remaining<.48:break
-    if d<=request_range:
-     print("GROUND_REQUEST",button,"tick",tick(),"range",d,"remaining",remaining,flush=True)
-     tap(button);requested=True;break
+    closing=last_range is not None and d<last_range-.015
+    last_range=d
+    if remaining<.56:break
+    if direction and target[1]<=.48 and d<=request_range and (closing or d<1.12):
+     request_tick=tick()
+     print("GROUND_REQUEST",button,"trial",i,"wanted",wanted_variant,"tick",request_tick,"range",d,"remaining",remaining,"height",target[1],flush=True)
+     # Keep movement through request acknowledgement: the actual pending
+     # action brakes and plants. No wall-clock guess at key delivery.
+     nbuf=len(rows("RY04_BUFFER "))
+     key("keydown",button)
+     try:
+      wait_for(lambda:len(rows("RY04_BUFFER "))>nbuf,timeout=2)
+      requested=True
+     except RuntimeError:
+      print("GROUND_TRIAL",i,wanted_variant,"input not acknowledged",flush=True)
+     finally:key("keyup",button)
+     break
     wanted=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
     if wanted!=direction:
      if direction:key("keyup",direction)
@@ -460,12 +476,28 @@ try:
     wait_ticks(3)
   finally:
    if direction:key("keyup",direction)
-  if not requested:continue
-  wait_ticks(58)
-  for l in rows("RY03_HIT ")[n:]:
-   m=re.search(r"grounded=true.*clip=(\S+)",l)
-   if m and m[1] in variants and any("focus=true" in q for q in rows("RY05_GROUNDED_SELECT ")[focus:]):
-    found.add(m[1]);shot("focus_"+m[1])
+  if not requested:
+   print("GROUND_TRIAL",i,wanted_variant,"no timely close approach",flush=True)
+   continue
+  wait_ticks(64)
+  # Tie the actual focused selection to its committed clip and the same
+  # Brace contact in this trial, not an unrelated hit or a previous reset.
+  with log.open("rb") as evidence:
+   evidence.seek(segment_offset)
+   segment=evidence.read().decode(errors="replace").splitlines()
+  selects=[l for l in segment if l.startswith("RY05_GROUNDED_SELECT ") and "actor=toybox.brace " in l and "focus=true" in l and num(l,"tick")>=request_tick]
+  commits=[l for l in segment if l.startswith("RY06_COMMIT ") and num(l,"tick")>=request_tick]
+  proof=None
+  for j,line in enumerate(segment):
+   m=re.search(r"^RY03_HIT .*grounded=true.*clip=(\S+)",line)
+   if not m or m[1] not in variants or j==0:continue
+   contact=segment[j-1]
+   if not contact.startswith("TOYBOX_CONTACT player->toybox.brace "):continue
+   hit_tick=num(contact,"tick")
+   matching=[q for q in commits if "kind=grounded " in q and "clip="+m[1]+" " in q and num(q,"tick")<=hit_tick]
+   if matching and any(num(q,"tick")==num(matching[-1],"tick") for q in selects):
+    found.add(m[1]);proof=m[1];shot("focus_"+m[1])
+  print("GROUND_TRIAL",i,wanted_variant,"actual",proof,"commits",commits,"selects",selects,flush=True)
   if found==variants:break
  for v in sorted(variants):report("focus_"+v,v in found)
  reset();n=len(rows("RY04_PARRY_SUCCESS"));expiry=len(rows("RY04_PARRY_EXPIRED"));tap("b");wait_ticks(30)
