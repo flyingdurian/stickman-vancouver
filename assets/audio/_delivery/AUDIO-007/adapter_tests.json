@@ -1,0 +1,1252 @@
+{
+  "count": 40,
+  "passed": 40,
+  "scope": "local adapter reference only, not actual runtime; production scheduler separate",
+  "tests": [
+    {
+      "name": "unresolved no impact",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": false
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "miss",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "miss"
+        }
+      ],
+      "expected": [
+        [
+          "miss"
+        ]
+      ],
+      "actual": [
+        [
+          "miss"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "parry not guard or critical",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "parry",
+          "critical": true
+        }
+      ],
+      "expected": [
+        [
+          "parry_confirm"
+        ]
+      ],
+      "actual": [
+        [
+          "parry_confirm"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "guard not damage confirmation",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "guard",
+          "critical": true
+        }
+      ],
+      "expected": [
+        [
+          "guard_clack"
+        ]
+      ],
+      "actual": [
+        [
+          "guard_clack"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "immune no critical",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 0,
+          "outcome": "immune",
+          "critical": true
+        }
+      ],
+      "expected": [
+        [
+          "immune"
+        ]
+      ],
+      "actual": [
+        [
+          "immune"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "zero damage neutral silent",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 0,
+          "outcome": "hit"
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "light",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit"
+        }
+      ],
+      "expected": [
+        [
+          "fight_light"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_light"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "heavy",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "attack": "heavy"
+        }
+      ],
+      "expected": [
+        [
+          "fight_heavy"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_heavy"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "heavy critical",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "attack": "heavy",
+          "critical": true
+        }
+      ],
+      "expected": [
+        [
+          "fight_heavy",
+          "critical_flash"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_heavy",
+          "critical_flash"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "real compound critical resisted",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "resisted",
+          "critical": true
+        }
+      ],
+      "expected": [
+        [
+          "resisted",
+          "critical_flash"
+        ]
+      ],
+      "actual": [
+        [
+          "resisted",
+          "critical_flash"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "effective",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "effective": true
+        }
+      ],
+      "expected": [
+        [
+          "fight_light",
+          "effective_flash"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_light",
+          "effective_flash"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "critical takes accent precedence",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "critical": true,
+          "effective": true
+        }
+      ],
+      "expected": [
+        [
+          "fight_light",
+          "critical_flash"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_light",
+          "critical_flash"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "actual high kick",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "attack": "high_kick"
+        }
+      ],
+      "expected": [
+        [
+          "kick_power"
+        ]
+      ],
+      "actual": [
+        [
+          "kick_power"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "grounded",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "attack": "grounded"
+        }
+      ],
+      "expected": [
+        [
+          "grounded"
+        ]
+      ],
+      "actual": [
+        [
+          "grounded"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "AoE per target dedupe",
+      "events": [
+        {
+          "kind": "area_activation",
+          "committed": true
+        },
+        {
+          "kind": "area_activation",
+          "committed": true
+        },
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "target": "1",
+          "outcome": "hit"
+        },
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "target": "1",
+          "outcome": "hit"
+        },
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "target": "2",
+          "outcome": "hit"
+        }
+      ],
+      "expected": [
+        [
+          "area_pulse"
+        ],
+        [],
+        [
+          "fight_light"
+        ],
+        [],
+        [
+          "fight_light"
+        ]
+      ],
+      "actual": [
+        [
+          "area_pulse"
+        ],
+        [],
+        [
+          "fight_light"
+        ],
+        [],
+        [
+          "fight_light"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "charge lifecycle",
+      "events": [
+        {
+          "kind": "charge_state",
+          "active": true
+        },
+        {
+          "kind": "charge_state",
+          "active": true
+        },
+        {
+          "kind": "charge_ready",
+          "committed": true
+        },
+        {
+          "kind": "charge_ready",
+          "committed": true
+        },
+        {
+          "kind": "charge_release",
+          "committed": true
+        },
+        {
+          "kind": "charge_release",
+          "committed": true
+        }
+      ],
+      "expected": [
+        [
+          "start:charge_loop"
+        ],
+        [],
+        [
+          "charge_ready"
+        ],
+        [],
+        [
+          "stop:charge_loop",
+          "charge_release"
+        ],
+        []
+      ],
+      "actual": [
+        [
+          "start:charge_loop"
+        ],
+        [],
+        [
+          "charge_ready"
+        ],
+        [],
+        [
+          "stop:charge_loop",
+          "charge_release"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "canceled charge",
+      "events": [
+        {
+          "kind": "charge_state",
+          "active": true
+        },
+        {
+          "kind": "charge_cancel"
+        },
+        {
+          "kind": "charge_release",
+          "committed": false
+        }
+      ],
+      "expected": [
+        [
+          "start:charge_loop"
+        ],
+        [
+          "stop:charge_loop"
+        ],
+        []
+      ],
+      "actual": [
+        [
+          "start:charge_loop"
+        ],
+        [
+          "stop:charge_loop"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "unstarted ready silent",
+      "events": [
+        {
+          "kind": "charge_ready",
+          "committed": true
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "spin once",
+      "events": [
+        {
+          "kind": "spin",
+          "committed": false
+        },
+        {
+          "kind": "spin",
+          "committed": true
+        },
+        {
+          "kind": "spin",
+          "committed": true
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "spin_sweep"
+        ],
+        []
+      ],
+      "actual": [
+        [],
+        [
+          "spin_sweep"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "boss visible and committed",
+      "events": [
+        {
+          "kind": "warning",
+          "cue": "boss_warning_a",
+          "visible": false,
+          "committed": true
+        },
+        {
+          "kind": "warning",
+          "cue": "boss_warning_a",
+          "visible": true,
+          "committed": true
+        },
+        {
+          "kind": "warning",
+          "cue": "boss_warning_a",
+          "visible": true,
+          "committed": true
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "boss_warning_a"
+        ],
+        []
+      ],
+      "actual": [
+        [],
+        [
+          "boss_warning_a"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "other boss",
+      "events": [
+        {
+          "kind": "warning",
+          "cue": "boss_warning_b",
+          "visible": true,
+          "committed": true
+        }
+      ],
+      "expected": [
+        [
+          "boss_warning_b"
+        ]
+      ],
+      "actual": [
+        [
+          "boss_warning_b"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "area warning",
+      "events": [
+        {
+          "kind": "warning",
+          "cue": "area_warning",
+          "visible": true,
+          "committed": true
+        }
+      ],
+      "expected": [
+        [
+          "area_warning"
+        ]
+      ],
+      "actual": [
+        [
+          "area_warning"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "actual throw only",
+      "events": [
+        {
+          "kind": "throw_release",
+          "resolved": true,
+          "actual_release": false
+        },
+        {
+          "kind": "throw_release",
+          "resolved": true,
+          "actual_release": true
+        },
+        {
+          "kind": "throw_release",
+          "resolved": true,
+          "actual_release": true
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "throw_release"
+        ],
+        []
+      ],
+      "actual": [
+        [],
+        [
+          "throw_release"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "actual launch only",
+      "events": [
+        {
+          "kind": "launch",
+          "resolved": true,
+          "actual_launch": false
+        },
+        {
+          "kind": "launch",
+          "resolved": true,
+          "actual_launch": true,
+          "episode": "1"
+        },
+        {
+          "kind": "launch",
+          "resolved": true,
+          "actual_launch": true,
+          "episode": "1"
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "launch_rise"
+        ],
+        []
+      ],
+      "actual": [
+        [],
+        [
+          "launch_rise"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "ground contact only",
+      "events": [
+        {
+          "kind": "landing",
+          "ground_contact": false,
+          "impulse_ns": 50,
+          "intensity": 0.8
+        },
+        {
+          "kind": "landing",
+          "ground_contact": true,
+          "impulse_ns": 50,
+          "intensity": 0.8
+        },
+        {
+          "kind": "landing",
+          "ground_contact": true,
+          "impulse_ns": 50,
+          "intensity": 0.8
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "land_heavy"
+        ],
+        []
+      ],
+      "actual": [
+        [],
+        [
+          "land_heavy"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "weak landing no heavy",
+      "events": [
+        {
+          "kind": "landing",
+          "ground_contact": true,
+          "impulse_ns": 10,
+          "intensity": 0.2
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "vehicle collision episode pair dedupe",
+      "events": [
+        {
+          "kind": "collision",
+          "actor": "car",
+          "target": "wall",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.8,
+          "material": "vehicle",
+          "episode": "1"
+        },
+        {
+          "kind": "collision",
+          "actor": "wall",
+          "target": "car",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.8,
+          "material": "vehicle",
+          "episode": "1"
+        },
+        {
+          "kind": "collision",
+          "actor": "car",
+          "target": "wall",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.8,
+          "material": "vehicle",
+          "episode": "2"
+        }
+      ],
+      "expected": [
+        [
+          "vehicle_slam"
+        ],
+        [],
+        [
+          "vehicle_slam"
+        ]
+      ],
+      "actual": [
+        [
+          "vehicle_slam"
+        ],
+        [],
+        [
+          "vehicle_slam"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "solid wall and floor distinct nonfracture",
+      "events": [
+        {
+          "kind": "collision",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.5,
+          "material": "wall",
+          "episode": "1"
+        },
+        {
+          "kind": "collision",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.5,
+          "material": "floor",
+          "episode": "2"
+        }
+      ],
+      "expected": [
+        [
+          "wall_hit"
+        ],
+        [
+          "floor_hit"
+        ]
+      ],
+      "actual": [
+        [
+          "wall_hit"
+        ],
+        [
+          "floor_hit"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "sustained contact no crash",
+      "events": [
+        {
+          "kind": "collision",
+          "resolved": true,
+          "separated_episode": false,
+          "intensity": 0.9,
+          "material": "vehicle"
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "minor vs moderate car",
+      "events": [
+        {
+          "kind": "collision",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.2,
+          "material": "vehicle",
+          "episode": "1"
+        },
+        {
+          "kind": "collision",
+          "resolved": true,
+          "separated_episode": true,
+          "intensity": 0.5,
+          "material": "vehicle",
+          "episode": "2"
+        }
+      ],
+      "expected": [
+        [
+          "body_light"
+        ],
+        [
+          "body_heavy"
+        ]
+      ],
+      "actual": [
+        [
+          "body_light"
+        ],
+        [
+          "body_heavy"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "floor fracture edge",
+      "events": [
+        {
+          "kind": "fracture",
+          "resolved": true,
+          "state_changed": false,
+          "material": "floor"
+        },
+        {
+          "kind": "fracture",
+          "resolved": true,
+          "state_changed": true,
+          "material": "floor",
+          "new_state": "broken"
+        },
+        {
+          "kind": "fracture",
+          "resolved": true,
+          "state_changed": true,
+          "material": "floor",
+          "new_state": "broken"
+        }
+      ],
+      "expected": [
+        [],
+        [
+          "floor_crater"
+        ],
+        []
+      ],
+      "actual": [
+        [],
+        [
+          "floor_crater"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "wall fracture edge",
+      "events": [
+        {
+          "kind": "fracture",
+          "resolved": true,
+          "state_changed": true,
+          "material": "wall",
+          "new_state": "broken"
+        }
+      ],
+      "expected": [
+        [
+          "wall_fracture"
+        ]
+      ],
+      "actual": [
+        [
+          "wall_fracture"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vehicle progression",
+      "events": [
+        {
+          "kind": "fracture",
+          "resolved": true,
+          "state_changed": true,
+          "material": "vehicle",
+          "new_state": 2
+        },
+        {
+          "kind": "fracture",
+          "resolved": true,
+          "state_changed": true,
+          "material": "vehicle",
+          "new_state": 3
+        }
+      ],
+      "expected": [
+        [
+          "crumple_deep"
+        ],
+        [
+          "crumple_deep"
+        ]
+      ],
+      "actual": [
+        [
+          "crumple_deep"
+        ],
+        [
+          "crumple_deep"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "cutout once and boost disabled",
+      "events": [
+        {
+          "kind": "boost",
+          "active": true,
+          "propulsion": true
+        },
+        {
+          "kind": "propulsion",
+          "failed": true
+        },
+        {
+          "kind": "propulsion",
+          "failed": true
+        },
+        {
+          "kind": "boost",
+          "active": true,
+          "propulsion": true
+        }
+      ],
+      "expected": [
+        [
+          "boost_start",
+          "start:boost_loop"
+        ],
+        [
+          "stop:boost_loop",
+          "mechanical_fail",
+          "engine_cutout"
+        ],
+        [],
+        []
+      ],
+      "actual": [
+        [
+          "boost_start",
+          "start:boost_loop"
+        ],
+        [
+          "stop:boost_loop",
+          "mechanical_fail",
+          "engine_cutout"
+        ],
+        [],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "coasting scrape after failure",
+      "events": [
+        {
+          "kind": "propulsion",
+          "failed": true
+        },
+        {
+          "kind": "scrape",
+          "moving_contact": true,
+          "relative_speed_mps": 3
+        },
+        {
+          "kind": "scrape",
+          "moving_contact": false,
+          "relative_speed_mps": 0
+        }
+      ],
+      "expected": [
+        [
+          "mechanical_fail",
+          "engine_cutout"
+        ],
+        [
+          "start:wheel_scrape"
+        ],
+        [
+          "stop:wheel_scrape"
+        ]
+      ],
+      "actual": [
+        [
+          "mechanical_fail",
+          "engine_cutout"
+        ],
+        [
+          "start:wheel_scrape"
+        ],
+        [
+          "stop:wheel_scrape"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "reset clears loop and failure latch",
+      "events": [
+        {
+          "kind": "boost",
+          "active": true,
+          "propulsion": true
+        },
+        {
+          "kind": "reset"
+        },
+        {
+          "kind": "propulsion",
+          "failed": true
+        },
+        {
+          "kind": "reset"
+        },
+        {
+          "kind": "boost",
+          "active": true,
+          "propulsion": true
+        }
+      ],
+      "expected": [
+        [
+          "boost_start",
+          "start:boost_loop"
+        ],
+        [
+          "stop:boost_loop"
+        ],
+        [
+          "mechanical_fail",
+          "engine_cutout"
+        ],
+        [],
+        [
+          "boost_start",
+          "start:boost_loop"
+        ]
+      ],
+      "actual": [
+        [
+          "boost_start",
+          "start:boost_loop"
+        ],
+        [
+          "stop:boost_loop"
+        ],
+        [
+          "mechanical_fail",
+          "engine_cutout"
+        ],
+        [],
+        [
+          "boost_start",
+          "start:boost_loop"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "boost without propulsion silent",
+      "events": [
+        {
+          "kind": "boost",
+          "active": true,
+          "propulsion": false
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "scrape speed threshold",
+      "events": [
+        {
+          "kind": "scrape",
+          "moving_contact": true,
+          "relative_speed_mps": 0.2
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "same hit after reset",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit"
+        },
+        {
+          "kind": "reset"
+        },
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit"
+        }
+      ],
+      "expected": [
+        [
+          "fight_light"
+        ],
+        [],
+        [
+          "fight_light"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_light"
+        ],
+        [],
+        [
+          "fight_light"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "new activation new hit",
+      "events": [
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "activation": "1"
+        },
+        {
+          "kind": "hit",
+          "resolved": true,
+          "damage": 10,
+          "outcome": "hit",
+          "activation": "2"
+        }
+      ],
+      "expected": [
+        [
+          "fight_light"
+        ],
+        [
+          "fight_light"
+        ]
+      ],
+      "actual": [
+        [
+          "fight_light"
+        ],
+        [
+          "fight_light"
+        ]
+      ],
+      "pass": true
+    }
+  ]
+}

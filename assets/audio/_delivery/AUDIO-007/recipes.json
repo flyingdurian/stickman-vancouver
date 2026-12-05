@@ -1,0 +1,112 @@
+{
+  "master_db": -3.0,
+  "layers_format": [
+    "cue_label",
+    "delay_ms",
+    "cue_gain_db"
+  ],
+  "recipes": {
+    "critical_heavy": [
+      [
+        "fight_heavy",
+        0,
+        -1
+      ],
+      [
+        "critical_flash",
+        10,
+        -10
+      ]
+    ],
+    "effective_light": [
+      [
+        "fight_light",
+        0,
+        -1
+      ],
+      [
+        "effective_flash",
+        12,
+        -10
+      ]
+    ],
+    "power_launch": [
+      [
+        "kick_power",
+        0,
+        -1
+      ],
+      [
+        "launch_rise",
+        45,
+        -10
+      ]
+    ],
+    "charge_hit": [
+      [
+        "charge_release",
+        0,
+        -7
+      ],
+      [
+        "fight_heavy",
+        45,
+        -1
+      ]
+    ],
+    "area_contact": [
+      [
+        "area_pulse",
+        0,
+        -7
+      ],
+      [
+        "fight_heavy",
+        30,
+        -4
+      ]
+    ],
+    "vehicle_crumple": [
+      [
+        "vehicle_slam",
+        0,
+        -3
+      ],
+      [
+        "crumple_deep",
+        10,
+        -10
+      ],
+      [
+        "debris_tail",
+        85,
+        -13
+      ]
+    ],
+    "floor_break": [
+      [
+        "floor_crater",
+        0,
+        -4
+      ],
+      [
+        "debris_tail",
+        85,
+        -13
+      ]
+    ],
+    "wall_break": [
+      [
+        "wall_fracture",
+        0,
+        -4
+      ],
+      [
+        "debris_tail",
+        85,
+        -13
+      ]
+    ]
+  },
+  "note": "Layer on actual resolved events; no extra fabricated collision timing. Delays represent internal sound onset, not gameplay timing."
+}
