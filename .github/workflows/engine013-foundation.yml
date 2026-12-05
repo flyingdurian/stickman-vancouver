@@ -8,6 +8,7 @@ on:
       - 'native/toybox/test_yard06*'
       - 'tools/test_godot013_foundation.sh'
       - 'tools/test_godot013_internal.py'
+      - 'tools/test_godot013_regression.py'
       - 'tools/transfer_pub_013_internal.pem'
       - '.github/workflows/engine013-foundation.yml'
 permissions:
