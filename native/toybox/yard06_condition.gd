@@ -25,9 +25,9 @@ func impact(region:String,dv:float,hard:bool,side_contact:bool,hp:int) -> Dictio
 	if not crush.has(region) or not is_finite(dv) or dv<=0:
 		return {}
 	var before:=float(crush[region])
-	var amount:=clampf(dv*(.078 if hard else .047),.008,.85)
+	var amount:=clampf(dv*(.14 if hard else .047),.008,1.12)
 	if side_contact and hard:
-		amount=clampf(dv*.20,.008,.72)
+		amount=clampf(dv*.23,.008,1.12)
 	crush[region]=minf(MAX_CRUSH,before+amount)
 	impact_serial+=1
 	var state:=condition(hp)
@@ -43,7 +43,7 @@ func condition(hp:int) -> Dictionary:
 		failed=true
 	var wheel_l:=clampf(1.0-.21*left-.075*front-.04*rear,.12,1.0)
 	var wheel_r:=clampf(1.0-.21*right-.075*front-.04*rear,.12,1.0)
-	var power:=0.0 if failed else maxf(.30,engine)*clampf(.60+.40*float(hp)/100,.60,1.0)
+	var power:=0.0 if failed else maxf(.42,engine)*clampf(.72+.28*float(hp)/100,.72,1.0)
 	return {"failed":failed,"engine":engine,"power":power,"wheel_L":wheel_l,"wheel_R":wheel_r,"steering":clampf(1.0-.35*maxf(left,right),.10,1.0),"grip":minf(wheel_l,wheel_r),"brake":clampf((wheel_l+wheel_r)*.5,.20,1.0),"drag":front*.45+rear*.25+(left+right)*.12}
 
 func drive_force(mass:float,throttle:float,longitudinal:float,brake:bool,hp:int) -> Dictionary:
