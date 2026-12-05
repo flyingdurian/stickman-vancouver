@@ -1,0 +1,2131 @@
+{
+  "scope": "offline geometric validation, not actual fracture/drive/contact or native runtime",
+  "passed": 419,
+  "total": 419,
+  "checks": [
+    {
+      "check": "wall_panel exact intact area",
+      "pass": true,
+      "detail": 4.68
+    },
+    {
+      "check": "wall_panel unique IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel_intact.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel_intact.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelintact stable fragment IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelintact node coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelintact normalized mass weights",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelintact positive mass hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel intact bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel intact partition volume",
+      "pass": true,
+      "detail": 1.1231999749943782
+    },
+    {
+      "check": "wall_panel_damaged.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel_damaged.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_paneldamaged stable fragment IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_paneldamaged node coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_paneldamaged normalized mass weights",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_paneldamaged positive mass hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel_fractured.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel_fractured.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelfractured stable fragment IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelfractured node coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelfractured normalized mass weights",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panelfractured positive mass hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f00 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f01 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f02 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f03 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f04 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f05 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f06 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f07 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f08 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f09 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel.f10 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wall_panel progressive visual volumes",
+      "pass": true,
+      "detail": {
+        "intact": 1.1231999749943782,
+        "damaged": 0.9815423089335488,
+        "fractured": 0.8609952875960121
+      }
+    },
+    {
+      "check": "floor_tile exact intact area",
+      "pass": true,
+      "detail": 3.2399999999999998
+    },
+    {
+      "check": "floor_tile unique IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile_intact.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile_intact.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tileintact stable fragment IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tileintact node coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tileintact normalized mass weights",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tileintact positive mass hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 intact decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 intact pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 intact convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 intact local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 intact exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile intact bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile intact partition volume",
+      "pass": true,
+      "detail": 0.7128000018063634
+    },
+    {
+      "check": "floor_tile_damaged.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile_damaged.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tiledamaged stable fragment IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tiledamaged node coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tiledamaged normalized mass weights",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tiledamaged positive mass hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 damaged decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 damaged pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 damaged convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 damaged local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 damaged exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile_fractured.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile_fractured.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tilefractured stable fragment IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tilefractured node coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tilefractured normalized mass weights",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tilefractured positive mass hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f00 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f01 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f02 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f03 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f04 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f05 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f06 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f07 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 fractured decorative facing transforms",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 fractured pivot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 fractured convex closed geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 fractured local bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile.f08 fractured exact convex proxy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "floor_tile progressive visual volumes",
+      "pass": true,
+      "detail": {
+        "intact": 0.7128000018063634,
+        "damaged": 0.5480141390889591,
+        "fractured": 0.43299799264907574
+      }
+    },
+    {
+      "check": "exact sedan",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "exact ART008 map",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pivots preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_L_missing_support.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_L_missing_support.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_front_L_missing_support.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_front_L_missing_support.glb named components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_front_L_missing_support.glb noncolliding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_L exact mount",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_L confirmed missing wheel only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_L scrape reference finite/above rest ground",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_R_missing_support.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_R_missing_support.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_front_R_missing_support.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_front_R_missing_support.glb named components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_front_R_missing_support.glb noncolliding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_R exact mount",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_R confirmed missing wheel only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_front_R scrape reference finite/above rest ground",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_L_missing_support.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_L_missing_support.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_rear_L_missing_support.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_rear_L_missing_support.glb named components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_rear_L_missing_support.glb noncolliding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_L exact mount",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_L confirmed missing wheel only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_L scrape reference finite/above rest ground",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_R_missing_support.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_R_missing_support.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_rear_R_missing_support.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_rear_R_missing_support.glb named components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/wheel_rear_R_missing_support.glb noncolliding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_R exact mount",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_R confirmed missing wheel only",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "wheel_rear_R scrape reference finite/above rest ground",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "front_s5_exposed_replacement.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "front_s5_exposed_replacement.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/front_s5_exposed_replacement.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/front_s5_exposed_replacement.glb named components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/front_s5_exposed_replacement.glb noncolliding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "front source stage pin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "front valid replacement hide-list",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "front no legacy detachable node replacement",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rear_s5_exposed_replacement.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rear_s5_exposed_replacement.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/rear_s5_exposed_replacement.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/rear_s5_exposed_replacement.glb named components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "assets/art/vehicles/damage/ART-011/rear_s5_exposed_replacement.glb noncolliding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rear source stage pin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rear valid replacement hide-list",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rear no legacy detachable node replacement",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "bilateral four-wheel coverage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "optional damage off",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_arm_L.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_arm_L.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "arm_L local attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "arm_L named severity nodes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "arm_L gated injury",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_leg_L.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_leg_L.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "leg_L local attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "leg_L named severity nodes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "leg_L gated injury",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_arm_R.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_arm_R.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "arm_R local attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "arm_R named severity nodes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "arm_R gated injury",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_leg_R.glb sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kinetic_mark_leg_R.glb nonempty finite mesh",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "leg_R local attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "leg_R named severity nodes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "leg_R gated injury",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "failures": [],
+  "metrics": {
+    "wall_panel": {
+      "fragment_count": 11,
+      "volumes_m3": {
+        "intact": 1.1231999749943782,
+        "damaged": 0.9815423089335488,
+        "fractured": 0.8609952875960121
+      },
+      "eligible_detach_count": 11
+    },
+    "floor_tile": {
+      "fragment_count": 9,
+      "volumes_m3": {
+        "intact": 0.7128000018063634,
+        "damaged": 0.5480141390889591,
+        "fractured": 0.43299799264907574
+      },
+      "eligible_detach_count": 5
+    }
+  }
+}

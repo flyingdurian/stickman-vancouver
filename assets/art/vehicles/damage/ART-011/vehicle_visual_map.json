@@ -1,0 +1,542 @@
+{
+  "request_id": "ART-011B",
+  "version": "0.3",
+  "source_sedan_sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+  "source_ART008_map_sha256": "780ecae1f16739e820d2be3fd135327be7f9d5781b977da4a4772c3e5513ffb4",
+  "source_preserved_pivots": {
+    "wheel_front_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.77,
+        0.33,
+        1.35
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "wheel_rear_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.77,
+        0.33,
+        -1.35
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_front_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.9,
+        0.91,
+        1.06
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_front_L": {
+      "parent": "asset_root",
+      "translation_m": [
+        1.32,
+        0,
+        0.42000000000000004
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_rear_L_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.9,
+        0.91,
+        -0.26999999999999996
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_rear_L": {
+      "parent": "asset_root",
+      "translation_m": [
+        1.32,
+        0,
+        -0.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "wheel_front_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.77,
+        0.33,
+        1.35
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "wheel_rear_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.77,
+        0.33,
+        -1.35
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_front_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.9,
+        0.91,
+        1.06
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_front_R": {
+      "parent": "asset_root",
+      "translation_m": [
+        -1.32,
+        0,
+        0.42000000000000004
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "door_rear_R_pivot": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.9,
+        0.91,
+        -0.26999999999999996
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "entry_rear_R": {
+      "parent": "asset_root",
+      "translation_m": [
+        -1.32,
+        0,
+        -0.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "driver_seat": {
+      "parent": "asset_root",
+      "translation_m": [
+        0.38,
+        0.69,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "passenger_seat": {
+      "parent": "asset_root",
+      "translation_m": [
+        -0.38,
+        0.69,
+        0.13
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "assets": [
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_front_L_missing_support.glb",
+      "sha256": "7189665eacec25f290f8585b616aaa18db2749209aabd7666d5c0e46fb83517b",
+      "bounds_m": [
+        [
+          0.642435407335133,
+          0.07768820631643895,
+          1.1699999928474427
+        ],
+        [
+          0.8530000003725291,
+          0.5100000071525574,
+          1.5300000071525575
+        ]
+      ],
+      "nodes": [
+        "wheel_front_L_bolt_0",
+        "wheel_front_L_bolt_1",
+        "wheel_front_L_bolt_2",
+        "wheel_front_L_bolt_3",
+        "wheel_front_L_bolt_4",
+        "wheel_front_L_exposed_rotor",
+        "wheel_front_L_hub_cap",
+        "wheel_front_L_scrape_shoe"
+      ],
+      "binding": "Show only after confirmed wheel detached; no visual wheel respawn, no collider or traction from decoration. Actual scrape based on physical contact, not visibility.",
+      "component_id": "wheel_front_L",
+      "source_wheel_pivot": "wheel_front_L_pivot",
+      "source_pivot_matrix_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.33
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attach_parent": "asset_root",
+      "scrape_reference_vehicle_local_m": [
+        0.725,
+        0.095,
+        1.35
+      ],
+      "visibility_condition": "detached_confirmed",
+      "collider": "none; decorative. Source chassis/lead contact authority unchanged"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_front_R_missing_support.glb",
+      "sha256": "8cd17f5a804cb08bfd0c94588427eb2fb3669ab69dac4660eb403242c23c2ec3",
+      "bounds_m": [
+        [
+          -0.8530000003725291,
+          0.07768820631643895,
+          1.1699999928474427
+        ],
+        [
+          -0.642435407335133,
+          0.5100000071525574,
+          1.5300000071525575
+        ]
+      ],
+      "nodes": [
+        "wheel_front_R_bolt_0",
+        "wheel_front_R_bolt_1",
+        "wheel_front_R_bolt_2",
+        "wheel_front_R_bolt_3",
+        "wheel_front_R_bolt_4",
+        "wheel_front_R_exposed_rotor",
+        "wheel_front_R_hub_cap",
+        "wheel_front_R_scrape_shoe"
+      ],
+      "binding": "Show only after confirmed wheel detached; no visual wheel respawn, no collider or traction from decoration. Actual scrape based on physical contact, not visibility.",
+      "component_id": "wheel_front_R",
+      "source_wheel_pivot": "wheel_front_R_pivot",
+      "source_pivot_matrix_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.33
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attach_parent": "asset_root",
+      "scrape_reference_vehicle_local_m": [
+        -0.725,
+        0.095,
+        1.35
+      ],
+      "visibility_condition": "detached_confirmed",
+      "collider": "none; decorative. Source chassis/lead contact authority unchanged"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_rear_L_missing_support.glb",
+      "sha256": "90b422e26ef4ac58285b134b22a2b613ad491ce87027a8fa3f436cb417f72a80",
+      "bounds_m": [
+        [
+          0.642435407335133,
+          0.07768820631643895,
+          -1.5300000071525575
+        ],
+        [
+          0.8530000003725291,
+          0.5100000071525574,
+          -1.1699999928474427
+        ]
+      ],
+      "nodes": [
+        "wheel_rear_L_bolt_0",
+        "wheel_rear_L_bolt_1",
+        "wheel_rear_L_bolt_2",
+        "wheel_rear_L_bolt_3",
+        "wheel_rear_L_bolt_4",
+        "wheel_rear_L_exposed_rotor",
+        "wheel_rear_L_hub_cap",
+        "wheel_rear_L_scrape_shoe"
+      ],
+      "binding": "Show only after confirmed wheel detached; no visual wheel respawn, no collider or traction from decoration. Actual scrape based on physical contact, not visibility.",
+      "component_id": "wheel_rear_L",
+      "source_wheel_pivot": "wheel_rear_L_pivot",
+      "source_pivot_matrix_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.33
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attach_parent": "asset_root",
+      "scrape_reference_vehicle_local_m": [
+        0.725,
+        0.095,
+        -1.35
+      ],
+      "visibility_condition": "detached_confirmed",
+      "collider": "none; decorative. Source chassis/lead contact authority unchanged"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_rear_R_missing_support.glb",
+      "sha256": "fe75dc42ac0ce4ffa3744010fbc498f0d42013d40476efed0a5e99f2b2ae47f8",
+      "bounds_m": [
+        [
+          -0.8530000003725291,
+          0.07768820631643895,
+          -1.5300000071525575
+        ],
+        [
+          -0.642435407335133,
+          0.5100000071525574,
+          -1.1699999928474427
+        ]
+      ],
+      "nodes": [
+        "wheel_rear_R_bolt_0",
+        "wheel_rear_R_bolt_1",
+        "wheel_rear_R_bolt_2",
+        "wheel_rear_R_bolt_3",
+        "wheel_rear_R_bolt_4",
+        "wheel_rear_R_exposed_rotor",
+        "wheel_rear_R_hub_cap",
+        "wheel_rear_R_scrape_shoe"
+      ],
+      "binding": "Show only after confirmed wheel detached; no visual wheel respawn, no collider or traction from decoration. Actual scrape based on physical contact, not visibility.",
+      "component_id": "wheel_rear_R",
+      "source_wheel_pivot": "wheel_rear_R_pivot",
+      "source_pivot_matrix_row_major": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.77
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.33
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.35
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "attach_parent": "asset_root",
+      "scrape_reference_vehicle_local_m": [
+        -0.725,
+        0.095,
+        -1.35
+      ],
+      "visibility_condition": "detached_confirmed",
+      "collider": "none; decorative. Source chassis/lead contact authority unchanged"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/front_s5_exposed_replacement.glb",
+      "sha256": "81119ee52a83d6e1876c92e3b42fe6e6806637a7177323413c0dcfdb17963689",
+      "bounds_m": [
+        [
+          -0.6562921515752298,
+          0.635718047618866,
+          1.0334490537643433
+        ],
+        [
+          0.6225788629257223,
+          1.175798773765564,
+          1.3336124420166016
+        ]
+      ],
+      "nodes": [
+        "front_bay_rib_0_ART011_folded",
+        "front_bay_rib_1_ART011_folded",
+        "front_bay_rib_2_ART011_folded",
+        "front_bay_rib_3_ART011_folded",
+        "front_exposed_rail_0_ART011_folded",
+        "front_exposed_rail_1_ART011_folded",
+        "front_folded_crossbar_0",
+        "front_folded_crossbar_1"
+      ],
+      "binding": "Optional S5-only swap for old exposed rails/ribs; show when hood/trunk removed; hide exactly replaced names, no new component or collider. Existing ART008 detach state persists.",
+      "region_id": "front",
+      "minimum_stage": 5,
+      "source_stage_sha256": "1234ddd21a16245c2c90843703ccdddbebd6b9eec7c518fed156294bc912a1eb",
+      "replace_ART008_nodes": [
+        "front_exposed_rail_0",
+        "front_exposed_rail_1",
+        "front_bay_rib_0",
+        "front_bay_rib_1",
+        "front_bay_rib_2",
+        "front_bay_rib_3"
+      ],
+      "attach_parent": "asset_root",
+      "collider": "none; decorative",
+      "visibility_condition": "S5 and hood/trunk detach confirmed"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/rear_s5_exposed_replacement.glb",
+      "sha256": "fed7459097999c209f8d105c4d01ab4e6908505096a017c24935affbb04d6ea1",
+      "bounds_m": [
+        [
+          -0.584993436638232,
+          0.6115925312042236,
+          -1.6589291095733643
+        ],
+        [
+          0.5712024804713653,
+          1.1439239978790283,
+          -1.4326231479644775
+        ]
+      ],
+      "nodes": [
+        "rear_bay_rib_0_ART011_folded",
+        "rear_bay_rib_1_ART011_folded",
+        "rear_bay_rib_2_ART011_folded",
+        "rear_bay_rib_3_ART011_folded",
+        "rear_exposed_rail_0_ART011_folded",
+        "rear_exposed_rail_1_ART011_folded",
+        "rear_folded_crossbar_0",
+        "rear_folded_crossbar_1"
+      ],
+      "binding": "Optional S5-only swap for old exposed rails/ribs; show when hood/trunk removed; hide exactly replaced names, no new component or collider. Existing ART008 detach state persists.",
+      "region_id": "rear",
+      "minimum_stage": 5,
+      "source_stage_sha256": "e943287d26e2127120fa8259c4fa72dd948626b75fe3d3bf70f25ab916790663",
+      "replace_ART008_nodes": [
+        "rear_exposed_rail_0",
+        "rear_exposed_rail_1",
+        "rear_bay_rib_0",
+        "rear_bay_rib_1",
+        "rear_bay_rib_2",
+        "rear_bay_rib_3"
+      ],
+      "attach_parent": "asset_root",
+      "collider": "none; decorative",
+      "visibility_condition": "S5 and hood/trunk detach confirmed"
+    }
+  ],
+  "gates": "actual state/confirmed detached component only. No extra traction, damage or positive thrust; preserve terminal zero-thrust; actual scrape/drag physics and audio engine-owned",
+  "provenance": "Original optional cosmetics derived from own exact ART002/008 geometry."
+}

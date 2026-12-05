@@ -1,0 +1,209 @@
+{
+  "request_id": "ART-011",
+  "version": "0.3",
+  "owner": "art",
+  "status": "delivered_offline_tested_pending_integration",
+  "assignment_issue": 92,
+  "engine_issue": 90,
+  "source_candidate": "b9c9ae400b0029499c223314cc0135ed5abfbcb3",
+  "source_pins": {
+    "sedan_sha256": "043151a08fb339fed528e4817e884f03172ec411d5e9887ef02ab51095cd58a0",
+    "ART008_PR": 84,
+    "ART008_commit": "88a3f0c250d0ccdacb470d76d2c702dcfb3735cc",
+    "ART008_map_sha256": "780ecae1f16739e820d2be3fd135327be7f9d5781b977da4a4772c3e5513ffb4"
+  },
+  "summary": {
+    "runtime_glbs": 16,
+    "wall_fragments": 11,
+    "floor_fragments": 9,
+    "floor_eligible": 5,
+    "checks": "419/419"
+  },
+  "license": "Original project contribution intended for commercial project redistribution, no external assets",
+  "compatibility": "Additive art only; exact original skeleton or sedan pivots, prior assets preserved; lead approves local adapter. Shared per-asset maps contain attachment/geometry/clip fields.",
+  "limitations": "Offline only. No runtime Godot/Windows, gameplay physics, performance, audio or creative acceptance. See README and validation.",
+  "files": [
+    {
+      "path": "assets/art/_delivery/ART-011/README.md",
+      "sha256": "4256cb497a659a8be5543e5a2fc9475620a2d78f51be0474b10e9045f017188f",
+      "bytes": 5522,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/_delivery/ART-011/build.py",
+      "sha256": "5de3f43afe242856746be7d8490ddc95c2ac0b49ca1ea97e2bb99bcc4748def5",
+      "bytes": 14697,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/_delivery/ART-011/environment_contact.jpg",
+      "sha256": "765d18761a68813e1d095553d317037ad5b8ded15c380fa6704a3f47f035ac4f",
+      "bytes": 88358,
+      "type": "preview",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/_delivery/ART-011/preview.py",
+      "sha256": "831da455db5f3ea8681b94bd09ff43089295ab82f7330375c36993336013644a",
+      "bytes": 5627,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/_delivery/ART-011/validate.py",
+      "sha256": "c526f2489188af225661a46e30af52facde0b7cd69717c4878636942bea8e289",
+      "bytes": 6222,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/_delivery/ART-011/validation.json",
+      "sha256": "0cd30baff2dbae63bea2923e041becd2e7ef0b732ab36a546afb5a426aa7f876",
+      "bytes": 48545,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/_delivery/ART-011/vehicle_contact.jpg",
+      "sha256": "aa13c5f3ef9e0cf8fed713d651fc30d9da656ce59e9abf87f505c0c8cb208acc",
+      "bytes": 72780,
+      "type": "preview",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/characters/injury/ART-011/kinetic_mark_arm_L.glb",
+      "sha256": "518253da571949581555cfa85d019a0f3bbbc4a3d387837e28b2aac3f2054cd8",
+      "bytes": 11300,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/characters/injury/ART-011/kinetic_mark_arm_R.glb",
+      "sha256": "a897118a46b6a7d7c5aabfaa4897c71e22dc3940911fea48fdab2f3fda70a721",
+      "bytes": 11304,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/characters/injury/ART-011/kinetic_mark_leg_L.glb",
+      "sha256": "1a56678eb1f0bfa6e02902d113b93ac84d2e0b04ee24cc03aca12bc44b6b61a0",
+      "bytes": 11176,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/characters/injury/ART-011/kinetic_mark_leg_R.glb",
+      "sha256": "a56adb4b50d07e4011f3101565da06a27a5f6eaef280f7d4d372d7c4ce0101a3",
+      "bytes": 11176,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/characters/injury/ART-011/kinetic_marks.json",
+      "sha256": "ff25fa3ff95d03ac8fb48e3e5240621d7f0eb2792d1174c4017523a201a1f5aa",
+      "bytes": 3765,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/front_s5_exposed_replacement.glb",
+      "sha256": "81119ee52a83d6e1876c92e3b42fe6e6806637a7177323413c0dcfdb17963689",
+      "bytes": 8852,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/rear_s5_exposed_replacement.glb",
+      "sha256": "fed7459097999c209f8d105c4d01ab4e6908505096a017c24935affbb04d6ea1",
+      "bytes": 8860,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/vehicle_visual_map.json",
+      "sha256": "109b614569feeebc95b667e3f22194b639c260e24480b86134999f669d3c4f83",
+      "bytes": 13144,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_front_L_missing_support.glb",
+      "sha256": "7189665eacec25f290f8585b616aaa18db2749209aabd7666d5c0e46fb83517b",
+      "bytes": 7252,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_front_R_missing_support.glb",
+      "sha256": "8cd17f5a804cb08bfd0c94588427eb2fb3669ab69dac4660eb403242c23c2ec3",
+      "bytes": 7260,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_rear_L_missing_support.glb",
+      "sha256": "90b422e26ef4ac58285b134b22a2b613ad491ce87027a8fa3f436cb417f72a80",
+      "bytes": 7244,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-011/wheel_rear_R_missing_support.glb",
+      "sha256": "fe75dc42ac0ce4ffa3744010fbc498f0d42013d40476efed0a5e99f2b2ae47f8",
+      "bytes": 7252,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/environment_map.json",
+      "sha256": "310d1842177b8db8c7af1ccad854cb8a5b4043de68beed165db46386d3227e26",
+      "bytes": 182284,
+      "type": "source_or_metadata",
+      "units": "seconds/metres where applicable"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/floor_tile_damaged.glb",
+      "sha256": "0b86f5ec6daeb96ccaac0d75b1b46210395aca32120dc1c2028f85a6672a45c4",
+      "bytes": 9384,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/floor_tile_fractured.glb",
+      "sha256": "0cc9ddeb031f6254b095633f91cd5e45fef6b4a92bae59bc1848e10cedaebc17",
+      "bytes": 9388,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/floor_tile_intact.glb",
+      "sha256": "c2f3514e25ae862146008ca86672ba57666215b6fdf89caca243a850e1b30655",
+      "bytes": 9244,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/wall_panel_damaged.glb",
+      "sha256": "e3e395638845429988ffa875bd3a56bcc6905b85873ef3d2b72b7e94b52b003e",
+      "bytes": 53432,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/wall_panel_fractured.glb",
+      "sha256": "c851ed07aed395603b151967a9d7ef271ba71654daec203072e703e302edbe59",
+      "bytes": 52520,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    },
+    {
+      "path": "assets/art/world/destruction/ART-011/wall_panel_intact.glb",
+      "sha256": "5c188dcb5eed85b27c8d70b02bedb24998bcfa0461a38e044d8de5825147044a",
+      "bytes": 54072,
+      "type": "runtime_glb",
+      "units": "metres, +Y/+Z"
+    }
+  ]
+}
