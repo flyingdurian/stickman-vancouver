@@ -13,6 +13,7 @@ var kinetic_loops:Dictionary={}
 var power_pending:=""
 var power_active:=""
 var power_targets:Dictionary={}
+var power_candidate_filter:=""
 var power_ready:Dictionary={}
 var charge_tick:=-1
 var charge_scale:=1.0
@@ -66,6 +67,7 @@ func reset_arena() -> void:
 	power_pending=""
 	power_active=""
 	power_targets.clear()
+	power_candidate_filter=""
 	power_ready.clear()
 	charge_tick=-1
 	charge_scale=1.0
@@ -372,7 +374,9 @@ func attack_step(dt:float) -> void:
 						if bone>=0:
 							var point:Vector3=sk.global_transform*sk.get_bone_global_pose(bone).origin
 							if point.distance_to(q.transform.origin)<=sphere.radius and clear_strike(actors[0],a,point):
+								power_candidate_filter=a.id
 								resolve_contact(point)
+								power_candidate_filter=""
 		else:
 			for n in range(7):
 				if power_targets.size()>=cap:
@@ -602,7 +606,7 @@ func resolve_contact(tip:Vector3) -> bool:
 	var grounded:=false
 	var best:=INF
 	for candidate in actors:
-		if candidate.is_player or candidate.terminal or (not power_active.is_empty() and power_targets.has(candidate.id)) or not clear_strike(actors[0],candidate,tip):
+		if candidate.is_player or candidate.terminal or (not power_candidate_filter.is_empty() and candidate.id!=power_candidate_filter) or (not power_active.is_empty() and power_targets.has(candidate.id)) or not clear_strike(actors[0],candidate,tip):
 			continue
 		if candidate.down>0:
 			if not grounded_action:
