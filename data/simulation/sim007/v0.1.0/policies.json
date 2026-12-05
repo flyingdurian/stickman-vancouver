@@ -1,0 +1,266 @@
+{
+  "task_id": "SIM-007",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "dependencies": {
+    "yard06": "b9c9ae400b0029499c223314cc0135ed5abfbcb3",
+    "paths": [
+      "data/simulation/sim006/v0.1.0/policies.json",
+      "data/gameplay/combat_v3/rules.json",
+      "assets/art/vehicles/damage/ART-008/sedan_wreckage_map.json"
+    ],
+    "sim006_pr": 83,
+    "gp004_pr": 86,
+    "art008": "integrated at Yard06",
+    "gp005_issue": 93,
+    "art011_issue": 92,
+    "coordination": "Local proposals from #90; final GP005/ART011 manifests pending.",
+    "gp005_draft": {
+      "commit": "d65fa81c97c3f50cf589ac7a7846fd8097d73dd1",
+      "path": "data/gameplay/combat_v4/rules.json",
+      "status": "coordination draft, final binding pending"
+    },
+    "regression_sources": {
+      "sim006": "d499c056d796a79b0a500f26ca375228eecf0a44",
+      "sim005": "f827cd47dc5435fcbc9c04920d3a7e506b3bfc60",
+      "gp003": "495603bf6235a733bbd23d4e29d39f250baf4c68"
+    }
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "distance": "m",
+    "speed": "m/s",
+    "mass": "kg",
+    "impulse": "N s",
+    "energy": "J",
+    "resource": "milli-points",
+    "multiplier": "per mille"
+  },
+  "identity": {
+    "encounter_mapping": {
+      "toybox.brace": "brawler",
+      "toybox.rebound": "duelist",
+      "toybox.rare_showboat": "heavy"
+    },
+    "existing_actions": [
+      "light_L",
+      "light_R",
+      "heavy_L",
+      "heavy_R",
+      "kick_L",
+      "kick_R",
+      "grounded_L",
+      "grounded_R",
+      "high_kick_L",
+      "high_kick_R",
+      "grounded_hand_L",
+      "grounded_hand_R",
+      "grounded_foot_L",
+      "grounded_foot_R"
+    ],
+    "vehicle_regions": [
+      "front",
+      "rear",
+      "side_L",
+      "side_R",
+      "roof"
+    ],
+    "component_families": [
+      "yard07.wall_panel",
+      "yard07.floor_tile"
+    ],
+    "new_actions": [
+      "charge_L",
+      "charge_R",
+      "spin_L",
+      "spin_R",
+      "burst_L",
+      "burst_R",
+      "grapple_L",
+      "grapple_R",
+      "throw_L",
+      "throw_R",
+      "shoulder_rush_L",
+      "shoulder_rush_R",
+      "rebound_spin_L",
+      "rebound_spin_R",
+      "showboat_burst_L",
+      "showboat_burst_R",
+      "blade_arc_R",
+      "pulse_cast_R"
+    ],
+    "detachment_components": [
+      "front_bumper",
+      "rear_bumper",
+      "front_hood",
+      "rear_trunk_lid",
+      "headlamp_L",
+      "headlamp_R",
+      "taillamp_L",
+      "taillamp_R",
+      "mirror_L",
+      "mirror_R",
+      "door_front_L",
+      "wheel_front_L",
+      "door_front_R",
+      "wheel_front_R",
+      "door_rear_L",
+      "wheel_rear_L",
+      "door_rear_R",
+      "wheel_rear_R",
+      "roof",
+      "windshield",
+      "rear_window",
+      "side_window_front_L",
+      "side_window_front_R",
+      "side_window_rear_L",
+      "side_window_rear_R"
+    ],
+    "wheel_ids": [
+      "wheel_front_L",
+      "wheel_front_R",
+      "wheel_rear_L",
+      "wheel_rear_R"
+    ]
+  },
+  "crowd": {
+    "lease_ms": 2600,
+    "rest_ms": 450,
+    "max_primary_per_target": 1,
+    "max_arena_offense": 1,
+    "roles": [
+      "primary",
+      "flank_L",
+      "flank_R",
+      "support",
+      "ambient"
+    ],
+    "flank_min_m": 1.5,
+    "flank_max_m": 3,
+    "observation_max_age_ms": 1500,
+    "role_policy": "Only explicit hostile actors participate; civilians/ambient retain SIM002/003 behavior. One arena offensive reservation at a time, held while actual pending/active including boss warning, release only after authoritative busy clears and lease expires or eligibility lost; rest then rotate. No extra action on conflicting busy owners. Flank/spacing only if free, visible and engine clearance; no forced attack or teleport. SIM006 remains the planted action gate.",
+    "boss": {
+      "brace": {
+        "encounter": "toybox.brace",
+        "skill": "shoulder_rush",
+        "reaction_ms": 420,
+        "min_warning_ms": 380,
+        "cooldown_ms": 5000,
+        "phase_min": 1,
+        "extra_recovery_ms": 650,
+        "min_authored_recovery_ms": 670
+      },
+      "rebound": {
+        "encounter": "toybox.rebound",
+        "skill": "rebound_spin",
+        "reaction_ms": 260,
+        "min_warning_ms": 340,
+        "cooldown_ms": 5500,
+        "phase_min": 1,
+        "extra_recovery_ms": 500,
+        "min_authored_recovery_ms": 520
+      },
+      "showboat": {
+        "encounter": "toybox.rare_showboat",
+        "skill": "showboat_burst",
+        "reaction_ms": 520,
+        "min_warning_ms": 580,
+        "cooldown_ms": 7000,
+        "phase_min": 2,
+        "extra_recovery_ms": 900,
+        "min_authored_recovery_ms": 800
+      }
+    },
+    "boss_policy": "Phase from GP/engine, never infer player input or create new stats/HP. Select a preferred authorized boss option only after delayed visible cue, range/clearance/plant/slot/stamina gates, cooldown and warning/recovery minima; otherwise delegate to SIM006 ordinary options. Warning is authored startup, not an extra hit or bypass. Extra recovery recommendation held through actual action by lead. No boss skill guarantee. GP005 draft marker minima and individual ability caps checked; extra exposure is separate from authored recovery. Preference is not an attack request; lead must extend SIM006 allowlist and retain its plant, pending ack, defense and recovery gates. No new attack while cue consumed or accepted cooldown active."
+  },
+  "kinetic": {
+    "max_epoch_records": 2048,
+    "max_activation_targets": 4,
+    "max_effective_mass_kg": 5000,
+    "max_normal_speed_mps": 80,
+    "max_energy_j": 100000,
+    "max_normal_impulse_ns": 20000,
+    "energy_tolerance_j": 0,
+    "impulse_tolerance_ns": 1,
+    "environment": {
+      "yard07.wall_panel": {
+        "damaged_j": 180,
+        "fractured_j": 650
+      },
+      "yard07.floor_tile": {
+        "damaged_j": 250,
+        "fractured_j": 900
+      }
+    },
+    "policy": "Optional effects validation only. Every collision must be actual engine-resolved, new episode, immutable ID with stable unordered body pair; same-pair repeat requires authoritative separation. Bound credited dissipated energy by min(reported, 0.5 effectiveMass closingSpeed^2, policy cap), normal impulse <= min(2*m*v, cap) for simplified isolated normal contact envelope. Complex solver contacts outside envelope suppress optional effects, not physics. No direct force or damage outputs; solver owns transfer and actual component stages. Each ability activation/target receives at most one direct-contact summary; follow-on physical episodes remain separate, even terminal. No inherited energy or recursive manufactured contact. Environment credits per module only, stage candidates require engine confirmation; existing sedan regions route only, never duplicate damage resolver. Saturation fail closed until explicit new epoch. Input is chronological authoritative episode stream within one explicit epoch; optional summary cap does not replace GP005 per-action hit cap. Environment candidate stage can skip directly to fractured on a large confirmed episode; actual ART/engine confirmation precedes spawn/audio. No physical transfer calculation applied twice. Environment credit requires engine-confirmed registered module family/instance. Audit only isolated linear dynamic pairs; no energy conservation claim for complex or static contacts.",
+    "activation_caps": {
+      "charge": 1,
+      "spin": 3,
+      "burst": 4,
+      "grapple": 1,
+      "throw": 1,
+      "shoulder_rush": 1,
+      "rebound_spin": 3,
+      "showboat_burst": 4,
+      "blade_arc": 2,
+      "pulse_cast": 1
+    },
+    "audit": {
+      "momentum_tolerance_ns": 1,
+      "energy_tolerance_j": 1,
+      "mode": "Isolated fictional linear pair only, no external impulses/rotation. Compare observed mass times velocity change to resolved impulse; do not apply it. Skip complex/static contacts; solver remains authoritative."
+    }
+  },
+  "debris": {
+    "max_dynamic": 24,
+    "max_per_fracture": 6,
+    "max_fragment_kg": 12,
+    "settled_ms": 1500,
+    "retire_distance_m": 18,
+    "max_seen": 2048,
+    "policy": "Only confirmed fracture edge and stable fragment IDs; dynamic cosmetic fragments bounded, overflow visual-only/suppressed. Retire only settled, distant, unoccupied, engine-authorized cosmetic bodies; functional detached wheels/doors remain under authoritative engine ownership, never deleted by this budget. Persistent stage/detach identity kept until reset; no respawn on replay. Engine owns collider/mass/actual motion. Retirement uses engine-confirmed settled duration and clearance; stale or nonmonotonic snapshots rejected. A rejected optional fragment never means delete an existing functional body."
+  },
+  "vehicle": {
+    "wheel_factors": {
+      "0": {
+        "drive": 0,
+        "steer": 0,
+        "brake": 200,
+        "speed": 0
+      },
+      "1": {
+        "drive": 0,
+        "steer": 250,
+        "brake": 300,
+        "speed": 150
+      },
+      "2": {
+        "drive": 330,
+        "steer": 450,
+        "brake": 500,
+        "speed": 350
+      },
+      "3": {
+        "drive": 650,
+        "steer": 700,
+        "brake": 750,
+        "speed": 650
+      },
+      "4": {
+        "drive": 1000,
+        "steer": 1000,
+        "brake": 1000,
+        "speed": 1000
+      }
+    },
+    "boost": {
+      "capacity_ms": 1600,
+      "refill_permille": 500,
+      "cooldown_ms": 1200,
+      "drive_multiplier_permille": 1450,
+      "min_wheels": 3,
+      "max_step_ms": 100
+    },
+    "policy": "Wheel support from unique ART008 wheel IDs actually in contact; attached bent vs detached not inferred. Multiply engine-authorized base factors by support and damage factors, never increase existing damaged baseline except finite forward boost when engine allows. No positive or negative propulsion when terminal, health zero, failed propulsion or latched terminal until authorized new epoch/reset; 0/1 wheel support suppresses drive but does not imply terminal failure. Two-wheel limp allowed only if actual traction/drive authorization; boost disabled. No forced zero velocity, braking impulse, teleport or damage farming. Scrape candidate from confirmed moving chassis contact, not wheel count. Boost consumes simulation time, no refill while requested/held, recharge only released after cooldown; stale/oversized step fails closed. Engine owns actual torque, lateral stability, braking, coasting and all contacts. Recharge prorates only time after cooldown, starts on released boost, no future credit. Epoch changes require monotonic time, explicit authorization and unused epoch. Never revive a terminal latch in same epoch. Wheel/drive scales are proposals, apply once to engine baseline, not twice to existing wheel penalty."
+  }
+}
