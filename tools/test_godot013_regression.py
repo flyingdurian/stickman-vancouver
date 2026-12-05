@@ -194,22 +194,51 @@ try:
   n=len(rows("RY06_FORCE "));hold(["s",steer],42);hold(["space"],48)
   report("steering_"+region,any(float(re.search(r"steering=([\d.]+)",l)[1])<.99 and "throttle=-1.0" in l for l in rows("RY06_FORCE ")[n:]))
   set_view("left" if region=="side_L" else "right");wait_ticks(18);shot(region)
- # Actual authored step and grounded contacts, not animation selection alone.
+ # Distinguish genuine free-space root movement from correct collision clipping.
+ reset();base=len(rows("RY06_ROOT_END "))
+ key("keydown","w");wait_ticks(9)
+ try:tap("k");wait_ticks(48)
+ finally:key("keyup","w")
+ steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
+ report("step_heavy_bounded_root",any(.10<=math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<=.18 for l in steps));shot("step_heavy")
  engage();base=len(rows("RY06_ROOT_END "))
  key("keydown","w");wait_ticks(9)
  try:tap("k");wait_ticks(48)
  finally:key("keyup","w")
  steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
- report("step_heavy_bounded_root",any(.025<=math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<=.24 for l in steps));shot("step_heavy")
+ report("step_heavy_collision_clipped",any(math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<.025 and math.hypot(vec(l,"requested_root_m")[0],vec(l,"requested_root_m")[2])>=.10 for l in steps))
+ # Use actual high-kick knockdown; navigate to the live rag anchor using
+ # ordinary directional keys. Standing heavies do not always exceed poise.
  variants={"grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike"}
  found=set()
- for i in range(8):
-  reset()
-  if i%4>=2:tap("j");wait_ticks(45)
-  tap("f");wait_ticks(6);hold(["w"],41);wait_ticks(15)
+ for i in range(12):
+  engage()
+  if i%4>=2:
+   tap("j");wait_ticks(30)
+  if i%3==1:hold(["w"],6);wait_ticks(8)
+  if i%3==2:hold(["s"],6);wait_ticks(8)
+  n=len(rows("RY06_LAUNCH "));base=len(rows("RY06_LIVE_GROUND "))
+  try:
+   launch_key("l",shift=True)
+   wait_for(lambda:any("target=toybox.brace action=" in l for l in rows("RY06_LAUNCH ")[n:]),timeout=3)
+  except RuntimeError:continue
+  # Wait only for the remaining high-kick animation; do not wait through recovery.
+  try:
+   wait_for(lambda:rows("RY06_ROOT_END ")[-1:] and "clip=high_kick_" in rows("RY06_ROOT_END ")[-1],timeout=3)
+  except RuntimeError:continue
   n=len(rows("RY03_HIT "));focus=len(rows("RY05_GROUNDED_SELECT "))
-  tap("k");wait_ticks(48);approach_brace(22)
-  tap("l" if i%2==0 else "k");wait_ticks(60)
+  for _ in range(6):
+   live=rows("RY06_LIVE_GROUND ")[base:]
+   if not live or tick()-int(num(live[-1],"tick"))>12:break
+   l=live[-1]
+   if num(l,"remaining_s")<.30:break
+   target=vec(l,"pos");player=walk_row()
+   dx=target[0]-player[0];dz=target[2]-player[2]
+   d=math.hypot(dx,dz)
+   if d<=1.04:break
+   direction=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
+   hold([direction],6);wait_ticks(3)
+  tap("l" if i%2==0 else "k");wait_ticks(58)
   for l in rows("RY03_HIT ")[n:]:
    m=re.search(r"grounded=true.*clip=(\S+)",l)
    if m and m[1] in variants and any("focus=true" in q for q in rows("RY05_GROUNDED_SELECT ")[focus:]):
@@ -236,7 +265,7 @@ try:
  tap("i");wait_ticks(20);shot("shop")
  # Same purchase buttons documented by independent QA on prior HUD.
  click(220,264);click(220,340);shot("purchase");tap("i");wait_ticks(36)
- report("earned_paddle_purchase",any("gp.tool.puff" in l for l in rows("RY02_PURCHASE")+rows("RY02_SHOP")+rows("TOYBOX_PURCHASE")))
+ report("earned_paddle_purchase",any("id=gp.tool.puff " in l and "new=true" in l and "spent=95" in l and "cash=0" in l and "equipped=true" in l for l in rows("RY06_PURCHASE ")))
  reset();tap("f");wait_ticks(6);hold(["w"],41);wait_ticks(15)
  n=len(rows("RY04_PADDLE "));r=len(rows("RY05_RECOVERY "));tap("k");wait_ticks(80)
  report("paddle_contact_after_reset",any("contact=true" in l for l in rows("RY04_PADDLE ")[n:]))
