@@ -41,6 +41,12 @@ var grip_escape_checked:=false
 var kinetic_field:Node3D
 var kinetic_lane:=false
 var kinetic_floor_bay:=false
+var support_visual7:Dictionary={}
+var support_nodes7:Dictionary={}
+var mark_map7:Dictionary={}
+var marks_enabled7:=false
+var prototype_mode:=""
+var prototype_visual:Node3D
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -48,6 +54,8 @@ func _ready() -> void:
 	visual7=read_json("res://assets/ry07/ART-010_visual_map.json")
 	action7=read_json("res://assets/ry07/ART-010_action_map.json")
 	environment7=read_json("res://assets/ry07/environment_map.json")
+	support_visual7=read_json("res://assets/ry07/vehicle_visual_map.json")
+	mark_map7=read_json("res://assets/ry07/kinetic_marks.json")
 	super._ready()
 	for row in read_json("res://assets/ry07/ART-010_motion.json").get("clips",[]):
 		clips[row.id]=row
@@ -55,7 +63,7 @@ func _ready() -> void:
 		for row in bindings:
 			if row.markers_s.has("contact_start"):
 				art9.clip_adapters[row.clip]=row
-	for key in ["charge","spin","burst","grapple","throw","shoulder_rush","rebound_spin","showboat_burst"]:
+	for key in ["charge","spin","burst","grapple","throw","shoulder_rush","rebound_spin","showboat_burst","blade_arc","pulse_cast"]:
 		var p:Dictionary=gp5.powers[key]
 		var rule:Dictionary=combat_rules.actions.heavy.duplicate(true)
 		for field in ["hp","poise","injury","critical_bp"]:
@@ -74,13 +82,15 @@ func _ready() -> void:
 			label.text="RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
-			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • I shop"
+			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 1–3 loadout / 5 use • I shop"
 			label.add_theme_font_size_override("font_size",12)
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
 
 func reset_arena() -> void:
 	release_grip("reset")
 	kinetic_field=null
+	support_nodes7.clear()
+	prototype_visual=null
 	power_pending=""
 	power_active=""
 	power_targets.clear()
@@ -187,6 +197,63 @@ func rebuild_player_gear() -> void:
 			var v:=gear_mesh(a,row)
 			if v!=null:
 				a.gear.append(v)
+				if row.joint=="hand_R":
+					v.visible=prototype_mode.is_empty()
+	install_prototype_visual()
+
+func install_prototype_visual() -> void:
+	if is_instance_valid(prototype_visual):
+		var old:=prototype_visual.get_parent()
+		old.hide()
+		old.queue_free()
+	prototype_visual=null
+	if actors.is_empty() or prototype_mode.is_empty():
+		return
+	for row in visual7.assets:
+		if row.get("prototype_id","")==prototype_mode+"_R":
+			prototype_visual=gear_mesh(actors[0],row)
+			break
+
+func set_prototype(kind:String) -> void:
+	if not can_power() or not grip_target.is_empty() or charge_tick>=0:
+		return
+	prototype_mode=kind
+	rebuild_player_gear()
+	print("RY07_PROTOTYPE mode=",("standard" if kind.is_empty() else kind)," equipped_tool=",equipped.tool," cash=",cash," tick=",tick)
+	notify("Standard gear" if kind.is_empty() else ("Ribbon Arc • 5 use" if kind=="blade_arc" else "Glow Popper • 5 use"))
+
+func add_injury(a:Dictionary,region:String) -> void:
+	super.add_injury(a,region)
+	sync_optional_mark(a,region)
+
+func sync_optional_mark(a:Dictionary,region:String) -> void:
+	var legacy:Node3D=a.get("injuries",{}).get(region)
+	var marks:Dictionary=a.get("ry07_marks",{})
+	var level:=limb_level(a,region) if region.begins_with("arm") or region.begins_with("leg") else 0
+	var show_new:=marks_enabled7 and injury_effects and level>=2
+	if show_new and not marks.has(region):
+		for row in mark_map7.get("assets",[]):
+			if row.region_id==region:
+				var mark:=gear_mesh(a,row)
+				if is_instance_valid(mark):
+					marks[region]=mark
+					a.ry07_marks=marks
+				break
+	var mark:Node3D=marks.get(region)
+	if is_instance_valid(mark):
+		mark.visible=show_new
+		var band:=mark.find_child("severity_band_1",true,false) as Node3D
+		if is_instance_valid(band):
+			band.visible=level>=3
+	if is_instance_valid(legacy):
+		legacy.visible=injury_effects and not (show_new and is_instance_valid(mark))
+	if show_new and is_instance_valid(mark):
+		print("RY07_OPTIONAL_MARK actor=",a.id," region=",region," level=",level," visible=true")
+
+func sync_all_optional_marks() -> void:
+	for a in actors:
+		for region in a.get("injury_points",{}):
+			sync_optional_mark(a,str(region))
 
 func load_new_audio() -> void:
 	super.load_new_audio()
@@ -288,6 +355,8 @@ func can_power() -> bool:
 	return presentation_ready and not quitting and not actors.is_empty() and not seated and not shop_open and player_hp>0 and actors[0].down<=0 and actors[0].stagger<=0 and tick>=dodge_until and attack_elapsed<0 and attack_buffer<=0 and cooldown<=0 and not Input.is_physical_key_pressed(KEY_B)
 
 func queue_power(kind:String) -> void:
+	if kind in ["blade_arc","pulse_cast"] and (prototype_mode!=kind or limb_level(actors[0],"arm_R")>=3 or not is_instance_valid(prototype_visual)):
+		return
 	if (kind=="throw" and grip_target.is_empty()) or (kind!="throw" and not grip_target.is_empty()):
 		return
 	if not can_power() or tick<int(power_ready.get(kind,0)) or player_stamina<float(gp5.powers[kind].cost):
@@ -315,6 +384,24 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			notify("Charge canceled • hold at least 0.35 s")
 		return
 	if e is InputEventKey and e.pressed and not e.echo and not actors.is_empty():
+		if e.keycode in [KEY_1,KEY_2,KEY_3] and not seated and not shop_open:
+			set_prototype("" if e.keycode==KEY_1 else ("blade_arc" if e.keycode==KEY_2 else "pulse_cast"))
+			return
+		if e.keycode==KEY_4 and not seated and not shop_open:
+			marks_enabled7=not marks_enabled7
+			sync_all_optional_marks()
+			print("RY07_MARK_SETTING enabled=",marks_enabled7," tick=",tick)
+			notify("Optional injury marks "+("ON" if marks_enabled7 else "OFF"))
+			return
+		if e.keycode==KEY_H:
+			super._unhandled_key_input(e)
+			sync_all_optional_marks()
+			return
+		if e.keycode==KEY_5 and not prototype_mode.is_empty():
+			queue_power(prototype_mode)
+			return
+		if not prototype_mode.is_empty() and e.keycode in [KEY_J,KEY_K]:
+			return
 		if e.keycode==KEY_P:
 			kinetic_floor_bay=not kinetic_floor_bay
 			kinetic_lane=false
@@ -411,7 +498,7 @@ func attack_step(dt:float) -> void:
 			return
 		if kind=="throw" and grip_target.is_empty():
 			return
-		active_side=grip_side if kind=="throw" else ("R" if limb_level(actors[0],"arm_R")<3 else "L")
+		active_side="R" if kind in ["blade_arc","pulse_cast"] else (grip_side if kind=="throw" else ("R" if limb_level(actors[0],"arm_R")<3 else "L"))
 		if limb_level(actors[0],"arm_"+active_side)>=3:
 			return
 		active_clip=kind+"_"+active_side
@@ -460,6 +547,10 @@ func attack_step(dt:float) -> void:
 		elif power_active=="throw":
 			if phase>=float(clip.markers_s.get("throw_release",.34)) and not grip_target.is_empty():
 				commit_throw(tip)
+		elif power_active=="pulse_cast":
+			if not strike_done and phase>=float(clip.markers_s.get("cast_release",.38)):
+				strike_done=true
+				cast_prototype_pulse(tip)
 		elif power_active=="burst":
 			# Explicit physical area overlap, then the same posed/LOS resolver;
 			# each actual target at most once. No radial damage outside overlap.
@@ -492,6 +583,49 @@ func attack_step(dt:float) -> void:
 	previous_tip=tip
 	if phase>=float(clip.duration_s):
 		finish_power(false)
+
+# Game-only energy effect: one committed, finite physical ray, no homing,
+# no real-world weapon model, no damage outside the existing contact resolver.
+func cast_prototype_pulse(origin:Vector3) -> void:
+	var reach:=float(gp5.powers.pulse_cast.reach)/1000.0
+	var distance:=maxf(.05,reach-planar(origin-player.global_position).length())
+	var end:=origin+commit_heading*distance
+	var query:=PhysicsRayQueryParameters3D.create(origin,end,1,[player.get_rid()])
+	query.hit_from_inside=true
+	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+	var point:Vector3=hit.get("position",end)
+	if not hit.is_empty():
+		for a in actors:
+			if not a.is_player and not a.terminal and a.down<=0 and hit.collider==a.body:
+				power_candidate_filter=a.id
+				# Confirm a posed segment along the actual ray, not a target-centre shortcut.
+				for n in range(5):
+					var sample:=point.lerp(end,float(n)/4.0*.25)
+					if resolve_contact(sample):
+						break
+				power_candidate_filter=""
+				break
+	var streak:=MeshInstance3D.new()
+	var cylinder:=CylinderMesh.new()
+	cylinder.top_radius=.045
+	cylinder.bottom_radius=.045
+	cylinder.height=maxf(.02,origin.distance_to(point))
+	streak.mesh=cylinder
+	var color:=StandardMaterial3D.new()
+	color.albedo_color=Color("#80eaff")
+	color.emission_enabled=true
+	color.emission=Color("#80eaff")
+	streak.material_override=color
+	arena.add_child(streak)
+	streak.global_position=(origin+point)*.5
+	var direction:=(point-origin).normalized()
+	if direction.length()>.01:
+		streak.global_basis=Basis(Quaternion(Vector3.UP,direction))
+	var tween:=streak.create_tween()
+	tween.tween_interval(.12)
+	tween.tween_callback(streak.queue_free)
+	play_kinetic("area_pulse")
+	print("RY07_PULSE_CAST tick=",tick," serial=",attack_count," distance=",origin.distance_to(point)," hits=",power_targets.size())
 
 func finish_power(interrupted:bool) -> void:
 	if interrupted or power_active=="throw":
@@ -680,6 +814,33 @@ func commit_throw(tip:Vector3) -> void:
 	print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
 	print("RY07_POWER_CONTACT action=throw serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
 
+func region_deform(point:Vector3,dv:float,hard:bool) -> void:
+	super.region_deform(point,dv,hard)
+	# Decorative hubs and exposed rails only follow authoritative detach/stage.
+	for row in support_visual7.get("assets",[]):
+		var key:String=str(row.get("component_id",row.get("region_id","")))
+		if support_nodes7.has(key):
+			continue
+		var visible_now:bool=false
+		if row.has("component_id"):
+			visible_now=detached_components.has(key)
+		else:
+			visible_now=int(last_stage.get(key,0))>=int(row.minimum_stage) and detached_components.has("front_hood" if key=="front" else "rear_trunk_lid")
+		if not visible_now:
+			continue
+		var scene:=load("res://assets/ry07/"+str(row.path).get_file()) as PackedScene
+		if scene==null:
+			push_error("RY07 missing exposed vehicle visual "+key)
+			continue
+		var visual:=scene.instantiate() as Node3D
+		active_car_visual.add_child(visual)
+		support_nodes7[key]=visual
+		for node_id in row.get("replace_ART008_nodes",[]):
+			var old:Dictionary=module_records.get(str(node_id),{})
+			if is_instance_valid(old.get("node")):
+				old.node.hide()
+		print("RY07_WRECK_VISUAL key=",key," tick=",tick," detached=",detached_components.has(key))
+
 func supported_wheels() -> int:
 	var count:=0
 	for id in wreck.WHEEL_IDS:
@@ -690,7 +851,8 @@ func supported_wheels() -> int:
 			continue
 		var p:=pivot.global_position
 		var q:=PhysicsRayQueryParameters3D.create(p,p+Vector3.DOWN*.48,1,[car.get_rid(),player.get_rid()])
-		if not get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+		var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+		if not hit.is_empty() and Vector3(hit.normal).y>.45:
 			count+=1
 	return count
 
@@ -743,7 +905,7 @@ func _physics_process(dt:float) -> void:
 	if seated and not wreck.failed and not inspect_car:
 		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • N wall • P floor / Z drop • Brake+E exit" % roundi(boost_ms/16)
 	elif not seated and message_time<=0:
-		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • B parry"
+		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 1–3 loadout / 5 use • 4 marks • B parry"
 	kinetic_loop("charge_loop",charge_tick>=0)
 	if (not seated or wreck.failed) and boost_active:
 		boost_active=false
@@ -879,6 +1041,8 @@ func resolve_contact(tip:Vector3) -> bool:
 	var best:=INF
 	for candidate in actors:
 		if candidate.is_player or candidate.terminal or (not power_candidate_filter.is_empty() and candidate.id!=power_candidate_filter) or (not power_active.is_empty() and power_targets.has(candidate.id)) or not clear_strike(actors[0],candidate,tip):
+			continue
+		if power_active in ["blade_arc","pulse_cast"] and planar(Vector3(candidate.body.position)-player.position).length()>float(gp5.powers[power_active].reach)/1000.0:
 			continue
 		if candidate.down>0:
 			if not grounded_action:
@@ -1040,8 +1204,15 @@ func drive(dt:float,move:Vector3) -> void:
 	if state.failed and not failure_reported:
 		failure_reported=true
 		print("RY06_PROPULSION_FAILED tick=",tick," hp=",car_hp," engine=",state.engine)
-	var thrust:float=cmd.thrust_N
-	var requested_boost:=Input.is_physical_key_pressed(KEY_SHIFT) and throttle>.5 and not brake and not bool(state.failed) and boost_ms>0 and supported_wheels()>=int(sim7.vehicle.boost.min_wheels)
+	var support:=supported_wheels()
+	var attached:=4-int(state.missing_wheels)
+	var factors:Dictionary=preload("res://yard07_support.gd").factors(sim7.vehicle.wheel_factors,support,attached,bool(state.failed))
+	# Condition already penalizes lost wheels; ratio only covers remaining unsupported wheels.
+	var thrust:float=float(cmd.thrust_N)*float(factors.drive)
+	var limit:float=maxf(.01,float(cmd.limit_mps)*float(factors.speed))
+	if absf(longitudinal)>=limit and signf(thrust)==signf(longitudinal):
+		thrust=0.0
+	var requested_boost:=Input.is_physical_key_pressed(KEY_SHIFT) and throttle>.5 and not brake and not bool(state.failed) and boost_ms>0 and support>=int(sim7.vehicle.boost.min_wheels) and thrust>0
 	if requested_boost:
 		thrust*=float(sim7.vehicle.boost.drive_multiplier_permille)/1000.0
 		boost_ms=maxf(0,boost_ms-dt*1000.0)
@@ -1056,15 +1227,16 @@ func drive(dt:float,move:Vector3) -> void:
 		print("RY07_BOOST active=",boost_active," tick=",tick," thrust_N=",thrust," fuel_ms=",boost_ms," failed=",state.failed)
 	if state.failed:
 		thrust=0.0
-	car.apply_central_force(forward*(thrust-longitudinal*car.mass*float(cmd.resistance)))
+	car.apply_central_force(forward*(thrust-longitudinal*car.mass*float(cmd.resistance)*(float(factors.brake) if brake else 1.0)))
 	car.apply_central_force(-right*lateral*car.mass*8.0*float(state.grip))
-	var desired_yaw:=move.x*clampf(longitudinal*.13,-1.25,1.25)*float(state.steering)
+	var desired_yaw:=move.x*clampf(longitudinal*.13,-1.25,1.25)*float(state.steering)*float(factors.steer)
 	var asym:=float(wreck.crush.side_L)-float(wreck.crush.side_R)
 	car.apply_torque(Vector3.UP*((desired_yaw-car.angular_velocity.y)*car.mass*6.5+asym*planar(car.linear_velocity).length()*car.mass*.20))
 	car.apply_central_force(-planar(car.linear_velocity)*car.mass*float(state.drag))
 	if trace_mode and tick%6==0:
 		print("FEEL_DRIVE tick=",tick," pos=",car.position," yaw=",car.rotation.y," speed=",longitudinal," lateral=",lateral," steer=",move.x," throttle=",throttle," brake=",brake," hp=",car_hp)
 		print("RY02_OCCUPANT layer=",player.collision_layer," mask=",player.collision_mask," disabled=",actors[0].collision.disabled," pos=",player.position)
+		print("RY07_TRACTION tick=",tick," supported=",support," attached=",attached," thrust_N=",thrust," boost=",requested_boost," failed=",state.failed," speed_cap=",limit)
 		print("RY06_FORCE tick=",tick," failed=",state.failed," thrust_N=",thrust," power=",state.power," steering=",state.steering," grip=",state.grip," brake_scale=",state.brake," missing_wheels=",state.missing_wheels," throttle=",throttle," speed=",longitudinal)
 	var v:=planar(car.linear_velocity).length()
 	if not approach_logged and car.position.z>=5.5 and car.position.z<6.6:
