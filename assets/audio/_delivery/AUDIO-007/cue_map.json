@@ -1,0 +1,376 @@
+{
+  "request_id": "AUDIO-007",
+  "status": "local_adapter_proposal_no_shared_event_ids",
+  "units": {
+    "time": "seconds or explicitly ms",
+    "intensity": "normalized [0,1]",
+    "velocity": "m/s",
+    "impulse": "N s",
+    "energy": "J"
+  },
+  "new_cues": [
+    {
+      "cue_label": "fight_light",
+      "condition": "resolved positive normal light hit",
+      "assets": [
+        "AUDIO-007.fight_light.01",
+        "AUDIO-007.fight_light.02",
+        "AUDIO-007.fight_light.03"
+      ]
+    },
+    {
+      "cue_label": "fight_heavy",
+      "condition": "resolved positive heavy or charged hit",
+      "assets": [
+        "AUDIO-007.fight_heavy.01",
+        "AUDIO-007.fight_heavy.02",
+        "AUDIO-007.fight_heavy.03"
+      ]
+    },
+    {
+      "cue_label": "kick_power",
+      "condition": "resolved positive kick or high kick",
+      "assets": [
+        "AUDIO-007.kick_power.01",
+        "AUDIO-007.kick_power.02",
+        "AUDIO-007.kick_power.03"
+      ]
+    },
+    {
+      "cue_label": "guard_clack",
+      "condition": "resolved guarded contact, not parry",
+      "assets": [
+        "AUDIO-007.guard_clack.01",
+        "AUDIO-007.guard_clack.02",
+        "AUDIO-007.guard_clack.03"
+      ]
+    },
+    {
+      "cue_label": "parry_confirm",
+      "condition": "confirmed successful parry once per attack",
+      "assets": [
+        "AUDIO-007.parry_confirm.01",
+        "AUDIO-007.parry_confirm.02",
+        "AUDIO-007.parry_confirm.03"
+      ]
+    },
+    {
+      "cue_label": "critical_flash",
+      "condition": "actual critical positive damage, includes resisted if true; not automatic from parry",
+      "assets": [
+        "AUDIO-007.critical_flash.01",
+        "AUDIO-007.critical_flash.02",
+        "AUDIO-007.critical_flash.03"
+      ]
+    },
+    {
+      "cue_label": "effective_flash",
+      "condition": "actual effective outcome, no double accent if critical",
+      "assets": [
+        "AUDIO-007.effective_flash.01",
+        "AUDIO-007.effective_flash.02"
+      ]
+    },
+    {
+      "cue_label": "charge_loop",
+      "condition": "active committed charge state, stop cancel/release/reset",
+      "assets": [
+        "AUDIO-007.charge_loop.01",
+        "AUDIO-007.charge_loop.02"
+      ]
+    },
+    {
+      "cue_label": "charge_ready",
+      "condition": "committed charge ready edge once",
+      "assets": [
+        "AUDIO-007.charge_ready.01",
+        "AUDIO-007.charge_ready.02"
+      ]
+    },
+    {
+      "cue_label": "charge_release",
+      "condition": "committed actual release once",
+      "assets": [
+        "AUDIO-007.charge_release.01",
+        "AUDIO-007.charge_release.02",
+        "AUDIO-007.charge_release.03"
+      ]
+    },
+    {
+      "cue_label": "spin_sweep",
+      "condition": "actual committed spin activation",
+      "assets": [
+        "AUDIO-007.spin_sweep.01",
+        "AUDIO-007.spin_sweep.02"
+      ]
+    },
+    {
+      "cue_label": "launch_rise",
+      "condition": "resolved actual launch",
+      "assets": [
+        "AUDIO-007.launch_rise.01",
+        "AUDIO-007.launch_rise.02"
+      ]
+    },
+    {
+      "cue_label": "land_heavy",
+      "condition": "actual ground contact with meaningful impulse, once per episode",
+      "assets": [
+        "AUDIO-007.land_heavy.01",
+        "AUDIO-007.land_heavy.02",
+        "AUDIO-007.land_heavy.03"
+      ]
+    },
+    {
+      "cue_label": "throw_release",
+      "condition": "actual resolved throw release",
+      "assets": [
+        "AUDIO-007.throw_release.01",
+        "AUDIO-007.throw_release.02"
+      ]
+    },
+    {
+      "cue_label": "boss_warning_a",
+      "condition": "visible committed boss A telegraph",
+      "assets": [
+        "AUDIO-007.boss_warning_a.01",
+        "AUDIO-007.boss_warning_a.02"
+      ]
+    },
+    {
+      "cue_label": "boss_warning_b",
+      "condition": "visible committed boss B telegraph",
+      "assets": [
+        "AUDIO-007.boss_warning_b.01",
+        "AUDIO-007.boss_warning_b.02"
+      ]
+    },
+    {
+      "cue_label": "area_warning",
+      "condition": "visible committed area warning",
+      "assets": [
+        "AUDIO-007.area_warning.01",
+        "AUDIO-007.area_warning.02"
+      ]
+    },
+    {
+      "cue_label": "area_pulse",
+      "condition": "actual area activation once, separate per-target contact",
+      "assets": [
+        "AUDIO-007.area_pulse.01",
+        "AUDIO-007.area_pulse.02"
+      ]
+    },
+    {
+      "cue_label": "wall_hit",
+      "condition": "confirmed solid wall impact without fracture",
+      "assets": [
+        "AUDIO-007.wall_hit.01",
+        "AUDIO-007.wall_hit.02"
+      ]
+    },
+    {
+      "cue_label": "floor_hit",
+      "condition": "confirmed solid floor impact without crater",
+      "assets": [
+        "AUDIO-007.floor_hit.01",
+        "AUDIO-007.floor_hit.02"
+      ]
+    },
+    {
+      "cue_label": "wall_fracture",
+      "condition": "actual wall fracture state edge",
+      "assets": [
+        "AUDIO-007.wall_fracture.01",
+        "AUDIO-007.wall_fracture.02",
+        "AUDIO-007.wall_fracture.03"
+      ]
+    },
+    {
+      "cue_label": "floor_crater",
+      "condition": "actual floor fracture state edge",
+      "assets": [
+        "AUDIO-007.floor_crater.01",
+        "AUDIO-007.floor_crater.02",
+        "AUDIO-007.floor_crater.03"
+      ]
+    },
+    {
+      "cue_label": "vehicle_slam",
+      "condition": "confirmed high intensity separated vehicle collision",
+      "assets": [
+        "AUDIO-007.vehicle_slam.01",
+        "AUDIO-007.vehicle_slam.02",
+        "AUDIO-007.vehicle_slam.03"
+      ]
+    },
+    {
+      "cue_label": "crumple_deep",
+      "condition": "actual changed vehicle severity, not continuous push",
+      "assets": [
+        "AUDIO-007.crumple_deep.01",
+        "AUDIO-007.crumple_deep.02"
+      ]
+    },
+    {
+      "cue_label": "boost_start",
+      "condition": "boost state onset only with propulsion",
+      "assets": [
+        "AUDIO-007.boost_start.01",
+        "AUDIO-007.boost_start.02"
+      ]
+    },
+    {
+      "cue_label": "boost_loop",
+      "condition": "actual active boost with propulsion, stop at failure/reset",
+      "assets": [
+        "AUDIO-007.boost_loop.01",
+        "AUDIO-007.boost_loop.02"
+      ]
+    },
+    {
+      "cue_label": "wheel_scrape",
+      "condition": "actual moving contact, may continue while coasting after failure",
+      "assets": [
+        "AUDIO-007.wheel_scrape.01",
+        "AUDIO-007.wheel_scrape.02"
+      ]
+    }
+  ],
+  "reused_groups": {
+    "buckle_moderate": [
+      "AUDIO-006.buckle_moderate.01",
+      "AUDIO-006.buckle_moderate.02"
+    ],
+    "buckle_severe": [
+      "AUDIO-006.buckle_severe.01",
+      "AUDIO-006.buckle_severe.02"
+    ],
+    "buckle_terminal": [
+      "AUDIO-006.buckle_terminal.01",
+      "AUDIO-006.buckle_terminal.02"
+    ],
+    "glass_crack": [
+      "AUDIO-006.glass_crack.01",
+      "AUDIO-006.glass_crack.02"
+    ],
+    "glass_shatter": [
+      "AUDIO-006.glass_shatter.01",
+      "AUDIO-006.glass_shatter.02"
+    ],
+    "detach_door": [
+      "AUDIO-006.detach_door.01",
+      "AUDIO-006.detach_door.02"
+    ],
+    "detach_hood": [
+      "AUDIO-006.detach_hood.01",
+      "AUDIO-006.detach_hood.02"
+    ],
+    "detach_wheel": [
+      "AUDIO-006.detach_wheel.01",
+      "AUDIO-006.detach_wheel.02"
+    ],
+    "mechanical_fail": [
+      "AUDIO-006.mechanical_fail.01",
+      "AUDIO-006.mechanical_fail.02"
+    ],
+    "engine_cutout": [
+      "AUDIO-006.engine_cutout.01",
+      "AUDIO-006.engine_cutout.02"
+    ],
+    "scrape_loop": [
+      "AUDIO-006.scrape_loop.01"
+    ],
+    "drag_loop": [
+      "AUDIO-006.drag_loop.01"
+    ],
+    "rattle_loop": [
+      "AUDIO-006.rattle_loop.01"
+    ],
+    "sputter_loop": [
+      "AUDIO-006.sputter_loop.01"
+    ],
+    "plant_step": [
+      "AUDIO-006.plant_step.01",
+      "AUDIO-006.plant_step.02"
+    ],
+    "weight_shift": [
+      "AUDIO-006.weight_shift.01",
+      "AUDIO-006.weight_shift.02"
+    ],
+    "high_kick": [
+      "AUDIO-006.high_kick.01"
+    ],
+    "launch_accent": [
+      "AUDIO-006.launch_accent.01"
+    ],
+    "finisher_jjk": [
+      "AUDIO-006.finisher_jjk.01",
+      "AUDIO-006.finisher_jjk.02"
+    ],
+    "finisher_jl": [
+      "AUDIO-006.finisher_jl.01",
+      "AUDIO-006.finisher_jl.02"
+    ],
+    "body_light": [
+      "AUDIO-005.body_light.01",
+      "AUDIO-005.body_light.02"
+    ],
+    "body_heavy": [
+      "AUDIO-005.body_heavy.01",
+      "AUDIO-005.body_heavy.02"
+    ],
+    "metal_light": [
+      "AUDIO-005.metal_light.01",
+      "AUDIO-005.metal_light.02"
+    ],
+    "metal_heavy": [
+      "AUDIO-005.metal_heavy.01",
+      "AUDIO-005.metal_heavy.02"
+    ],
+    "debris_tail": [
+      "AUDIO-005.debris_tail.01",
+      "AUDIO-005.debris_tail.02"
+    ],
+    "pin_tap": [
+      "AUDIO-005.pin_tap.01",
+      "AUDIO-005.pin_tap.02",
+      "AUDIO-005.pin_tap.03"
+    ],
+    "wood_cascade": [
+      "AUDIO-005.wood_cascade.01",
+      "AUDIO-005.wood_cascade.02"
+    ],
+    "grounded": [
+      "AUDIO-005.grounded.01",
+      "AUDIO-005.grounded.02"
+    ],
+    "effective": [
+      "AUDIO-005.effective.01"
+    ],
+    "resisted": [
+      "AUDIO-005.resisted.01",
+      "AUDIO-005.resisted.02",
+      "AUDIO-005.resisted.03"
+    ],
+    "immune": [
+      "AUDIO-005.immune.01",
+      "AUDIO-005.immune.02"
+    ],
+    "guard": [
+      "AUDIO-003.guard.01"
+    ],
+    "miss": [
+      "AUDIO-003.miss.01",
+      "AUDIO-003.miss.02"
+    ],
+    "punch": [
+      "AUDIO-004.punch.01"
+    ],
+    "fall": [
+      "AUDIO-004.fall.01",
+      "AUDIO-004.fall.02"
+    ]
+  },
+  "prior_semantics": "Existing plant, grounded, guard, immune, resisted, miss, finisher, fall, scrape, engine failure and fracture/detach local rules remain in AUDIO006/005. Exact authored partner IDs and event adapter pending lead approval."
+}

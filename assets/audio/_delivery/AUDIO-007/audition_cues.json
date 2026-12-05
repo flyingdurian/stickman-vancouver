@@ -1,0 +1,575 @@
+[
+  {
+    "start_s": 0.5,
+    "description": "Previous AUDIO004 punch (same gain as new)",
+    "layers": [
+      [
+        "punch",
+        0,
+        0,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -7.0,
+      "estimated_true_peak_dbtp": -6.994,
+      "rms_dbfs": -30.379,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 2,
+    "description": "New light impact",
+    "layers": [
+      [
+        "fight_light",
+        0,
+        0,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -8.0,
+      "estimated_true_peak_dbtp": -7.994,
+      "rms_dbfs": -26.641,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 3.5,
+    "description": "New heavy impact",
+    "layers": [
+      [
+        "fight_heavy",
+        1,
+        0,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -6.8,
+      "estimated_true_peak_dbtp": -6.794,
+      "rms_dbfs": -22.223,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 5,
+    "description": "Old ordinary guard at same gain",
+    "layers": [
+      [
+        "guard",
+        0,
+        0,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -10.0,
+      "estimated_true_peak_dbtp": -9.994,
+      "rms_dbfs": -37.474,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 6.5,
+    "description": "New ordinary guard",
+    "layers": [
+      [
+        "guard_clack",
+        0,
+        0,
+        -3
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -11.0,
+      "estimated_true_peak_dbtp": -10.994,
+      "rms_dbfs": -36.629,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 8,
+    "description": "Successful parry unique confirmation",
+    "layers": [
+      [
+        "parry_confirm",
+        0,
+        0,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -7.0,
+      "estimated_true_peak_dbtp": -6.931,
+      "rms_dbfs": -28.499,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 9.5,
+    "description": "Confirmed critical heavy",
+    "layers": [
+      [
+        "fight_heavy",
+        0,
+        0,
+        -1
+      ],
+      [
+        "critical_flash",
+        0,
+        10,
+        -10
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -5.348,
+      "estimated_true_peak_dbtp": -5.318,
+      "rms_dbfs": -22.113,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 11,
+    "description": "Resisted contact",
+    "layers": [
+      [
+        "resisted",
+        0,
+        0,
+        -4
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -14.0,
+      "estimated_true_peak_dbtp": -13.86,
+      "rms_dbfs": -41.995,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 12.5,
+    "description": "Immunity",
+    "layers": [
+      [
+        "immune",
+        0,
+        0,
+        -6
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -20.0,
+      "estimated_true_peak_dbtp": -19.915,
+      "rms_dbfs": -50.285,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 14,
+    "description": "Charge state loop",
+    "duration_s": 1.35,
+    "metrics": {
+      "peak_dbfs": -24.0,
+      "estimated_true_peak_dbtp": -23.994,
+      "rms_dbfs": -33.003,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 15,
+    "description": "Charge ready",
+    "layers": [
+      [
+        "charge_ready",
+        0,
+        0,
+        -6
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -15.0,
+      "estimated_true_peak_dbtp": -14.994,
+      "rms_dbfs": -34.469,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 16,
+    "description": "Charge release + heavy contact",
+    "layers": [
+      [
+        "charge_release",
+        1,
+        0,
+        -7
+      ],
+      [
+        "fight_heavy",
+        2,
+        45,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -5.116,
+      "estimated_true_peak_dbtp": -5.104,
+      "rms_dbfs": -21.883,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 17.5,
+    "description": "Spin / contact",
+    "layers": [
+      [
+        "spin_sweep",
+        0,
+        0,
+        -7
+      ],
+      [
+        "fight_light",
+        1,
+        95,
+        -1
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -7.268,
+      "estimated_true_peak_dbtp": -7.263,
+      "rms_dbfs": -25.958,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 19,
+    "description": "High kick + actual launch",
+    "layers": [
+      [
+        "kick_power",
+        0,
+        0,
+        -1
+      ],
+      [
+        "launch_rise",
+        1,
+        45,
+        -10
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -6.8,
+      "estimated_true_peak_dbtp": -6.795,
+      "rms_dbfs": -24.31,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 20.4,
+    "description": "Actual landing",
+    "layers": [
+      [
+        "land_heavy",
+        0,
+        0,
+        -3
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -9.0,
+      "estimated_true_peak_dbtp": -8.995,
+      "rms_dbfs": -24.546,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 22,
+    "description": "Throw release and separate land",
+    "layers": [
+      [
+        "throw_release",
+        0,
+        0,
+        -4
+      ],
+      [
+        "land_heavy",
+        1,
+        540,
+        -3
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -9.0,
+      "estimated_true_peak_dbtp": -8.994,
+      "rms_dbfs": -23.593,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 24,
+    "description": "Boss warning A",
+    "layers": [
+      [
+        "boss_warning_a",
+        0,
+        0,
+        -4
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -13.0,
+      "estimated_true_peak_dbtp": -12.995,
+      "rms_dbfs": -29.105,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 25.2,
+    "description": "Boss warning B",
+    "layers": [
+      [
+        "boss_warning_b",
+        0,
+        0,
+        -4
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -13.0,
+      "estimated_true_peak_dbtp": -12.994,
+      "rms_dbfs": -28.552,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 26.4,
+    "description": "Area warning",
+    "layers": [
+      [
+        "area_warning",
+        0,
+        0,
+        -5
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -14.0,
+      "estimated_true_peak_dbtp": -13.994,
+      "rms_dbfs": -29.844,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 27.4,
+    "description": "Area pulse and bounded contact",
+    "layers": [
+      [
+        "area_pulse",
+        0,
+        0,
+        -7
+      ],
+      [
+        "fight_heavy",
+        0,
+        30,
+        -4
+      ],
+      [
+        "fight_light",
+        2,
+        150,
+        -12
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -6.744,
+      "estimated_true_peak_dbtp": -6.738,
+      "rms_dbfs": -24.248,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 29,
+    "description": "Wall fracture and tail",
+    "layers": [
+      [
+        "wall_fracture",
+        0,
+        0,
+        -4
+      ],
+      [
+        "debris_tail",
+        0,
+        85,
+        -13
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -10.0,
+      "estimated_true_peak_dbtp": -9.994,
+      "rms_dbfs": -31.694,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 30.5,
+    "description": "Floor crater and tail",
+    "layers": [
+      [
+        "floor_crater",
+        0,
+        0,
+        -4
+      ],
+      [
+        "debris_tail",
+        1,
+        85,
+        -13
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -10.0,
+      "estimated_true_peak_dbtp": -9.946,
+      "rms_dbfs": -27.883,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 32,
+    "description": "Vehicle slam and crumple",
+    "layers": [
+      [
+        "vehicle_slam",
+        0,
+        0,
+        -3
+      ],
+      [
+        "crumple_deep",
+        1,
+        10,
+        -10
+      ],
+      [
+        "debris_tail",
+        0,
+        85,
+        -13
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -8.267,
+      "estimated_true_peak_dbtp": -8.261,
+      "rms_dbfs": -25.776,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 33.5,
+    "description": "Boost onset",
+    "layers": [
+      [
+        "boost_start",
+        0,
+        0,
+        -6
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -14.0,
+      "estimated_true_peak_dbtp": -13.994,
+      "rms_dbfs": -32.21,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 33.8,
+    "description": "boost_loop",
+    "duration_s": 1.5,
+    "metrics": {
+      "peak_dbfs": -23.0,
+      "estimated_true_peak_dbtp": -22.992,
+      "rms_dbfs": -35.073,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 35.3,
+    "description": "Mechanical failure and cutout",
+    "layers": [
+      [
+        "mechanical_fail",
+        0,
+        0,
+        -9
+      ],
+      [
+        "engine_cutout",
+        0,
+        55,
+        -6
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -12.674,
+      "estimated_true_peak_dbtp": -12.645,
+      "rms_dbfs": -33.509,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 36,
+    "description": "wheel_scrape",
+    "duration_s": 2.3,
+    "metrics": {
+      "peak_dbfs": -24.0,
+      "estimated_true_peak_dbtp": -23.979,
+      "rms_dbfs": -37.167,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 38.7,
+    "description": "Solid wall impact without fracture",
+    "layers": [
+      [
+        "wall_hit",
+        0,
+        0,
+        -5
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -13.0,
+      "estimated_true_peak_dbtp": -12.994,
+      "rms_dbfs": -32.909,
+      "clipped_samples": 0
+    }
+  },
+  {
+    "start_s": 40.2,
+    "description": "Solid floor impact without crater",
+    "layers": [
+      [
+        "floor_hit",
+        0,
+        0,
+        -5
+      ]
+    ],
+    "metrics": {
+      "peak_dbfs": -13.0,
+      "estimated_true_peak_dbtp": -12.993,
+      "rms_dbfs": -32.715,
+      "clipped_samples": 0
+    }
+  }
+]
