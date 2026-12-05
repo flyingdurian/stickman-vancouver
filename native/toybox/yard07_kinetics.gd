@@ -19,8 +19,10 @@ var observed_count:=0
 var car_group_tokens:Dictionary={}
 var car_group_members:Dictionary={}
 var car_group_touches:Dictionary={}
+var chain_fixtures:Dictionary={}
+var fixture_pending:Dictionary={}
 
-func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool) -> void:
+func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
 	host=owner_node
 	maps=manifest.modules
 	policy=sim
@@ -28,9 +30,12 @@ func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,
 	car_id=vehicle.get_instance_id()
 	# Isolated from the existing sparring/chain/forward-crash test routes.
 	add_module("wall_panel","kinetic.wall.01",Vector3(7,0,7.6) if lane_mode else Vector3(-6,0,9.5),26.0)
-	add_module("floor_tile","kinetic.floor.01",Vector3(0,.22,.8) if floor_bay else Vector3(-6,.22,7.5),16.0)
+	add_module("floor_tile","kinetic.floor.01",Vector3(0,.22,.8) if floor_bay else (Vector3(-10,.22,10) if chain_bay else Vector3(-6,.22,7.5)),16.0)
 	if floor_bay:
 		setup_weight()
+	if chain_bay:
+		setup_chain_fixture("Wall",Vector3(-6,6.6,-4.0),Vector3(-6,.08,7.7))
+		setup_chain_fixture("Vehicle",Vector3(7,6.6,-9.0),Vector3(7,.08,2.7))
 	register_source(vehicle,"sedan")
 	print("RY07_ENV_READY epoch=",epoch," modules=",modules.size()," mounted=",mounted_count())
 
@@ -66,6 +71,127 @@ func release_weight() -> void:
 	weight.sleeping=false
 	print("RY07_FLOOR_WEIGHT_RELEASE epoch=",epoch," tick=",tick," mass=",weight.mass," height=",weight.position.y)
 	host.call("notify","Gravity weight released • solver contact determines damage")
+
+# Visible, optional solver lab: the weight collides with a mounted test
+# fragment. Only that resolved impact can release the mount; gravity/ramp
+# subsequently transfer motion. No impulse or damage is written to targets.
+func setup_chain_fixture(label:String,top:Vector3,bottom:Vector3) -> void:
+	var direction:=(bottom-top).normalized()
+	var ramp_basis:=Basis(Quaternion(Vector3.BACK,direction))
+	var normal:=ramp_basis.y
+	var ramp:=StaticBody3D.new()
+	add_child(ramp)
+	ramp.name="ChainRamp"+label
+	ramp.global_transform=Transform3D(ramp_basis,(top+bottom)*.5-normal*.10)
+	var shape:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=Vector3(1.8,.20,top.distance_to(bottom))
+	shape.shape=box
+	ramp.add_child(shape)
+	var mesh:=MeshInstance3D.new()
+	var cube:=BoxMesh.new()
+	cube.size=box.size
+	mesh.mesh=cube
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=Color("#546c73")
+	mesh.material_override=material
+	ramp.add_child(mesh)
+	var friction:=PhysicsMaterial.new()
+	friction.friction=.08
+	friction.bounce=.02
+	ramp.physics_material_override=friction
+	var block:RigidBody3D=SENSOR.new()
+	add_child(block)
+	block.name="ChainDebris"+label
+	block.mass=float(policy.debris.max_fragment_kg)
+	block.freeze=true
+	block.continuous_cd=true
+	block.linear_damp=.04
+	block.angular_damp=.05
+	block.physics_material_override=friction
+	block.set("min_impulse",.05)
+	var start:=top+direction*.65+normal*.43
+	block.global_position=start
+	var sphere_shape:=CollisionShape3D.new()
+	var sphere:=SphereShape3D.new()
+	sphere.radius=.42
+	sphere_shape.shape=sphere
+	block.add_child(sphere_shape)
+	var sphere_visual:=MeshInstance3D.new()
+	var sphere_mesh:=SphereMesh.new()
+	sphere_mesh.radius=.42
+	sphere_mesh.height=.84
+	sphere_mesh.radial_segments=12
+	sphere_mesh.rings=6
+	sphere_visual.mesh=sphere_mesh
+	var fragment_material:=StandardMaterial3D.new()
+	fragment_material.albedo_color=Color("#a49a86")
+	sphere_visual.material_override=fragment_material
+	block.add_child(sphere_visual)
+	var weight_body:RigidBody3D=SENSOR.new()
+	add_child(weight_body)
+	weight_body.name="ChainReleaseWeight"+label
+	weight_body.position=start+Vector3.UP*2.2
+	weight_body.mass=40.0
+	weight_body.freeze=true
+	weight_body.continuous_cd=true
+	weight_body.axis_lock_linear_x=true
+	weight_body.axis_lock_linear_z=true
+	weight_body.axis_lock_angular_x=true
+	weight_body.axis_lock_angular_y=true
+	weight_body.axis_lock_angular_z=true
+	weight_body.set("min_impulse",.05)
+	weight_body.contact_monitor=true
+	weight_body.max_contacts_reported=8
+	var weight_shape:=CollisionShape3D.new()
+	var weight_box:=BoxShape3D.new()
+	weight_box.size=Vector3(.66,.48,.66)
+	weight_shape.shape=weight_box
+	weight_body.add_child(weight_shape)
+	var weight_visual:=MeshInstance3D.new()
+	var weight_mesh:=BoxMesh.new()
+	weight_mesh.size=weight_box.size
+	weight_visual.mesh=weight_mesh
+	var weight_material:=StandardMaterial3D.new()
+	weight_material.albedo_color=Color("#e9a64b")
+	weight_visual.material_override=weight_material
+	weight_body.add_child(weight_visual)
+	var id:=weight_body.get_instance_id()
+	chain_fixtures[id]={"weight":weight_body,"block":block,"label":label,"armed":false,"released":false}
+	weight_body.connect("impact",fixture_mount_impact)
+	print("RY07_FIXTURE_READY label=",label," mounted=true mass_kg=",block.mass," height_m=",start.y)
+
+func release_chain_weights() -> void:
+	for f in chain_fixtures.values():
+		if bool(f.armed):
+			continue
+		f.armed=true
+		f.weight.freeze=false
+		f.weight.sleeping=false
+		print("RY07_FIXTURE_WEIGHT_RELEASE label=",f.label," tick=",tick)
+
+func fixture_mount_impact(body_id:int,impulse:Vector3,_relative:Vector3,_point:Vector3,_normal:Vector3,source_id:int) -> void:
+	if not chain_fixtures.has(source_id):
+		return
+	var f:Dictionary=chain_fixtures[source_id]
+	if not bool(f.armed) or bool(f.released) or body_id!=f.block.get_instance_id() or impulse.length()<5.0:
+		return
+	if not fixture_pending.has(source_id):
+		fixture_pending[source_id]=impulse.length()
+
+func release_confirmed_fixtures() -> void:
+	for id in fixture_pending:
+		var f:Dictionary=chain_fixtures[id]
+		if bool(f.released) or dynamic_count>=int(policy.debris.max_dynamic):
+			continue
+		f.released=true
+		var block:RigidBody3D=f.block
+		block.freeze=false
+		block.sleeping=false
+		register_source(block,"fixture_debris")
+		dynamic_count+=1
+		print("RY07_FIXTURE_DETACH label=",f.label," tick=",tick," impulse_Ns=",fixture_pending[id]," mass_kg=",block.mass," dynamic=",dynamic_count)
+	fixture_pending.clear()
 
 func v3(row:Array) -> Vector3:
 	return Vector3(float(row[0]),float(row[1]),float(row[2]))
@@ -242,6 +368,7 @@ func record_impact(body_id:int,impulse:Vector3,relative:Vector3,point:Vector3,no
 
 func step(now:int) -> void:
 	tick=now
+	release_confirmed_fixtures()
 	var grouped:Dictionary={}
 	for e in queue:
 		var key:=pair_key(int(e.source),str(e.module))

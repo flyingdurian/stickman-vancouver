@@ -42,6 +42,7 @@ var kinetic_field:Node3D
 var kinetic_lane:=false
 var kinetic_floor_bay:=false
 var handling_bay:=false
+var chain_bay:=false
 var support_visual7:Dictionary={}
 var support_nodes7:Dictionary={}
 var mark_map7:Dictionary={}
@@ -85,7 +86,7 @@ func _ready() -> void:
 			label.text="RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
-			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 1–3 loadout / 5 use • I shop"
+			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 7 debris • 1–3 loadout / 5 use • I shop"
 			label.add_theme_font_size_override("font_size",12)
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
 
@@ -131,7 +132,13 @@ func reset_arena() -> void:
 	if kinetic_floor_bay:
 		car.position=Vector3(0,.57,4.0)
 		car.linear_velocity=Vector3.ZERO
-	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car,kinetic_lane,kinetic_floor_bay)
+	elif chain_bay:
+		car.position=Vector3(7,.57,6.2)
+		car.linear_velocity=Vector3.ZERO
+	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car,kinetic_lane,kinetic_floor_bay,chain_bay)
+	if chain_bay:
+		sign_at(Vector3(-1,2.4,6),"07 / DEBRIS TRANSFER • Z RELEASE",30,Color("#ffdb9b"),true)
+		print("RY07_CHAIN_BAY enabled=true tick=",tick)
 	sign_at(Vector3(7,2.65,7.6) if kinetic_lane else Vector3(-6,2.65,9.5),"04 / KINETIC • MASONRY + FLOOR",30,Color("#ffdb9b"),true)
 	print("RY07_ENV_MODE lane=",kinetic_lane," floor_bay=",kinetic_floor_bay," tick=",tick)
 	if kinetic_floor_bay:
@@ -426,7 +433,20 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			return
 		if not prototype_mode.is_empty() and e.keycode in [KEY_J,KEY_K]:
 			return
+		if e.keycode==KEY_7:
+			chain_bay=not chain_bay
+			handling_bay=false
+			kinetic_floor_bay=false
+			kinetic_lane=false
+			reset_arena()
+			notify("Debris transfer bay "+("ON • Z releases weights" if chain_bay else "OFF"))
+			return
+		if e.keycode==KEY_Z and chain_bay:
+			if is_instance_valid(kinetic_field):
+				kinetic_field.call("release_chain_weights")
+			return
 		if e.keycode==KEY_6:
+			chain_bay=false
 			handling_bay=not handling_bay
 			kinetic_floor_bay=false
 			kinetic_lane=false
@@ -434,6 +454,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			notify("Symmetric handling bay "+("ON" if handling_bay else "OFF"))
 			return
 		if e.keycode==KEY_P:
+			chain_bay=false
 			handling_bay=false
 			kinetic_floor_bay=not kinetic_floor_bay
 			kinetic_lane=false
@@ -445,6 +466,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 				kinetic_field.call("release_weight")
 			return
 		if e.keycode==KEY_N:
+			chain_bay=false
 			handling_bay=false
 			kinetic_floor_bay=false
 			kinetic_lane=not kinetic_lane
@@ -1024,9 +1046,9 @@ func _physics_process(dt:float) -> void:
 			play_kinetic("charge_ready")
 			notify("CHARGE READY • release K")
 	if seated and not wreck.failed and not inspect_car:
-		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • N wall • P floor / Z drop • 6 handling • Brake+E exit" % roundi(boost_ms/16)
+		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • N wall • P floor / Z drop • 6 handling • 7 debris • Brake+E exit" % roundi(boost_ms/16)
 	elif not seated and message_time<=0:
-		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 1–3 loadout / 5 use • 4 marks • B parry"
+		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 7 debris • 1–3 loadout / 5 use • 4 marks • B parry"
 	kinetic_loop("charge_loop",charge_tick>=0)
 	if (not seated or wreck.failed) and boost_active:
 		boost_active=false
