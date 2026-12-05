@@ -194,6 +194,39 @@ try:
    groups.setdefault(k,[]).append((target,int(count)))
  report("power_caps",bool(groups) and all(len({t for t,_ in v})==len(v) and max(n for _,n in v)<={"charge":1,"spin":3,"burst":4}[k[0]] for k,v in groups.items()))
  report("charge_loop_lifecycle",any("cue=charge_loop on=true" in l for l in rows("RY07_LOOP ")) and any("cue=charge_loop on=false" in l for l in rows("RY07_LOOP ")))
+ # Group sparring uses only ordinary input. Distinguish attempted hits from
+ # actual contact, and prove simultaneous commitments do not exceed one.
+ group_hits=False; group_seen=set(); group_slots=True; group_skills=set()
+ for attempt in range(4):
+  reset(); tap("m"); tap("f")
+  n=len(rows("RY07_POWER_CONTACT ")); proof_n=len(rows("RY06_NPC_PROOF ")); boss_n=len(rows("RY07_BOSS_COMMIT "))
+  # Let the opponents close before triggering the area attack. Vary approach.
+  hold(["w"],16+attempt*8); wait_ticks(55+attempt*12)
+  for button in ("o","j","u","j"):
+   tap(button);wait_ticks(45)
+  contacts=rows("RY07_POWER_CONTACT ")[n:]
+  grouped={}
+  for l in contacts:
+   m=re.search(r"action=burst serial=(\d+) target=(\S+) count=(\d+) damage=(\d+)",l)
+   if m and int(m[4])>0:grouped.setdefault(m[1],set()).add(m[2])
+  group_hits=group_hits or any(len(v)>=2 for v in grouped.values())
+  slots={}
+  for l in rows("RY06_NPC_PROOF ")[proof_n:]:
+   a=re.search(r"actor=(\S+).*?tick=(\d+).*?committed=(true|false)",l)
+   if a:
+    group_seen.add(a[1])
+    if a[3]=="true":slots.setdefault(a[2],set()).add(a[1])
+  group_slots=group_slots and all(len(v)<=1 for v in slots.values())
+  for l in rows("RY07_BOSS_COMMIT ")[boss_n:]:
+   m=re.search(r"skill=(\S+).*?warning_ms=(\d+)",l)
+   if m and int(m[2])>0:group_skills.add(m[1])
+  print("RY07_GROUP_TRIAL",attempt,"burst_targets",grouped,"actors",sorted(group_seen),"skills",sorted(group_skills),flush=True)
+  shot("group_"+str(attempt))
+  if group_hits and len(group_seen)>=3 and len(group_skills)>=2:break
+ report("group_three_observed",len(group_seen)>=3)
+ report("group_slot_exclusive",len(group_seen)>=3 and group_slots)
+ report("burst_multi_target",group_hits)
+ report("boss_distinct_skills",len(group_skills)>=2)
  reset();enter();n=len(rows("RY07_CAMERA "))
  set_view("front");wait_ticks(36);shot("inspection_front")
  set_view("left");wait_ticks(36);shot("inspection_left")
@@ -223,4 +256,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==14 and all(results.values()) else 1)
+sys.exit(0 if len(results)==18 and all(results.values()) else 1)
