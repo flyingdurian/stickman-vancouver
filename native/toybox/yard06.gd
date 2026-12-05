@@ -15,6 +15,15 @@ var vehicle_body_shape:CollisionShape3D
 var visual_look:="stylized"
 var new_cues:Dictionary={}
 var cue_serial:=0
+var high_requested:=false
+var queued_high:=false
+var high_active:=false
+var step_requested:=false
+var plant_ticks:=0
+var commit_heading:=Vector3.FORWARD*-1
+var root_applied:=Vector3.ZERO
+var launch_events:Dictionary={}
+var support_anchors:Dictionary={}
 
 func _ready() -> void:
 	art8=read_json("res://assets/sedan_wreckage_map.json")
@@ -24,6 +33,13 @@ func _ready() -> void:
 	super._ready()
 	for clip in read_json("res://assets/ART-009_motion.json").get("clips",[]):
 		clips[clip.id]=clip
+	var high_rule:Dictionary=combat_rules.actions.kick.duplicate(true)
+	for key in ["hp","poise","injury","critical_bp","can_down","detach"]:
+		high_rule[key]=gp4.high[key]
+	combat_rules.actions.high_kick=high_rule
+	# Runtime-local merged view retains catalog/tool/parry and previous rules paths.
+	for key in ["combo","limbs","resources","evade","tool","actions"]:
+		gp3[key]=gp4[key]
 	print("RY06_DELIVERIES art8=",art8.get("version","missing")," art9=",art9.get("version","missing")," gp4=",gp4.get("version","missing")," sim6=",sim6.get("asset_version","missing")," clips=",clips.size())
 	load_new_audio()
 	for label in title_panel.find_children("*","Label",true,false):
@@ -37,6 +53,14 @@ func reset_arena() -> void:
 	component_state.clear()
 	detached_components.clear()
 	cue_serial=0
+	high_requested=false
+	queued_high=false
+	high_active=false
+	step_requested=false
+	plant_ticks=0
+	root_applied=Vector3.ZERO
+	launch_events.clear()
+	support_anchors.clear()
 	super.reset_arena()
 	for child in car.get_children():
 		if child is CollisionShape3D and child.shape is BoxShape3D:
@@ -373,37 +397,45 @@ func step_core(dt: float) -> void:
 		var desired := move.normalized()*speed if not shop_open else Vector3.ZERO
 		var committed:=attack_elapsed>=0
 		var pending:=attack_buffer>0 and cooldown<=0
-		var planted:=committed or pending or tick<dodge_until
+		var planted:=committed or pending or cooldown>0 or tick<dodge_until
 		var horizontal:=Vector3.ZERO
 		if planted:
-			# No voluntary translation through an active strike. Authored root delta is
-			# a separate adapter, populated only after ART009 has been validated.
-			walk_command=walk_command.move_toward(Vector3.ZERO,dt*30.0)
+			# No voluntary translation through an active strike; collision-clipped authored root is separate.
+			walk_command=walk_command.move_toward(Vector3.ZERO,dt*float(gp4.motion.brake_mmps2)/1000)
 			if pending and not committed:
 				horizontal=walk_command
 			elif committed:
 				walk_command=Vector3.ZERO
 		else:
-			walk_command=walk_command.move_toward(desired,dt*(30.0 if desired.length()<.01 else 22.0))
+			walk_command=walk_command.move_toward(desired,dt*float(gp4.motion.brake_mmps2 if desired.length()<walk_command.length() else gp4.motion.accel_mmps2)/1000)
 			horizontal=walk_command
+		if pending and not committed and walk_command.length()<=float(gp4.motion.plant_speed_max_mmps)/1000 and player.is_on_floor():
+			plant_ticks+=1
+		else:
+			plant_ticks=0
 		var old_position:=player.position
+		var root_delta:=authored_delta(active_clip,attack_elapsed,dt,float(stats.attack_rate)/100,commit_heading) if committed else Vector3.ZERO
 		p.knock = Vector3(p.knock).move_toward(Vector3.ZERO,dt*7)
-		player.velocity.x = horizontal.x+Vector3(p.knock).x
-		player.velocity.z = horizontal.z+Vector3(p.knock).z
+		player.velocity.x = horizontal.x+Vector3(p.knock).x+root_delta.x/dt
+		player.velocity.z = horizontal.z+Vector3(p.knock).z+root_delta.z/dt
 		if not player.is_on_floor():
 			player.velocity.y -= 18*dt
 		else:
 			player.velocity.y = 0
 			if Input.is_physical_key_pressed(KEY_SPACE) and not shop_open and not planted:
 				player.velocity.y = 5
-		if move.length()>.1 and not committed and tick>=dodge_until:
+		if committed:
+			p.facing=commit_heading
+		elif move.length()>.1 and tick>=dodge_until:
 			p.facing = move.normalized()
 		player.move_and_slide()
 		pose(p,dt,horizontal.length())
-		if not pending or committed or walk_command.length()<=.08:
+		if committed:
+			root_applied+=planar(player.position-old_position)-Vector3(p.knock)*dt
+		if not pending or committed or plant_ticks>=ceili(float(gp4.motion.plant_dwell_ms)*.06):
 			attack_step(dt)
 		if trace_mode and (committed or pending) and tick%3==0:
-			print("RY06_PLANT tick=",tick," committed=",committed," input=",move.length()," voluntary_mps=",horizontal.length()," recoil_mps=",planar(Vector3(p.knock)).length()," actual_delta_m=",planar(player.position-old_position).length()," clip=",active_clip)
+			print("RY06_PLANT tick=",tick," committed=",committed," input=",move.length()," voluntary_mps=",horizontal.length()," recoil_mps=",planar(Vector3(p.knock)).length()," actual_delta_m=",planar(player.position-old_position).length()," root_request_m=",root_delta.length()," clip=",active_clip)
 	for a in actors:
 		if a.down > 0:
 			sync_doll(a)
@@ -438,3 +470,393 @@ func step_core(dt: float) -> void:
 	if test_mode:
 		run_test()
 
+
+func attack_step(dt: float) -> void:
+	if attack_buffer>0 and tick>input_expiry:
+		attack_buffer=0
+	if seated or shop_open or player_hp<=0 or actors[0].down>0:
+		kicking=false
+		high_active=false
+		queued_high=false
+		attack_elapsed=-1.0
+		attack_buffer=0
+		actors[0].attack_pose=0.0
+		return
+	if attack_elapsed<0 and attack_buffer>0 and cooldown<=0:
+		attack_elapsed=0
+		attack_heavy=buffered_heavy
+		kicking=queued_kick
+		grounded_action=(kicking or attack_heavy) and grounded_nearby()
+		high_active=queued_high and not grounded_action
+		var kind:="grounded" if grounded_action else ("high_kick" if high_active else ("kick" if kicking else ("heavy" if attack_heavy else "light")))
+		var side:=choose_side(actors[0],"kick" if kicking else kind)
+		var other:="L" if side=="R" else "R"
+		var damaged:=limb_level(actors[0],("leg_" if kicking else "arm_")+side)>=3
+		var support_damaged:=high_active and limb_level(actors[0],"leg_"+other)>=3
+		active_side=side
+		var cost:=float(gp3.actions[kind].cost)
+		if kind=="heavy" and equipped.tool==gp3.tool.id and side=="R":
+			cost+=float(gp3.tool.costExtra)
+		if queued_combo and valid_combo_followup(kind):
+			cost=maxf(0,cost-float(gp3.combo.discount))
+		if player_stamina<cost or (damaged and kind!="light") or support_damaged:
+			attack_elapsed=-1
+			attack_buffer=0
+			notify("Recover stamina or change damaged limb")
+			return
+		player_stamina-=cost
+		if high_active:
+			active_clip="high_kick_"+side
+		elif kind=="heavy" and step_requested and equipped.tool!=gp3.tool.id:
+			active_clip="step_heavy_"+side
+		else:
+			var binding:Dictionary=action_map.actions[kind+"_"+side]
+			active_clip=str(binding["foot" if kicking else "hand"] if grounded_action else (binding["torso" if aim_body else "head"] if kind=="light" else binding["default"]))
+		commit_heading=planar(Vector3(actors[0].facing)).normalized()
+		root_applied=Vector3.ZERO
+		support_anchors.clear()
+		print("RY06_COMMIT tick=",tick," kind=",kind," clip=",active_clip," heading=",commit_heading," plant_ticks=",plant_ticks)
+		print("RY04_ACTION kind=",kind," side=",side," clip=",active_clip," stamina=",player_stamina," limb_power=",limb_power(actors[0],("leg_" if kicking else "arm_")+side)," limb_poise=",limb_poise(actors[0],("leg_" if kicking else "arm_")+side))
+		kick_buffer=false
+		queued_kick=false
+		queued_high=false
+		step_requested=false
+		queued_combo=false
+		attack_buffer=0
+		attack_count+=1
+		strike_done=false
+		last_hit_positive=false
+		previous_tip=attack_tip(actors[0])
+		print("FEEL_SWING start=",tick," heavy=",attack_heavy)
+		print("RY02_SWING tick=",tick," kick=",kicking," clip=",active_clip)
+	if attack_elapsed<0 and tick>input_expiry:
+		attack_buffer=0
+	if attack_elapsed<0:
+		return
+	attack_elapsed+=dt
+	var clip: Dictionary = clips[active_clip]
+	var phase := attack_elapsed*float(stats.attack_rate)/100.0
+	var start := float(clip.markers_s.contact_start)
+	var end := float(clip.markers_s.contact_end)
+	pose(actors[0],0,0)
+	var tip := attack_tip(actors[0])
+	if phase>=start and phase<=end and not strike_done:
+		observe_support(actors[0],active_clip,phase)
+		for n in range(7):
+			if try_contact(previous_tip.lerp(tip,float(n)/6)):
+				strike_done=true
+				if last_hit_positive:
+					record_combo()
+				break
+	previous_tip=tip
+	var next_kind:="high_kick" if queued_high else ("kick" if queued_kick else ("heavy" if buffered_heavy else "light"))
+	var cut:float=maxf(float(clip.markers_s.contact_end)+float(gp4.combo.minRecovery)/1000,float(clip.duration_s)-float(gp4.combo.maxCut)/1000)
+	cut=maxf(cut,float(art9.clip_adapters.get(active_clip,{}).get("markers_s",{}).get("chain_open",cut)))
+	var can_chain:=attack_buffer>0 and queued_combo and strike_done and last_hit_positive and valid_combo_followup(next_kind) and phase>=cut and phase<float(clip.duration_s)
+	if phase>=float(clip.duration_s) or can_chain:
+		completed_attack_tick=tick
+		completed_attack_serial=attack_count
+		completed_attack_kind="grounded" if grounded_action else ("high_kick" if high_active else ("kick" if kicking else ("heavy" if attack_heavy else "light")))
+		print("RY06_ROOT_END clip=",active_clip," actual_root_m=",root_applied," tick=",tick)
+		if can_chain:
+			print("RY04_CHAIN_TRANSITION tick=",tick," clip=",active_clip," cut_ms=",roundi((float(clip.duration_s)-phase)*1000)," next=",next_kind)
+		if not strike_done or not last_hit_positive:
+			combo_hits.clear()
+			if queued_combo:
+				attack_buffer=0
+				queued_combo=false
+				queued_high=false
+				queued_kick=false
+		var extra:=float(gp3.tool.recoveryExtra)/1000 if active_clip=="heavy_swing" and equipped.tool==gp3.tool.id else 0.0
+		if trace_mode:
+			print("RY05_RECOVERY tick=",tick," clip=",active_clip," extra_ms=",roundi(extra*1000)," cooldown_ms=",roundi(((0.0 if can_chain else .025)+extra)*1000))
+		if not strike_done:
+			whiff_count+=1
+			print("FEEL_WHIFF tick=",tick)
+			notify("Miss — step closer and face your target")
+		attack_elapsed=-1.0
+		high_active=false
+		kicking=false
+		grounded_action=false
+		active_clip=""
+		cooldown=(0.0 if can_chain else .025)+extra
+		actors[0].attack_pose=0.0
+
+func resolve_contact(tip:Vector3) -> bool:
+	var radius:=.30 if attack_heavy else .25
+	if equipped.tool==gp3.tool.id and attack_heavy and not kicking:
+		radius+=.065
+	var selected:Dictionary={}
+	var target:Node3D
+	var region: String=""
+	var grounded:=false
+	var best:=INF
+	for candidate in actors:
+		if candidate.is_player or candidate.terminal or not clear_strike(actors[0],candidate,tip):
+			continue
+		if candidate.down>0:
+			if not grounded_action:
+				continue
+			var query:=PhysicsShapeQueryParameters3D.new()
+			var sphere:=SphereShape3D.new()
+			sphere.radius=radius
+			query.shape=sphere
+			query.transform=Transform3D(Basis.IDENTITY,tip)
+			query.collision_mask=2
+			for h in get_world_3d().direct_space_state.intersect_shape(query,24):
+				if candidate.dolls.has(h.collider):
+					var d:float=tip.distance_to(h.collider.global_position)
+					if d<best:
+						best=d
+						selected=candidate
+						target=h.collider
+						region=str(target.get_meta("region","torso"))
+						grounded=true
+		else:
+			if (grounded_action and candidate.blend<=0) or (high_active and candidate.blend>0):
+				continue
+			var hit:=posed_region(candidate,tip,radius)
+			if not hit.is_empty() and float(hit.gap)<best:
+				best=float(hit.gap)
+				selected=candidate
+				target=candidate.body
+				region=hit.region
+				grounded=false
+	if selected.is_empty():
+		return prop_contact(tip,radius)
+	var a:=selected
+	var dir:=planar(target.global_position-player.position).normalized()
+	var kind := "grounded" if grounded_action else ("high_kick" if high_active else ("kick" if kicking else ("heavy" if attack_heavy else "light")))
+	if (grounded and not grounded_action) or (grounded_action and not grounded and a.blend<=0):
+		return false
+	var rule: Dictionary = combat_rules.actions[kind]
+	var profile: Dictionary = combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
+	var affinity_kind:="kick" if kind=="high_kick" else kind
+	var affinity := int(profile.affinity.get(affinity_kind,1000))
+	var ticket := critical_roll(a.id)
+	var immune: bool = affinity_kind in profile.immune
+	var guard: bool = tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and float(a.get("guard_meter",100))>=25 and Vector3(a.facing).dot(-dir)>.45
+	var bonus:=3000 if tick<=counter_until and counter_target==a.id and not grounded and not guard and not immune else 0
+	if bonus>0:
+		counter_until=0
+		counter_target=""
+		print("RY04_COUNTER target=",a.id," bonus_bp=",bonus," ticket=",ticket)
+	var crit := not guard and not immune and ticket<mini(8500,int(rule.critical_bp)+bonus)
+	var outcome := "immune" if immune else ("resisted" if guard else ("critical" if crit else ("effective" if affinity>1000 else ("resisted" if affinity<1000 else "hit"))))
+	if guard:
+		region="arm_L" if Vector3(a.facing).cross(dir).y>0 else "arm_R"
+		a.guard_meter=maxf(0,float(a.get("guard_meter",100))-float(gp3.actions[kind].wear)*float(gp3.limbs.guardWear[limb_level(a,region)])/1000)
+		if a.guard_meter<float(gp3.resources.rearm)/1000:
+			a.guard_meter=0.0
+			a.guard_open_until=tick+ceili(float(gp3.resources.guardBreak)*.06)
+			a.guard_until=0
+			print("RY04_GUARD_BREAK actor=",a.id)
+	last_contact_guard=guard
+	var tool_damage:=float(gp3.tool.damage)/1000 if equipped.tool==gp3.tool.id and kind=="heavy" else 1.0
+	var raw := float(rule.hp)*float(stats.strength)/100*tool_damage*limb_power(actors[0],("leg_" if kicking else "arm_")+active_side)*float(affinity)/1000*(1.5 if crit else 1.0)*(.35 if guard else 1.0)
+	var actual := 0 if immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
+	var tool_poise:=float(gp3.tool.poise)/1000 if equipped.tool==gp3.tool.id and kind=="heavy" else 1.0
+	var poise := roundi(float(rule.poise)*float(stats.power)/100*tool_poise*limb_poise(actors[0],("leg_" if kicking else "arm_")+active_side)*float(profile.poise_permille)/1000*(.2 if guard else 1.0))
+	var protected: bool = tick<int(a.get("protected_tick",0)) or guard
+	# A staggered target can remain protected from repeated downing by the explicit timer.
+	var recoil := .22 if protected else 1.0
+	a.aggressive=true
+	a.expiry=float(archetypes[a.id].retaliation_ms)/1000
+	var old_telegraph: float=a.telegraph
+	if actual>0:
+		if grounded:
+			a.hp=maxi(0,int(a.hp)-actual)
+			(target as RigidBody3D).apply_central_impulse(dir*3+Vector3.DOWN*2)
+			if int(a.get("interruptions",0))<int(combat_rules.poise.max_interruptions):
+				a.down+=float(combat_rules.poise.recovery_extension_ms)/1000
+				a.interruptions=int(a.get("interruptions",0))+1
+			if a.hp==0:
+				a.terminal=true
+				a.aggressive=false
+				award_drop(a)
+		else:
+			var down: bool=rule.can_down and poise>=int(combat_rules.poise.down_threshold) and not protected
+			damage_actor(a,actual,dir,down)
+			if kind=="high_kick" and down and not a.terminal:
+				apply_high_launch(a,dir)
+			if not a.terminal:
+				if protected:
+					a.telegraph=old_telegraph
+					a.stagger=0
+					a.knock=Vector3(a.knock)*recoil
+				elif not down:
+					a.npc_clip=""
+					release_npc_slot(a)
+					a.stagger=float(combat_rules.poise.stagger_ms)/1000
+					a.protected_tick=tick+ceili(float(combat_rules.poise.stagger_ms+combat_rules.poise.protected_after_ms)*.06)
+		var points: Dictionary=a.get("injury_points",{})
+		points[region]=mini(100,int(points.get(region,0))+maxi(1,roundi(float(rule.injury)*float(affinity)/1000*(.65 if guard else 1.45))))
+		a.injury_points=points
+		if region.begins_with("leg"):
+			a.leg_damage=int(points[region])
+			a.injury_leg=region
+		if int(points[region])>=20:
+			add_injury(a,region)
+			update_limb_indicator(a,region,int(points[region]))
+		if rule.detach and not guard and poise>=int(combat_rules.detach.min_poise) and int(points[region])>=45:
+			detach_wearable(a,region,dir)
+		if not guard and int(points[region])>=45 and int(a.get("bleed_left",0))==0 and int(a.get("bleed_spent",0))<6 and not a.terminal:
+			a.bleed_left=mini(3,6-int(a.get("bleed_spent",0)))
+			a.bleed_tick=tick+45
+	var resist: bool = protected or affinity<1000
+	last_hit_target=a.id
+	last_hit_positive=actual>0 and not guard
+	hit_count+=1
+	hit_serial+=1
+	camera_kick=.18 if crit else (.13 if attack_heavy else .065)
+	combat_audio(outcome,guard,grounded,kicking,crit,affinity,actual)
+	if crit and affinity<1000:
+		schedule_layer("critical",-8,1,2)
+	elif crit and affinity>1000:
+		schedule_layer("effective",-10,3,2)
+	damage_fx(tip,actual,outcome)
+	if crit and affinity!=1000:
+		preset_fx(tip+Vector3.UP*.13,"effective" if affinity>1000 else "resisted")
+	if protected and actual>0:
+		preset_fx(tip,"stagger_resisted")
+	notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
+	if kind=="high_kick" and actual>0 and not guard:
+		play_new("high_kick")
+		camera_kick=maxf(camera_kick,.24)
+		preset_fx(tip,"effective")
+	if equipped.tool==gp3.tool.id and kind=="heavy" and active_side=="R":
+		print("RY04_PADDLE contact=true damage=",actual," poise=",poise)
+	print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
+	print("RY03_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected," clip=",active_clip)
+	return true
+
+func record_combo() -> void:
+	if tick>combo_deadline or chain_target!=last_hit_target:
+		combo_hits.clear()
+	chain_target=last_hit_target
+	var kind:="grounded" if grounded_action else ("high_kick" if high_active else ("kick" if kicking else ("heavy" if attack_heavy else "light")))
+	if kind=="grounded" or kind=="high_kick":
+		combo_hits.clear()
+		return
+	combo_hits.append(kind)
+	combo_deadline=tick+65
+	if combo_hits==["light","light","heavy"] or combo_hits==["light","kick"]:
+		combo_serial+=1
+		notify("COMBINATION! "+str(combo_serial))
+		print("RY04_COMBO sequence=",combo_hits," target=",chain_target," serial=",combo_serial)
+		preset_fx(attack_tip(actors[0]),"effective")
+		play_new("finisher_jjk" if combo_hits.size()==3 else "finisher_jl")
+		combo_hits.clear()
+	elif combo_hits!=["light"] and combo_hits!=["light","light"]:
+		combo_hits.clear()
+
+func _unhandled_key_input(e:InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_L:
+			high_requested=e.shift_pressed
+		elif e.keycode==KEY_J or e.keycode==KEY_K:
+			high_requested=false
+		if e.keycode==KEY_Y and not seated and attack_elapsed<0:
+			visual_look="original" if visual_look=="stylized" else "stylized"
+			reset_arena()
+			return
+	super._unhandled_key_input(e)
+
+func strike(heavy:bool) -> void:
+	if player_hp<=0 or seated or shop_open or actors[0].down>0 or tick<dodge_until or actors[0].stagger>0 or Input.is_physical_key_pressed(KEY_B):
+		return
+	if attack_buffer>0:
+		return
+	var kind:="high_kick" if kick_buffer and high_requested else ("kick" if kick_buffer else ("heavy" if heavy else "light"))
+	var chained:=valid_combo_followup(kind)
+	if attack_elapsed>=0 and clips.has(active_clip):
+		var clip:Dictionary=clips[active_clip]
+		var phase:=attack_elapsed*float(stats.attack_rate)/100
+		var current:="high_kick" if high_active else ("kick" if kicking else ("heavy" if attack_heavy else "light"))
+		var possible:=(current=="light" and kind in ["light","kick"] and combo_hits.size()<=1) or (current=="light" and kind=="heavy" and combo_hits.size()>=1)
+		if phase<float(gp4.combo.early_after)/1000 or not (chained or possible):
+			return
+		chained=true
+		input_expiry=tick+ceili((maxf(0,float(clip.duration_s)-phase)+float(gp4.combo.grace)/1000)*60)
+	else:
+		input_expiry=tick+ceili(float(gp4.motion.prepare_timeout_ms)*.06)
+	attack_buffer=.23
+	buffered_heavy=heavy
+	queued_kick=kick_buffer
+	queued_high=kick_buffer and high_requested
+	queued_combo=chained
+	step_requested=kind=="heavy" and walk_command.length()>.18
+	print("RY04_BUFFER tick=",tick," kind=",kind," chain=",chained," expires=",input_expiry)
+	if chained:
+		notify("Follow-up queued")
+
+func limb_level(a:Dictionary,region:String) -> int:
+	var points:=float(a.get("injury_points",{}).get(region,0))
+	return 0 if points<20 else (1 if points<45 else (2 if points<75 else 3))
+
+func leg_mobility(a:Dictionary) -> float:
+	var left:=float(gp4.limbs.mobility[limb_level(a,"leg_L")])/1000 if not gp4.is_empty() else 1.0
+	var right:=float(gp4.limbs.mobility[limb_level(a,"leg_R")])/1000 if not gp4.is_empty() else 1.0
+	return maxf(.30,left*right)
+
+func authored_root(clip_id:String,phase:float) -> Vector3:
+	var row:Dictionary=art9.get("clip_adapters",{}).get(clip_id,{})
+	var samples:Array=row.get("cumulative_root_samples_s_m",[])
+	if samples.size()<2:
+		return Vector3.ZERO
+	var p:=clampf(phase,0,float(row.markers_s.contact_start))
+	for i in range(1,samples.size()):
+		if p<=float(samples[i][0]):
+			var lo:Array=samples[i-1]
+			var hi:Array=samples[i]
+			var w:=clampf((p-float(lo[0]))/maxf(.0001,float(hi[0])-float(lo[0])),0,1)
+			return Vector3(float(lo[1]),float(lo[2]),float(lo[3])).lerp(Vector3(float(hi[1]),float(hi[2]),float(hi[3])),w)
+	var last:Array=samples.back()
+	return Vector3(float(last[1]),float(last[2]),float(last[3]))
+
+func authored_delta(clip_id:String,elapsed:float,dt:float,rate:float,heading:Vector3) -> Vector3:
+	if elapsed<0 or heading.length()<.5:
+		return Vector3.ZERO
+	var local:=authored_root(clip_id,(elapsed+dt)*rate)-authored_root(clip_id,elapsed*rate)
+	var left:=Vector3(heading.z,0,-heading.x)
+	return heading*local.z+left*local.x
+
+func observe_support(actor:Dictionary,clip_id:String,phase:float) -> void:
+	var map:Dictionary=art9.get("clip_adapters",{}).get(clip_id,{})
+	var sk:Skeleton3D=actor.sk
+	for foot in map.get("support_foot_intervals_s",{}):
+		var planted:=false
+		for interval in map.support_foot_intervals_s[foot]:
+			if phase>=float(interval[0]) and phase<=float(interval[1]):
+				planted=true
+		if not planted:
+			support_anchors.erase(foot)
+			continue
+		var index:=sk.find_bone(foot)
+		if index<0:
+			continue
+		var point:Vector3=sk.global_transform*sk.get_bone_global_pose(index).origin
+		if not support_anchors.has(foot):
+			support_anchors[foot]=point
+			play_new("plant_step")
+		var drift:=point.distance_to(Vector3(support_anchors[foot]))
+		print("RY06_SUPPORT tick=",tick," clip=",clip_id," foot=",foot," drift_m=",drift," floor=",player.is_on_floor())
+
+func apply_high_launch(target:Dictionary,dir:Vector3) -> void:
+	var key:=str(combat_epoch)+":"+str(attack_count)+":"+str(target.id)
+	if launch_events.has(key) or target.dolls.is_empty() or target.terminal:
+		return
+	launch_events[key]=true
+	# Existing start_doll applies 4.5 planar + 2 vertical N*s per proxy.
+	# Apply only the incremental capped budget, not another full hit.
+	var existing:=Vector2(4.5,2.0).length()*target.dolls.size()
+	var budget:=minf(48.0,existing*float(gp4.high.launch_intensity_permille)/1000)
+	var extra:=maxf(0,budget-existing)
+	var lift:=float(gp4.high.launch_lift_permille)/1000
+	var per_body:=(dir*sqrt(1-lift*lift)+Vector3.UP*lift)*extra/target.dolls.size()
+	for body in target.dolls:
+		if is_instance_valid(body):
+			body.apply_central_impulse(per_body)
+	print("RY06_LAUNCH target=",target.id," action=",attack_count," base_Ns=",existing," extra_Ns=",extra," bodies=",target.dolls.size()," tick=",tick)
+	if extra>0:
+		play_new("launch_accent")
