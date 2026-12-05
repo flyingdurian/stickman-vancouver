@@ -767,7 +767,7 @@ func resolve_contact(tip:Vector3) -> bool:
 	if equipped.tool==gp3.tool.id and kind=="heavy" and active_side=="R":
 		print("RY04_PADDLE contact=true damage=",actual," poise=",poise)
 	if not power_active.is_empty():
-		print("RY07_POWER_CONTACT action=",power_active," serial=",attack_count," target=",a.id," count=",power_targets.size()," damage=",actual," tick=",tick)
+		print("RY07_POWER_CONTACT action=",power_active," serial=",attack_count," target=",a.id," count=",power_targets.size()," damage=",actual," tick=",tick," epoch=",combat_epoch)
 	print("TOYBOX_CONTACT player->",a.id," hp=",a.hp," heavy=",attack_heavy," sweep=true tick=",tick," tip=",tip)
 	print("RY03_HIT serial=",hit_serial," region=",region," outcome=",outcome," damage=",actual," kick=",kicking," grounded=",grounded," affinity=",affinity," crit=",crit," ticket=",ticket," protected=",protected," clip=",active_clip)
 	return true
@@ -1113,11 +1113,27 @@ func step_npc(a:Dictionary,dt:float) -> void:
 			if motor.length()>.12 and dist<=reach_band+.20:
 				state="BRAKE"
 			if not npc_slot_owner.is_empty() and npc_slot_owner!=a.id and dist<=float(sim7.crowd.flank_max_m):
+				# Close into the authored flank band, not an endless orbit at its outer edge.
+				# Keep actual separation and use only collision-checked motor movement.
 				var side:=1.0 if tier=="duelist" else -1.0
 				var lateral:=Vector3(direction.z,0,-direction.x)*side
-				var flank:=lateral*1.2-direction*maxf(0.0,float(sim7.crowd.flank_min_m)-dist)
-				if not b.test_move(b.global_transform,flank.normalized()*.35):
-					vel=flank*leg_mobility(a)
+				var band:=float(sim7.crowd.flank_min_m)+.10
+				var radial:=clampf((dist-band)*2.4,-1.2,1.5)
+				var crowding:=false
+				for other_actor in actors:
+					if other_actor.id==a.id or other_actor.is_player or other_actor.terminal or other_actor.down>0:
+						continue
+					var other_delta:=planar(Vector3(other_actor.body.position)-b.position)
+					if other_delta.length()<1.10 and other_delta.dot(direction)>-.25:
+						crowding=true
+						if absf(other_delta.dot(lateral))>.08 and other_delta.dot(lateral)>0:
+							lateral=-lateral
+				var flank:=direction*radial+lateral*(1.1 if crowding else .0)
+				if flank.length()>.06:
+					if not b.test_move(b.global_transform,flank.normalized()*.16):
+						vel=flank.limit_length(1.6)*leg_mobility(a)
+					elif not b.test_move(b.global_transform,lateral*.16):
+						vel=lateral*.85*leg_mobility(a)
 				state="FLANK"
 				plant_count=0
 			elif dist>reach_band+.08:
