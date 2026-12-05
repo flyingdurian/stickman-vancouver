@@ -25,7 +25,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
       - name: Verify pinned specialist bytes and execute Yard07 source gate
         env:
-          ENGINE014_FULL: ${{ inputs.full_regression && '1' || '0' }}
+          ENGINE014_FULL: ${{ (inputs.full_regression || contains(github.event.head_commit.message, '[full-regression]')) && '1' || '0' }}
         run: bash tools/test_godot014_foundation.sh
       - name: Encrypt private engineering evidence
         if: always()
