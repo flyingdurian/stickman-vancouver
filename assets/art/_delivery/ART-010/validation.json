@@ -1,0 +1,2339 @@
+{
+  "scope": "offline independent reimport and interpolation, no engine tests",
+  "passed": 391,
+  "total": 391,
+  "failures": [],
+  "checks": [
+    {
+      "check": "exact source rig",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "dependency assets/art/characters/motion/ART-005_motion.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "dependency assets/art/characters/motion/ART-006_motion.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "dependency assets/art/characters/motion/ART-007_motion.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "dependency assets/art/characters/motion/ART-009/ART-009_motion.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "canvas_cap.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "canvas_cap.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "canvas_cap.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "canvas_cap.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "canvas_cap.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "padded_vest.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "padded_vest.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "padded_vest.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "padded_vest.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "padded_vest.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "breakwater_vest.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "breakwater_vest.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "breakwater_vest.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "breakwater_vest.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "breakwater_vest.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_L.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_L.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_L.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_L.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_L.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_R.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_R.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_R.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_R.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grip_boot_R.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "puff_paddle.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "puff_paddle.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "puff_paddle.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "puff_paddle.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "puff_paddle.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spring_slapper.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spring_slapper.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spring_slapper.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spring_slapper.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spring_slapper.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "aurora_blade.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "aurora_blade.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "aurora_blade.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "aurora_blade.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "aurora_blade.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_orb.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_orb.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_orb.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_orb.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_orb.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_crown_cap.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_crown_cap.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_crown_cap.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_crown_cap.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_crown_cap.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_L.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_L.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_L.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_L.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_L.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_R.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_R.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_R.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_R.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_boot_R.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "foam_bopper.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "foam_bopper.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "foam_bopper.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "foam_bopper.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "foam_bopper.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_brace.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_brace.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_brace.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_brace.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_brace.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_brace.glb prototype old features occluded",
+      "pass": true,
+      "detail": {
+        "minimum_cover_margin_m": 0.001465530203239973
+      }
+    },
+    {
+      "check": "face_rebound.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_rebound.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_rebound.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_rebound.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_rebound.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_rebound.glb prototype old features occluded",
+      "pass": true,
+      "detail": {
+        "minimum_cover_margin_m": 0.001465530203239973
+      }
+    },
+    {
+      "check": "face_showboat.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_showboat.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_showboat.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_showboat.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_showboat.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_showboat.glb prototype old features occluded",
+      "pass": true,
+      "detail": {
+        "minimum_cover_margin_m": 0.001465530203239973
+      }
+    },
+    {
+      "check": "face_startled.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_startled.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_startled.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_startled.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_startled.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_startled.glb prototype old features occluded",
+      "pass": true,
+      "detail": {
+        "minimum_cover_margin_m": 0.001465530203239973
+      }
+    },
+    {
+      "check": "face_focused.glb hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_focused.glb names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_focused.glb bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_focused.glb geometry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_focused.glb attachment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "face_focused.glb prototype old features occluded",
+      "pass": true,
+      "detail": {
+        "minimum_cover_margin_m": 0.001465530203239973
+      }
+    },
+    {
+      "check": "sprint duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sprint unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sprint identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sprint markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sprint preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sprint support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.01449311633943701
+    },
+    {
+      "check": "sprint floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.014474872688887266,
+        "dock_jacket": -0.014408219309051201,
+        "rain_runner": -0.014408219309051201
+      }
+    },
+    {
+      "check": "sprint adjacent rotation bounded",
+      "pass": true,
+      "detail": 41.81735938555937
+    },
+    {
+      "check": "sprint loop seam",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sprint action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_bob duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_bob unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_bob identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_bob markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_bob preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_bob support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0006702186859188702
+    },
+    {
+      "check": "fight_bob floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0006650041976505316,
+        "dock_jacket": -0.0006643826718345652,
+        "rain_runner": -0.0006643826718345652
+      }
+    },
+    {
+      "check": "fight_bob adjacent rotation bounded",
+      "pass": true,
+      "detail": 16.526536400226604
+    },
+    {
+      "check": "fight_bob action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0009171213491669397
+    },
+    {
+      "check": "fight_weave_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0008053883213014063,
+        "dock_jacket": -0.0007368315764783306,
+        "rain_runner": -0.0007368315764783306
+      }
+    },
+    {
+      "check": "fight_weave_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 19.197651372958983
+    },
+    {
+      "check": "fight_weave_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0006006983759242164
+    },
+    {
+      "check": "fight_step_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0005595719113870717,
+        "dock_jacket": -0.0005483673955703344,
+        "rain_runner": -0.0005483673955703344
+      }
+    },
+    {
+      "check": "fight_step_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 10.276287332873338
+    },
+    {
+      "check": "fight_step_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.00024509861499318823
+    },
+    {
+      "check": "charge_prepare_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00021251541145730912,
+        "dock_jacket": -0.00018632983363371658,
+        "rain_runner": -0.00018632983363371658
+      }
+    },
+    {
+      "check": "charge_prepare_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 13.181711459856428
+    },
+    {
+      "check": "charge_prepare_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0030238483263799534
+    },
+    {
+      "check": "charge_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0015833616153361485,
+        "dock_jacket": -0.0012381337590582076,
+        "rain_runner": -0.0012381337590582076
+      }
+    },
+    {
+      "check": "charge_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 35.854618068070245
+    },
+    {
+      "check": "charge_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_R contact FK parity",
+      "pass": true,
+      "detail": 1.0442352968986768e-06
+    },
+    {
+      "check": "charge_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.00482862226620627
+    },
+    {
+      "check": "spin_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00026407362593761086,
+        "dock_jacket": -0.00023182688564990506,
+        "rain_runner": -0.00023182688564990506
+      }
+    },
+    {
+      "check": "spin_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 29.793516800117313
+    },
+    {
+      "check": "spin_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_R contact FK parity",
+      "pass": true,
+      "detail": 9.712490566804455e-07
+    },
+    {
+      "check": "spin_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.003702350739143265
+    },
+    {
+      "check": "rebound_spin_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00020851593172194205,
+        "dock_jacket": -0.00018286807823601758,
+        "rain_runner": -0.00018286807823601758
+      }
+    },
+    {
+      "check": "rebound_spin_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 26.126076565104945
+    },
+    {
+      "check": "rebound_spin_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_R contact FK parity",
+      "pass": true,
+      "detail": 9.370553601950604e-07
+    },
+    {
+      "check": "rebound_spin_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0012201093826552118
+    },
+    {
+      "check": "burst_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0011324178190808415,
+        "dock_jacket": -0.0011084986902230032,
+        "rain_runner": -0.0011084986902230032
+      }
+    },
+    {
+      "check": "burst_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 33.57645942353013
+    },
+    {
+      "check": "burst_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_R contact FK parity",
+      "pass": true,
+      "detail": 9.107825749143927e-07
+    },
+    {
+      "check": "burst_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.000945534081146349
+    },
+    {
+      "check": "showboat_burst_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0008772333334215177,
+        "dock_jacket": -0.0008590547293655937,
+        "rain_runner": -0.0008590547293655937
+      }
+    },
+    {
+      "check": "showboat_burst_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 23.661522803243212
+    },
+    {
+      "check": "showboat_burst_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_R contact FK parity",
+      "pass": true,
+      "detail": 8.916261575175888e-07
+    },
+    {
+      "check": "showboat_burst_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0002177812313122489
+    },
+    {
+      "check": "grapple_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00021522285113460826,
+        "dock_jacket": -0.00021261362612783052,
+        "rain_runner": -0.00021261362612783052
+      }
+    },
+    {
+      "check": "grapple_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 14.585938765061695
+    },
+    {
+      "check": "grapple_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_R contact FK parity",
+      "pass": true,
+      "detail": 9.580375326390111e-07
+    },
+    {
+      "check": "grapple_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.004696161302514771
+    },
+    {
+      "check": "throw_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0033997250535063722,
+        "dock_jacket": -0.0030051310511716167,
+        "rain_runner": -0.0030051310511716167
+      }
+    },
+    {
+      "check": "throw_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 51.20534294098021
+    },
+    {
+      "check": "throw_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_R contact FK parity",
+      "pass": true,
+      "detail": 9.264151300536483e-07
+    },
+    {
+      "check": "throw_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0016865024805139018
+    },
+    {
+      "check": "shoulder_rush_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0011560658777110683,
+        "dock_jacket": -0.001052917175722104,
+        "rain_runner": -0.001052917175722104
+      }
+    },
+    {
+      "check": "shoulder_rush_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 25.489831665064212
+    },
+    {
+      "check": "shoulder_rush_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_R contact FK parity",
+      "pass": true,
+      "detail": 9.140507299942868e-07
+    },
+    {
+      "check": "shoulder_rush_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0019409673162700265
+    },
+    {
+      "check": "blade_arc_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0010353899844648407,
+        "dock_jacket": -0.0008414051756414492,
+        "rain_runner": -0.0008414051756414492
+      }
+    },
+    {
+      "check": "blade_arc_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 36.15469380839179
+    },
+    {
+      "check": "blade_arc_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "blade_arc_R contact FK parity",
+      "pass": true,
+      "detail": 8.055523121885955e-07
+    },
+    {
+      "check": "blade_arc_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.001961766609718704
+    },
+    {
+      "check": "pulse_cast_R floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0009622559711362777,
+        "dock_jacket": -0.0007723197870046355,
+        "rain_runner": -0.0007723197870046355
+      }
+    },
+    {
+      "check": "pulse_cast_R adjacent rotation bounded",
+      "pass": true,
+      "detail": 25.93191422053082
+    },
+    {
+      "check": "pulse_cast_R ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "pulse_cast_R contact FK parity",
+      "pass": true,
+      "detail": 8.753203443179203e-07
+    },
+    {
+      "check": "pulse_cast_R action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_weave_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0009171213491669397
+    },
+    {
+      "check": "fight_weave_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0008053883213014063,
+        "dock_jacket": -0.0007368315764783306,
+        "rain_runner": -0.0007368315764783306
+      }
+    },
+    {
+      "check": "fight_weave_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 19.197651372958983
+    },
+    {
+      "check": "fight_weave_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "fight_step_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0006006983759242164
+    },
+    {
+      "check": "fight_step_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0005595719113870717,
+        "dock_jacket": -0.0005483673955703344,
+        "rain_runner": -0.0005483673955703344
+      }
+    },
+    {
+      "check": "fight_step_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 10.276287332873338
+    },
+    {
+      "check": "fight_step_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_prepare_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.00024509861499318823
+    },
+    {
+      "check": "charge_prepare_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00021251541145730912,
+        "dock_jacket": -0.00018632983363371658,
+        "rain_runner": -0.00018632983363371658
+      }
+    },
+    {
+      "check": "charge_prepare_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 13.181711459856428
+    },
+    {
+      "check": "charge_prepare_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0030238483263799534
+    },
+    {
+      "check": "charge_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0015833616153361485,
+        "dock_jacket": -0.0012381337590582076,
+        "rain_runner": -0.0012381337590582076
+      }
+    },
+    {
+      "check": "charge_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 35.854618068070245
+    },
+    {
+      "check": "charge_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "charge_L contact FK parity",
+      "pass": true,
+      "detail": 4.901282748548397e-07
+    },
+    {
+      "check": "charge_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.00482862226620627
+    },
+    {
+      "check": "spin_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00026407362593761086,
+        "dock_jacket": -0.00023182688564990506,
+        "rain_runner": -0.00023182688564990506
+      }
+    },
+    {
+      "check": "spin_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 29.793516800117313
+    },
+    {
+      "check": "spin_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "spin_L contact FK parity",
+      "pass": true,
+      "detail": 4.999864706700663e-07
+    },
+    {
+      "check": "spin_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.003702350739143265
+    },
+    {
+      "check": "rebound_spin_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00020851593172194205,
+        "dock_jacket": -0.00018286807823601758,
+        "rain_runner": -0.00018286807823601758
+      }
+    },
+    {
+      "check": "rebound_spin_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 26.126076565104945
+    },
+    {
+      "check": "rebound_spin_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "rebound_spin_L contact FK parity",
+      "pass": true,
+      "detail": 4.980041372615318e-07
+    },
+    {
+      "check": "rebound_spin_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0012201093826552118
+    },
+    {
+      "check": "burst_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0011324178190808415,
+        "dock_jacket": -0.0011084986902230032,
+        "rain_runner": -0.0011084986902230032
+      }
+    },
+    {
+      "check": "burst_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 33.57645942353013
+    },
+    {
+      "check": "burst_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "burst_L contact FK parity",
+      "pass": true,
+      "detail": 4.992943172243969e-07
+    },
+    {
+      "check": "burst_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.000945534081146349
+    },
+    {
+      "check": "showboat_burst_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0008772333334215177,
+        "dock_jacket": -0.0008590547293655937,
+        "rain_runner": -0.0008590547293655937
+      }
+    },
+    {
+      "check": "showboat_burst_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 23.661522803243212
+    },
+    {
+      "check": "showboat_burst_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "showboat_burst_L contact FK parity",
+      "pass": true,
+      "detail": 4.968968971841292e-07
+    },
+    {
+      "check": "showboat_burst_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0002177812313122489
+    },
+    {
+      "check": "grapple_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.00021522285113460826,
+        "dock_jacket": -0.00021261362612783052,
+        "rain_runner": -0.00021261362612783052
+      }
+    },
+    {
+      "check": "grapple_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 14.585938765061695
+    },
+    {
+      "check": "grapple_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "grapple_L contact FK parity",
+      "pass": true,
+      "detail": 4.958319010928136e-07
+    },
+    {
+      "check": "grapple_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.004696161302514771
+    },
+    {
+      "check": "throw_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0033997250535063722,
+        "dock_jacket": -0.0030051310511716167,
+        "rain_runner": -0.0030051310511716167
+      }
+    },
+    {
+      "check": "throw_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 51.20534294098021
+    },
+    {
+      "check": "throw_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "throw_L contact FK parity",
+      "pass": true,
+      "detail": 4.908817118898234e-07
+    },
+    {
+      "check": "throw_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L unit quaternions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L identity root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L markers exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L preserved limbs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L support ankle drift <=35mm",
+      "pass": true,
+      "detail": 0.0016865024805139018
+    },
+    {
+      "check": "shoulder_rush_L floor tolerance source/prototypes",
+      "pass": true,
+      "detail": {
+        "stickman_base": -0.0011560658777110683,
+        "dock_jacket": -0.001052917175722104,
+        "rain_runner": -0.001052917175722104
+      }
+    },
+    {
+      "check": "shoulder_rush_L adjacent rotation bounded",
+      "pass": true,
+      "detail": 25.489831665064212
+    },
+    {
+      "check": "shoulder_rush_L ordered phase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L planted active root fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "shoulder_rush_L contact FK parity",
+      "pass": true,
+      "detail": 4.696682880389602e-07
+    },
+    {
+      "check": "shoulder_rush_L action binding",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "six FX presets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "FX duration & opacity bounds",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "metrics": {
+    "sprint": {
+      "frames": 19,
+      "support_ankle_drift_m": 0.01449311633943701,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.014474872688887266,
+        "dock_jacket": -0.014408219309051201,
+        "rain_runner": -0.014408219309051201
+      },
+      "max_key_rotation_deg": 41.81735938555937
+    },
+    "fight_bob": {
+      "frames": 19,
+      "support_ankle_drift_m": 0.0006702186859188702,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0006650041976505316,
+        "dock_jacket": -0.0006643826718345652,
+        "rain_runner": -0.0006643826718345652
+      },
+      "max_key_rotation_deg": 16.526536400226604
+    },
+    "fight_weave_R": {
+      "frames": 20,
+      "support_ankle_drift_m": 0.0009171213491669397,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0008053883213014063,
+        "dock_jacket": -0.0007368315764783306,
+        "rain_runner": -0.0007368315764783306
+      },
+      "max_key_rotation_deg": 19.197651372958983
+    },
+    "fight_step_R": {
+      "frames": 23,
+      "support_ankle_drift_m": 0.0006006983759242164,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0005595719113870717,
+        "dock_jacket": -0.0005483673955703344,
+        "rain_runner": -0.0005483673955703344
+      },
+      "max_key_rotation_deg": 10.276287332873338
+    },
+    "charge_prepare_R": {
+      "frames": 12,
+      "support_ankle_drift_m": 0.00024509861499318823,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00021251541145730912,
+        "dock_jacket": -0.00018632983363371658,
+        "rain_runner": -0.00018632983363371658
+      },
+      "max_key_rotation_deg": 13.181711459856428
+    },
+    "charge_R": {
+      "frames": 33,
+      "support_ankle_drift_m": 0.0030238483263799534,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0015833616153361485,
+        "dock_jacket": -0.0012381337590582076,
+        "rain_runner": -0.0012381337590582076
+      },
+      "max_key_rotation_deg": 35.854618068070245
+    },
+    "spin_R": {
+      "frames": 39,
+      "support_ankle_drift_m": 0.00482862226620627,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00026407362593761086,
+        "dock_jacket": -0.00023182688564990506,
+        "rain_runner": -0.00023182688564990506
+      },
+      "max_key_rotation_deg": 29.793516800117313
+    },
+    "rebound_spin_R": {
+      "frames": 44,
+      "support_ankle_drift_m": 0.003702350739143265,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00020851593172194205,
+        "dock_jacket": -0.00018286807823601758,
+        "rain_runner": -0.00018286807823601758
+      },
+      "max_key_rotation_deg": 26.126076565104945
+    },
+    "burst_R": {
+      "frames": 44,
+      "support_ankle_drift_m": 0.0012201093826552118,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0011324178190808415,
+        "dock_jacket": -0.0011084986902230032,
+        "rain_runner": -0.0011084986902230032
+      },
+      "max_key_rotation_deg": 33.57645942353013
+    },
+    "showboat_burst_R": {
+      "frames": 50,
+      "support_ankle_drift_m": 0.000945534081146349,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0008772333334215177,
+        "dock_jacket": -0.0008590547293655937,
+        "rain_runner": -0.0008590547293655937
+      },
+      "max_key_rotation_deg": 23.661522803243212
+    },
+    "grapple_R": {
+      "frames": 25,
+      "support_ankle_drift_m": 0.0002177812313122489,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00021522285113460826,
+        "dock_jacket": -0.00021261362612783052,
+        "rain_runner": -0.00021261362612783052
+      },
+      "max_key_rotation_deg": 14.585938765061695
+    },
+    "throw_R": {
+      "frames": 33,
+      "support_ankle_drift_m": 0.004696161302514771,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0033997250535063722,
+        "dock_jacket": -0.0030051310511716167,
+        "rain_runner": -0.0030051310511716167
+      },
+      "max_key_rotation_deg": 51.20534294098021
+    },
+    "shoulder_rush_R": {
+      "frames": 39,
+      "support_ankle_drift_m": 0.0016865024805139018,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0011560658777110683,
+        "dock_jacket": -0.001052917175722104,
+        "rain_runner": -0.001052917175722104
+      },
+      "max_key_rotation_deg": 25.489831665064212
+    },
+    "blade_arc_R": {
+      "frames": 31,
+      "support_ankle_drift_m": 0.0019409673162700265,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0010353899844648407,
+        "dock_jacket": -0.0008414051756414492,
+        "rain_runner": -0.0008414051756414492
+      },
+      "max_key_rotation_deg": 36.15469380839179
+    },
+    "pulse_cast_R": {
+      "frames": 30,
+      "support_ankle_drift_m": 0.001961766609718704,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0009622559711362777,
+        "dock_jacket": -0.0007723197870046355,
+        "rain_runner": -0.0007723197870046355
+      },
+      "max_key_rotation_deg": 25.93191422053082
+    },
+    "fight_weave_L": {
+      "frames": 20,
+      "support_ankle_drift_m": 0.0009171213491669397,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0008053883213014063,
+        "dock_jacket": -0.0007368315764783306,
+        "rain_runner": -0.0007368315764783306
+      },
+      "max_key_rotation_deg": 19.197651372958983
+    },
+    "fight_step_L": {
+      "frames": 23,
+      "support_ankle_drift_m": 0.0006006983759242164,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0005595719113870717,
+        "dock_jacket": -0.0005483673955703344,
+        "rain_runner": -0.0005483673955703344
+      },
+      "max_key_rotation_deg": 10.276287332873338
+    },
+    "charge_prepare_L": {
+      "frames": 12,
+      "support_ankle_drift_m": 0.00024509861499318823,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00021251541145730912,
+        "dock_jacket": -0.00018632983363371658,
+        "rain_runner": -0.00018632983363371658
+      },
+      "max_key_rotation_deg": 13.181711459856428
+    },
+    "charge_L": {
+      "frames": 33,
+      "support_ankle_drift_m": 0.0030238483263799534,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0015833616153361485,
+        "dock_jacket": -0.0012381337590582076,
+        "rain_runner": -0.0012381337590582076
+      },
+      "max_key_rotation_deg": 35.854618068070245
+    },
+    "spin_L": {
+      "frames": 39,
+      "support_ankle_drift_m": 0.00482862226620627,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00026407362593761086,
+        "dock_jacket": -0.00023182688564990506,
+        "rain_runner": -0.00023182688564990506
+      },
+      "max_key_rotation_deg": 29.793516800117313
+    },
+    "rebound_spin_L": {
+      "frames": 44,
+      "support_ankle_drift_m": 0.003702350739143265,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00020851593172194205,
+        "dock_jacket": -0.00018286807823601758,
+        "rain_runner": -0.00018286807823601758
+      },
+      "max_key_rotation_deg": 26.126076565104945
+    },
+    "burst_L": {
+      "frames": 44,
+      "support_ankle_drift_m": 0.0012201093826552118,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0011324178190808415,
+        "dock_jacket": -0.0011084986902230032,
+        "rain_runner": -0.0011084986902230032
+      },
+      "max_key_rotation_deg": 33.57645942353013
+    },
+    "showboat_burst_L": {
+      "frames": 50,
+      "support_ankle_drift_m": 0.000945534081146349,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0008772333334215177,
+        "dock_jacket": -0.0008590547293655937,
+        "rain_runner": -0.0008590547293655937
+      },
+      "max_key_rotation_deg": 23.661522803243212
+    },
+    "grapple_L": {
+      "frames": 25,
+      "support_ankle_drift_m": 0.0002177812313122489,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.00021522285113460826,
+        "dock_jacket": -0.00021261362612783052,
+        "rain_runner": -0.00021261362612783052
+      },
+      "max_key_rotation_deg": 14.585938765061695
+    },
+    "throw_L": {
+      "frames": 33,
+      "support_ankle_drift_m": 0.004696161302514771,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0033997250535063722,
+        "dock_jacket": -0.0030051310511716167,
+        "rain_runner": -0.0030051310511716167
+      },
+      "max_key_rotation_deg": 51.20534294098021
+    },
+    "shoulder_rush_L": {
+      "frames": 39,
+      "support_ankle_drift_m": 0.0016865024805139018,
+      "minimum_skin_y_m": {
+        "stickman_base": -0.0011560658777110683,
+        "dock_jacket": -0.001052917175722104,
+        "rain_runner": -0.001052917175722104
+      },
+      "max_key_rotation_deg": 25.489831665064212
+    }
+  }
+}
