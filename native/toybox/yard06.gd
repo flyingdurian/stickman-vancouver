@@ -24,6 +24,9 @@ var commit_heading:=Vector3.FORWARD*-1
 var root_applied:=Vector3.ZERO
 var launch_events:Dictionary={}
 var support_anchors:Dictionary={}
+var state_audio:Dictionary={}
+var last_scrape_tick:=-999
+var inspection_fov:=75.0
 
 func _ready() -> void:
 	art8=read_json("res://assets/sedan_wreckage_map.json")
@@ -53,6 +56,10 @@ func reset_arena() -> void:
 	component_state.clear()
 	detached_components.clear()
 	cue_serial=0
+	last_scrape_tick=-999
+	for voice in state_audio.values():
+		if is_instance_valid(voice):
+			voice.stop()
 	high_requested=false
 	queued_high=false
 	high_active=false
@@ -188,6 +195,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 	var event:Dictionary=wreck.impact(region,dv,hard,side_contact,car_hp)
 	if event.is_empty():
 		return
+	last_scrape_tick=tick
 	var stage:=int(event.stage)
 	var score:=float(event.after)
 	stage_points[region]=minf(score,1.0)
@@ -301,6 +309,11 @@ func load_new_audio() -> void:
 			var cue:String=row.cue_label
 			if not new_cues.has(cue):
 				new_cues[cue]=[]
+			if row.loop and stream is AudioStreamWAV:
+				stream=stream.duplicate()
+				stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+				stream.loop_begin=int(row.loop_start_sample)
+				stream.loop_end=int(row.loop_end_sample_exclusive)
 			new_cues[cue].append({"stream":stream,"gain":float(row.gain_db),"loop":bool(row.loop)})
 	print("RY06_AUDIO cue_groups=",new_cues.size())
 
@@ -314,8 +327,12 @@ func play_new(cue:String) -> void:
 		return
 	var key:="ry06_"+cue
 	audio[key]=row.stream
-	play_layer(key,float(row.gain)-3,2)
-	print("RY06_AUDIO_START cue=",cue," tick=",tick)
+	var before:=audio_starts
+	play_layer(key,float(row.gain)-3,3 if cue in ["mechanical_fail","engine_cutout","launch_accent","high_kick"] else 2)
+	if audio_starts>before:
+		print("RY06_AUDIO_START cue=",cue," tick=",tick)
+	else:
+		print("RY06_AUDIO_DROPPED cue=",cue," tick=",tick)
 
 func drive(dt:float,move:Vector3) -> void:
 	# Single force controller; no inherited positive thrust and no forced velocity zero.
@@ -354,11 +371,13 @@ func _physics_process(dt:float) -> void:
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
 		return
+	for child in car.get_children():
+		if child is Label3D:
+			child.visible=not seated and not inspect_car and player.global_position.distance_to(car.global_position)<3.5
+	if not inspect_car:
+		camera.fov=75.0
 	if seated:
 		toast.text="FRONT %d  |  REAR %d\nLEFT %d  |  RIGHT %d" % [last_stage.get("front",0),last_stage.get("rear",0),last_stage.get("side_L",0),last_stage.get("side_R",0)]
-		for child in car.get_children():
-			if child is Label3D:
-				child.visible=false
 	if seated and wreck.failed:
 		bottom_line.text="WRECKED • NO PROPULSION • Brake + E exit • T reset"
 	elif not seated and tick<=combo_deadline and not combo_hits.is_empty():
@@ -1148,3 +1167,146 @@ func apply_npc_launch(source:Dictionary,target:Dictionary,dir:Vector3) -> void:
 	print("RY06_LAUNCH target=",target.id," source=",source.id," extra_Ns=",extra," tick=",tick)
 	if extra>0:
 		play_new("launch_accent")
+
+# Loop states are edge-triggered; no running engine sound on a terminal wreck.
+func state_loop(cue:String,enabled:bool,gain:float) -> void:
+	if not new_cues.has(cue):
+		return
+	if not state_audio.has(cue):
+		var voice:=AudioStreamPlayer.new()
+		add_child(voice)
+		voice.stream=new_cues[cue][0].stream
+		state_audio[cue]=voice
+	var player_voice:AudioStreamPlayer=state_audio[cue]
+	player_voice.volume_db=gain
+	if enabled and not player_voice.playing:
+		player_voice.play()
+		print("RY06_AUDIO_LOOP cue=",cue," state=start tick=",tick)
+	elif not enabled and player_voice.playing:
+		player_voice.stop()
+		print("RY06_AUDIO_LOOP cue=",cue," state=stop tick=",tick)
+
+func update_yard_audio(dt:float) -> void:
+	# Base ambience and footstep tracking remain intact; suppress its motor
+	# restart by handling the failed occupant separately.
+	if not seated or not wreck.failed:
+		super.update_yard_audio(dt)
+	elif is_instance_valid(motor_voice):
+		if motor_voice.playing:
+			motor_voice.stop()
+			print("RY06_MOTOR_STOP tick=",tick)
+		prior_player_pos=player.position
+	var speed:=planar(car.linear_velocity).length()
+	var moving:=speed>.55
+	var severe:=float(wreck.crush.front)>=1.35 or float(wreck.crush.rear)>=1.35
+	state_loop("sputter_loop",seated and not wreck.failed and severe,-25.0)
+	state_loop("rattle_loop",seated and moving and not detached_components.is_empty(),-28.0)
+	state_loop("drag_loop",moving and (detached_components.has("wheel_front_L") or detached_components.has("wheel_front_R") or detached_components.has("wheel_rear_L") or detached_components.has("wheel_rear_R")),-25.0)
+	# Scrape requires a recent measured collision and ongoing physical motion.
+	state_loop("scrape_loop",moving and tick-last_scrape_tick<=12,-28.0)
+
+func shutdown() -> void:
+	for voice in state_audio.values():
+		if is_instance_valid(voice):
+			voice.stop()
+			voice.stream=null
+	state_audio.clear()
+	super.shutdown()
+
+# Full conservative vehicle silhouette must fit inside HUD-safe bounds. Rays
+# include lower body and ends; report partial visibility honestly.
+func update_inspection_camera() -> void:
+	var side:=inspection_side
+	if side<1 or side>4:
+		return
+	var changed:=inspection_cached_side!=side
+	if changed or tick-inspection_last_tick>=15:
+		inspection_last_tick=tick
+		inspection_cached_side=side
+		var directions:Array[Vector3]=[Vector3.ZERO,Vector3.BACK,Vector3.RIGHT,Vector3.FORWARD,Vector3.LEFT]
+		var dir:Vector3=directions[side]
+		var lateral:=Vector3(-dir.z,0,dir.x)
+		var extent:=2.05 if side==1 or side==3 else .91
+		var half_width:=.80 if side==1 or side==3 else 1.45
+		var basis:=car.global_basis.orthonormalized()
+		var anchors:Array[Vector3]=[]
+		for h in [-.18,.05,.40,.75]:
+			for w in [-half_width,0.0,half_width]:
+				anchors.append(car.global_position+basis*(dir*extent+lateral*float(w)+Vector3.UP*float(h)))
+		var corners:Array[Vector3]=[]
+		for x in [-1.04,1.04]:
+			for y in [-.53,1.13]:
+				for z in [-2.42,2.42]:
+					corners.append(car.global_position+basis*Vector3(x,y,z))
+		var exclude:Array[RID]=[car.get_rid(),player.get_rid()]
+		var space:=get_world_3d().direct_space_state
+		var probe:=SphereShape3D.new()
+		probe.radius=.24
+		var target:=car.global_position+basis*Vector3(0,.30,0)
+		var best:=-INF
+		var best_position:=target+Vector3.UP*8+dir*3
+		var best_fov:=75.0
+		var best_visible:=-1
+		var best_frame:=false
+		var best_rect:=Rect2()
+		var size:=get_viewport().get_visible_rect().size
+		var safe:=Rect2(size*Vector2(.10,.25),size*Vector2(.80,.56))
+		var complete:=false
+		for height in [3.3,4.7,6.0,7.8]:
+			if complete:
+				break
+			for angle in [0.0,25.0,-25.0,43.0,-43.0]:
+				if complete:
+					break
+				var orbit:=dir.rotated(Vector3.UP,deg_to_rad(angle))
+				for radius in [7.0,5.8,4.5,3.0,1.8]:
+					var candidate:=car.global_position+basis*(orbit*float(radius)+Vector3.UP*float(height))
+					var clearance:=PhysicsShapeQueryParameters3D.new()
+					clearance.shape=probe
+					clearance.transform=Transform3D(Basis.IDENTITY,candidate)
+					clearance.collision_mask=3
+					clearance.exclude=exclude
+					if not space.intersect_shape(clearance,1).is_empty():
+						continue
+					var visible:=0
+					for point in anchors:
+						var ray:=PhysicsRayQueryParameters3D.create(candidate,point,3,exclude)
+						ray.hit_from_inside=true
+						if space.intersect_ray(ray).is_empty():
+							visible+=1
+					camera.global_position=candidate
+					camera.look_at(target)
+					for fov in [65.0,78.0,90.0]:
+						camera.fov=fov
+						var lo:=Vector2(INF,INF)
+						var hi:=Vector2(-INF,-INF)
+						var behind:=false
+						for corner in corners:
+							behind=behind or camera.is_position_behind(corner)
+							var pixel:=camera.unproject_position(corner)
+							lo=lo.min(pixel)
+							hi=hi.max(pixel)
+						var frame:=Rect2(lo,hi-lo)
+						var fits:=not behind and safe.encloses(frame)
+						var score:=float(visible)*100+(60 if fits else 0)-absf(angle)*.12-absf(float(radius)-5.8)*2.0-(float(height)-3.3)*1.0-absf(fov-75)*.25
+						if score>best:
+							best=score
+							best_visible=visible
+							best_frame=fits
+							best_position=candidate
+							best_fov=fov
+							best_rect=frame
+						if visible==anchors.size() and fits:
+							complete=true
+							break
+					if complete:
+						break
+		inspection_cached=best_position
+		inspection_aim=target
+		inspection_fov=best_fov
+		if trace_mode and (changed or inspection_last_visible!=best_visible or tick%30==0):
+			print("RY06_FRAMING tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," frame_ok=",best_frame," rect=",best_rect," fov=",best_fov)
+		inspection_last_visible=best_visible
+	camera.global_position=inspection_cached
+	camera.fov=inspection_fov
+	camera.look_at(inspection_aim)
