@@ -227,7 +227,7 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 	if charge_tick>=0 and attack_elapsed<0:
 		sample_clip(a,"charge_prepare_R",minf(.35,float(tick-charge_tick)/60.0),1.0)
 		return
-	var use_sprint:=attack_elapsed<0 and tick>=dodge_until and a.blend<=0 and a.stagger<=0 and Input.is_physical_key_pressed(KEY_SHIFT) and speed>4.15 and clips.has("sprint")
+	var use_sprint:bool=attack_elapsed<0 and tick>=dodge_until and a.blend<=0 and a.stagger<=0 and Input.is_physical_key_pressed(KEY_SHIFT) and speed>4.15 and clips.has("sprint")
 	if use_sprint:
 		sprint_phase+=dt*speed/6.2
 		sample_clip(a,"sprint",sprint_phase,1.0)
@@ -456,6 +456,8 @@ func present_camera(goal:Vector3,aim:Vector3,up:Vector3,fov:float,dt:float) -> v
 		print("RY07_CAMERA tick=",tick," view=",inspection_side," delta_m=",from.distance_to(next)," error_m=",next.distance_to(goal)," present_us=",camera_step_us," frame_fps=",Engine.get_frames_per_second())
 
 func _physics_process(dt:float) -> void:
+	if not power_active.is_empty() and (attack_elapsed<0 or active_clip.is_empty()):
+		finish_power(true)
 	var old_parry:=parry_count
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
