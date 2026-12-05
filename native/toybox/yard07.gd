@@ -47,6 +47,8 @@ var mark_map7:Dictionary={}
 var marks_enabled7:=false
 var prototype_mode:=""
 var prototype_visual:Node3D
+var last_underbody_tick:=-999
+var underbody_logged_tick:=-999
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -90,6 +92,8 @@ func reset_arena() -> void:
 	release_grip("reset")
 	kinetic_field=null
 	support_nodes7.clear()
+	last_underbody_tick=-999
+	underbody_logged_tick=-999
 	prototype_visual=null
 	power_pending=""
 	power_active=""
@@ -249,6 +253,12 @@ func sync_optional_mark(a:Dictionary,region:String) -> void:
 		legacy.visible=injury_effects and not (show_new and is_instance_valid(mark))
 	if show_new and is_instance_valid(mark):
 		print("RY07_OPTIONAL_MARK actor=",a.id," region=",region," level=",level," visible=true")
+	var state_key:=str(level)+":"+str(is_instance_valid(mark) and mark.visible)+":"+str(is_instance_valid(legacy) and legacy.visible)
+	var last:Dictionary=a.get("ry07_mark_states",{})
+	if last.get(region,"")!=state_key:
+		last[region]=state_key
+		a.ry07_mark_states=last
+		print("RY07_MARK_VISUAL actor=",a.id," region=",region," level=",level," points=",a.get("injury_points",{}).get(region,0)," new=",is_instance_valid(mark) and mark.visible," legacy=",is_instance_valid(legacy) and legacy.visible," enabled=",marks_enabled7," tick=",tick)
 
 func sync_all_optional_marks() -> void:
 	for a in actors:
@@ -824,6 +834,34 @@ func commit_throw(tip:Vector3) -> void:
 	notify("THROW • -%d HP" % actual)
 	print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
 	print("RY07_POWER_CONTACT action=throw serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
+
+func process_impacts() -> void:
+	# Do not award damage or apply a second force. Underbody sound requires
+	# an actual upward-normal chassis contact, moving sedan, and missing wheel.
+	if not wreck.missing_wheels.is_empty() and planar(car.linear_velocity).length()>.55:
+		for e in impact_queue:
+			if not is_instance_id_valid(int(e.body)):
+				continue
+			var body:=instance_from_id(int(e.body)) as Node3D
+			if not is_instance_valid(body) or not body.has_meta("ground"):
+				continue
+			var normal:=Vector3(e.normal).normalized()
+			var point:=Vector3(e.point)
+			if absf(normal.y)<.65 or absf(Vector3(e.impulse).dot(normal))<1.0 or point.distance_to(car.global_position)>3.0 or car.to_local(point).y>-.35:
+				continue
+			last_underbody_tick=tick
+			if tick-underbody_logged_tick>=30:
+				underbody_logged_tick=tick
+				print("RY07_UNDERBODY_CONTACT tick=",tick," missing=",wreck.missing_wheels.size()," impulse_Ns=",absf(Vector3(e.impulse).dot(normal))," speed=",planar(car.linear_velocity).length()," local_y=",car.to_local(point).y)
+			break
+	super.process_impacts()
+
+func update_yard_audio(dt:float) -> void:
+	super.update_yard_audio(dt)
+	var scrape:=not wreck.missing_wheels.is_empty() and planar(car.linear_velocity).length()>.55 and tick-last_underbody_tick<=6
+	kinetic_loop("wheel_scrape",scrape)
+	if scrape:
+		state_loop("drag_loop",false,-25.0)
 
 func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 	super.region_deform(point,dv,hard)

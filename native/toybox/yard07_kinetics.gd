@@ -226,7 +226,9 @@ func step(now:int) -> void:
 			print("RY07_KINETIC_CONTACT epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," target=",("sedan" if is_vehicle else str(e.module))," source=",source.get_meta("ry07_source_kind","unknown")," actor=",source.get_meta("actor_id","none")," launch=",source.get_meta("ry07_launch_id","none")," impulse_Ns=",Vector3(e.impulse).length())
 		if is_vehicle:
 			continue
-		if bool(pair.consumed):
+		# Fail closed once the observation ledger saturates. Unrecorded contacts
+		# must never earn optional energy credit; already-observed pairs may earn it once.
+		if not bool(pair.observed) or bool(pair.consumed):
 			continue
 		# A manifold's strongest resolved normal contact is counted once for
 		# the source/module episode; simultaneous cells cannot multiply its energy.

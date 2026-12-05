@@ -228,8 +228,13 @@ if [ "${ENGINE014_FULL:-0}" = 1 ]; then
   python3 "$root/tools/check_engine013_candidate.py" "$out/legacy" | tee "$out/legacy/gate.log"
   legacy_gate=${PIPESTATUS[0]}
   set -e
-  echo "ENGINE014_FULL_SOURCE_STATUS slice=$slice_rc legacy_main=$legacy_main legacy_regression=$legacy_regression legacy_gate=$legacy_gate"
-  if [ "$slice_rc" != 0 ] || [ "$legacy_main" != 0 ] || [ "$legacy_regression" != 0 ] || [ "$legacy_gate" != 0 ]; then exit 1; fi
+  mkdir -p "$out/extra"
+  set +e
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot014_extra.py" "$engine" "$work/project" "$out/extra" 2>&1 | tee "$out/extra/graphical.log"
+  extra_rc=${PIPESTATUS[0]}
+  set -e
+  echo "ENGINE014_FULL_SOURCE_STATUS slice=$slice_rc legacy_main=$legacy_main legacy_regression=$legacy_regression legacy_gate=$legacy_gate extra=$extra_rc"
+  if [ "$slice_rc" != 0 ] || [ "$legacy_main" != 0 ] || [ "$legacy_regression" != 0 ] || [ "$legacy_gate" != 0 ] || [ "$extra_rc" != 0 ]; then exit 1; fi
   echo 'ENGINE014_FULL_SOURCE_REGRESSION_PASS (export, additional targeted and creative gates pending)'
 else
   if [ "$slice_rc" != 0 ]; then exit 1; fi
