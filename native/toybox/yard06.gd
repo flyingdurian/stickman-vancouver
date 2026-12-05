@@ -180,8 +180,63 @@ func install_module(region:String,record:Dictionary) -> void:
 	for node in module_nodes.get(region,[]):
 		if is_instance_valid(node) and node.is_inside_tree() and node.get_parent()!=null and not node.is_queued_for_deletion():
 			current.append(node)
-	module_nodes[region]=current
-	super.install_module(region,record)
+	# Imported PackedScene nodes keep their authored owner even after removal.
+	# Clear transient ownership before attaching runtime geometry to a new tree.
+	for old_node in current:
+		old_node.get_parent().remove_child(old_node)
+		old_node.queue_free()
+	var installed:Array[Node3D]=[]
+	module_nodes[region]=installed
+	var scene:=load("res://assets/"+str(record.path).get_file()) as PackedScene
+	if scene==null:
+		push_error("RY06 missing module "+str(record.path))
+		return
+	var root:=scene.instantiate() as Node3D
+	for row in record.nodes:
+		var name_id:=str(row.node)
+		if lost_parts.has(name_id):
+			continue
+		var node:=root.find_child(name_id,true,false) as Node3D
+		var parent:=source_node(str(row.attach_parent))
+		if node==null or parent==null or node.get_parent()==null:
+			push_error("RY06 missing module binding "+name_id+" parent "+str(row.attach_parent))
+			continue
+		clear_runtime_scene_owners(node)
+		node.get_parent().remove_child(node)
+		parent.add_child(node)
+		node.transform=matrix_transform(row.rest_node_local_matrix_row_major)
+		node.set_meta("part_id",name_id)
+		module_records[name_id]={"node":node,"row":row,"region":region}
+		installed.append(node)
+	root.free()
+	module_nodes[region]=installed
+	print("RY04_MODULE region=",region," count=",installed.size()," path=",record.path)
+
+func clear_runtime_scene_owners(node:Node) -> void:
+	# These instances are runtime-only, never serialized back into PackedScenes.
+	node.owner=null
+	for child in node.get_children():
+		clear_runtime_scene_owners(child)
+
+# Retain the inherited effect shape/lifetime but choose an orthogonal up
+# vector for vertical streaks; look_at cannot use a collinear up vector.
+func fx_segment(parent:Node3D,a:Vector3,b:Vector3,width:float,material:Material) -> MeshInstance3D:
+	var v:=MeshInstance3D.new()
+	var mesh:=BoxMesh.new()
+	mesh.size=Vector3(width,width,maxf(.001,a.distance_to(b)))
+	v.mesh=mesh
+	v.material_override=material
+	parent.add_child(v)
+	v.position=(a+b)*.5
+	if a.distance_to(b)>.001:
+		var target:=parent.to_global(b)
+		var direction:Vector3=(target-v.global_position).normalized()
+		var up:Vector3=parent.global_basis.y.normalized()
+		if absf(direction.dot(up))>.999:
+			up=Vector3.RIGHT if absf(direction.dot(Vector3.RIGHT))<.9 else Vector3.FORWARD
+		if direction.length_squared()>.000001:
+			v.look_at(target,up)
+	return v
 
 func set_independent_component(key:String,record:Dictionary,stage:int) -> void:
 	if detached_components.has(key) or int(component_state.get(key,-1))>=stage:
