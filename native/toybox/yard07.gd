@@ -27,6 +27,17 @@ var camera_goal:=Vector3.ZERO
 var camera_step_us:=0
 var sprint_phase:=0.0
 var sprint_visible:=false
+var grip_target:Dictionary={}
+var grip_anchor:AnimatableBody3D
+var grip_joint:PinJoint3D
+var grip_body:RigidBody3D
+var grip_local:=Vector3.ZERO
+var grip_heading:=Vector3.FORWARD
+var grip_side:="R"
+var grip_start:=0
+var grip_until:=0
+var grip_id:=""
+var grip_escape_checked:=false
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -41,7 +52,7 @@ func _ready() -> void:
 		for row in bindings:
 			if row.markers_s.has("contact_start"):
 				art9.clip_adapters[row.clip]=row
-	for key in ["charge","spin","burst","shoulder_rush","rebound_spin","showboat_burst"]:
+	for key in ["charge","spin","burst","grapple","throw","shoulder_rush","rebound_spin","showboat_burst"]:
 		var p:Dictionary=gp5.powers[key]
 		var rule:Dictionary=combat_rules.actions.heavy.duplicate(true)
 		for field in ["hp","poise","injury","critical_bp"]:
@@ -60,11 +71,12 @@ func _ready() -> void:
 			label.text="RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
-			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • M group • I shop"
+			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • I shop"
 			label.add_theme_font_size_override("font_size",12)
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
 
 func reset_arena() -> void:
+	release_grip("reset")
 	power_pending=""
 	power_active=""
 	power_targets.clear()
@@ -226,6 +238,11 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 	super.pose(a,dt,speed)
 	if not a.is_player or a.down>0 or a.terminal or seated:
 		return
+	if not grip_target.is_empty() and attack_elapsed<0:
+		a.facing=grip_heading
+		a.rig.rotation.y=atan2(grip_heading.x,grip_heading.z)
+		sample_clip(a,"grapple_"+grip_side,.27,1.0)
+		return
 	if charge_tick>=0 and attack_elapsed<0:
 		sample_clip(a,"charge_prepare_R",minf(.35,float(tick-charge_tick)/60.0),1.0)
 		return
@@ -241,6 +258,8 @@ func can_power() -> bool:
 	return presentation_ready and not quitting and not actors.is_empty() and not seated and not shop_open and player_hp>0 and actors[0].down<=0 and actors[0].stagger<=0 and tick>=dodge_until and attack_elapsed<0 and attack_buffer<=0 and cooldown<=0 and not Input.is_physical_key_pressed(KEY_B)
 
 func queue_power(kind:String) -> void:
+	if (kind=="throw" and grip_target.is_empty()) or (kind!="throw" and not grip_target.is_empty()):
+		return
 	if not can_power() or tick<int(power_ready.get(kind,0)) or player_stamina<float(gp5.powers[kind].cost):
 		notify("Power unavailable • recover first")
 		return
@@ -266,6 +285,21 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			notify("Charge canceled • hold at least 0.35 s")
 		return
 	if e is InputEventKey and e.pressed and not e.echo and not actors.is_empty():
+		if e.keycode==KEY_G:
+			if not grip_target.is_empty():
+				if tick-grip_start>=ceili(float(gp5.grapple.throw_earliest_ms)*.06):
+					queue_power("throw")
+				else:
+					notify("Hold briefly before throwing")
+			else:
+				queue_power("grapple")
+			return
+		if not grip_target.is_empty():
+			if e.keycode==KEY_Q:
+				release_grip("player_release")
+				return
+			if e.keycode in [KEY_E,KEY_I,KEY_J,KEY_K,KEY_L,KEY_U,KEY_O,KEY_B]:
+				return
 		if e.keycode==KEY_K and e.shift_pressed and not seated and not shop_open:
 			if can_power() and player_stamina>=35 and tick>=int(power_ready.get("charge",0)):
 				charge_tick=tick
@@ -314,7 +348,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 	super._unhandled_key_input(e)
 
 func strike(heavy:bool) -> void:
-	if charge_tick>=0 or not power_pending.is_empty() or not power_active.is_empty():
+	if charge_tick>=0 or not power_pending.is_empty() or not power_active.is_empty() or not grip_target.is_empty():
 		return
 	super.strike(heavy)
 
@@ -329,7 +363,9 @@ func attack_step(dt:float) -> void:
 		var rule:Dictionary=gp5.powers[kind]
 		if player_stamina<float(rule.cost):
 			return
-		active_side="R" if limb_level(actors[0],"arm_R")<3 else "L"
+		if kind=="throw" and grip_target.is_empty():
+			return
+		active_side=grip_side if kind=="throw" else ("R" if limb_level(actors[0],"arm_R")<3 else "L")
 		if limb_level(actors[0],"arm_"+active_side)>=3:
 			return
 		active_clip=kind+"_"+active_side
@@ -337,6 +373,8 @@ func attack_step(dt:float) -> void:
 			push_error("RY07 missing power clip "+active_clip)
 			return
 		player_stamina-=float(rule.cost)
+		if kind=="throw":
+			grip_until+=ceili(float(gp5.grapple.throw_window_extension_ms)*.06)
 		power_active=kind
 		power_targets.clear()
 		power_ready[kind]=tick+ceili(float(rule.cooldown)*.06)
@@ -345,7 +383,7 @@ func attack_step(dt:float) -> void:
 		kicking=false
 		grounded_action=false
 		high_active=false
-		commit_heading=planar(Vector3(actors[0].facing)).normalized()
+		commit_heading=grip_heading if kind=="throw" else planar(Vector3(actors[0].facing)).normalized()
 		root_applied=Vector3.ZERO
 		support_anchors.clear()
 		combo_hits.clear()
@@ -354,7 +392,8 @@ func attack_step(dt:float) -> void:
 		previous_tip=attack_tip(actors[0])
 		print("RY07_POWER_COMMIT kind=",kind," clip=",active_clip," tick=",tick," stamina=",player_stamina," plant_ticks=",plant_ticks)
 		notify(kind.to_upper())
-		play_kinetic("charge_release" if kind=="charge" else ("spin_sweep" if kind=="spin" else "area_pulse"))
+		if kind in ["charge","spin","burst"]:
+			play_kinetic("charge_release" if kind=="charge" else ("spin_sweep" if kind=="spin" else "area_pulse"))
 	if power_active.is_empty():
 		super.attack_step(dt)
 		return
@@ -368,7 +407,14 @@ func attack_step(dt:float) -> void:
 	var tip:=attack_tip(actors[0])
 	var cap:=int(gp5.powers[power_active].cap)
 	if phase>=float(clip.markers_s.contact_start) and phase<=float(clip.markers_s.contact_end) and power_targets.size()<cap:
-		if power_active=="burst":
+		if power_active=="grapple":
+			for n in range(7):
+				if acquire_grip(previous_tip.lerp(tip,float(n)/6.0)):
+					break
+		elif power_active=="throw":
+			if phase>=float(clip.markers_s.get("throw_release",.34)) and not grip_target.is_empty():
+				commit_throw(tip)
+		elif power_active=="burst":
 			# Explicit physical area overlap, then the same posed/LOS resolver;
 			# each actual target at most once. No radial damage outside overlap.
 			var q:=PhysicsShapeQueryParameters3D.new()
@@ -402,6 +448,8 @@ func attack_step(dt:float) -> void:
 		finish_power(false)
 
 func finish_power(interrupted:bool) -> void:
+	if interrupted or power_active=="throw":
+		release_grip("interrupted" if interrupted else "throw_end")
 	print("RY07_POWER_END kind=",power_active," targets=",power_targets.size()," interrupted=",interrupted," tick=",tick)
 	power_active=""
 	power_pending=""
@@ -429,6 +477,161 @@ func power_launch(target:Dictionary,dir:Vector3,kind:String) -> void:
 	if extra>0:
 		play_kinetic("launch_rise")
 	print("RY07_POWER_LAUNCH target=",target.id," extra_Ns=",extra," terminal=",target.terminal," tick=",tick)
+
+# The hand anchor owns only a bounded, real solver joint; it never writes a
+# victim transform. Acquisition is a posed contact with guard/commit/protection checks.
+func acquire_grip(tip:Vector3) -> bool:
+	if not grip_target.is_empty():
+		return false
+	var p:Dictionary=actors[0]
+	for a in actors:
+		if a.is_player or a.terminal or a.down>0 or a.blend>0 or not str(a.get("npc_clip","")).is_empty() or tick<int(a.get("protected_tick",0)):
+			continue
+		var delta:=planar(Vector3(a.body.position)-player.position)
+		if delta.length()>float(gp5.powers.grapple.reach)/1000.0 or delta.normalized().dot(commit_heading)<.35:
+			continue
+		if (tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and float(a.get("guard_meter",100))>=25) or not clear_strike(p,a,tip):
+			continue
+		var profile:Dictionary=combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
+		if "light" in profile.immune:
+			continue
+		var hit:=posed_region(a,tip,.22)
+		if hit.is_empty():
+			continue
+		var point:Vector3=hit.point
+		start_doll(a,Vector3.ZERO)
+		if a.dolls.is_empty():
+			return false
+		var nearest:=INF
+		for doll in a.dolls:
+			var body:RigidBody3D=doll
+			body.linear_velocity=Vector3.ZERO
+			body.angular_velocity=Vector3.ZERO
+			var gap:=body.global_position.distance_squared_to(point)
+			if gap<nearest:
+				nearest=gap
+				grip_body=body
+		grip_anchor=AnimatableBody3D.new()
+		grip_anchor.collision_layer=0
+		grip_anchor.collision_mask=0
+		grip_anchor.sync_to_physics=false
+		arena.add_child(grip_anchor)
+		grip_anchor.global_position=point
+		grip_joint=PinJoint3D.new()
+		arena.add_child(grip_joint)
+		grip_joint.global_position=point
+		grip_joint.node_a=grip_joint.get_path_to(grip_anchor)
+		grip_joint.node_b=grip_joint.get_path_to(grip_body)
+		grip_joint.set_param(PinJoint3D.PARAM_IMPULSE_CLAMP,8.0)
+		grip_target=a
+		grip_local=grip_body.to_local(point)
+		grip_heading=commit_heading
+		grip_side=active_side
+		grip_start=tick
+		grip_until=tick+ceili(float(gp5.grapple.hold_ms)*.06)
+		grip_id=str(combat_epoch)+":"+str(attack_count)+":"+str(a.id)
+		grip_escape_checked=false
+		a.down=2.0
+		a.aggressive=true
+		a.expiry=float(archetypes[a.id].retaliation_ms)/1000
+		release_npc_slot(a)
+		power_targets[a.id]=true
+		notify("GRAB • G throw / Q release")
+		print("RY07_GRIP_ACQUIRED id=",grip_id," target=",a.id," hp=",a.hp," tick=",tick," joint=",grip_joint.get_instance_id()," body=",grip_body.get_instance_id()," distance=",delta.length())
+		return true
+	return false
+
+func grip_valid() -> bool:
+	return not grip_target.is_empty() and is_instance_valid(grip_joint) and is_instance_valid(grip_body) and is_instance_valid(grip_anchor) and not grip_joint.is_queued_for_deletion() and not grip_joint.node_a.is_empty() and not grip_joint.node_b.is_empty()
+
+func release_grip(reason:String) -> void:
+	if grip_target.is_empty():
+		return
+	var target_id:String=grip_target.id
+	if is_instance_valid(grip_joint):
+		grip_joint.node_a=NodePath("")
+		grip_joint.node_b=NodePath("")
+		grip_joint.queue_free()
+	if is_instance_valid(grip_anchor):
+		grip_anchor.queue_free()
+	if not grip_target.terminal:
+		grip_target.down=minf(float(grip_target.down),1.1)
+	print("RY07_GRIP_RELEASE id=",grip_id," target=",target_id," reason=",reason," tick=",tick)
+	grip_target={}
+	grip_joint=null
+	grip_anchor=null
+	grip_body=null
+	grip_id=""
+
+func update_grip(dt:float) -> void:
+	if grip_target.is_empty():
+		return
+	if not grip_valid() or actors.is_empty() or seated or shop_open or quitting or actors[0].down>0 or actors[0].stagger>0 or grip_target.terminal or tick>=grip_until:
+		release_grip("expired_or_interrupted")
+		return
+	var separation:=grip_body.to_global(grip_local).distance_to(grip_anchor.global_position)
+	if separation>.60 or planar(grip_anchor.global_position-player.global_position).length()>1.2:
+		release_grip("constraint_break")
+		return
+	if tick-grip_start>=ceili(float(gp5.grapple.escape_after_ms)*.06) and not grip_escape_checked:
+		grip_escape_checked=true
+		# Heavy archetypes deliberately escape once able; ordinary targets remain throwable.
+		if sim5.encounter_mapping.get(grip_target.id,"brawler")=="heavy" and float(grip_target.npc_stamina)>=float(gp5.grapple.escape_cost):
+			grip_target.npc_stamina-=float(gp5.grapple.escape_cost)
+			release_grip("npc_escape")
+			return
+	if power_active=="throw":
+		var desired:=authored_contact_tip(actors[0],active_clip)
+		var next:=grip_anchor.global_position.move_toward(desired,dt*2.0)
+		if clear_strike(actors[0],grip_target,next):
+			grip_anchor.global_position=next
+	if trace_mode and tick%6==0:
+		print("RY07_GRIP_PROOF id=",grip_id," tick=",tick," separation_m=",separation," joint_valid=true")
+
+func commit_throw(tip:Vector3) -> void:
+	if not grip_valid():
+		return
+	var a:Dictionary=grip_target
+	var id:=grip_id
+	var target:String=a.id
+	var rule:Dictionary=gp5.powers.throw
+	var profile:Dictionary=combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
+	var affinity:=int(profile.affinity.get("heavy",1000))
+	var crit:=critical_roll(a.id)<int(rule.critical_bp) and not ("heavy" in profile.immune)
+	var raw:=float(rule.hp)*float(stats.strength)/100*limb_power(actors[0],"arm_"+active_side)*float(affinity)/1000*(1.5 if crit else 1.0)
+	var actual:=0 if "heavy" in profile.immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
+	release_grip("throw")
+	power_targets[target]=true
+	if actual<=0:
+		return
+	a.hp=maxi(0,int(a.hp)-actual)
+	a.down=1.6
+	if a.hp==0:
+		a.terminal=true
+		a.aggressive=false
+		award_drop(a)
+	var points:Dictionary=a.get("injury_points",{})
+	points.torso=mini(100,int(points.get("torso",0))+int(rule.injury))
+	a.injury_points=points
+	# Existing ragdoll has no initial launch budget: acquisition zeroed it.
+	# Apply one capped impulse, exactly once after the constraint is released.
+	var budget:=minf(48.0,Vector2(4.5,2.0).length()*float(a.dolls.size())*float(rule.launch)/1000.0)
+	var lift:=float(rule.lift)/1000.0
+	var per_body:Vector3=(grip_heading*sqrt(1-lift*lift)+Vector3.UP*lift)*budget/float(a.dolls.size())
+	for body in a.dolls:
+		if is_instance_valid(body):
+			body.apply_central_impulse(per_body)
+	play_kinetic("throw_release")
+	play_kinetic("launch_rise")
+	combat_audio("critical" if crit else "hit",false,false,false,crit,affinity,actual)
+	damage_fx(tip,actual,"critical" if crit else "hit")
+	last_hit_target=target
+	last_hit_positive=true
+	hit_count+=1
+	hit_serial+=1
+	notify("THROW • -%d HP" % actual)
+	print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
+	print("RY07_POWER_CONTACT action=throw serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
 
 func supported_wheels() -> int:
 	var count:=0
@@ -477,6 +680,7 @@ func _physics_process(dt:float) -> void:
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
 		return
+	update_grip(dt)
 	if parry_count>old_parry:
 		play_kinetic("parry_confirm")
 	if charge_tick>=0:
@@ -490,7 +694,7 @@ func _physics_process(dt:float) -> void:
 	if seated and not wreck.failed and not inspect_car:
 		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • Brake+E exit" % roundi(boost_ms/16)
 	elif not seated and message_time<=0:
-		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • M group • B parry"
+		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • B parry"
 	kinetic_loop("charge_loop",charge_tick>=0)
 	if (not seated or wreck.failed) and boost_active:
 		boost_active=false
@@ -530,7 +734,7 @@ func step_core(dt: float) -> void:
 		if tick>input_expiry:
 			attack_buffer=0
 		var pending:=attack_buffer>0 and cooldown<=0
-		var planted:=committed or pending or cooldown>0 or tick<dodge_until or charge_tick>=0
+		var planted:=committed or pending or cooldown>0 or tick<dodge_until or charge_tick>=0 or not grip_target.is_empty()
 		var horizontal:=Vector3.ZERO
 		if planted:
 			# No voluntary translation through an active strike; collision-clipped authored root is separate.
@@ -559,6 +763,8 @@ func step_core(dt: float) -> void:
 				player.velocity.y = 5
 		if committed:
 			p.facing=commit_heading
+		elif not grip_target.is_empty():
+			p.facing=grip_heading
 		elif move.length()>.1 and tick>=dodge_until:
 			p.facing = move.normalized()
 		player.move_and_slide()
@@ -1002,13 +1208,18 @@ func npc_option6(a:Dictionary,policy:Dictionary,tuning:Dictionary,distance:float
 	var phase:=2 if float(a.hp)*10000.0<=float(config.hp_target)*float(config.phase_bp) else 1
 	var cue:=int(a.get("seen_cue",-1))
 	var seen_at:=int(a.get("cue_ready",0))-ceili(float(policy.reaction_ms)*.06)
-	var cue_ready:bool=cue>=0 and cue!=int(a.get("ry07_skill_cue",-1)) and tick>=int(a.get("cue_ready",0)) and tick>=seen_at+ceili(float(boss.reaction_ms)*.06) and tick<=int(a.get("cue_expiry",0))
+	var cue_pending:bool=cue>=0 and cue!=int(a.get("ry07_skill_cue",-1)) and tick<=int(a.get("cue_expiry",0))
+	var cue_ready:bool=cue_pending and tick>=int(a.get("cue_ready",0)) and tick>=seen_at+ceili(float(boss.reaction_ms)*.06)
 	var side:="R" if int(a.get("npc_serial",0))%2==0 else "L"
 	var other:="L" if side=="R" else "R"
 	if limb_level(a,"arm_"+side)>limb_level(a,"arm_"+other):
 		side=other
 	var clip:=kind+"_"+side
-	if phase>=int(boss.phase_min) and cue_ready and tick>=int(a.get("ry07_skill_ready",0)) and distance<=float(rule.reach)/1000.0 and float(a.npc_stamina)>=float(rule.cost) and limb_level(a,"arm_"+side)<3 and clips.has(clip):
+	var eligible:bool=phase>=int(boss.phase_min) and tick>=int(a.get("ry07_skill_ready",0)) and distance<=float(rule.reach)/1000.0 and float(a.npc_stamina)>=float(rule.cost) and limb_level(a,"arm_"+side)<3 and clips.has(clip)
+	# An already observed cue must mature before Showboat can choose its slower ability.
+	if kind=="showboat_burst" and eligible and cue_pending and not cue_ready:
+		return {}
+	if eligible and cue_ready:
 		var start:float=float(clips[clip].markers_s.contact_start)
 		var duration:float=float(clips[clip].duration_s)
 		var min_warning:float=float(boss.min_warning_ms)/1000.0
@@ -1056,6 +1267,12 @@ func step_npc(a:Dictionary,dt:float) -> void:
 		a.label.text="DEFEATED" if a.terminal else "Recovering..."
 		return
 	var cfg:Dictionary=archetypes[a.id]
+	var boss_config:Dictionary=gp5.bosses.get(a.id,{})
+	if not boss_config.is_empty():
+		var phase_now:=2 if float(a.hp)*10000.0<=float(boss_config.hp_target)*float(boss_config.phase_bp) else 1
+		if phase_now!=int(a.get("ry07_phase",0)):
+			a.ry07_phase=phase_now
+			print("RY07_BOSS_PHASE actor=",a.id," phase=",phase_now," hp=",a.hp," tick=",tick)
 	var delta:=planar(player.position-b.position)
 	var dist:=delta.length()
 	var direction:=delta.normalized()
@@ -1086,7 +1303,24 @@ func step_npc(a:Dictionary,dt:float) -> void:
 				state="WINDUP • "+str(a.get("npc_kind","light")).to_upper()
 			pose(a,0,0)
 			var tip:=npc_tip(a)
-			if not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end):
+			if not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end) and a.npc_kind=="showboat_burst":
+				var area:=SphereShape3D.new()
+				area.radius=float(gp5.powers.showboat_burst.reach)/1000.0
+				var query:=PhysicsShapeQueryParameters3D.new()
+				query.shape=area
+				query.transform=Transform3D(Basis.IDENTITY,b.global_position+Vector3.UP*.85)
+				query.collision_mask=1
+				query.exclude=[b.get_rid()]
+				var point:Vector3=player.global_position+Vector3.UP*.85
+				if actors[0].down<=0 and not shop_open and point.distance_to(query.transform.origin)<=area.radius and clear_strike(a,actors[0],point):
+					for h in get_world_3d().direct_space_state.intersect_shape(query,32):
+						if h.collider==player:
+							npc_damage(a,"torso",point,true)
+							a.npc_hit=true
+							play_kinetic("area_pulse")
+							print("RY07_BOSS_AREA actor=",a.id," serial=",a.npc_serial," phase=",a.get("ry07_phase",0)," contact=true tick=",tick," range=",point.distance_to(query.transform.origin))
+							break
+			elif not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end):
 				for n in range(5):
 					var sample:=Vector3(a.npc_prev).lerp(tip,float(n)/4)
 					var hit:=posed_region(actors[0],sample,.27)
@@ -1096,6 +1330,8 @@ func step_npc(a:Dictionary,dt:float) -> void:
 						break
 			a.npc_prev=tip
 			if not str(a.get("npc_clip","")).is_empty() and a.npc_time>=float(clip.duration_s):
+				if a.npc_kind=="showboat_burst" and not bool(a.npc_hit):
+					print("RY07_BOSS_AREA actor=",a.id," serial=",a.npc_serial," phase=",a.get("ry07_phase",0)," contact=false tick=",tick)
 				a.npc_clip=""
 				release_npc_slot(a)
 				a.cd=maxf(float(policy.recovery_floor_ms),float(tuning.extra_exposure_ms)+(float(tuning.high_extra_exposure_ms) if a.get("npc_kind","")=="high_kick" else 0.0))/1000
@@ -1219,7 +1455,7 @@ func step_npc(a:Dictionary,dt:float) -> void:
 		var actual_m:=planar(b.position-before_move).length()
 		var locked:float=Vector3(a.facing).dot(Vector3(a.get("commit_heading",a.facing))) if active else 1.0
 		print("RY06_NPC_PROOF actor=",a.id," tier=",tier," tick=",tick," ack=",a.get("npc_serial",0)," state=",state.split(" ")[0]," committed=",active," range=",dist," mobility=",leg_mobility(a)," motor_mps=",motor.length()," recoil_mps=",planar(Vector3(a.knock)).length()," root_m=",root_delta.length()," actual_m=",actual_m," actual_mps=",actual_m/dt," locked_dot=",locked)
-	a.label.text="%s  %d HP • %s" % [cfg.label,a.hp,state]
+	a.label.text="%s  %d HP • %s%s" % [cfg.label,a.hp,state,(" • PHASE II" if int(a.get("ry07_phase",1))==2 else "")]
 	if trace_mode and tick%30==0:
 		print("RY04_ACTOR tick=",tick," actor=",a.id," tier=",tier," pos=",b.position," hp=",a.hp," mobility=",leg_mobility(a)," state=",state," speed=",planar(b.velocity).length()," light_streak=",a.get("light_streak",0))
 
