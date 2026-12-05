@@ -82,6 +82,51 @@ for a in json.loads((w/"project/audio/ry02/manifest.json").read_text())["files"]
 for name,h in expected.items():
  p=w/'project/audio'/(name+'.wav'); assert sha(p)==h;print('AUDIO_VERIFIED',name,h)
 PY
+
+# Exact add-only blobs from reviewed PRs already pinned in current lead source.
+sha256sum -c assets/art/_delivery/ART-008/SHA256SUMS
+sha256sum -c assets/art/_delivery/ART-009/SHA256SUMS
+cp -r data/gameplay/combat_v3 "$work/source/data/gameplay/"
+cp -r data/simulation/sim006 "$work/source/data/simulation/"
+node "$work/source/data/gameplay/combat_v3/tests.cjs"
+node "$work/source/data/simulation/sim006/v0.1.0/validate.cjs"
+python3 - "$work" "$root" <<'PY'
+import json,hashlib,sys,shutil
+from pathlib import Path
+w,root=map(Path,sys.argv[1:]); dest=w/'project/assets'
+def copy(p,name=None):shutil.copy(root/p,dest/(name or Path(p).name))
+for p in (root/'assets/art/vehicles/damage/ART-008').iterdir():
+ if p.suffix in ('.glb','.json'):copy(p.relative_to(root))
+for p in (root/'assets/art/characters/ART-009').iterdir():
+ if p.suffix in ('.glb','.json'):copy(p.relative_to(root))
+for p in (root/'assets/art/characters/motion/ART-009').glob('*.json'):copy(p.relative_to(root))
+copy('data/gameplay/combat_v3/rules.json','gp004_rules.json')
+copy('data/simulation/sim006/v0.1.0/policies.json','sim006_policies.json')
+copy('assets/audio/_delivery/AUDIO-006/runtime_manifest.json','audio006_manifest.json')
+print('ENGINE013_PINNED_ART_RUNTIME',len(list(dest.glob('*.glb'))),'GLBs')
+PY
+# Reproduce new WAV pairs without needing the prior AUDIO005 ZIP or modifying
+# departmental source. Admit only exact bytes matching delivered manifest.
+python3 -m venv "$work/audioenv"
+"$work/audioenv/bin/pip" -q install numpy==2.3.5 scipy==1.17.0 soundfile==0.13.1
+"$work/audioenv/bin/python" - "$root" "$work" <<'PY'
+import sys,hashlib,json,shutil
+from pathlib import Path
+root,w=map(Path,sys.argv[1:]); original=root/'assets/audio/_delivery/AUDIO-006/generate_audio.py'
+source=original.read_text().split('# verify exact old archive and reuse select variants',1)[0]
+assert len(source)>1000 and 'sf.write' in source
+generated=w/'audio_source'
+sys.argv=[str(original),str(generated),str(w/'unused.zip')]
+exec(compile(source,str(original),'exec'),{'__name__':'__main__'})
+manifest=json.loads((root/'assets/audio/_delivery/AUDIO-006/runtime_manifest.json').read_text())
+out=w/'project/audio/ry06';out.mkdir(parents=True,exist_ok=True)
+for a in manifest['new_assets']:
+ for key in ('source','runtime'):
+  p=generated/a[key+'_path']; actual=hashlib.sha256(p.read_bytes()).hexdigest()
+  assert actual==a[key+'_sha256'],(p,actual,a[key+'_sha256'])
+ shutil.copy(generated/a['runtime_path'],out/Path(a['runtime_path']).name)
+print('AUDIO006_RUNTIME_EXACT',len(manifest['new_assets']))
+PY
 version=4.5.1-stable
 url="https://github.com/godotengine/godot-builds/releases/download/$version"
 editor="Godot_v${version}_linux.x86_64.zip"
@@ -100,4 +145,4 @@ if grep -E 'SCRIPT ERROR|Parse Error' "$out/runtime.log"; then exit 1; fi
 "$engine" --headless --path "$work/project" --script res://test_yard06_condition.gd 2>&1 | tee "$out/condition.log"
 grep -q 'RY06_FOUNDATION_RESULT passed=19 total=19' "$out/condition.log"
 if grep -E 'SCRIPT ERROR|Parse Error' "$out/condition.log"; then exit 1; fi
-echo "ENGINE013_FOUNDATION_ONLY no export, no normal-control or creative gate claimed"
+echo "ENGINE013_INTEGRATION_IMPORT_ONLY no export, no normal-control or creative gate claimed"
