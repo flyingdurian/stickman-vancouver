@@ -1,0 +1,155 @@
+{
+  "status": "offline_passed",
+  "runner": "V8 complete serialized CommonJS with pinned actual upstream dependencies; standalone Node CLI not run",
+  "runtime_baseline": "b9c9ae400b0029499c223314cc0135ed5abfbcb3",
+  "upstream": {
+    "gp001": {
+      "commit": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+      "passed": 32
+    },
+    "gp002": {
+      "commit": "365370afe523c475620e1acc484d294a56c5171f",
+      "passed": 44
+    },
+    "gp003": {
+      "commit": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+      "passed": 46
+    },
+    "gp004": {
+      "commit": "7a32559c0f271a711fc3b0280039fc34ad7e5110",
+      "passed": 61
+    }
+  },
+  "passed": 49,
+  "tests": [
+    "compatibility",
+    "direct charge and throw denied",
+    "charge early release rejected",
+    "charge max release and actual damage scaling",
+    "charge timeout and no auto-hit",
+    "charge cancel does not refund fee",
+    "charge interruption clears hold",
+    "charge no locomotion",
+    "spin hits at most three distinct targets once",
+    "burst requires effect proxy, cap four",
+    "area attack obstruction and no aim-only hit",
+    "area cooldown after recovery",
+    "area guard mitigates and immune target consumes one target slot",
+    "grapple confirmed pair no damage or reward",
+    "grapple blocked by guard or missing constraint",
+    "grapple cannot seize protected or committed target",
+    "grapple escape cost and release",
+    "grapple expiry releases both",
+    "grapple throw requires same constraint and yields real launch request",
+    "throw escape before release prevents damage",
+    "third party damages held target and breaks constraint",
+    "terminal launch on eligible resolved contact",
+    "guard prevents terminal launch",
+    "boss profile restrictions and phase unlock",
+    "boss distinct options and cooldown",
+    "phase two cooldown reduced but recovery identical",
+    "prototype access gated, actual sources required",
+    "optional stylized injury cannot change combat result",
+    "parry bonus is probability not guarantee",
+    "parry confirmed only, same target and expires",
+    "weave bob sidestep actual clearance no immunity",
+    "environment handoff separated solver episode only",
+    "reset clears pairs power cooldowns and prototypes remain explicit",
+    "ordinary K and Shift+K do not conflict",
+    "boss loadouts use exact GP001 stats and no player reward",
+    "grapple cannot throw instantly or reuse constraint",
+    "physical constraint loss releases both",
+    "charge expiry regeneration partition invariant",
+    "grapple immune target not seized",
+    "launch budget is capped and not a second damage resolution",
+    "ordinary J-J-K still no mandatory parry",
+    "no progression duplication after power defeat",
+    "ordinary J-L also works without parry",
+    "all four grounded hand and foot contacts remain distinct",
+    "Puff Paddle retained contact source and recovery tradeoff",
+    "planted power denies held input and early contact",
+    "guard breaks and lethal terminal stays terminal",
+    "injury restricts power and changes mobility",
+    "counter bonus can produce a real seeded critical"
+  ],
+  "evidence": {
+    "charge": {
+      "minimum": {
+        "scale": 1000,
+        "damage": 27
+      },
+      "full": {
+        "scale": 1250,
+        "damage": 35
+      },
+      "fee": 5
+    },
+    "spin": [
+      {
+        "damage": 19,
+        "count": 1
+      },
+      {
+        "damage": 19,
+        "count": 2
+      },
+      {
+        "damage": 19,
+        "count": 3
+      }
+    ],
+    "throw": {
+      "damage": 23,
+      "launch": {
+        "intensity_permille": 1600,
+        "lift_permille": 400,
+        "identity": [
+          "e1",
+          "A",
+          "act28",
+          "B"
+        ],
+        "mode": "actual_contact_normal_and_physics_only",
+        "requires_engine_confirmation": true
+      }
+    },
+    "boss_stats": [
+      {
+        "id": "toybox.brace",
+        "hp": 110,
+        "health": 110,
+        "strength": 105,
+        "move_speed": 95,
+        "attack_rate": 100,
+        "armor": 12,
+        "power": 110,
+        "isolated": true,
+        "progression_balance": 60
+      },
+      {
+        "id": "toybox.rebound",
+        "hp": 105,
+        "health": 105,
+        "strength": 105,
+        "move_speed": 118,
+        "attack_rate": 100,
+        "armor": 0,
+        "power": 130,
+        "isolated": true,
+        "progression_balance": 60
+      },
+      {
+        "id": "toybox.rare_showboat",
+        "hp": 140,
+        "health": 140,
+        "strength": 130,
+        "move_speed": 88,
+        "attack_rate": 100,
+        "armor": 35,
+        "power": 135,
+        "isolated": true,
+        "progression_balance": 60
+      }
+    ]
+  }
+}
