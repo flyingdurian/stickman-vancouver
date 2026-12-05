@@ -1,0 +1,289 @@
+{
+  "id": "GAMEPLAY-004",
+  "version": "1.0.0",
+  "upstream": {
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "gp002": "365370afe523c475620e1acc484d294a56c5171f",
+    "gp003": "495603bf6235a733bbd23d4e29d39f250baf4c68"
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "reach": "mm fictional rig envelope",
+    "resource": "milli-points",
+    "scale": "per mille",
+    "heading": "actor-local millidegrees",
+    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless",
+    "launch": "N s only from existing engine-calibrated impulse budgets; dimensionless intensity/lift multipliers; no fixed velocity"
+  },
+  "keys": [
+    "light_L",
+    "light_R",
+    "heavy_L",
+    "heavy_R",
+    "kick_L",
+    "kick_R",
+    "grounded_L",
+    "grounded_R",
+    "high_kick_L",
+    "high_kick_R",
+    "grounded_hand_L",
+    "grounded_hand_R",
+    "grounded_foot_L",
+    "grounded_foot_R"
+  ],
+  "aim": [
+    "head",
+    "torso",
+    "arm_L",
+    "arm_R",
+    "leg_L",
+    "leg_R"
+  ],
+  "aliases": {
+    "punch_L_head": [
+      "light_L",
+      "head"
+    ],
+    "punch_R_head": [
+      "light_R",
+      "head"
+    ],
+    "punch_L_body": [
+      "light_L",
+      "torso"
+    ],
+    "punch_R_body": [
+      "light_R",
+      "torso"
+    ],
+    "sidestep_L": [
+      "evade_L"
+    ],
+    "sidestep_R": [
+      "evade_R"
+    ],
+    "weave_L": [
+      "evade_L"
+    ],
+    "weave_R": [
+      "evade_R"
+    ],
+    "bob": [
+      "evade_back"
+    ]
+  },
+  "combo": {
+    "paths": [
+      [
+        "light",
+        "light",
+        "heavy"
+      ],
+      [
+        "light",
+        "kick"
+      ]
+    ],
+    "buffer": 420,
+    "grace": 220,
+    "maxCut": 100,
+    "minRecovery": 80,
+    "discount": 3,
+    "early_after": 90,
+    "hud": {
+      "anticipating": "Chain: J-J-K or J-L",
+      "ready_one": "J then K, or L",
+      "ready_two": "K finisher",
+      "queued": "Follow-up queued",
+      "completed": "Combination complete"
+    }
+  },
+  "actions": {
+    "light": {
+      "cost": 9,
+      "reach": 850,
+      "wear": 14,
+      "fixture": [
+        120,
+        205,
+        285,
+        350
+      ]
+    },
+    "heavy": {
+      "cost": 20,
+      "reach": 1000,
+      "wear": 32,
+      "fixture": [
+        220,
+        310,
+        510,
+        590
+      ]
+    },
+    "kick": {
+      "cost": 16,
+      "reach": 1050,
+      "wear": 23,
+      "fixture": [
+        200,
+        320,
+        480,
+        560
+      ]
+    },
+    "grounded": {
+      "cost": 15,
+      "reach": 850,
+      "wear": 20,
+      "fixture": [
+        220,
+        360,
+        530,
+        610
+      ]
+    },
+    "high_kick": {
+      "cost": 32,
+      "reach": 1100,
+      "wear": 38,
+      "fixture": [
+        300,
+        460,
+        880,
+        980
+      ]
+    }
+  },
+  "markers": {
+    "fixture_only": true,
+    "source": "trusted engine-verified authored clip markers required; fixture times not ART acceptance",
+    "minStart": 60,
+    "maxActiveEnd": 1200,
+    "maxEnd": 1800
+  },
+  "limbs": {
+    "armDamage": [
+      1000,
+      750,
+      550,
+      350
+    ],
+    "armPoise": [
+      1000,
+      700,
+      500,
+      350
+    ],
+    "legDamage": [
+      1000,
+      800,
+      600,
+      400
+    ],
+    "legPoise": [
+      1000,
+      800,
+      600,
+      400
+    ],
+    "guardWear": [
+      1000,
+      1250,
+      1550,
+      1900
+    ],
+    "evade": [
+      1000,
+      640,
+      480,
+      350
+    ],
+    "mobility": [
+      1000,
+      640,
+      480,
+      350
+    ],
+    "bilateral_floor": 300
+  },
+  "resources": {
+    "max": 100000,
+    "staminaRegen": 30,
+    "guardRegen": 25,
+    "guardBreak": 700,
+    "rearm": 25000
+  },
+  "evade": {
+    "keys": [
+      "evade_L",
+      "evade_R",
+      "evade_back"
+    ],
+    "cost": 22000,
+    "commit": 360,
+    "cooldown": 650,
+    "invulnerable": false
+  },
+  "tool": {
+    "id": "gp.tool.puff",
+    "action": "heavy_R",
+    "damage": 850,
+    "poise": 1150,
+    "reachBonus": 300,
+    "recoveryExtra": 150,
+    "costExtra": 6,
+    "source": "tool_tip_R"
+  },
+  "policy": {
+    "combat_never_grants": true,
+    "aim_is_intent_only": true,
+    "actual_segment_authority": "engine",
+    "same_rules_for_player_and_npc": true,
+    "no_parry_combo_gate": true
+  },
+  "high": {
+    "hp": 28,
+    "poise": 78,
+    "injury": 38,
+    "critical_bp": 1000,
+    "targets": [
+      "ready",
+      "stagger"
+    ],
+    "can_down": true,
+    "detach": true,
+    "launch_intensity_permille": 1450,
+    "launch_lift_permille": 450,
+    "launch_budget": "min(existing heavy impulse Ns * intensity, engine cap Ns) less solver impulse already transferred; actual contact normal, one application per action"
+  },
+  "motion": {
+    "speed_mmps": 4000,
+    "sprint_mmps": 6200,
+    "accel_mmps2": 9000,
+    "brake_mmps2": 15000,
+    "plant_speed_max_mmps": 180,
+    "plant_dwell_ms": 60,
+    "foot_drift_max_mm": 35,
+    "root_step_max_mm": 220,
+    "root_lateral_max_mm": 60,
+    "root_step_speed_max_mmps": 1600,
+    "step_phase": "pre_active_only",
+    "no_target_homing": true,
+    "no_input_translation_committed": true,
+    "prepare_timeout_ms": 550
+  },
+  "parry": {
+    "optional": true,
+    "credit_ms": 1500,
+    "critical_bonus_bp": 3000,
+    "existing_runtime_authority": true
+  },
+  "input": {
+    "J": "light",
+    "K": "heavy_or_grounded_hand",
+    "L": "kick_or_grounded_foot",
+    "Shift_L": "high_kick_or_grounded_foot",
+    "grounded_priority": true
+  }
+}

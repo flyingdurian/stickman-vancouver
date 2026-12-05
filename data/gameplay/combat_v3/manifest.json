@@ -1,0 +1,54 @@
+{
+  "id": "GAMEPLAY-004",
+  "version": "1.0.0",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original project data and code; commercial redistribution/modification permitted; no third-party assets",
+  "compatibility": {
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "gp002": "365370afe523c475620e1acc484d294a56c5171f",
+    "gp003": "495603bf6235a733bbd23d4e29d39f250baf4c68"
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "reach": "mm fictional rig envelope",
+    "resource": "milli-points",
+    "scale": "per mille",
+    "heading": "actor-local millidegrees",
+    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless",
+    "launch": "N s only from existing engine-calibrated impulse budgets; dimensionless intensity/lift multipliers; no fixed velocity"
+  },
+  "limitations": [
+    "Unmerged GP001/002/003 dependencies",
+    "ART actual clip and root mapping, SIM actual runtime integration pending",
+    "No Node CLI/Godot/physical launch/creative acceptance",
+    "Engine owns support, collision, root application and identity"
+  ],
+  "evidence": "data/gameplay/combat_v3/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v3/rules.json",
+      "bytes": 5454,
+      "sha256": "cc459288216543e671f163b8337d4f9878541cfd1b9e450c0d3bac379846a53d"
+    },
+    {
+      "path": "data/gameplay/combat_v3/reference.cjs",
+      "bytes": 20006,
+      "sha256": "3a672df7d5610c93731a3358f1f4119b19e5e2e836bf8d1bdd4019c9953fb220"
+    },
+    {
+      "path": "data/gameplay/combat_v3/tests.cjs",
+      "bytes": 20180,
+      "sha256": "227ab7b120761df050afc9145f168832c3dda8776f156c2940cf4893c7f0af39"
+    },
+    {
+      "path": "data/gameplay/combat_v3/validation.json",
+      "bytes": 5795,
+      "sha256": "88bea6b5f5f3938ce57605efb67e2e97cf3d48d400ac7f2606b256d7eb4a4594"
+    },
+    {
+      "path": "data/gameplay/combat_v3/README.md",
+      "bytes": 12283,
+      "sha256": "de4a89d3fce416bb9da62ba1d78839384326160a7625f8456e39804707fc25fa"
+    }
+  ]
+}
