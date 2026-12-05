@@ -1,0 +1,263 @@
+{
+  "scope": "audio adapter fixture only; not actual runtime or physics authority",
+  "passed": 33,
+  "tests": [
+    {
+      "case": "no phantom impact",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "below threshold",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "first crush",
+      "pass": true,
+      "actual": [
+        "body_heavy",
+        "buckle_moderate"
+      ]
+    },
+    {
+      "case": "persistent push duplicate",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "later genuine severe impact",
+      "pass": true,
+      "actual": [
+        "body_heavy",
+        "buckle_severe"
+      ]
+    },
+    {
+      "case": "late wreck impact no new crush",
+      "pass": true,
+      "actual": [
+        "body_heavy",
+        "metal_heavy"
+      ]
+    },
+    {
+      "case": "crack",
+      "pass": true,
+      "actual": [
+        "glass_crack"
+      ]
+    },
+    {
+      "case": "no repeated crack",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "shatter",
+      "pass": true,
+      "actual": [
+        "glass_shatter"
+      ]
+    },
+    {
+      "case": "no repeated shatter",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "direct side shatter",
+      "pass": true,
+      "actual": [
+        "glass_shatter"
+      ]
+    },
+    {
+      "case": "door detach",
+      "pass": true,
+      "actual": [
+        "detach_door"
+      ]
+    },
+    {
+      "case": "no duplicate detach",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "wheel detach",
+      "pass": true,
+      "actual": [
+        "detach_wheel"
+      ]
+    },
+    {
+      "case": "damaged running",
+      "pass": true,
+      "actual": {
+        "start": [
+          [
+            "car",
+            "sputter_loop"
+          ]
+        ],
+        "stop": []
+      }
+    },
+    {
+      "case": "mechanical impairment",
+      "pass": true,
+      "actual": [
+        "mechanical_fail"
+      ]
+    },
+    {
+      "case": "terminal cutout",
+      "pass": true,
+      "actual": [
+        "engine_cutout"
+      ]
+    },
+    {
+      "case": "no repeated cutout",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "wreck coasting contact",
+      "pass": true,
+      "actual": {
+        "start": [
+          [
+            "car",
+            "drag_loop"
+          ],
+          [
+            "car",
+            "rattle_loop"
+          ],
+          [
+            "car",
+            "scrape_loop"
+          ]
+        ],
+        "stop": [
+          [
+            "car",
+            "sputter_loop"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "stationary wreck silent",
+      "pass": true,
+      "actual": {
+        "start": [],
+        "stop": [
+          [
+            "car",
+            "drag_loop"
+          ],
+          [
+            "car",
+            "rattle_loop"
+          ],
+          [
+            "car",
+            "scrape_loop"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "unloaded foot",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "loaded foot",
+      "pass": true,
+      "actual": [
+        "plant_step"
+      ]
+    },
+    {
+      "case": "held input no duplicate",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "confirmed high kick launch",
+      "pass": true,
+      "actual": [
+        "high_kick",
+        "launch_accent"
+      ]
+    },
+    {
+      "case": "duplicate contact",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "case": "high kick guarded",
+      "pass": true,
+      "actual": [
+        "guard"
+      ]
+    },
+    {
+      "case": "high kick whiff",
+      "pass": true,
+      "actual": [
+        "miss"
+      ]
+    },
+    {
+      "case": "real chain JJK",
+      "pass": true,
+      "actual": [
+        "kick",
+        "finisher_jjk"
+      ]
+    },
+    {
+      "case": "real chain JL",
+      "pass": true,
+      "actual": [
+        "kick",
+        "finisher_jl"
+      ]
+    },
+    {
+      "case": "critical supersedes finisher",
+      "pass": true,
+      "actual": [
+        "kick",
+        "critical"
+      ]
+    },
+    {
+      "case": "immune no impact",
+      "pass": true,
+      "actual": [
+        "immune"
+      ]
+    },
+    {
+      "case": "resisted no full finisher",
+      "pass": true,
+      "actual": [
+        "resisted"
+      ]
+    },
+    {
+      "case": "reset allows new glass edge",
+      "pass": true,
+      "actual": [
+        "glass_crack"
+      ]
+    }
+  ]
+}
