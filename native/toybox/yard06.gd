@@ -191,6 +191,8 @@ func detach_component(key:String,dir:Vector3) -> void:
 	if key.begins_with("door"):
 		detached_components[key.replace("door","side_window")]=true
 	detached_components[key]=true
+	if key.begins_with("wheel") and wreck.lose_wheel(key):
+		print("RY06_WHEEL_LOSS id=",key," missing=",wreck.missing_wheels.size()," tick=",tick)
 	if count==0:
 		shape_box(body,Vector3(.12,.12,.12))
 	body.add_collision_exception_with(car)
@@ -463,7 +465,7 @@ func drive(dt:float,move:Vector3) -> void:
 	if trace_mode and tick%6==0:
 		print("FEEL_DRIVE tick=",tick," pos=",car.position," yaw=",car.rotation.y," speed=",longitudinal," lateral=",lateral," steer=",move.x," throttle=",throttle," brake=",brake," hp=",car_hp)
 		print("RY02_OCCUPANT layer=",player.collision_layer," mask=",player.collision_mask," disabled=",actors[0].collision.disabled," pos=",player.position)
-		print("RY06_FORCE tick=",tick," failed=",state.failed," thrust_N=",thrust," power=",state.power," steering=",state.steering," grip=",state.grip," brake_scale=",state.brake," throttle=",throttle," speed=",longitudinal)
+		print("RY06_FORCE tick=",tick," failed=",state.failed," thrust_N=",thrust," power=",state.power," steering=",state.steering," grip=",state.grip," brake_scale=",state.brake," missing_wheels=",state.missing_wheels," throttle=",throttle," speed=",longitudinal)
 	var v:=planar(car.linear_velocity).length()
 	if not approach_logged and car.position.z>=5.5 and car.position.z<6.6:
 		approach_speed=v

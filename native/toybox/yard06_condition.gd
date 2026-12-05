@@ -7,12 +7,15 @@ const MAX_CRUSH := 3.25
 var crush:Dictionary={"front":0.0,"rear":0.0,"side_L":0.0,"side_R":0.0}
 var failed:=false
 var impact_serial:=0
+var missing_wheels:Dictionary={}
+const WHEEL_IDS:=["wheel_front_L","wheel_front_R","wheel_rear_L","wheel_rear_R"]
 
 func reset() -> void:
 	for region in REGIONS:
 		crush[region]=0.0
 	failed=false
 	impact_serial=0
+	missing_wheels.clear()
 
 func visual_stage(score:float) -> int:
 	var result:=0
@@ -35,6 +38,13 @@ func impact(region:String,dv:float,hard:bool,side_contact:bool,hp:int) -> Dictio
 	var state:=condition(hp)
 	return {"serial":impact_serial,"region":region,"before":before,"after":float(crush[region]),"old_stage":visual_stage(before),"stage":visual_stage(float(crush[region])),"condition":state}
 
+# Called only after actual component detachment has committed in Yard06.
+func lose_wheel(component:String) -> bool:
+	if not component in WHEEL_IDS or missing_wheels.has(component):
+		return false
+	missing_wheels[component]=true
+	return true
+
 func condition(hp:int) -> Dictionary:
 	var front:=float(crush.front)
 	var rear:=float(crush.rear)
@@ -45,8 +55,17 @@ func condition(hp:int) -> Dictionary:
 		failed=true
 	var wheel_l:=clampf(1.0-.21*left-.075*front-.04*rear,.12,1.0)
 	var wheel_r:=clampf(1.0-.21*right-.075*front-.04*rear,.12,1.0)
-	var power:=0.0 if failed else maxf(.42,engine)*clampf(.72+.28*float(hp)/100,.72,1.0)
-	return {"failed":failed,"engine":engine,"power":power,"wheel_L":wheel_l,"wheel_R":wheel_r,"steering":clampf(1.0-.35*maxf(left,right),.10,1.0),"grip":minf(wheel_l,wheel_r),"brake":clampf((wheel_l+wheel_r)*.5,.20,1.0),"drag":front*.45+rear*.25+(left+right)*.12}
+	var missing_left:=int(missing_wheels.has("wheel_front_L"))+int(missing_wheels.has("wheel_rear_L"))
+	var missing_right:=int(missing_wheels.has("wheel_front_R"))+int(missing_wheels.has("wheel_rear_R"))
+	var missing_front:=int(missing_wheels.has("wheel_front_L"))+int(missing_wheels.has("wheel_front_R"))
+	var missing_count:=missing_left+missing_right
+	wheel_l*=pow(.40,float(missing_left))
+	wheel_r*=pow(.40,float(missing_right))
+	if missing_count>=3:
+		failed=true
+	var traction:=pow(.58,float(missing_count))
+	var power:=0.0 if failed else maxf(.42,engine)*clampf(.72+.28*float(hp)/100,.72,1.0)*traction
+	return {"failed":failed,"engine":engine,"power":power,"wheel_L":wheel_l,"wheel_R":wheel_r,"missing_wheels":missing_count,"steering":clampf((1.0-.35*maxf(left,right))*pow(.52,float(missing_front)),.04,1.0),"grip":minf(wheel_l,wheel_r),"brake":clampf((wheel_l+wheel_r)*.5,.08,1.0),"drag":front*.45+rear*.25+(left+right)*.12+float(missing_count)*.70}
 
 func drive_force(mass:float,throttle:float,longitudinal:float,brake:bool,hp:int) -> Dictionary:
 	var state:=condition(hp)

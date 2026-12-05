@@ -143,7 +143,7 @@ timeout 60 "$engine" --headless --path "$work/project" -- --toybox-test 2>&1 | t
 grep -q 'TOYBOX_RESULT pass=true' "$out/runtime.log"
 if grep -E 'SCRIPT ERROR|Parse Error' "$out/runtime.log"; then exit 1; fi
 "$engine" --headless --path "$work/project" --script res://test_yard06_condition.gd 2>&1 | tee "$out/condition.log"
-grep -q 'RY06_FOUNDATION_RESULT passed=19 total=19' "$out/condition.log"
+grep -q 'RY06_FOUNDATION_RESULT passed=26 total=26' "$out/condition.log"
 if grep -E 'SCRIPT ERROR|Parse Error' "$out/condition.log"; then exit 1; fi
 if [ "${ENGINE013_GRAPHICAL:-0}" = 1 ]; then
   set +e
