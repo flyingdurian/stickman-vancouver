@@ -28,6 +28,8 @@ var state_audio:Dictionary={}
 var last_scrape_tick:=-999
 var inspection_fov:=75.0
 var impact_episode:Dictionary={}
+var contact_left:Dictionary={}
+var velocity_history:Array[Vector3]=[]
 
 func _ready() -> void:
 	art8=read_json("res://assets/sedan_wreckage_map.json")
@@ -46,6 +48,10 @@ func _ready() -> void:
 		gp3[key]=gp4[key]
 	print("RY06_DELIVERIES art8=",art8.get("version","missing")," art9=",art9.get("version","missing")," gp4=",gp4.get("version","missing")," sim6=",sim6.get("asset_version","missing")," clips=",clips.size())
 	load_new_audio()
+	for label in bottom_line.get_parent().find_children("*","Label",true,false):
+		if label.text.begins_with("WASD move"):
+			label.text="WASD • J light • K heavy • L low / Shift+L high • B guard • E interact • T reset • Y look"
+			label.add_theme_font_size_override("font_size",13)
 	for label in title_panel.find_children("*","Label",true,false):
 		if label.text=="RAINLINE YARD 05":
 			label.text="RAINLINE YARD 06"
@@ -53,6 +59,8 @@ func _ready() -> void:
 func reset_arena() -> void:
 	wreck.reset()
 	impact_episode.clear()
+	contact_left.clear()
+	velocity_history.clear()
 	walk_command=Vector3.ZERO
 	failure_reported=false
 	component_state.clear()
@@ -71,6 +79,8 @@ func reset_arena() -> void:
 	launch_events.clear()
 	support_anchors.clear()
 	super.reset_arena()
+	car.body_entered.connect(wreck_contact_entered)
+	car.body_exited.connect(wreck_contact_exited)
 	for child in car.get_children():
 		if child is CollisionShape3D and child.shape is BoxShape3D:
 			vehicle_body_shape=child
@@ -336,6 +346,22 @@ func play_new(cue:String) -> void:
 	else:
 		print("RY06_AUDIO_DROPPED cue=",cue," tick=",tick)
 
+# Contact-monitor enter/exit owns the episode boundary, independent of whether
+# an early solver sample was below the impulse threshold.
+func wreck_contact_entered(body:Node) -> void:
+	if not is_instance_valid(body) or body.has_meta("ground"):
+		return
+	var id:=body.get_instance_id()
+	var elapsed:=tick-int(contact_left.get(id,-999))
+	if elapsed>=5 or not impact_episode.has(id):
+		impact_episode[id]={"start":tick,"consumed":false,"reported":false}
+		if trace_mode:
+			print("RY06_CONTACT_ENTER tick=",tick," body=",body.name," separated_ticks=",elapsed," speed=",planar(car.linear_velocity).length())
+
+func wreck_contact_exited(body:Node) -> void:
+	if is_instance_valid(body):
+		contact_left[body.get_instance_id()]=tick
+
 func process_impacts() -> void:
 	# Sum the contact manifold for each collider per solver observation.
 	var groups:Dictionary={}
@@ -357,10 +383,20 @@ func process_impacts() -> void:
 		var normal_speed:=maxf(absf(Vector3(e.relative).dot(normal)),absf((car_pre_velocity-other_velocity).dot(normal)))
 		var previous:=int(last_impact_seen.get(id,-999))
 		last_impact_seen[id]=tick
-		if tick-previous>=5:
-			impact_episode[id]={"start":tick,"consumed":false}
-		var episode:Dictionary=impact_episode.get(id,{"start":tick,"consumed":false})
-		if bool(episode.consumed) or tick-int(episode.start)>4 or dv<.10 or normal_speed<1.25 or absf(normal.y)>.75 or tick-int(last_contact_tick.get(id,-999))<12:
+		if not impact_episode.has(id):
+			impact_episode[id]={"start":tick,"consumed":false,"reported":false}
+		var episode:Dictionary=impact_episode[id]
+		var age:=tick-int(episode.start)
+		if bool(episode.consumed) or age>8 or absf(normal.y)>.75 or tick-int(last_contact_tick.get(id,-999))<12:
+			continue
+		# Sample actual incoming velocity before solver contact, not requested
+		# throttle or the post-collision velocity at the instant of the callback.
+		for sample in velocity_history:
+			normal_speed=maxf(normal_speed,absf((sample-other_velocity).dot(normal)))
+		if dv<.22 or normal_speed<1.25:
+			if trace_mode and not bool(episode.reported):
+				episode.reported=true
+				print("RY06_CONTACT_DEFER tick=",tick," body=",body.name," age=",age," dv=",dv," incoming=",normal_speed," previous_gap=",tick-previous)
 			continue
 		episode.consumed=true
 		impact_episode[id]=episode
@@ -379,7 +415,7 @@ func process_impacts() -> void:
 			point=car.global_position-Vector3(e.normal)*1.8
 		impact_normal=Vector3(e.normal)
 		region_deform(point,dv,hard)
-		print("RY03_IMPACT body=",body.name," weak=",weak," hard=",hard," dv=",dv," impulse=",impulse," speed=",planar(car.linear_velocity).length()," hp=",car_hp)
+		print("RY03_IMPACT body=",body.name," weak=",weak," hard=",hard," dv=",dv," impulse=",impulse," speed=",planar(car.linear_velocity).length()," hp=",car_hp," approach_normal=",normal_speed," episode_start=",episode.start)
 		print("TOYBOX_CAR_DAMAGE hp=",car_hp," pre_speed=",absf(Vector3(e.relative).dot(Vector3(e.normal)))," body=",body.name)
 		if dv>1.8:
 			impact_mark(point,true)
@@ -447,6 +483,9 @@ func step_core(dt: float) -> void:
 	car_contact_cd = maxf(0,car_contact_cd-dt)
 	seat_transition_cd = maxf(0,seat_transition_cd-dt)
 	car_pre_velocity = car.linear_velocity
+	velocity_history.append(car_pre_velocity)
+	if velocity_history.size()>6:
+		velocity_history.pop_front()
 	message_time = maxf(0,message_time-dt)
 	player_stamina=minf(100,player_stamina+dt*(0.0 if attack_elapsed>=0 else float(gp3.resources.staminaRegen)))
 	if parry_until>0 and tick>parry_until:
