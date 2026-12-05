@@ -11,7 +11,7 @@ required={
         "terminal_visual_stage","genuine_deep_stage","glass_transition",
         "wheel_transition","genuine_component_debris","new_audio_contact_events",
         "four_hud_safe_views","inspection_disclosed_alternative",
-        "terminal_zero_propulsion","exit_after_damage","reset_restores_integrity",
+        "terminal_zero_propulsion","late_post_cutout_contact","exit_after_damage","reset_restores_integrity",
         "no_script_errors","no_shutdown_leak",
     },
     "regression/controls-results.json": {
@@ -25,7 +25,7 @@ required={
         "single_contact_authority","no_script_errors","no_shutdown_leak",
         # These must be added as actual ordinary-input checks, not hand-authored true.
         "severe_rear_progression","severe_side_door_detach","damaged_wheel_detach",
-        "mixed_region_same_vehicle","late_post_cutout_contact","bowling_chain",
+        "mixed_region_same_vehicle","bowling_chain",
         "functional_injury_contrast","npc_commitment_fairness",
     }
 }

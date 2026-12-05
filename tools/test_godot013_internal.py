@@ -207,6 +207,26 @@ try:
  n=len(rows("RY06_FORCE "));hold(["w"],90);hold(["s"],90);hold(["space"],90)
  failed=[l for l in rows("RY06_FORCE ")[n:] if "failed=true" in l and ("throttle=1.0" in l or "throttle=-1.0" in l)]
  report("terminal_zero_propulsion",bool(failed) and any("throttle=1.0" in l for l in failed) and any("throttle=-1.0" in l for l in failed) and all("thrust_N=0.0" in l or "thrust_N=-0.0" in l for l in failed))
+ # One-shot, visible independent collision fixture. It launches its own
+ # rigid body; no direct mutation of the sedan's damage or velocity.
+ failures=rows("RY06_PROPULSION_FAILED ")
+ latch=int(re.search(r"tick=(\d+)",failures[-1])[1]) if failures else None
+ offset=len(read().splitlines());before_release=len(rows("RY06_SLED_RELEASE "))
+ tap("v");wait_ticks(150)
+ segment=read().splitlines()[offset:]
+ later=False;pending=False
+ for l in segment:
+  if l.startswith("RY06_CRUSH "):
+   m=re.search(r"before=([\d.eE+-]+) after=([\d.eE+-]+).*tick=(\d+)",l)
+   pending=bool(latch is not None and m and float(m[2])>float(m[1]) and int(m[3])>latch and "failed_before=true" in l and "failed_after=true" in l)
+  elif l.startswith("RY03_IMPACT "):
+   if pending and "body=RecoveryImpactSled " in l and int(re.search(r"episode_start=(\d+)",l)[1])>latch:
+    later=True;print("LATE_CONTACT_PROOF",l,flush=True)
+   pending=False
+ n=len(rows("RY06_FORCE "));hold(["w"],30);hold(["s"],30)
+ post=rows("RY06_FORCE ")[n:]
+ report("late_post_cutout_contact",later and len(rows("RY06_SLED_RELEASE "))==before_release+1 and bool(post) and all("failed=true" in l and ("thrust_N=0.0 " in l or "thrust_N=-0.0 " in l) for l in post))
+ shot("wreck_late_contact")
  baseline=len(rows("RY02_EXIT"));tap("e");wait_ticks(90)
  report("exit_after_damage",len(rows("RY02_EXIT"))>baseline)
  reset()

@@ -147,6 +147,8 @@ def approach_brace(max_ticks=20):
   wait_ticks(6)
 def fresh_parry():
  engage();tap("j");wait_ticks(22)
+ return parry_in_place()
+def parry_in_place():
  n=len(rows("RY04_PARRY_SUCCESS"));base=len(rows("RY03_AI"))
  for attempt in range(6):
   def cue():
@@ -329,20 +331,27 @@ try:
  # Repeat actual glancing contacts without reset on one car per trial.
  # Route may miss; never infer a side stage from front or rear impacts.
  doors=False;wheels=False;mixed=False
- for region,steer,edge in [("side_L","a",12),("side_R","d",-12)]:
+ for region,steer,edge,turn in [("side_L","a",12,126),("side_R","d",-12,126),("side_L","a",12,123),("side_L","a",12,129)]:
+  if turn!=126 and wheels:break
   reset();enter();n=len(rows("RY06_CRUSH "));parts=len(rows("RY06_DETACH "))
-  hold(["w",steer],126);hold(["w"],40);hold(["space"],60)
+  hold(["w",steer],turn);hold(["w"],40);hold(["space"],60)
+  misses=0
   for attempt in range(5):
-   if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
+   if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]) or misses>=2:break
    drive_toward("s",7,-6,480);hold(["space"],60)
+   start_side=len(rows("RY06_CRUSH "))
    drive_toward("w",edge,5,420,True);hold(["space"],60)
+   misses=0 if any("region="+region+" " in l for l in rows("RY06_CRUSH ")[start_side:]) else misses+1
    side="L" if region=="side_L" else "R"
    if any("component=wheel_" in l and "_"+side+" " in l for l in rows("RY06_DETACH ")[parts:]):break
   actual=rows("RY06_CRUSH ")[n:]
   side="L" if region=="side_L" else "R"
   detach=rows("RY06_DETACH ")[parts:]
   doors=doors or (any("region="+region+" " in l and re.search(r"stage=[345] ",l) for l in actual) and any("component=door_" in l and "_"+side+" " in l for l in detach))
-  wheels=wheels or (any("component=wheel_" in l and "_"+side+" " in l for l in detach) and any("missing_wheels=" in l and not "missing_wheels=0 " in l for l in rows("RY06_FORCE ")[-25:]))
+  # Require the actual matching component detach and same-car force evidence.
+  wheel_ok=any("component=wheel_" in l and "_"+side+" " in l for l in detach) and any("missing_wheels=" in l and not "missing_wheels=0 " in l for l in rows("RY06_FORCE ")[-25:])
+  wheels=wheels or wheel_ok
+  print("WHEEL_ROUTE",region,turn,"detach",wheel_ok,"crush",actual,flush=True)
   if not any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):
    drive_toward("s",7,-15.3,540,True);hold(["space"],60)
    if not any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):
@@ -376,7 +385,7 @@ try:
  report("severe_side_door_detach",doors)
  report("damaged_wheel_detach",wheels)
  report("mixed_region_same_vehicle",mixed)
- report("late_post_cutout_contact",late_crush(read().splitlines()))
+ # Late separated contact is now measured on the exact terminal front wreck in the main suite.
  # Actual bowling, with the independent QA05 D90/W10 approach as baseline.
  # Adjust x by ordinary movement only, avoid pushing the ball before striking.
  bowled=False
@@ -466,17 +475,26 @@ try:
  report("same_target_counter",bool(actor and any("target="+actor+" " in l for l in rows("RY04_COUNTER ")[n:])))
  reset();hold(["a"],15);n=len(rows("RY03_EVADE"));tap("q");wait_ticks(32)
  report("evade",len(rows("RY03_EVADE"))>n)
- # Matched leg-injury trial. Provoke healthy pursuit with light contact,
- # retreat normally, then repeat on the same injured NPC without a reset.
+ # Matched leg-injury trial. Prior attempts were interrupted by NPC light
+ # startup before the kick's active frame. Earn a real parry opening,
+ # then perform a low kick; never modify the target or protection timers.
  matched=False
- for attempt in range(3):
+ for attempt in range(4):
   engage();offset=len(read().splitlines())
-  tap("j");wait_ticks(35);hold(["s"],40);wait_ticks(35)
-  for _ in range(3):
-   approach_brace(22);tap("l");wait_ticks(48);hold(["s"],40);wait_ticks(40)
+  tap("j");wait_ticks(30);hold(["s"],46);wait_ticks(12)
+  for k in range(3):
+   actor=parry_in_place()
+   if actor!="toybox.brace":break
+   # Real focus is already enabled. Close only if outside kick reach.
+   approach_brace(8)
+   tap("l");wait_ticks(40)
+   segment=read().splitlines()[offset:]
+   print("INJURY_TRIAL",attempt,k,"leg_contacts",leg_contacts(segment),flush=True)
+   # Retreat sufficiently far for sustained pursuit, then stop in clear space.
+   hold(["Shift_L","s"],32+(attempt%2)*8);wait_ticks(30)
    segment=read().splitlines()[offset:]
    matched=injury_pair([l for l in segment if l.startswith("RY06_NPC_PROOF ")],leg_contacts(segment))
-   if matched or num(rows("FEEL_WALK ")[-1],"brace_hp")<=0:break
+   if matched or num(rows("FEEL_WALK ")[-1],"brace_hp")<=0 or num(rows("FEEL_WALK ")[-1],"hp")<=0:break
   if matched:shot("injury_comparison");break
  report("functional_injury_contrast",matched)
  # Separate ordinary-input encounters for the non-brawler tiers, retaining

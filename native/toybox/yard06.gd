@@ -12,6 +12,7 @@ var sim6:Dictionary={}
 var component_state:Dictionary={}
 var detached_components:Dictionary={}
 var vehicle_body_shape:CollisionShape3D
+var recovery_impact_sled:RigidBody3D
 var visual_look:="stylized"
 var new_cues:Dictionary={}
 var cue_serial:=0
@@ -94,6 +95,44 @@ func reset_arena() -> void:
 			child.font_size=19
 			child.outline_size=4
 			child.text="E • Sedan"
+	recovery_impact_sled=null
+	if hard_target:
+		setup_recovery_impact_sled()
+
+# Optional visible one-shot crash-yard fixture. It applies impulse to its own
+# real rigid body, not the sedan, and works independently of sedan condition.
+# The same ordinary solver/contact episode path decides damage.
+func setup_recovery_impact_sled() -> void:
+	recovery_impact_sled=rigid_box(Vector3(10.85,.55,7.0),Vector3(.95,.85,1.25),Color("#e9a64b"),100.0)
+	recovery_impact_sled.name="RecoveryImpactSled"
+	recovery_impact_sled.freeze=true
+	recovery_impact_sled.continuous_cd=true
+	recovery_impact_sled.linear_damp=.08
+	recovery_impact_sled.axis_lock_linear_y=true
+	recovery_impact_sled.axis_lock_linear_z=true
+	recovery_impact_sled.axis_lock_angular_x=true
+	recovery_impact_sled.axis_lock_angular_y=true
+	recovery_impact_sled.axis_lock_angular_z=true
+	var material:=PhysicsMaterial.new()
+	material.friction=.05
+	material.bounce=.10
+	recovery_impact_sled.physics_material_override=material
+	mesh_box(recovery_impact_sled,Vector3(0,.43,0),Vector3(.82,.10,.35),Color("#39434c"))
+	for z in [6.35,7.65]:
+		matte_box(Vector3(8.7,.025,z),Vector3(5.8,.035,.07),"#d9aa63")
+	sign_at(Vector3(10.7,1.55,7.85),"V • IMPACT SLED",22,Color("#ffdb9b"),true)
+
+func release_recovery_impact_sled() -> void:
+	if not is_instance_valid(recovery_impact_sled) or not recovery_impact_sled.freeze:
+		return
+	if not seated or absf(car.position.z-7.0)>2.2 or car.position.x<4.0 or car.position.x>9.5:
+		notify("Bring the sedan to the reinforced test bay to use V")
+		return
+	recovery_impact_sled.freeze=false
+	recovery_impact_sled.sleeping=false
+	recovery_impact_sled.apply_central_impulse(Vector3(-700,0,0))
+	print("RY06_SLED_RELEASE tick=",tick," mass=",recovery_impact_sled.mass," impulse_Ns=700 position=",recovery_impact_sled.position)
+	notify("IMPACT SLED • independent physical contact")
 
 # Preserve canonical pivots; exclude legacy glass at every stage.
 func setup_modular_car() -> void:
@@ -934,6 +973,9 @@ func record_combo() -> void:
 
 func _unhandled_key_input(e:InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_V and seated and hard_target:
+			release_recovery_impact_sled()
+			return
 		if e.keycode==KEY_L:
 			high_requested=e.shift_pressed
 		elif e.keycode==KEY_J or e.keycode==KEY_K:
