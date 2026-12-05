@@ -25,9 +25,11 @@ func impact(region:String,dv:float,hard:bool,side_contact:bool,hp:int) -> Dictio
 	if not crush.has(region) or not is_finite(dv) or dv<=0:
 		return {}
 	var before:=float(crush[region])
-	var amount:=clampf(dv*(.14 if hard else .047),.008,1.12)
+	# Previously buckled structures lose resistance to subsequent real impacts.
+	var fatigue:=1.0+minf(before,2.85)*.34
+	var amount:=clampf(dv*(.14 if hard else .047)*fatigue,.008,1.12)
 	if side_contact and hard:
-		amount=clampf(dv*.23,.008,1.12)
+		amount=clampf(dv*.23*fatigue,.008,1.12)
 	crush[region]=minf(MAX_CRUSH,before+amount)
 	impact_serial+=1
 	var state:=condition(hp)

@@ -73,6 +73,31 @@ def enter():
  before=len(rows("FEEL_ENTER"))
  tap("e");wait_for(lambda:len(rows("FEEL_ENTER"))>before)
  wait_ticks(30)
+# Ordinary key steering based on observed pose, not runtime state mutation.
+def drive_toward(button,x,z,max_ticks,stop_on_impact=False):
+ start=tick(); n=len(rows("RY06_CRUSH ")); sign=1 if button=="w" else -1
+ key("keydown",button)
+ steer=None
+ try:
+  while tick()-start<max_ticks:
+   q=drive_row()
+   if stop_on_impact and len(rows("RY06_CRUSH "))>n:return True
+   if any("failed=true" in l for l in rows("RY06_FORCE ")[-2:]):return False
+   px,_,pz=q["pos"]
+   if not stop_on_impact and ((sign==1 and pz>=z) or (sign==-1 and pz<=z)):return True
+   desired=math.atan2(sign*(x-px),sign*(z-pz))
+   error=math.atan2(math.sin(desired-q["yaw"]),math.cos(desired-q["yaw"]))
+   want=("a" if error*sign>0 else "d") if abs(error)>.065 and abs(q["speed"])>.35 else None
+   if want!=steer:
+    if steer:key("keyup",steer)
+    if want:key("keydown",want)
+    steer=want
+   wait_ticks(6)
+ finally:
+  if steer:key("keyup",steer)
+  key("keyup",button)
+ return False
+
 def engage():
  reset()
  tap("f");wait_ticks(6)
@@ -143,25 +168,38 @@ try:
  report("high_kick_contact",any("clip=high_kick_" in l for l in rows("RY03_HIT ")[n:]))
  report("high_kick_physical_launch",any("target=toybox.brace action=" in l for l in rows("RY06_LAUNCH ")[launches:]))
  shot("high_kick")
- # Genuine crash, separation, rear impact, repeated front / rear until failed.
+ # Concentrated real front impacts with backing distance and manual-key steering.
  reset();tap("c");wait_ticks(60);enter();shot("car_intact")
  start=len(rows("RY06_CRUSH "));stages=len(rows("RY04_STAGE "))
- for attempt in range(6):
-  for direction in ("w","s"):
-   hold([direction],360 if attempt<2 else 480);hold(["space"],72)
-   if drive_row()["hp"]<=0 or any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
-  if drive_row()["hp"]<=0 or any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
+ for attempt in range(7):
+  hit=drive_toward("w",7,9,540,True)
+  hold(["space"],60)
+  print("RY06_ROUTE attempt",attempt,"hit",hit,"state",drive_row(),flush=True)
+  if any("failed=true" in l for l in rows("RY06_FORCE ")[-3:]):break
+  if attempt==0:
+   n=len(rows("RY06_CRUSH "))
+   hold(["w"],90)
+   report("held_throttle_no_extra_damage",len(rows("RY06_CRUSH "))==n)
+   hold(["space"],60)
+  drive_toward("s",7,-6,540)
+  hold(["space"],60)
+ front=[l for l in rows("RY06_CRUSH ")[start:] if "region=front " in l]
+ report("repeated_front_contacts",len(front)>=3)
+ report("terminal_visual_stage",any("stage=5 " in l for l in front))
  report("genuine_deep_stage",any(re.search(r"stage=[345] ",l) for l in rows("RY04_STAGE ")[stages:]))
  report("glass_transition",any("windshield" in l or "rear_window" in l for l in rows("RY06_COMPONENT ")))
  report("wheel_transition",any("id=wheel_" in l for l in rows("RY06_COMPONENT ")))
  report("genuine_component_debris",bool(rows("RY06_DETACH ")))
  report("new_audio_contact_events",any(any(c in l for c in ("buckle","glass","detach","engine_cutout")) for l in rows("RY06_AUDIO_START ")))
- set_view("front");wait_ticks(18);shot("wreck_front")
- set_view("rear");wait_ticks(18);shot("wreck_rear")
+ frame_start=len(rows("RY06_FRAMING "))
+ for side in ("front","left","rear","right"):
+  set_view(side);wait_ticks(18);shot("wreck_"+side)
+ frame_rows=rows("RY06_FRAMING ")[frame_start:]
+ report("four_hud_safe_views",all(any("side="+side+" " in l and "visible=12 total=12 frame_ok=true" in l for l in frame_rows) for side in ("front","left","rear","right")))
  set_view("chase")
  n=len(rows("RY06_FORCE "));hold(["w"],90);hold(["s"],90);hold(["space"],90)
  failed=[l for l in rows("RY06_FORCE ")[n:] if "failed=true" in l and ("throttle=1.0" in l or "throttle=-1.0" in l)]
- report("terminal_zero_propulsion",bool(failed) and all("thrust_N=0.0" in l or "thrust_N=-0.0" in l for l in failed))
+ report("terminal_zero_propulsion",bool(failed) and any("throttle=1.0" in l for l in failed) and any("throttle=-1.0" in l for l in failed) and all("thrust_N=0.0" in l or "thrust_N=-0.0" in l for l in failed))
  baseline=len(rows("RY02_EXIT"));tap("e");wait_ticks(90)
  report("exit_after_damage",len(rows("RY02_EXIT"))>baseline)
  reset()
