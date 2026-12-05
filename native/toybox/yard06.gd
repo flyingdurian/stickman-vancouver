@@ -27,6 +27,11 @@ var support_anchors:Dictionary={}
 var state_audio:Dictionary={}
 var last_scrape_tick:=-999
 var inspection_fov:=75.0
+var inspection_up:=Vector3.UP
+var inspection_mode:="requested"
+var inspection_visible:=0
+var inspection_total:=12
+var inspection_frame_ok:=false
 var impact_episode:Dictionary={}
 var contact_left:Dictionary={}
 var velocity_history:Array[Vector3]=[]
@@ -468,6 +473,15 @@ func drive(dt:float,move:Vector3) -> void:
 		breakthrough=true
 		print("RY03_BREAKTHROUGH speed=",v," approach=",approach_speed," pos=",car.position," hp=",car_hp)
 
+# Log only successful, actual inventory transactions from the inherited authority.
+func buy_equip(id:String) -> bool:
+	var before:=cash
+	var previously_owned:=owned.has(id)
+	var ok:=super.buy_equip(id)
+	if ok:
+		print("RY06_PURCHASE id=",id," new=",not previously_owned," spent=",before-cash," cash=",cash," equipped=",equipped.values().has(id))
+	return ok
+
 func _physics_process(dt:float) -> void:
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
@@ -477,6 +491,8 @@ func _physics_process(dt:float) -> void:
 			child.visible=not seated and not inspect_car and player.global_position.distance_to(car.global_position)<3.5
 	if not inspect_car:
 		camera.fov=75.0
+	elif inspection_mode!="requested" or inspection_visible<inspection_total or not inspection_frame_ok:
+		bottom_line.text="Inspection: "+inspection_mode+" • "+str(inspection_visible)+"/"+str(inspection_total)+" clear samples • X next view"
 	if seated:
 		toast.text="FRONT %d  |  REAR %d\nLEFT %d  |  RIGHT %d" % [last_stage.get("front",0),last_stage.get("rear",0),last_stage.get("side_L",0),last_stage.get("side_R",0)]
 	if seated and wreck.failed:
@@ -1400,6 +1416,8 @@ func update_inspection_camera() -> void:
 		var best:=-INF
 		var best_position:=target+Vector3.UP*8+dir*3
 		var best_fov:=75.0
+		var best_up:=Vector3.UP
+		var best_mode:="requested"
 		var best_visible:=-1
 		var best_frame:=false
 		var best_rect:=Rect2()
@@ -1455,12 +1473,70 @@ func update_inspection_camera() -> void:
 							break
 					if complete:
 						break
+		# Do not conceal walls or detached parts. When a requested face is
+		# physically occluded, find a genuinely clear elevated whole-body
+		# alternative, label it explicitly, and preserve requested-face evidence.
+		var requested_visible:=best_visible
+		var requested_frame:=best_frame
+		if best_visible<anchors.size() or not best_frame:
+			var overview:Array[Vector3]=[]
+			for x in [-.72,0.0,.72]:
+				for z in [-.72,-.24,.24,.72]:
+					overview.append(target+basis*Vector3(float(x)*half.x,half.y*.68,float(z)*half.z))
+			var fallback_best:=-INF
+			for height in [5.8,7.5,9.5,11.5]:
+				for angle in [0.0,30.0,-30.0,60.0,-60.0,90.0,-90.0,180.0]:
+					var orbit:=dir.rotated(Vector3.UP,deg_to_rad(angle))
+					var candidate:=target+basis*(orbit*1.05+Vector3.UP*float(height))
+					var clearance:=PhysicsShapeQueryParameters3D.new()
+					clearance.shape=probe
+					clearance.transform=Transform3D(Basis.IDENTITY,candidate)
+					clearance.collision_mask=3
+					clearance.exclude=exclude
+					if not space.intersect_shape(clearance,1).is_empty():
+						continue
+					var visible:=0
+					for point in overview:
+						var ray:=PhysicsRayQueryParameters3D.create(candidate,point,3,exclude)
+						ray.hit_from_inside=true
+						if space.intersect_ray(ray).is_empty():
+							visible+=1
+					var up:=basis*dir
+					camera.global_position=candidate
+					camera.look_at(target,up)
+					for fov in [55.0,65.0,78.0]:
+						camera.fov=fov
+						var lo:=Vector2(INF,INF)
+						var hi:=Vector2(-INF,-INF)
+						var behind:=false
+						for corner in corners:
+							behind=behind or camera.is_position_behind(corner)
+							var pixel:=camera.unproject_position(corner)
+							lo=lo.min(pixel)
+							hi=hi.max(pixel)
+						var frame:=Rect2(lo,hi-lo)
+						var fits:=not behind and safe.encloses(frame)
+						var score:=float(visible)*100+(60 if fits else 0)-absf(angle)*.1-absf(float(height)-7.5)
+						if visible==overview.size() and fits and score>fallback_best:
+							fallback_best=score
+							best_visible=visible
+							best_frame=fits
+							best_position=candidate
+							best_fov=fov
+							best_rect=frame
+							best_up=up
+							best_mode="elevated alternative"
 		inspection_cached=best_position
 		inspection_aim=target
+		inspection_up=best_up
+		inspection_mode=best_mode
+		inspection_visible=best_visible
+		inspection_total=anchors.size()
+		inspection_frame_ok=best_frame
 		inspection_fov=best_fov
 		if trace_mode and (changed or inspection_last_visible!=best_visible or tick%30==0):
-			print("RY06_FRAMING tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," frame_ok=",best_frame," rect=",best_rect," fov=",best_fov," local_bounds=",bounds)
+			print("RY06_FRAMING tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," frame_ok=",best_frame," rect=",best_rect," fov=",best_fov," local_bounds=",bounds," requested_visible=",requested_visible," requested_frame=",requested_frame," mode=",best_mode)
 		inspection_last_visible=best_visible
 	camera.global_position=inspection_cached
 	camera.fov=inspection_fov
-	camera.look_at(inspection_aim)
+	camera.look_at(inspection_aim,inspection_up)
