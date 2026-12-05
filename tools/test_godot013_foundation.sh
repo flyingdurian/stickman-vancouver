@@ -155,6 +155,7 @@ if [ "${ENGINE013_GRAPHICAL:-0}" = 1 ]; then
   set -e
   echo "ENGINE013_GRAPHICAL_GATE main=$main_rc regression=$regression_rc"
   if [ "$main_rc" != 0 ] || [ "$regression_rc" != 0 ]; then exit 1; fi
+  python3 "$root/tools/check_engine013_candidate.py" "$out"
 else
   echo "ENGINE013_INTEGRATION_IMPORT_ONLY no export, no normal-control or creative gate claimed"
 fi
@@ -197,6 +198,7 @@ if [ "${ENGINE013_EXPORT:-0}" = 1 ]; then
     exit 1
   fi
   python3 "$root/tools/check_engine013_candidate.py" "$out/exported_controls"
+  python3 "$root/tools/package_engine013_windows.py" "$out" "$root/builds/engine013-candidate" "$ENGINE013_APPROVED_SOURCE"
   printf '%s\n' "$ENGINE013_APPROVED_SOURCE" > "$out/CANDIDATE_SOURCE"
   echo "ENGINE013_EXPORT_ENGINEERING_PASS (Windows export, Linux runtime only; independent QA pending)"
 fi
