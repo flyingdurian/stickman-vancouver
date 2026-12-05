@@ -100,7 +100,7 @@ func register_source(body:RigidBody3D,kind:String) -> void:
 	var id:=body.get_instance_id()
 	if sources.has(id):
 		return
-	sources[id]=body
+	sources[id]=kind
 	previous[id]=body.linear_velocity
 	body.set_meta("ry07_source_kind",kind)
 	body.contact_monitor=true
@@ -143,6 +143,8 @@ func exited(other:Node,source:int) -> void:
 func record_impact(body_id:int,impulse:Vector3,relative:Vector3,point:Vector3,normal:Vector3,source_id:int) -> void:
 	if queue.size()>=256 or not sources.has(source_id):
 		return
+	if not is_instance_id_valid(body_id):
+		return
 	var other:=instance_from_id(body_id) as Node3D
 	if not is_instance_valid(other):
 		return
@@ -163,7 +165,9 @@ func step(now:int) -> void:
 	queue.clear()
 	for key in grouped:
 		var e:Dictionary=grouped[key]
-		var source:RigidBody3D=sources.get(int(e.source))
+		if not sources.has(int(e.source)) or not is_instance_id_valid(int(e.source)) or not is_instance_id_valid(int(e.other)):
+			continue
+		var source:=instance_from_id(int(e.source)) as RigidBody3D
 		var other:=instance_from_id(int(e.other)) as Node3D
 		if not is_instance_valid(source) or not is_instance_valid(other):
 			continue
@@ -208,12 +212,13 @@ func step(now:int) -> void:
 		elif float(m.energy)>=float(threshold.damaged_j) and m.stage=="intact":
 			stage_module(str(e.module),"damaged",point)
 	for id in sources.keys():
-		var body:RigidBody3D=sources[id]
-		if is_instance_valid(body):
-			previous[id]=body.linear_velocity
-		else:
-			sources.erase(id)
-			previous.erase(id)
+		if is_instance_id_valid(int(id)):
+			var body:=instance_from_id(int(id)) as RigidBody3D
+			if is_instance_valid(body) and not body.is_queued_for_deletion():
+				previous[id]=body.linear_velocity
+				continue
+		sources.erase(id)
+		previous.erase(id)
 
 func stage_module(id:String,state:String,point:Vector3) -> void:
 	var m:Dictionary=modules[id]

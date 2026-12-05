@@ -551,7 +551,7 @@ func acquire_grip(tip:Vector3) -> bool:
 		grip_joint.global_position=point
 		grip_joint.node_a=grip_joint.get_path_to(grip_anchor)
 		grip_joint.node_b=grip_joint.get_path_to(grip_body)
-		grip_joint.set_param(PinJoint3D.PARAM_IMPULSE_CLAMP,8.0)
+		# Jolt ignores pin impulse clamps. Bound anchor travel, hold duration and separation instead.
 		grip_target=a
 		grip_local=grip_body.to_local(point)
 		grip_heading=commit_heading
