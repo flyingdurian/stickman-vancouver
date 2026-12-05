@@ -167,6 +167,22 @@ func hide_original_nodes(names:Array) -> void:
 		if is_instance_valid(node):
 			node.hide()
 
+# Yard05 retains stale module_records for children removed on stage swaps.
+# Keep the authoritative ledger limited to currently attached live nodes.
+# Purge old bindings before the inherited installer queues their meshes.
+func install_module(region:String,record:Dictionary) -> void:
+	for node_id in module_records.keys():
+		var old:Dictionary=module_records[node_id]
+		var node=old.get("node")
+		if str(old.get("region",""))==region or not is_instance_valid(node) or not node.is_inside_tree() or node.is_queued_for_deletion():
+			module_records.erase(node_id)
+	var current:Array[Node3D]=[]
+	for node in module_nodes.get(region,[]):
+		if is_instance_valid(node) and node.is_inside_tree() and node.get_parent()!=null and not node.is_queued_for_deletion():
+			current.append(node)
+	module_nodes[region]=current
+	super.install_module(region,record)
+
 func set_independent_component(key:String,record:Dictionary,stage:int) -> void:
 	if detached_components.has(key) or int(component_state.get(key,-1))>=stage:
 		return
@@ -191,7 +207,8 @@ func detach_component(key:String,dir:Vector3) -> void:
 	for node_id in ids:
 		if module_records.has(node_id):
 			var record:Dictionary=module_records[node_id]
-			if is_instance_valid(record.node) and not lost_parts.has(node_id):
+			var node=record.node
+			if is_instance_valid(node) and node.is_inside_tree() and node.get_parent()!=null and not node.is_queued_for_deletion() and not lost_parts.has(node_id) and module_nodes.get(record.region,[]).has(node):
 				live.append(node_id)
 	if live.is_empty():
 		return
@@ -207,6 +224,7 @@ func detach_component(key:String,dir:Vector3) -> void:
 	body.continuous_cd=true
 	body.global_transform=Transform3D(first.global_basis.orthonormalized(),first.global_position)
 	var count:=0
+	var moved:=0
 	for node_id in live:
 		var record:Dictionary=module_records[node_id]
 		var node:Node3D=record.node
@@ -221,9 +239,18 @@ func detach_component(key:String,dir:Vector3) -> void:
 			body.add_child(collision)
 			collision.transform=local_transform*Transform3D(Basis.IDENTITY,v_from(proxy.center_m))
 			count+=1
-		module_nodes[record.region].erase(node)
 		node.reparent(body,true)
+		if node.get_parent()!=body:
+			push_error("RY06 failed live component reparent "+str(node_id))
+			continue
+		module_nodes[record.region].erase(node)
+		module_records.erase(node_id)
 		lost_parts[node_id]=true
+		moved+=1
+	if moved==0:
+		body.queue_free()
+		push_error("RY06 no live mesh moved for "+key)
+		return
 	# Reserve future descendants even when they are absent in the current mesh.
 	for node_id in ids:
 		lost_parts[node_id]=true
@@ -233,6 +260,7 @@ func detach_component(key:String,dir:Vector3) -> void:
 	if key.begins_with("wheel") and wreck.lose_wheel(key):
 		print("RY06_WHEEL_LOSS id=",key," missing=",wreck.missing_wheels.size()," tick=",tick)
 	if count==0:
+		push_error("RY06 detached component has no authored proxy "+key)
 		shape_box(body,Vector3(.12,.12,.12))
 	body.add_collision_exception_with(car)
 	car.add_collision_exception_with(body)
@@ -248,7 +276,7 @@ func detach_component(key:String,dir:Vector3) -> void:
 	body.angular_velocity=Vector3(.8,1.2,.5)
 	print("RY06_DEBRIS_POLICY id=",key," owner_exception=",not key.begins_with("wheel")," mass=",body.mass," layer=",body.collision_layer," mask=",body.collision_mask)
 	part_debris.append(body)
-	print("RY06_DETACH component=",key," body=",body.name," tick=",tick," shapes=",count)
+	print("RY06_DETACH component=",key," body=",body.name," tick=",tick," shapes=",count," moved=",moved)
 	print("RY04_DETACH part=",key," count=",part_debris.size())
 	if key.begins_with("door"):
 		play_new("detach_door")

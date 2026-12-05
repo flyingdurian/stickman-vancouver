@@ -138,13 +138,13 @@ unzip -q "$editor" -d bin
 engine="$work/bin/Godot_v${version}_linux.x86_64"
 chmod +x "$engine"
 "$engine" --headless --path "$work/project" --editor --import --quit 2>&1 | tee "$out/import.log"
-if grep -E 'SCRIPT ERROR|Parse Error' "$out/import.log"; then exit 1; fi
+if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/import.log"; then exit 1; fi
 timeout 60 "$engine" --headless --path "$work/project" -- --toybox-test 2>&1 | tee "$out/runtime.log"
 grep -q 'TOYBOX_RESULT pass=true' "$out/runtime.log"
-if grep -E 'SCRIPT ERROR|Parse Error' "$out/runtime.log"; then exit 1; fi
+if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/runtime.log"; then exit 1; fi
 "$engine" --headless --path "$work/project" --script res://test_yard06_condition.gd 2>&1 | tee "$out/condition.log"
 grep -q 'RY06_FOUNDATION_RESULT passed=26 total=26' "$out/condition.log"
-if grep -E 'SCRIPT ERROR|Parse Error' "$out/condition.log"; then exit 1; fi
+if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/condition.log"; then exit 1; fi
 if [ "${ENGINE013_GRAPHICAL:-0}" = 1 ]; then
   set +e
   xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_internal.py" "$engine" "$work/project" "$out" 2>&1 | tee "$out/graphical.log"

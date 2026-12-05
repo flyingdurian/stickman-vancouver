@@ -497,14 +497,18 @@ try:
    if matched or num(rows("FEEL_WALK ")[-1],"brace_hp")<=0 or num(rows("FEEL_WALK ")[-1],"hp")<=0:break
   if matched:shot("injury_comparison");break
  report("functional_injury_contrast",matched)
- # Separate ordinary-input encounters for the non-brawler tiers, retaining
- # brawler evidence from earlier trials. Never enable aggression by injection.
- for target,side in [("toybox.rebound","d"),("toybox.rare_showboat","a")]:
-  reset()
-  # Detour around Brace, then close on the observed live actor position.
-  hold([side],43);wait_ticks(10)
-  if not walk_to(lambda:actor_position(target),.75,180):continue
-  tap("f");wait_ticks(6)
+ # Explicit complete cycle for every tier, independent of the injury trial.
+ # A successful parry interrupts the brawler, so it cannot count as a
+ # completed windup/recovery cycle. Never enable aggression by injection.
+ for target,side in [("toybox.brace",None),("toybox.rebound","d"),("toybox.rare_showboat","a")]:
+  if side is None:
+   engage()
+  else:
+   reset()
+   # Detour around Brace, then close on the observed live actor position.
+   hold([side],43);wait_ticks(10)
+   if not walk_to(lambda:actor_position(target),.75,180):continue
+   tap("f");wait_ticks(6)
   for attack in range(3):
    tap("j" if attack!=1 else "l");wait_ticks(45)
    if any("player->"+target+" " in l for l in rows("TOYBOX_CONTACT player->")[-3:]):break
@@ -512,7 +516,6 @@ try:
   # Observe actual windup/commit/recovery and permit ordinary follow-up.
   wait_ticks(100);tap("q");wait_ticks(45);walk_to(lambda:actor_position(target),.78,65)
   tap("j");wait_ticks(100);shot("npc_"+target.split(".")[-1])
- report("npc_commitment_fairness",npc_fairness(read().splitlines()))
  # Earn progression with ordinary attacks and pickups, no injected balance.
  engage()
  for attempt in range(18):
@@ -531,6 +534,7 @@ try:
  n=len(rows("RY04_PADDLE "));r=len(rows("RY05_RECOVERY "));tap("k");wait_ticks(80)
  report("paddle_contact_after_reset",any("contact=true" in l for l in rows("RY04_PADDLE ")[n:]))
  report("paddle_recovery",any("extra_ms=150" in l for l in rows("RY05_RECOVERY ")[r:]));shot("paddle")
+ report("npc_commitment_fairness",npc_fairness(read().splitlines()))
  contacts=rows("TOYBOX_CONTACT player->");hits=rows("RY03_HIT ")
  report("single_contact_authority",bool(contacts) and len(contacts)==len(hits))
 except Exception as e:
@@ -544,7 +548,7 @@ finally:
   try:recorder.wait(timeout=20)
   except subprocess.TimeoutExpired:recorder.terminate();recorder.wait(timeout=10)
  capture_log.close();f.close();data=read();print(data,flush=True)
- report("no_script_errors","SCRIPT ERROR" not in data and "Parse Error" not in data)
+ report("no_script_errors",not re.search(r"(?m)^(?:SCRIPT ERROR|ERROR:|Parse Error)",data) and "GDScript backtrace" not in data)
  report("no_shutdown_leak","instances leaked" not in data and "resources still in use" not in data)
  (root/"controls-results.json").write_text(json.dumps(results,indent=2))
  print("FEEL_REGRESSION_RESULT",json.dumps(results),flush=True)

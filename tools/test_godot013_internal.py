@@ -244,7 +244,7 @@ finally:
   except subprocess.TimeoutExpired:recorder.terminate();recorder.wait(timeout=10)
  capture_log.close();f.close()
  data=read();print(data,flush=True)
- report("no_script_errors","SCRIPT ERROR" not in data and "Parse Error" not in data)
+ report("no_script_errors",not re.search(r"(?m)^(?:SCRIPT ERROR|ERROR:|Parse Error)",data) and "GDScript backtrace" not in data)
  report("no_shutdown_leak","instances leaked" not in data and "resources still in use" not in data)
  (root/"controls-results.json").write_text(json.dumps(results,indent=2))
  print("FEEL_CONTROL_RESULT",json.dumps(results),flush=True)
