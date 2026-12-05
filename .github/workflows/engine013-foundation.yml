@@ -1,0 +1,20 @@
+name: ENGINE-013 foundation (not a release)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/engine-013-rainline-06]
+    paths:
+      - 'native/toybox/yard06*'
+      - 'native/toybox/test_yard06*'
+      - 'tools/test_godot013_foundation.sh'
+      - '.github/workflows/engine013-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Import and validate actual Godot source and deterministic fixtures
+        run: bash tools/test_godot013_foundation.sh
