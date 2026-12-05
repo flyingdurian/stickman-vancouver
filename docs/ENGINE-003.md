@@ -1,0 +1,9 @@
+# ENGINE-003 — lab 0.3 camera and movement
+Status: implemented and sampled in Chromium; creative approval pending. Base: lab 0.2 blob 0dd517f2c7552e28205ae0c5e09b560da135a536.
+Feedback: camera clips into buildings, broad unnatural gait, city insufficiently recognizable.
+New build: builds/stickman_sandbox_03.html. Controls unchanged.
+Camera: segment-vs-expanded building AABB, retract immediately, extend gradually, elevated fallback when compressed, aim at avatar focus. Tests: 960 valid samples beside existing buildings across 16 angles, 0 camera positions inside buildings, 0 obstructed camera rays, 0 focus points behind near plane. Short walking input test passed; no observed JS page errors. Tested using injected HTML in Chromium; not a comprehensive browser or gameplay test.
+Locomotion: player gait phase based on displacement, closer arms, opposing swings, lifted feet, head bob, player facing eased. Existing attack/dodge/down poses retained. Street signage is illustrative, not accurate Vancouver cartography.
+Limitations: software painter renderer still has depth-sort artifacts; landmarks and other props are not included in camera collider list; no animation rig, active ragdoll, or production audio added. No claim of full Vancouver recognition. Existing save persistence limitations remain.
+Next native-engine gate: Godot 4 project with camera spring arm, physical collision shapes, locomotion and imported GLB rig; preserve contracts/interfaces.md v0.3 as interchange and verify axis conversion. Validate native runtime before claiming release. Lead owns integration and runtime code, ART-001 and AUDIO-001 deliver in their separate branches and do not need to modify this lab.
+Release review: walk along building edges, orbit with Q/R and mouse, drive past walls, compare idle/walk/run, report remaining camera occlusion and gait issues. Creative director need not approve temporary lab as final art.

@@ -1,0 +1,235 @@
+{
+  "description": "Offline illustrative sequence, not gameplay capture; duplicated mono, no limiter/normalization",
+  "master_db": -3,
+  "duration_s": 34,
+  "events": [
+    {
+      "at_s": 0.6,
+      "asset_id": "AUDIO-005.body_light.01",
+      "gain_db": -5,
+      "duration_s": 0.34
+    },
+    {
+      "at_s": 0.625,
+      "asset_id": "AUDIO-006.buckle_moderate.01",
+      "gain_db": -9,
+      "duration_s": 0.52
+    },
+    {
+      "at_s": 0.7,
+      "asset_id": "AUDIO-006.glass_crack.01",
+      "gain_db": -12,
+      "duration_s": 0.24
+    },
+    {
+      "at_s": 3.2,
+      "asset_id": "AUDIO-005.body_heavy.01",
+      "gain_db": -5,
+      "duration_s": 0.65
+    },
+    {
+      "at_s": 3.225,
+      "asset_id": "AUDIO-006.buckle_severe.01",
+      "gain_db": -9,
+      "duration_s": 0.78
+    },
+    {
+      "at_s": 3.3000000000000003,
+      "asset_id": "AUDIO-006.glass_shatter.01",
+      "gain_db": -12,
+      "duration_s": 0.88
+    },
+    {
+      "at_s": 3.4200000000000004,
+      "asset_id": "AUDIO-006.detach_door.01",
+      "gain_db": -12,
+      "duration_s": 0.7
+    },
+    {
+      "at_s": 6.5,
+      "asset_id": "AUDIO-005.body_heavy.01",
+      "gain_db": -5,
+      "duration_s": 0.65
+    },
+    {
+      "at_s": 6.525,
+      "asset_id": "AUDIO-006.buckle_terminal.01",
+      "gain_db": -9,
+      "duration_s": 1.08
+    },
+    {
+      "at_s": 6.72,
+      "asset_id": "AUDIO-006.detach_wheel.01",
+      "gain_db": -12,
+      "duration_s": 0.83
+    },
+    {
+      "at_s": 8.7,
+      "asset_id": "AUDIO-006.mechanical_fail.01",
+      "gain_db": -7,
+      "duration_s": 0.58
+    },
+    {
+      "at_s": 9.6,
+      "asset_id": "AUDIO-006.sputter_loop.01",
+      "gain_db": -10,
+      "duration_s": 2.0
+    },
+    {
+      "at_s": 11.6,
+      "asset_id": "AUDIO-006.engine_cutout.01",
+      "gain_db": -6,
+      "duration_s": 0.85
+    },
+    {
+      "at_s": 12.8,
+      "asset_id": "AUDIO-006.scrape_loop.01",
+      "gain_db": -12,
+      "duration_s": 2.3
+    },
+    {
+      "at_s": 13.2,
+      "asset_id": "AUDIO-006.drag_loop.01",
+      "gain_db": -12,
+      "duration_s": 1.9
+    },
+    {
+      "at_s": 15.5,
+      "asset_id": "AUDIO-006.rattle_loop.01",
+      "gain_db": -15,
+      "duration_s": 1.8
+    },
+    {
+      "at_s": 17.6,
+      "asset_id": "AUDIO-006.detach_hood.01",
+      "gain_db": -8,
+      "duration_s": 0.66
+    },
+    {
+      "at_s": 19.0,
+      "asset_id": "AUDIO-005.pin_tap.01",
+      "gain_db": -6,
+      "duration_s": 0.2
+    },
+    {
+      "at_s": 19.16,
+      "asset_id": "AUDIO-005.pin_tap.02",
+      "gain_db": -6,
+      "duration_s": 0.2
+    },
+    {
+      "at_s": 19.34,
+      "asset_id": "AUDIO-005.wood_cascade.01",
+      "gain_db": -5,
+      "duration_s": 0.48
+    },
+    {
+      "at_s": 21.1,
+      "asset_id": "AUDIO-006.plant_step.01",
+      "gain_db": -9,
+      "duration_s": 0.19
+    },
+    {
+      "at_s": 21.45,
+      "asset_id": "AUDIO-006.weight_shift.01",
+      "gain_db": -10,
+      "duration_s": 0.28
+    },
+    {
+      "at_s": 21.7,
+      "asset_id": "AUDIO-006.high_kick.01",
+      "gain_db": -2,
+      "duration_s": 0.4
+    },
+    {
+      "at_s": 21.75,
+      "asset_id": "AUDIO-006.launch_accent.01",
+      "gain_db": -9,
+      "duration_s": 0.36
+    },
+    {
+      "at_s": 22.45,
+      "asset_id": "AUDIO-004.fall.01",
+      "gain_db": -6,
+      "duration_s": 0.62
+    },
+    {
+      "at_s": 24.0,
+      "asset_id": "AUDIO-006.plant_step.02",
+      "gain_db": -9,
+      "duration_s": 0.19
+    },
+    {
+      "at_s": 24.2,
+      "asset_id": "AUDIO-004.punch.01",
+      "gain_db": -4,
+      "duration_s": 0.34
+    },
+    {
+      "at_s": 24.54,
+      "asset_id": "AUDIO-004.punch.02",
+      "gain_db": -4,
+      "duration_s": 0.34
+    },
+    {
+      "at_s": 25.0,
+      "asset_id": "AUDIO-005.kick.01",
+      "gain_db": -4,
+      "duration_s": 0.34
+    },
+    {
+      "at_s": 25.03,
+      "asset_id": "AUDIO-006.finisher_jjk.01",
+      "gain_db": -9,
+      "duration_s": 0.3
+    },
+    {
+      "at_s": 26.9,
+      "asset_id": "AUDIO-006.plant_step.03",
+      "gain_db": -9,
+      "duration_s": 0.19
+    },
+    {
+      "at_s": 27.1,
+      "asset_id": "AUDIO-004.punch.01",
+      "gain_db": -4,
+      "duration_s": 0.34
+    },
+    {
+      "at_s": 27.56,
+      "asset_id": "AUDIO-005.kick.02",
+      "gain_db": -4,
+      "duration_s": 0.34
+    },
+    {
+      "at_s": 27.59,
+      "asset_id": "AUDIO-006.finisher_jl.01",
+      "gain_db": -9,
+      "duration_s": 0.28
+    },
+    {
+      "at_s": 29.1,
+      "asset_id": "AUDIO-003.guard.01",
+      "gain_db": -4,
+      "duration_s": 0.3053125
+    },
+    {
+      "at_s": 30.3,
+      "asset_id": "AUDIO-005.resisted.01",
+      "gain_db": -4,
+      "duration_s": 0.18
+    },
+    {
+      "at_s": 31.3,
+      "asset_id": "AUDIO-005.immune.01",
+      "gain_db": -5,
+      "duration_s": 0.15
+    },
+    {
+      "at_s": 32.3,
+      "asset_id": "AUDIO-003.miss.01",
+      "gain_db": -8,
+      "duration_s": 0.2620208333333333
+    }
+  ]
+}
