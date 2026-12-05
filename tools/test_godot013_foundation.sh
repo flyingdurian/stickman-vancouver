@@ -154,7 +154,49 @@ if [ "${ENGINE013_GRAPHICAL:-0}" = 1 ]; then
   regression_rc=${PIPESTATUS[0]}
   set -e
   echo "ENGINE013_GRAPHICAL_GATE main=$main_rc regression=$regression_rc"
-  test "$main_rc" = 0 && test "$regression_rc" = 0
+  if [ "$main_rc" != 0 ] || [ "$regression_rc" != 0 ]; then exit 1; fi
 else
   echo "ENGINE013_INTEGRATION_IMPORT_ONLY no export, no normal-control or creative gate claimed"
+fi
+
+# Explicitly requested internal candidate export; never publish or promote on
+# the source smoke alone. Lead must approve the separate completeness matrix.
+if [ "${ENGINE013_EXPORT:-0}" = 1 ]; then
+  test "${ENGINE013_GRAPHICAL:-0}" = 1
+  test -n "${ENGINE013_APPROVED_SOURCE:-}"
+  test "$(git -C "$root" rev-parse HEAD)" = "$ENGINE013_APPROVED_SOURCE"
+  # Require exact source-run and targeted completeness evidence. These are
+  # machine-readable results, not a substitute for independent QA.
+  python3 "$root/tools/check_engine013_candidate.py" "$out"
+  templates="Godot_v${version}_export_templates.tpz"
+  curl -fsSL --retry 2 "$url/$templates" -o "$templates"
+  grep -F "$templates" SHA512-SUMS.txt | sha512sum --check --strict -
+  mkdir -p "$HOME/.local/share/godot/export_templates/4.5.1.stable"
+  unzip -q "$templates" -d "$work/template_unpack"
+  cp -r "$work/template_unpack/templates/." "$HOME/.local/share/godot/export_templates/4.5.1.stable/"
+  for target in Linux Windows; do
+    case "$target" in Linux) file=stickman_rainline_06.x86_64;; Windows) file=stickman_rainline_06.exe;; esac
+    mkdir -p "$out/$target"
+    "$engine" --headless --path "$work/project" --export-release "$target" "$out/$target/$file" 2>&1 | tee "$out/$target/export.log"
+    test -s "$out/$target/$file"
+    if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/$target/export.log"; then exit 1; fi
+  done
+  # Replay exact standalone Linux export; no --path pointing to editor source.
+  chmod +x "$out/Linux/stickman_rainline_06.x86_64"
+  mkdir -p "$out/exported_controls" "$out/exported_controls/regression"
+  timeout 60 "$out/Linux/stickman_rainline_06.x86_64" --headless -- --toybox-test 2>&1 | tee "$out/exported_controls/smoke.log"
+  grep -q 'TOYBOX_RESULT pass=true' "$out/exported_controls/smoke.log"
+  set +e
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_internal.py" "$out/Linux/stickman_rainline_06.x86_64" - "$out/exported_controls" 2>&1 | tee "$out/exported_controls/graphical.log"
+  export_main=${PIPESTATUS[0]}
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot013_regression.py" "$out/Linux/stickman_rainline_06.x86_64" - "$out/exported_controls/regression" 2>&1 | tee "$out/exported_controls/regression/graphical.log"
+  export_reg=${PIPESTATUS[0]}
+  set -e
+  if [ "$export_main" != 0 ] || [ "$export_reg" != 0 ]; then
+    echo "ENGINE013_EXPORT_HOLD main=$export_main regression=$export_reg"
+    exit 1
+  fi
+  python3 "$root/tools/check_engine013_candidate.py" "$out/exported_controls"
+  printf '%s\n' "$ENGINE013_APPROVED_SOURCE" > "$out/CANDIDATE_SOURCE"
+  echo "ENGINE013_EXPORT_ENGINEERING_PASS (Windows export, Linux runtime only; independent QA pending)"
 fi
