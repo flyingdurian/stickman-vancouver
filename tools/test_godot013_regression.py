@@ -1,0 +1,261 @@
+"""ENGINE-013 targeted carry-forward graphical regression; ordinary keyboard only, no state injection."""
+from pathlib import Path
+import os,subprocess,time,re,math,json,sys
+from PIL import ImageGrab
+import threading
+root=Path(sys.argv[3]).resolve()
+root.mkdir(parents=True,exist_ok=True)
+log=root/"controls.log"; exe=Path(sys.argv[1]); project=Path(sys.argv[2])
+f=log.open("w")
+p=subprocess.Popen([str(exe),"--path",str(project),"--resolution","960x540","--position","0,0","--max-fps","60","--audio-driver","Dummy","--","--feel-trace"],stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,LIBGL_ALWAYS_SOFTWARE="1"))
+results={}
+capture_log=(root/"capture.log").open("w")
+recorder=subprocess.Popen(["ffmpeg","-hide_banner","-loglevel","warning","-f","x11grab","-framerate","24","-video_size","960x540","-i",os.environ["DISPLAY"],"-c:v","libx264","-preset","ultrafast","-crf","25","-threads","2","-pix_fmt","yuv420p","-y",str(root/"gameplay.mp4")],stdout=capture_log,stderr=subprocess.STDOUT)
+def read():return log.read_text(errors="replace")
+def key(*a):subprocess.run(["xdotool",*a],check=True,stdout=subprocess.DEVNULL)
+def wait_for(fn,timeout=30):
+ end=time.monotonic()+timeout
+ while time.monotonic()<end:
+  if p.poll() is not None:raise RuntimeError("game exited "+str(p.returncode))
+  v=fn()
+  if v:return v
+  time.sleep(.025)
+ raise RuntimeError("timeout")
+def rows(tag):
+ return [l for l in read().splitlines() if l.startswith(tag)]
+def tick():
+ rr=re.findall(r"FEEL_(?:DRIVE|WALK) tick=(\d+)",read())
+ return int(rr[-1]) if rr else 0
+def hold(keys,ticks):
+ t=tick()
+ try:
+  for k in keys:key("keydown",k)
+  wait_for(lambda:tick()>=t+ticks)
+ finally:
+  for k in keys:key("keyup",k)
+def tap(k):key("keydown",k);time.sleep(.07);key("keyup",k)
+def wait_ticks(n):
+ t=tick();wait_for(lambda:tick()>=t+n)
+def report(k,v):
+ results[k]=bool(v);print("FEEL_TEST",k,bool(v),flush=True)
+def drive_row():
+ l=rows("FEEL_DRIVE")[-1]
+ xyz=tuple(map(float,re.search(r"pos=\(([^)]+)\)",l).group(1).split(",")))
+ def val(k):return float(re.search(k+r"=(-?[\d.eE+\-]+)",l).group(1))
+ return dict(pos=xyz,yaw=val("yaw"),speed=val("speed"),hp=val("hp"))
+def walk_row():
+ l=rows("FEEL_WALK")[-1]
+ return tuple(map(float,re.search(r"pos=\(([^)]+)\)",l).group(1).split(",")))
+def dist(a,b):return math.hypot(a[0]-b[0],a[2]-b[2])
+def ang(a,b):return abs(math.atan2(math.sin(a-b),math.cos(a-b)))
+def shot(name):
+ try:ImageGrab.grab().save(root/(name+".png"))
+ except Exception as e:print("SCREENSHOT",e)
+def reset():
+ tap("t");wait_ticks(60)
+def set_view(side):
+ names=["chase","front","left","rear","right"]
+ target=names.index(side)
+ for attempt in range(6):
+  current=int(re.search(r"index=(\d+)",rows("RY05_INSPECT_VIEW")[-1])[1])
+  if current==target:return
+  baseline=len(rows("RY05_INSPECT_VIEW"))
+  key("keydown","x")
+  try:wait_for(lambda:len(rows("RY05_INSPECT_VIEW"))>baseline,timeout=3)
+  finally:key("keyup","x")
+  wait_ticks(6)
+ raise RuntimeError("inspection view not acknowledged "+side)
+def inspection_ok(side,baseline):
+ records=[l for l in rows("RY05_INSPECT ")[baseline:] if "side="+side+" " in l]
+ return bool(records and "visible=6 total=6" in records[-1] and "side="+side+" " in rows("RY05_INSPECT_VIEW")[-1])
+def enter():
+ hold(["a"],90);hold(["s"],42);wait_ticks(18)
+ before=len(rows("FEEL_ENTER"))
+ tap("e");wait_for(lambda:len(rows("FEEL_ENTER"))>before)
+ wait_ticks(30)
+# Ordinary key steering based on observed pose, not runtime state mutation.
+def drive_toward(button,x,z,max_ticks,stop_on_impact=False):
+ start=tick(); n=len(rows("RY06_CRUSH ")); sign=1 if button=="w" else -1
+ key("keydown",button)
+ steer=None
+ try:
+  while tick()-start<max_ticks:
+   q=drive_row()
+   if stop_on_impact and len(rows("RY06_CRUSH "))>n:return True
+   if any("failed=true" in l for l in rows("RY06_FORCE ")[-2:]):return False
+   px,_,pz=q["pos"]
+   if not stop_on_impact and ((sign==1 and pz>=z) or (sign==-1 and pz<=z)):return True
+   desired=math.atan2(sign*(x-px),sign*(z-pz))
+   error=math.atan2(math.sin(desired-q["yaw"]),math.cos(desired-q["yaw"]))
+   want=("a" if error*sign>0 else "d") if abs(error)>.065 and abs(q["speed"])>.35 else None
+   if want!=steer:
+    if steer:key("keyup",steer)
+    if want:key("keydown",want)
+    steer=want
+   wait_ticks(6)
+ finally:
+  if steer:key("keyup",steer)
+  key("keyup",button)
+ return False
+
+def engage():
+ reset()
+ tap("f");wait_ticks(6)
+ hold(["w"],41);wait_ticks(15)
+def launch_key(k,shift=False,walk=False):
+ start=len(rows("RY06_COMMIT "))
+ if shift:key("keydown","Shift_L")
+ if walk:key("keydown","w")
+ try:
+  tap(k)
+  line=wait_for(lambda:rows("RY06_COMMIT ")[-1] if len(rows("RY06_COMMIT "))>start else None,timeout=5)
+  return int(re.search(r"tick=(\d+)",line)[1])
+ finally:
+  if shift:key("keyup","Shift_L")
+  if walk:key("keyup","w")
+def phase_input(button,started,delay=8):
+ if tick()<started+delay:wait_for(lambda:tick()>=started+delay,timeout=5)
+ n=len(rows("RY06_COMMIT "))
+ tap(button)
+ return int(re.search(r"tick=(\d+)",wait_for(lambda:rows("RY06_COMMIT ")[-1] if len(rows("RY06_COMMIT "))>n else None,timeout=5))[1])
+def ordinary_chain(sequence):
+ for attempt in range(3):
+  engage()
+  if attempt:hold(["w"],4*attempt);wait_ticks(12)
+  n=len(rows("RY04_COMBO ")); parries=len(rows("RY04_PARRY_SUCCESS"))
+  try:
+   t=launch_key(sequence[0])
+   for button in sequence[1:]:t=phase_input(button,t)
+   wait_ticks(65)
+  except RuntimeError:
+   continue
+  target=["light","light","heavy"] if sequence==["j","j","k"] else ["light","kick"]
+  for line in rows("RY04_COMBO ")[n:]:
+   match=re.search(r"sequence=(\[.*?\])",line)
+   if match and json.loads(match[1])==target and len(rows("RY04_PARRY_SUCCESS"))==parries:
+    shot("combo_"+"".join(sequence));return True
+ return False
+def num(line,k):return float(re.search(k+r"=(-?[\d.eE+\-]+)",line)[1])
+def vec(line,k):return tuple(map(float,re.search(k+r"=\(([^)]+)\)",line)[1].split(",")))
+def approach_brace(max_ticks=20):
+ l=rows("FEEL_WALK ")[-1];a=vec(l,"pos");b=vec(l,"brace")
+ dx=b[0]-a[0];dz=b[2]-a[2];d=math.hypot(dx,dz)
+ if d>1.02:
+  button=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
+  hold([button],min(max_ticks,max(6,int((d-.88)*18))))
+  wait_ticks(6)
+def fresh_parry():
+ engage();tap("j");wait_ticks(22)
+ n=len(rows("RY04_PARRY_SUCCESS"));base=len(rows("RY03_AI"))
+ for attempt in range(6):
+  def cue():
+   for l in rows("RY03_AI")[base:]:
+    m=re.search(r"actor=(\S+).*contact_at=(\d+)",l)
+    if m and int(m[2])>tick()+4:return m[1],int(m[2])
+  try:actor,at=wait_for(cue,timeout=7)
+  except RuntimeError:return None
+  if tick()<at-8:wait_for(lambda:tick()>=at-8)
+  hold(["b"],14)
+  if len(rows("RY04_PARRY_SUCCESS"))>n:return actor
+ return None
+def exitcar():
+ n=len(rows("RY02_EXIT"));tap("e");wait_for(lambda:len(rows("RY02_EXIT"))>n);wait_ticks(30)
+def click(x,y):
+ key("mousemove",str(x),str(y));key("click","1");wait_ticks(18)
+try:
+ wait_for(lambda:rows("TOYBOX_READY"))
+ window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
+ key("windowfocus",window);wait_ticks(60)
+ for trial in range(3):
+  reset();enter();a=drive_row();exitcar()
+  n=len(rows("RY02_ENTER"));tap("e");wait_for(lambda:len(rows("RY02_ENTER"))>n);wait_ticks(30)
+  b=drive_row();report("parked_cycle_"+str(trial),dist(a["pos"],b["pos"])<.12 and ang(a["yaw"],b["yaw"])<.06 and b["hp"]==100)
+ # Compare weak wall and cargo in an actual driving trial.
+ reset();enter()
+ if "hard=true" in rows("RY03_TARGET")[-1]:
+  tap("c");wait_ticks(60);enter()
+ n=len(rows("RY03_BREAKTHROUGH"));p0=len(rows("RY03_PANEL"));c0=len(rows("RY04_CARGO_EDGE"))
+ hold(["w"],186);wait_ticks(12)
+ report("weak_breakthrough",len(rows("RY03_BREAKTHROUGH"))>n)
+ report("weak_panel_movement",len(rows("RY03_PANEL"))-p0>=4)
+ hold(["space"],90);wait_ticks(120)
+ report("cargo_secondary",any("source=CascadeCrate" in l and re.search(r"target=CascadeCrate",l) for l in rows("RY04_CARGO_EDGE")[c0:]))
+ before=len(rows("TOYBOX_CAR_DAMAGE"));exitcar();wait_ticks(120)
+ report("weak_exit_stable",len(rows("TOYBOX_CAR_DAMAGE"))==before);shot("weak")
+ # Rear and bilateral side damage through ordinary controls, independently reset.
+ reset();enter()
+ n=len(rows("RY06_CRUSH "));hold(["s"],180);hold(["space"],60)
+ report("rear_contact",any("region=rear " in l for l in rows("RY06_CRUSH ")[n:]))
+ set_view("rear");wait_ticks(18);shot("rear");set_view("chase")
+ for region,steer in [("side_L","a"),("side_R","d")]:
+  reset();enter();n=len(rows("RY06_CRUSH "))
+  hold(["w",steer],126);hold(["w"],40);hold(["space"],60)
+  report("contact_"+region,any("region="+region+" " in l for l in rows("RY06_CRUSH ")[n:]))
+  n=len(rows("RY06_FORCE "));hold(["s",steer],42);hold(["space"],48)
+  report("steering_"+region,any(float(re.search(r"steering=([\d.]+)",l)[1])<.99 and "throttle=-1.0" in l for l in rows("RY06_FORCE ")[n:]))
+  set_view("left" if region=="side_L" else "right");wait_ticks(18);shot(region)
+ # Actual authored step and grounded contacts, not animation selection alone.
+ engage();base=len(rows("RY06_ROOT_END "))
+ key("keydown","w");wait_ticks(9)
+ try:tap("k");wait_ticks(48)
+ finally:key("keyup","w")
+ steps=[l for l in rows("RY06_ROOT_END ")[base:] if "clip=step_heavy_" in l]
+ report("step_heavy_bounded_root",any(.025<=math.hypot(vec(l,"actual_root_m")[0],vec(l,"actual_root_m")[2])<=.24 for l in steps));shot("step_heavy")
+ variants={"grounded_kick_L","grounded_strike_L","grounded_kick","grounded_strike"}
+ found=set()
+ for i in range(8):
+  reset()
+  if i%4>=2:tap("j");wait_ticks(45)
+  tap("f");wait_ticks(6);hold(["w"],41);wait_ticks(15)
+  n=len(rows("RY03_HIT "));focus=len(rows("RY05_GROUNDED_SELECT "))
+  tap("k");wait_ticks(48);approach_brace(22)
+  tap("l" if i%2==0 else "k");wait_ticks(60)
+  for l in rows("RY03_HIT ")[n:]:
+   m=re.search(r"grounded=true.*clip=(\S+)",l)
+   if m and m[1] in variants and any("focus=true" in q for q in rows("RY05_GROUNDED_SELECT ")[focus:]):
+    found.add(m[1]);shot("focus_"+m[1])
+  if found==variants:break
+ for v in sorted(variants):report("focus_"+v,v in found)
+ reset();n=len(rows("RY04_PARRY_SUCCESS"));expiry=len(rows("RY04_PARRY_EXPIRED"));tap("b");wait_ticks(30)
+ report("empty_parry_expires",len(rows("RY04_PARRY_SUCCESS"))==n and len(rows("RY04_PARRY_EXPIRED"))>expiry)
+ n=len(rows("RY04_COUNTER "));actor=fresh_parry();report("actual_parry",bool(actor))
+ if actor:approach_brace(12);tap("j");wait_ticks(45)
+ report("same_target_counter",bool(actor and any("target="+actor+" " in l for l in rows("RY04_COUNTER ")[n:])))
+ reset();hold(["a"],15);n=len(rows("RY03_EVADE"));tap("q");wait_ticks(32)
+ report("evade",len(rows("RY03_EVADE"))>n)
+ # Earn progression with ordinary attacks and pickups, no injected balance.
+ engage()
+ for attempt in range(18):
+  line=rows("FEEL_WALK ")[-1]
+  if num(line,"brace_hp")<=0 or num(line,"hp")<=0:break
+  approach_brace()
+  tap("k" if attempt%4==0 else "l" if attempt%4==1 else "j");wait_ticks(58)
+  if num(rows("FEEL_WALK ")[-1],"brace_hp")<=0:break
+ report("earned_defeat",num(rows("FEEL_WALK ")[-1],"brace_hp")<=0)
+ for _ in range(4):tap("e");wait_ticks(12);approach_brace(12)
+ tap("i");wait_ticks(20);shot("shop")
+ # Same purchase buttons documented by independent QA on prior HUD.
+ click(220,264);click(220,340);shot("purchase");tap("i");wait_ticks(36)
+ report("earned_paddle_purchase",any("gp.tool.puff" in l for l in rows("RY02_PURCHASE")+rows("RY02_SHOP")+rows("TOYBOX_PURCHASE")))
+ reset();tap("f");wait_ticks(6);hold(["w"],41);wait_ticks(15)
+ n=len(rows("RY04_PADDLE "));r=len(rows("RY05_RECOVERY "));tap("k");wait_ticks(80)
+ report("paddle_contact_after_reset",any("contact=true" in l for l in rows("RY04_PADDLE ")[n:]))
+ report("paddle_recovery",any("extra_ms=150" in l for l in rows("RY05_RECOVERY ")[r:]));shot("paddle")
+ contacts=rows("TOYBOX_CONTACT player->");hits=rows("RY03_HIT ")
+ report("single_contact_authority",bool(contacts) and len(contacts)==len(hits))
+except Exception as e:
+ print("FEEL_HARNESS_ERROR",repr(e),flush=True);results["harness_completed"]=False
+finally:
+ try:
+  tap("Escape");p.wait(timeout=12)
+ except Exception:p.terminate();p.wait(timeout=12);results["graceful_shutdown"]=False
+ if recorder.poll() is None:
+  recorder.send_signal(2)
+  try:recorder.wait(timeout=20)
+  except subprocess.TimeoutExpired:recorder.terminate();recorder.wait(timeout=10)
+ capture_log.close();f.close();data=read();print(data,flush=True)
+ report("no_script_errors","SCRIPT ERROR" not in data and "Parse Error" not in data)
+ report("no_shutdown_leak","instances leaked" not in data and "resources still in use" not in data)
+ (root/"controls-results.json").write_text(json.dumps(results,indent=2))
+ print("FEEL_REGRESSION_RESULT",json.dumps(results),flush=True)
+sys.exit(0 if results and all(results.values()) else 1)
