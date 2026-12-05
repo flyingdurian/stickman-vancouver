@@ -230,40 +230,59 @@ def leg_contacts(lines):
    tick_hit=None
  return out
 def npc_fairness(lines):
+ # Exact SIM005/SIM006 plant, reaction, token and recovery floors.
  plant={"brawler":10,"duelist":8,"heavy":14}
- begins=[];ends=[];proof=[];cues={};guards=[];contact=set()
+ reaction={"brawler":26,"duelist":16,"heavy":32}
+ tokens={"brawler":1,"duelist":2,"heavy":1}
+ recovery={"brawler":650,"duelist":650,"heavy":1150}
+ passed=set();violations=[];guards=0
+ # Reset boundaries matter: NPC acknowledgement counters are per encounter.
+ segments=[[]]
  for l in lines:
-  if l.startswith("RY03_AI "):
-   actor=re.search(r"actor=(\S+)",l)[1];tier=re.search(r"tier=(\S+)",l)[1]
-   if " decision=guard " in l:
-    cue=int(num(l,"cue"));when=int(num(l,"tick"))
-    ready=cues.get((actor,cue))
-    guards.append(ready is not None and when>=ready)
-   elif "contact_at=" in l:begins.append((actor,tier,l))
-  elif l.startswith("RY04_AI_CUE "):
-   cues[(re.search(r"actor=(\S+)",l)[1],int(num(l,"serial")))]=int(num(l,"ready_tick"))
-  elif l.startswith("RY06_NPC_END "):ends.append(l)
-  elif l.startswith("RY06_NPC_PROOF ") and "committed=true" in l:proof.append(l)
-  elif l.startswith("TOYBOX_CONTACT player->"):contact.add(re.search(r"player->(\S+)",l)[1])
- passed=set()
- for actor,tier,l in begins:
-  t=int(num(l,"tick"));ack=int(num(l,"ack"));delay=num(l,"contact_at")-t
-  if tier not in plant or num(l,"plant_ticks")<plant[tier] or delay<8 or ("decision=high_kick_" in l and delay<18):continue
-  complete=[e for e in ends if "actor="+actor+" " in e and int(num(e,"ack"))==ack and t<num(e,"tick")<=t+110]
-  if not complete or actor not in contact:continue
-  end=complete[0];end_tick=num(end,"tick")
-  if num(end,"recovery_ms")<=0:continue
-  samples=[p for p in proof if "actor="+actor+" " in p and int(num(p,"ack"))==ack and t<=num(p,"tick")<=end_tick]
-  if len(samples)<3:continue
-  if any(num(p,"motor_mps")>.01 or num(p,"locked_dot")<.99 or num(p,"actual_m")>num(p,"root_m")+num(p,"recoil_mps")/60+.012 for p in samples):continue
-  # If another attack begins after this completion in the same trial,
-  # require its actual observed recovery floor; serial 1 means a reset.
-  subsequent=[q for a,ti,q in begins if a==actor and int(num(q,"ack"))==ack+1 and end_tick<num(q,"tick")<=end_tick+240]
-  if subsequent and num(subsequent[0],"tick")-end_tick+1<math.ceil(num(end,"recovery_ms")*.06):continue
-  if tier not in passed:print("NPC_COMMIT_PROOF",tier,l,end,"samples",len(samples),flush=True)
-  passed.add(tier)
- print("NPC_TIER_COVERAGE",sorted(passed),"observed_guards",len(guards),"delayed",sum(guards),flush=True)
- return passed==set(plant) and bool(guards) and all(guards)
+  if l.startswith("RY03_TARGET "):segments.append([])
+  segments[-1].append(l)
+ for segment in segments:
+  begins=[];ends=[];proof=[];cues={};contact=set();high={}
+  for l in segment:
+   if l.startswith("RY03_AI "):
+    actor=re.search(r"actor=(\S+)",l)[1];tier=re.search(r"tier=(\S+)",l)[1]
+    if tier not in plant:violations.append(l);continue
+    when=int(num(l,"tick"))
+    if " decision=guard " in l:
+     guards+=1;cue=int(num(l,"cue"));ready=cues.get((actor,cue))
+     if ready is None or when<ready[1] or ready[1]-ready[0]<reaction[tier] or num(l,"tokens")>tokens[tier]:violations.append(l)
+    elif "contact_at=" in l:
+     begins.append((actor,tier,l))
+     delay=num(l,"contact_at")-when
+     heavy_kick="decision=high_kick_" in l
+     if num(l,"plant_ticks")<plant[tier] or delay<8 or (heavy_kick and delay<18):violations.append(l)
+     if heavy_kick:
+      if actor in high and when-high[actor]<360:violations.append(l)
+      high[actor]=when
+   elif l.startswith("RY04_AI_CUE "):
+    cues[(re.search(r"actor=(\S+)",l)[1],int(num(l,"serial")))]=(int(num(l,"visible_tick")),int(num(l,"ready_tick")))
+   elif l.startswith("RY06_NPC_END "):ends.append(l)
+   elif l.startswith("RY06_NPC_PROOF ") and "committed=true" in l:
+    proof.append(l)
+    if num(l,"motor_mps")>.01 or num(l,"locked_dot")<.99 or num(l,"actual_m")>num(l,"root_m")+num(l,"recoil_mps")/60+.012:violations.append(l)
+   elif l.startswith("TOYBOX_CONTACT player->"):contact.add(re.search(r"player->(\S+)",l)[1])
+  for actor,tier,l in begins:
+   t=int(num(l,"tick"));ack=int(num(l,"ack"))
+   complete=[e for e in ends if "actor="+actor+" " in e and int(num(e,"ack"))==ack and t<num(e,"tick")<=t+110]
+   if not complete:continue # Interrupted/parried attacks are not completed cycles.
+   end=complete[0];end_tick=num(end,"tick")
+   floor=recovery[tier]
+   if "decision=high_kick_" in l:floor=max(floor,{"brawler":720,"duelist":670,"heavy":1150}[tier])
+   subsequent=[q for a,ti,q in begins if a==actor and int(num(q,"ack"))==ack+1 and end_tick<num(q,"tick")]
+   if num(end,"recovery_ms")<floor or (subsequent and num(subsequent[0],"tick")-end_tick+1<math.ceil(num(end,"recovery_ms")*.06)):
+    violations.append(end);continue
+   samples=[p for p in proof if "actor="+actor+" " in p and int(num(p,"ack"))==ack and t<=num(p,"tick")<=end_tick]
+   if len(samples)<3 or actor not in contact:continue
+   if tier not in passed:print("NPC_COMMIT_PROOF",tier,l,end,"samples",len(samples),flush=True)
+   passed.add(tier)
+ print("NPC_TIER_COVERAGE",sorted(passed),"observed_guards",guards,"violations",len(violations),flush=True)
+ for line in violations[:12]:print("NPC_FAIRNESS_VIOLATION",line,flush=True)
+ return passed==set(plant) and guards>0 and not violations
 try:
  wait_for(lambda:rows("TOYBOX_READY"))
  window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
