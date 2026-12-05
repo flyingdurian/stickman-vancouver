@@ -9,6 +9,7 @@ var action7:Dictionary={}
 var environment7:Dictionary={}
 var kinetic_bank:Dictionary={}
 var kinetic_serial:=0
+var kinetic_loops:Dictionary={}
 var power_pending:=""
 var power_active:=""
 var power_targets:Dictionary={}
@@ -72,6 +73,8 @@ func reset_arena() -> void:
 	boost_ms=1600.0
 	boost_rest=0
 	boost_active=false
+	for cue in kinetic_loops.keys():
+		kinetic_loop(cue,false)
 	sprint_phase=0.0
 	sprint_visible=false
 	super.reset_arena()
@@ -151,6 +154,11 @@ func load_new_audio() -> void:
 		var label:String=row.cue_label
 		if not kinetic_bank.has(label):
 			kinetic_bank[label]=[]
+		if row.loop and stream is AudioStreamWAV:
+			stream=stream.duplicate()
+			stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+			stream.loop_begin=int(row.loop_start_sample)
+			stream.loop_end=int(row.loop_end_sample_exclusive)
 		kinetic_bank[label].append({"stream":stream,"gain":float(row.gain_db),"loop":bool(row.loop),"priority":int(row.priority)})
 	print("RY07_AUDIO groups=",kinetic_bank.size())
 
@@ -169,17 +177,41 @@ func play_kinetic(cue:String) -> void:
 	if audio_starts>before:
 		print("RY07_AUDIO_START cue=",cue," tick=",tick)
 
+func kinetic_loop(cue:String,on:bool) -> void:
+	if not kinetic_bank.has(cue):
+		return
+	var voice:AudioStreamPlayer=kinetic_loops.get(cue)
+	if not is_instance_valid(voice):
+		if not on:
+			return
+		voice=AudioStreamPlayer.new()
+		add_child(voice)
+		var row:Dictionary=kinetic_bank[cue][0]
+		voice.stream=row.stream
+		voice.volume_db=float(row.gain)-8.0
+		kinetic_loops[cue]=voice
+	if on and not voice.playing:
+		voice.play()
+		print("RY07_LOOP cue=",cue," on=true tick=",tick)
+	elif not on and voice.playing:
+		voice.stop()
+		print("RY07_LOOP cue=",cue," on=false tick=",tick)
+
 func combat_audio(outcome:String,guard:bool,grounded:bool,kick:bool,crit:bool,affinity:int,actual:int) -> void:
 	if actual<=0:
 		super.combat_audio(outcome,guard,grounded,kick,crit,affinity,actual)
 		return
-	var cue:="fight_guard" if guard else ("fight_heavy" if attack_heavy else "fight_light")
+	var cue:="guard_clack" if guard else ("fight_heavy" if attack_heavy else "fight_light")
 	if not kinetic_bank.has(cue):
 		super.combat_audio(outcome,guard,grounded,kick,crit,affinity,actual)
 	else:
 		play_kinetic(cue)
 	if crit and not guard:
-		play_kinetic("critical_accent")
+		play_kinetic("critical_flash")
+	elif affinity>1000 and not guard:
+		play_kinetic("effective_flash")
+	if kick and high_active and not guard:
+		play_kinetic("kick_power")
 
 func crash_audio(dv:float) -> void:
 	super.crash_audio(dv)
@@ -236,7 +268,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 				charge_announced=false
 				player_stamina-=5
 				notify("Charging • release Shift+K after ready")
-				play_kinetic("charge_start")
+				kinetic_loop("charge_loop",true)
 			return
 		if charge_tick>=0 and e.keycode in [KEY_J,KEY_K,KEY_L,KEY_U,KEY_O,KEY_Q,KEY_B]:
 			charge_tick=-1
@@ -376,7 +408,7 @@ func power_launch(target:Dictionary,dir:Vector3,kind:String) -> void:
 		if is_instance_valid(b):
 			b.apply_central_impulse(each)
 	if extra>0:
-		play_kinetic("launch_accent")
+		play_kinetic("launch_rise")
 	print("RY07_POWER_LAUNCH target=",target.id," extra_Ns=",extra," terminal=",target.terminal," tick=",tick)
 
 func supported_wheels() -> int:
@@ -438,8 +470,10 @@ func _physics_process(dt:float) -> void:
 		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • Brake+E exit" % roundi(boost_ms/16)
 	elif not seated and message_time<=0:
 		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • B parry"
-	if seated and boost_active and wreck.failed:
+	kinetic_loop("charge_loop",charge_tick>=0)
+	if (not seated or wreck.failed) and boost_active:
 		boost_active=false
+		kinetic_loop("boost_loop",false)
 
 
 func step_core(dt: float) -> void:
@@ -740,6 +774,7 @@ func drive(dt:float,move:Vector3) -> void:
 		boost_ms=minf(float(sim7.vehicle.boost.capacity_ms),boost_ms+dt*float(sim7.vehicle.boost.refill_permille))
 	if requested_boost!=boost_active:
 		boost_active=requested_boost
+		kinetic_loop("boost_loop",boost_active)
 		if boost_active:
 			play_kinetic("boost_start")
 		print("RY07_BOOST active=",boost_active," tick=",tick," thrust_N=",thrust," fuel_ms=",boost_ms," failed=",state.failed)
