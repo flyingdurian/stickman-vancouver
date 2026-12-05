@@ -276,28 +276,35 @@ try:
   except RuntimeError:continue
   finally:key("keyup","w")
   n=len(rows("RY03_HIT "));focus=len(rows("RY05_GROUNDED_SELECT "))
-  # Continuous movement accelerates normally; do not repeatedly stop and
-  # restart as in the earlier high-launch test. Request attack during the
-  # ordinary approach and let its authored brake/plant preparation run.
-  direction=None;start=tick()
+  # Request the strike BEFORE braking to close range: the pending attack
+  # itself brakes and plants. CI47483553523 selected at ~.2 s remaining,
+  # after which the authored .28-.32 s active frame hit a recovering pose.
+  # Sweep three ordinary approach timings, never modify target recovery.
+  direction=None;start=tick();requested=False
+  request_range=(1.55,1.75,1.35)[i//4]
+  button="l" if i%2==0 else "k"
   try:
-   while tick()-start<48:
+   while tick()-start<36:
     live=rows("RY06_LIVE_GROUND ")[base:]
     if not live or tick()-int(num(live[-1],"tick"))>12:break
     l=live[-1]
-    if num(l,"remaining_s")<.38:break
+    remaining=num(l,"remaining_s")
     target=vec(l,"pos");player=walk_row()
     dx=target[0]-player[0];dz=target[2]-player[2]
     d=math.hypot(dx,dz)
-    if d<=1.08:break
+    if remaining<.48:break
+    if d<=request_range:
+     print("GROUND_REQUEST",button,"tick",tick(),"range",d,"remaining",remaining,flush=True)
+     tap(button);requested=True;break
     wanted=("a" if dx>0 else "d") if abs(dx)>abs(dz) else ("w" if dz>0 else "s")
     if wanted!=direction:
      if direction:key("keyup",direction)
      key("keydown",wanted);direction=wanted
-    wait_ticks(6)
+    wait_ticks(3)
   finally:
    if direction:key("keyup",direction)
-  tap("l" if i%2==0 else "k");wait_ticks(58)
+  if not requested:continue
+  wait_ticks(58)
   for l in rows("RY03_HIT ")[n:]:
    m=re.search(r"grounded=true.*clip=(\S+)",l)
    if m and m[1] in variants and any("focus=true" in q for q in rows("RY05_GROUNDED_SELECT ")[focus:]):
