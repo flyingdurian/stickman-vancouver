@@ -209,7 +209,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 		var glass:="windshield" if region=="front" else "rear_window"
 		set_independent_component(glass,art8.glass[glass],glass_stage)
 		for wheel_side in ["L","R"]:
-			var wheel:="wheel_"+region+"_"+wheel_side
+			var wheel:String="wheel_"+region+"_"+str(wheel_side)
 			var wstage:=2 if score>=2.05 else (1 if score>=.82 else 0)
 			set_independent_component(wheel,art8.wheels[wheel],wstage)
 		if stage>=1 and dv>2:
@@ -223,7 +223,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 	else:
 		var side_glass:="side_window_"+end+"_"+side
 		set_independent_component(side_glass,art8.glass[side_glass],glass_stage)
-		var wheel:="wheel_"+end+"_"+side
+		var wheel:String="wheel_"+end+"_"+side
 		set_independent_component(wheel,art8.wheels[wheel],2 if score>=1.75 else (1 if score>=.72 else 0))
 		if stage>=1 and dv>1.1:
 			detach_component("mirror_"+side,dir)
@@ -396,6 +396,8 @@ func step_core(dt: float) -> void:
 		var speed := (6.2 if Input.is_physical_key_pressed(KEY_SHIFT) else 4.0)*float(stats.move_speed)/100*leg_mobility(p)
 		var desired := move.normalized()*speed if not shop_open else Vector3.ZERO
 		var committed:=attack_elapsed>=0
+		if tick>input_expiry:
+			attack_buffer=0
 		var pending:=attack_buffer>0 and cooldown<=0
 		var planted:=committed or pending or cooldown>0 or tick<dodge_until
 		var horizontal:=Vector3.ZERO
@@ -483,6 +485,11 @@ func attack_step(dt: float) -> void:
 		actors[0].attack_pose=0.0
 		return
 	if attack_elapsed<0 and attack_buffer>0 and cooldown<=0:
+		var queued_kind:="high_kick" if queued_high else ("kick" if queued_kick else ("heavy" if buffered_heavy else "light"))
+		if queued_combo and not valid_combo_followup(queued_kind):
+			attack_buffer=0
+			queued_combo=false
+			return
 		attack_elapsed=0
 		attack_heavy=buffered_heavy
 		kicking=queued_kick
@@ -838,7 +845,8 @@ func observe_support(actor:Dictionary,clip_id:String,phase:float) -> void:
 		var point:Vector3=sk.global_transform*sk.get_bone_global_pose(index).origin
 		if not support_anchors.has(foot):
 			support_anchors[foot]=point
-			play_new("plant_step")
+			if player.is_on_floor() and point.y-player.global_position.y<.18:
+				play_new("plant_step")
 		var drift:=point.distance_to(Vector3(support_anchors[foot]))
 		print("RY06_SUPPORT tick=",tick," clip=",clip_id," foot=",foot," drift_m=",drift," floor=",player.is_on_floor())
 
