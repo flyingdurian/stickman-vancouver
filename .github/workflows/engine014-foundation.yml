@@ -26,6 +26,7 @@ jobs:
       - name: Verify pinned specialist bytes and execute Yard07 source gate
         env:
           ENGINE014_FULL: ${{ (inputs.full_regression || contains(github.event.head_commit.message, '[full-regression]')) && '1' || '0' }}
+          ENGINE014_EXTRA: ${{ contains(github.event.head_commit.message, '[extra-gate]') && '1' || '0' }}
         run: bash tools/test_godot014_foundation.sh
       - name: Encrypt private engineering evidence
         if: always()

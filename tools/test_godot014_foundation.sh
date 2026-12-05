@@ -236,6 +236,15 @@ if [ "${ENGINE014_FULL:-0}" = 1 ]; then
   echo "ENGINE014_FULL_SOURCE_STATUS slice=$slice_rc legacy_main=$legacy_main legacy_regression=$legacy_regression legacy_gate=$legacy_gate extra=$extra_rc"
   if [ "$slice_rc" != 0 ] || [ "$legacy_main" != 0 ] || [ "$legacy_regression" != 0 ] || [ "$legacy_gate" != 0 ] || [ "$extra_rc" != 0 ]; then exit 1; fi
   echo 'ENGINE014_FULL_SOURCE_REGRESSION_PASS (export, additional targeted and creative gates pending)'
+elif [ "${ENGINE014_EXTRA:-0}" = 1 ]; then
+  mkdir -p "$out/extra"
+  set +e
+  xvfb-run -a -s '-screen 0 960x540x24 -ac' python3 "$root/tools/test_godot014_extra.py" "$engine" "$work/project" "$out/extra" 2>&1 | tee "$out/extra/graphical.log"
+  extra_rc=${PIPESTATUS[0]}
+  set -e
+  echo "ENGINE014_TARGETED_STATUS slice=$slice_rc extra=$extra_rc"
+  if [ "$slice_rc" != 0 ] || [ "$extra_rc" != 0 ]; then exit 1; fi
+  echo 'ENGINE014_EXTRA_SOURCE_GATE_PASS (full inherited and export regression still required)'
 else
   if [ "$slice_rc" != 0 ]; then exit 1; fi
   echo 'ENGINE014_INITIAL_SLICE_GATE_PASS (not full Yard07 acceptance)'

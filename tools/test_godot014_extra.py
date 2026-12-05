@@ -1,4 +1,4 @@
-"""ENGINE-013 targeted carry-forward graphical regression; ordinary keyboard only, no state injection."""
+"""ENGINE-014 targeted damaged handling and injury visibility regression; ordinary keyboard only, no state injection."""
 from pathlib import Path
 import os,subprocess,time,re,math,json,sys
 from PIL import ImageGrab
