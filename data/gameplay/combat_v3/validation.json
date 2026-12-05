@@ -1,6 +1,6 @@
 {
   "status": "offline_passed",
-  "runner": "V8 complete serialized CommonJS with pinned actual upstream modules; Node CLI not executed",
+  "runner": "V8 complete serialized CommonJS with pinned actual upstream modules; final reference readback rerun after additional regression fixtures; Node CLI not executed",
   "upstream": {
     "gp001": {
       "commit": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
@@ -16,7 +16,7 @@
     }
   },
   "prior_issue": "Initial source assembly syntax failure before commit; corrected and serialized tests rerun.",
-  "passed": 54,
+  "passed": 61,
   "tests": [
     "pinned compatibility",
     "J K L Shift L and grounded priority",
@@ -56,7 +56,7 @@
     "high kick respects kick affinity and immunity",
     "high kick requires support and stamina",
     "all four grounded hand foot variants preserve actual contact",
-    "functional leg mobility matches Yard05 moderate sample threshold",
+    "functional leg mobility matches Yard05 36-point sample",
     "bilateral mobility floor, severe leg blocks high kick including support",
     "injured arm decreases actual HP damage",
     "guard break at rearm threshold",
@@ -71,7 +71,14 @@
     "prepare expires without attack or stamina debit",
     "movement input does not affect committed displacement",
     "actual launch budget bounded and no duplicate application",
-    "SIM view exposes actual mobility and plant readiness without double penalty"
+    "SIM view exposes actual mobility and plant readiness without double penalty",
+    "parry bonus changes actual seeded critical outcome",
+    "guarded contact does not consume parry credit",
+    "lethal guard stays terminal with no subsequent attack or reward",
+    "GP002 wearable detachment and injury reset remain intact",
+    "bleed and same identity recovery no healing",
+    "prepared strike interruption clears pending action",
+    "guard rearm requires lock and restored integrity"
   ],
   "evidence": {
     "motion": {
