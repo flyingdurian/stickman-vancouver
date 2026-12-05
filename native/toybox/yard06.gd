@@ -857,11 +857,11 @@ func apply_high_launch(target:Dictionary,dir:Vector3) -> void:
 	launch_events[key]=true
 	# Existing start_doll applies 4.5 planar + 2 vertical N*s per proxy.
 	# Apply only the incremental capped budget, not another full hit.
-	var existing:=Vector2(4.5,2.0).length()*target.dolls.size()
+	var existing:float=Vector2(4.5,2.0).length()*float(target.dolls.size())
 	var budget:=minf(48.0,existing*float(gp4.high.launch_intensity_permille)/1000)
 	var extra:=maxf(0,budget-existing)
 	var lift:=float(gp4.high.launch_lift_permille)/1000
-	var per_body:=(dir*sqrt(1-lift*lift)+Vector3.UP*lift)*extra/target.dolls.size()
+	var per_body:Vector3=(dir*sqrt(1-lift*lift)+Vector3.UP*lift)*extra/float(target.dolls.size())
 	for body in target.dolls:
 		if is_instance_valid(body):
 			body.apply_central_impulse(per_body)
@@ -1140,7 +1140,7 @@ func apply_npc_launch(source:Dictionary,target:Dictionary,dir:Vector3) -> void:
 	if launch_events.has(key) or target.dolls.is_empty() or target.terminal:
 		return
 	launch_events[key]=true
-	var existing:=Vector2(4.5,2.0).length()*target.dolls.size()
+	var existing:float=Vector2(4.5,2.0).length()*float(target.dolls.size())
 	var extra:=maxf(0,minf(48.0,existing*float(gp4.high.launch_intensity_permille)/1000)-existing)
 	var lift:=float(gp4.high.launch_lift_permille)/1000
 	for body in target.dolls:
