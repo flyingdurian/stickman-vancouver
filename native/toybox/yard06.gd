@@ -868,3 +868,283 @@ func apply_high_launch(target:Dictionary,dir:Vector3) -> void:
 	print("RY06_LAUNCH target=",target.id," action=",attack_count," base_Ns=",existing," extra_Ns=",extra," bodies=",target.dolls.size()," tick=",tick)
 	if extra>0:
 		play_new("launch_accent")
+
+func step_npc(a:Dictionary,dt:float) -> void:
+	var b:CharacterBody3D=a.body
+	a.cd=maxf(0,float(a.cd)-dt)
+	a.guard_meter=minf(100,float(a.get("guard_meter",100))+dt*(0.0 if tick<int(a.get("guard_until",0)) else float(gp3.resources.guardRegen)))
+	a.stagger=maxf(0,float(a.stagger)-dt)
+	a.expiry=maxf(0,float(a.expiry)-dt)
+	if a.terminal or a.down>0:
+		a.npc_clip=""
+		a.motor_velocity=Vector3.ZERO
+		a.plant_count=0
+		release_npc_slot(a)
+		a.label.text="DEFEATED" if a.terminal else "Recovering..."
+		return
+	var cfg:Dictionary=archetypes[a.id]
+	var delta:=planar(player.position-b.position)
+	var dist:=delta.length()
+	var direction:=delta.normalized()
+	var tier:String=sim5.encounter_mapping.get(a.id,"brawler")
+	var policy:Dictionary=sim5.tiers[tier]
+	var tuning:Dictionary=sim6.tier_overrides[tier]
+	var motor:Vector3=a.get("motor_velocity",Vector3.ZERO)
+	var plant_count:int=a.get("plant_count",0)
+	var root_delta:=Vector3.ZERO
+	var committed:=not str(a.get("npc_clip","")).is_empty()
+	a.npc_stamina=minf(100,float(a.get("npc_stamina",100))+dt*(0.0 if committed else float(gp3.resources.staminaRegen)))
+	var vel:=Vector3.ZERO
+	var state: String="READY"
+	if a.aggressive and a.expiry>0 and dist<float(cfg.pursuit_m) and player_hp>0 and not seated:
+		# Keep orientation fixed through the authored committed strike.
+		if not committed:
+			a.facing=direction
+		observe_npc_cues(a,policy,dist,direction)
+		if committed:
+			state="COMMITTED"
+			motor=Vector3.ZERO
+			a.facing=a.get("commit_heading",a.facing)
+			root_delta=authored_delta(str(a.npc_clip),float(a.npc_time),dt,1.0,Vector3(a.facing))
+			a.npc_time=float(a.npc_time)+dt
+			var clip:Dictionary=clips[a.npc_clip]
+			if float(a.npc_time)<float(clip.markers_s.contact_start):
+				state="WINDUP • "+str(a.get("npc_kind","light")).to_upper()
+			pose(a,0,0)
+			var tip:=npc_tip(a)
+			if not bool(a.get("npc_hit",false)) and a.npc_time>=float(clip.markers_s.contact_start) and a.npc_time<=float(clip.markers_s.contact_end):
+				for n in range(5):
+					var sample:=Vector3(a.npc_prev).lerp(tip,float(n)/4)
+					var hit:=posed_region(actors[0],sample,.27)
+					if not hit.is_empty() and clear_strike(a,actors[0],sample) and actors[0].down<=0 and not shop_open:
+						npc_damage(a,hit.region,sample,a.get("npc_kind","light")=="heavy")
+						a.npc_hit=true
+						break
+			a.npc_prev=tip
+			if not str(a.get("npc_clip","")).is_empty() and a.npc_time>=float(clip.duration_s):
+				a.npc_clip=""
+				release_npc_slot(a)
+				a.cd=maxf(float(policy.recovery_floor_ms),float(tuning.extra_exposure_ms)+(float(tuning.high_extra_exposure_ms) if a.get("npc_kind","")=="high_kick" else 0.0))/1000
+				a.plant_count=0
+				plant_count=0
+				a.telegraph=0.0
+				state="RECOVER"
+		elif a.stagger<=0 and a.blend<=0:
+			var reach_band:=float(gp4.actions.kick.reach)/1000*float(tuning.approach_band_fraction)
+			if motor.length()>.12 and dist<=reach_band+.20:
+				state="BRAKE"
+			if dist>reach_band+.08:
+				vel=direction*minf((2.1 if tier=="heavy" else 3.1)*leg_mobility(a),sqrt(2.0*15.0*maxf(0,dist-reach_band)))
+				state="APPROACH"
+				plant_count=0
+			elif motor.length()>float(sim6.limits.plant_speed_mps) or not b.is_on_floor():
+				state="BRAKE"
+				plant_count=0
+			elif plant_count<ceili(float(tuning.plant_ms)*.06):
+				state="PLANT"
+				plant_count+=1
+			elif a.cd<=0 and tick>=int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)):
+				if tick>=int(a.get("defense_window_until",0)):
+					a.defense_used=0
+					a.defense_window_until=tick+ceili(float(policy.defense_window_ms)*.06)
+				var cue:=int(a.get("seen_cue",-1))
+				var delayed:=cue>=0 and cue!=int(a.get("used_cue",-1)) and tick>=int(a.get("cue_ready",0)) and tick<=int(a.get("cue_expiry",0))
+				var defended:=false
+				if delayed:
+					a.used_cue=cue
+					var bonus:=int(policy.pattern_bonus) if int(a.get("light_streak",0))>=int(policy.pattern_threshold) else 0
+					var chance:=mini(int(sim5.limits.defense_chance_cap),int(policy.defense_pct)+bonus)
+					if int(a.get("defense_used",0))<int(policy.defense_tokens) and float(a.npc_stamina)>=float(sim5.limits.min_defense_stamina) and float(a.guard_meter)>=25 and npc_rng(a).randi_range(0,99)<chance:
+						a.guard_until=tick+ceili(float(policy.guard_ms)*.06)
+						a.defense_used=int(a.get("defense_used",0))+1
+						a.npc_stamina=maxf(0,float(a.npc_stamina)-8)
+						a.cd=float(policy.defense_recovery_ms)/1000
+						state="GUARD"
+						defended=true
+						print("RY03_AI actor=",a.id," decision=guard tier=",tier," cue=",cue," tick=",tick," tokens=",a.defense_used," pattern=",a.light_streak)
+				if not defended and npc_slot_owner.is_empty() and tick>=npc_slot_rest_until and tick>=int(a.get("decision_ready",0)) and float(a.npc_stamina)>=float(sim5.limits.min_attack_stamina) and clear_strike(a,actors[0],player.position+Vector3.UP*.85):
+					a.decision_ready=tick+ceili(float(policy.decision_ms)*.06)
+					var option:=npc_option6(a,policy,tuning,dist)
+					if not option.is_empty():
+						a.npc_serial=int(a.get("npc_serial",0))+1
+						a.npc_kind=option.kind
+						a.npc_clip=option.clip
+						a.commit_heading=direction
+						a.rig.rotation.y=atan2(direction.x,direction.z)
+						if option.kind=="high_kick":
+							a.high_ready=tick+ceili(float(sim6.limits.high_window_ms)*.06)
+						a.npc_stamina-=float(option.cost)
+						npc_slot_owner=a.id
+						var timing:Dictionary=clips[a.npc_clip].markers_s
+						a.npc_time=0.0
+						a.npc_hit=false
+						a.npc_prev=npc_tip(a)
+						a.telegraph=float(clips[a.npc_clip].markers_s.contact_start)
+						state="WINDUP"
+						print("RY03_AI actor=",a.id," decision=",a.npc_clip," range=",dist," tick=",tick," contact_at=",tick+ceili(float(timing.contact_start)*60)," tier=",tier," stamina=",a.npc_stamina," plant_ticks=",plant_count," ack=",a.npc_serial)
+			elif tier=="duelist" and a.cd>0 and tick>=int(a.get("guard_until",0)) and dist<reach_band*.85:
+				var side:=1.0 if int(tick/90)%2==0 else -1.0
+				var lateral:=Vector3(direction.z,0,-direction.x)*side
+				if not b.test_move(b.global_transform,lateral*.4):
+					vel=lateral*1.15*leg_mobility(a)
+					state="CIRCLE"
+					plant_count=0
+	else:
+		a.aggressive=false
+		a.npc_clip=""
+		release_npc_slot(a)
+	if not str(a.get("npc_clip","")).is_empty():
+		motor=Vector3.ZERO
+	else:
+		motor=motor.move_toward(vel,dt*(15.0 if vel.length()<motor.length() else 9.0))
+	a.motor_velocity=motor
+	a.plant_count=plant_count
+	a.knock=Vector3(a.knock).move_toward(Vector3.ZERO,dt*6)
+	b.velocity=Vector3(motor.x+Vector3(a.knock).x+root_delta.x/dt,b.velocity.y-18*dt if not b.is_on_floor() else 0,motor.z+Vector3(a.knock).z+root_delta.z/dt)
+	b.move_and_slide()
+	pose(a,dt,motor.length())
+	a.label.text="%s  %d HP • %s" % [cfg.label,a.hp,state]
+	if trace_mode and tick%30==0:
+		print("RY04_ACTOR tick=",tick," actor=",a.id," tier=",tier," pos=",b.position," hp=",a.hp," mobility=",leg_mobility(a)," state=",state," speed=",planar(b.velocity).length()," light_streak=",a.get("light_streak",0))
+
+func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
+	var p:Dictionary=actors[0]
+	var dir:=planar(player.position-Vector3(a.body.position)).normalized()
+	var front:bool=Vector3(p.facing).dot(-dir)>.45
+	if front and parry_until>0 and tick<=parry_until and tick>=int(p.get("guard_open_until",0)) and guard_meter>=25 and player_stamina>=8 and attack_elapsed<0 and p.stagger<=0 and tick>=dodge_until and not p.terminal:
+		parry_until=0
+		player_stamina-=8
+		a.npc_clip=""
+		release_npc_slot(a)
+		a.telegraph=0.0
+		a.stagger=.45
+		a.cd=.65
+		a.guard_until=0
+		a.guard_open_until=tick+60
+		a.knock=Vector3(-dir)*1.2
+		counter_target=a.id
+		counter_until=tick+90
+		parry_count+=1
+		parry_flash_until=tick+30
+		last_guard_recoil=tick+22
+		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
+		play_sound("guard",-1)
+		schedule_layer("critical",-8,2,2)
+		preset_fx(point,"effective")
+		var burst:=Label3D.new()
+		arena.add_child(burst)
+		burst.global_position=point+Vector3.UP*.50
+		burst.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		burst.text="PARRY!"
+		burst.font_size=60
+		burst.outline_size=12
+		burst.modulate=Color("#8ff5ff")
+		var tw:=burst.create_tween()
+		tw.tween_property(burst,"position",burst.position+Vector3.UP*.55,.65)
+		tw.parallel().tween_property(burst,"modulate:a",0.0,.65)
+		tw.tween_callback(burst.queue_free)
+		notify("PARRY! Counter opening • +30% critical chance")
+		print("RY04_PARRY_SUCCESS tick=",tick," actor=",a.id," count=",parry_count)
+		return
+	var guard:bool=Input.is_physical_key_pressed(KEY_B) and front and guard_meter>=25 and player_stamina>=8 and tick>=int(p.get("guard_open_until",0)) and attack_elapsed<0 and p.stagger<=0 and tick>=dodge_until and not p.terminal
+	var kind:String=str(a.get("npc_kind","heavy" if heavy else "light"))
+	var rule:Dictionary=combat_rules.actions[kind]
+	var side:="L" if str(a.npc_clip).contains("_L") else "R"
+	var amount:=maxi(1,roundi(float(rule.hp)*.65*limb_power(a,("leg_" if kind in ["kick","high_kick"] else "arm_")+side)*(.28 if guard else 1.0)-float(stats.armor)*.1))
+	amount=mini(player_hp,amount)
+	if guard:
+		player_stamina=maxf(0,player_stamina-8)
+		var guard_limb:="arm_L" if p.facing.cross(dir).y>0 else "arm_R"
+		guard_meter=maxf(0,guard_meter-float(gp3.actions[kind].wear)*float(gp3.limbs.guardWear[limb_level(p,guard_limb)])/1000)
+		last_guard_recoil=tick+22
+		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
+		if guard_meter<float(gp3.resources.rearm)/1000:
+			guard_meter=0.0
+			p.guard_open_until=tick+ceili(float(gp3.resources.guardBreak)*.06)
+			parry_until=0
+			notify("GUARD BROKEN • Recover before blocking")
+			print("RY04_GUARD_BREAK actor=player")
+		region="arm_L" if p.facing.cross(dir).y>0 else "arm_R"
+	var points:Dictionary=p.get("injury_points",{})
+	points[region]=mini(100,int(points.get(region,0))+roundi(float(rule.injury)*(.75 if guard else 1.4)))
+	p.injury_points=points
+	if region.begins_with("leg"):
+		p.leg_damage=int(points[region])
+		p.injury_leg=region
+	if int(points[region])>=20:
+		add_injury(p,region)
+		update_limb_indicator(p,region,int(points[region]))
+	var high_down:=kind=="high_kick" and not guard and not p.terminal and p.stagger<=0 and amount>0 and roundi(float(rule.poise)*limb_poise(a,"leg_"+side))>=int(combat_rules.poise.down_threshold)
+	damage_actor(p,amount,dir,high_down)
+	if high_down and not p.terminal:
+		apply_npc_launch(a,p,dir)
+	if not guard:
+		attack_elapsed=-1
+		attack_buffer=0
+		combo_hits.clear()
+		queued_combo=false
+		queued_kick=false
+		queued_high=false
+		high_active=false
+		parry_until=0
+		active_clip=""
+		kicking=false
+		grounded_action=false
+		print("RY04_CHAIN_INTERRUPT tick=",tick," actor=",a.id)
+	if guard and not p.terminal:
+		p.stagger=0
+		p.knock=Vector3(p.knock)*.25
+	enemy_hits+=1
+	play_sound("guard" if guard else "punch",-4)
+	damage_fx(point,amount,"resisted" if guard else "hit")
+	print("TOYBOX_CONTACT ",a.id,"->player hp=",player_hp)
+	print("RY03_NPC_HIT actor=",a.id," region=",region," damage=",amount," guard=",guard," actual_pose=true"," kind=",kind)
+
+func npc_option6(a:Dictionary,policy:Dictionary,tuning:Dictionary,distance:float) -> Dictionary:
+	var eligible:Array=[]
+	var total:=0
+	for kind in ["light","heavy","kick","high_kick"]:
+		if distance>float(gp4.actions[kind].reach)/1000 or (kind=="high_kick" and tick<int(a.get("high_ready",0))):
+			continue
+		var prefix:="leg_" if kind in ["kick","high_kick"] else "arm_"
+		var side:="L" if int(a.get("npc_serial",0))%2==0 else "R"
+		var other:="R" if side=="L" else "L"
+		if limb_level(a,prefix+side)>limb_level(a,prefix+other):
+			side=other
+			other="R" if side=="L" else "L"
+		if (limb_level(a,prefix+side)>=3 and kind!="light") or (kind=="high_kick" and limb_level(a,"leg_"+other)>=3):
+			continue
+		var cost:=float(gp4.actions[kind].cost)
+		if float(a.get("npc_stamina",100))<cost:
+			continue
+		var bindings:Array=art9.action_bindings.get(kind+"_"+side,[])
+		if bindings.is_empty():
+			continue
+		var clip:String=bindings[0].clip
+		if not clips.has(clip):
+			continue
+		var weight:=int(tuning.high_weight) if kind=="high_kick" else int(policy.attack_weights[kind])
+		total+=weight
+		eligible.append({"kind":kind,"side":side,"cost":cost,"weight":weight,"clip":clip})
+	if total<=0:
+		return {}
+	var roll:=npc_rng(a).randi_range(1,total)
+	for option in eligible:
+		roll-=int(option.weight)
+		if roll<=0:
+			return option
+	return {}
+
+func apply_npc_launch(source:Dictionary,target:Dictionary,dir:Vector3) -> void:
+	var key:=str(combat_epoch)+":"+str(source.id)+":"+str(source.npc_serial)+":"+str(target.id)
+	if launch_events.has(key) or target.dolls.is_empty() or target.terminal:
+		return
+	launch_events[key]=true
+	var existing:=Vector2(4.5,2.0).length()*target.dolls.size()
+	var extra:=maxf(0,minf(48.0,existing*float(gp4.high.launch_intensity_permille)/1000)-existing)
+	var lift:=float(gp4.high.launch_lift_permille)/1000
+	for body in target.dolls:
+		body.apply_central_impulse((dir*sqrt(1-lift*lift)+Vector3.UP*lift)*extra/target.dolls.size())
+	print("RY06_LAUNCH target=",target.id," source=",source.id," extra_Ns=",extra," tick=",tick)
+	if extra>0:
+		play_new("launch_accent")
