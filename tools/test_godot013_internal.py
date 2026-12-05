@@ -196,6 +196,12 @@ try:
   set_view(side);wait_ticks(18);shot("wreck_"+side)
  frame_rows=rows("RY06_FRAMING ")[frame_start:]
  report("four_hud_safe_views",all(any("side="+side+" " in l and "visible=12 total=12 frame_ok=true" in l for l in frame_rows) for side in ("front","left","rear","right")))
+ # Report requested-face occlusion separately; alternative overhead views
+ # satisfy framing, never claim the obstructed face has become visible.
+ for side in ("front","left","rear","right"):
+  final=[l for l in frame_rows if "side="+side+" " in l]
+  if final:print("RY06_FACE_RESULT",side,final[-1],flush=True)
+ report("inspection_disclosed_alternative",all("mode=requested" in l or "mode=elevated alternative" in l for l in frame_rows))
  set_view("chase")
  n=len(rows("RY06_FORCE "));hold(["w"],90);hold(["s"],90);hold(["space"],90)
  failed=[l for l in rows("RY06_FORCE ")[n:] if "failed=true" in l and ("throttle=1.0" in l or "throttle=-1.0" in l)]
