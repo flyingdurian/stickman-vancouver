@@ -15,6 +15,9 @@ on:
     paths:
       - 'native/toybox/yard07*'
       - 'tools/test_godot014*'
+      - 'tools/check_engine014_candidate.py'
+      - 'tools/package_engine014_windows.py'
+      - 'tools/export_engine014_candidate.sh'
       - 'tools/transfer_pub_014_internal.pem'
       - '.github/workflows/engine014-foundation.yml'
 permissions:
