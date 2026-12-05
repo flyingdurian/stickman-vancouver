@@ -291,6 +291,8 @@ try:
  window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
  key("windowfocus",window);wait_ticks(60)
  severe_right=False; three_limp=False; two_limp=False; scrape=False; right_visual=False
+ tap("6");wait_ticks(60)
+ if not rows("RY07_HANDLING_BAY "):raise RuntimeError("handling layout not acknowledged")
  for turn in (126,123,129):
   reset();enter()
   n=len(rows("RY06_CRUSH "));parts=len(rows("RY06_DETACH "));force=len(rows("RY07_TRACTION "));scr=len(rows("RY07_UNDERBODY_CONTACT "));loop=len(rows("RY07_LOOP "));vis=len(rows("RY07_WRECK_VISUAL "))
@@ -301,7 +303,7 @@ try:
    if any("component=wheel_" in l and "_R " in l for l in rows("RY06_DETACH ")[parts:]):break
    drive_toward("s",7,-6,480);hold(["space"],60)
    start_side=len(rows("RY06_CRUSH "))
-   drive_toward("w",-12,5,420,True);hold(["space"],60)
+   drive_toward("w",2,5,420,True);hold(["space"],60)
    misses=0 if any("region=side_R " in l for l in rows("RY06_CRUSH ")[start_side:]) else misses+1
   right=any("region=side_R " in l and re.search(r"stage=[45] ",l) for l in rows("RY06_CRUSH ")[n:]) and any("component=wheel_" in l and "_R " in l for l in rows("RY06_DETACH ")[parts:])
   severe_right=severe_right or right
@@ -309,10 +311,10 @@ try:
    right_visual=right_visual or any("key=wheel_" in l and "_R " in l and "detached=true" in l for l in rows("RY07_WRECK_VISUAL ")[vis:])
    hold(["s"],60);hold(["space"],30);hold(["Shift_L","w"],65);hold(["space"],30)
    # Continue on the same car; no reset or injected missing wheels.
-   for edge,goal in [(12,5),(-12,8),(12,8),(-12,-3)]:
+   for direction,edge,goal in [("s",2,-1),("w",2,8),("s",2,-4),("w",12,5),("s",12,-4)]:
     if any("failed=true" in l for l in rows("RY07_TRACTION ")[-3:]):break
-    drive_toward("s",7,-6,480);hold(["space"],30)
-    drive_toward("w",edge,goal,420,True);hold(["space"],30)
+    drive_toward("w" if direction=="s" else "s",7,7 if direction=="s" else -6,480);hold(["space"],30)
+    drive_toward(direction,edge,goal,420,True);hold(["space"],30)
     hold(["Shift_L","w"],35);hold(["space"],20)
     if any("supported=2 attached=2 " in l and "failed=false" in l and "boost=false" in l and num(l,"thrust_N")>0 for l in rows("RY07_TRACTION ")[force:]):break
   records=rows("RY07_TRACTION ")[force:]
@@ -329,6 +331,7 @@ try:
  shot("damaged_handling")
  # Actual injury through prior ordinary parry/low kick route. Setting is
  # cosmetic only: toggling must preserve the same region's injury points.
+ tap("6");wait_ticks(60)
  reset();tap("4");wait_ticks(12)
  mark=False
  for attempt in range(5):

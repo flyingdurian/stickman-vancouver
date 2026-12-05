@@ -41,6 +41,7 @@ var grip_escape_checked:=false
 var kinetic_field:Node3D
 var kinetic_lane:=false
 var kinetic_floor_bay:=false
+var handling_bay:=false
 var support_visual7:Dictionary={}
 var support_nodes7:Dictionary={}
 var mark_map7:Dictionary={}
@@ -84,7 +85,7 @@ func _ready() -> void:
 			label.text="RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
-			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 1–3 loadout / 5 use • I shop"
+			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 1–3 loadout / 5 use • I shop"
 			label.add_theme_font_size_override("font_size",12)
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
 
@@ -112,6 +113,19 @@ func reset_arena() -> void:
 	sprint_phase=0.0
 	sprint_visible=false
 	super.reset_arena()
+	if handling_bay:
+		# Mirror the proven east-side rail and corner in an explicit optional
+		# handling layout. Keep the approach from the spawn to the sedan open.
+		var corner:=arena.find_child("SideTestCornerRight",true,false) as StaticBody3D
+		if is_instance_valid(corner):
+			arena.remove_child(corner)
+			corner.queue_free()
+		var mirrored:=static_box(Vector3(3.4,.8,-1.0),Vector3(.7,1.6,2.8),Color("#78878b"))
+		mirrored.name="HandlingMirrorCorner"
+		var rail:=static_box(Vector3(2,.43,5.6),Vector3(.35,.86,16.8),Color("#34434b"))
+		rail.name="HandlingMirrorRail"
+		sign_at(Vector3(2,1.5,8),"06 / SYMMETRIC HANDLING BAY",24,Color("#ffdb9b"),true)
+		print("RY07_HANDLING_BAY enabled=true tick=",tick)
 	kinetic_field=preload("res://yard07_kinetics.gd").new()
 	arena.add_child(kinetic_field)
 	if kinetic_floor_bay:
@@ -412,7 +426,15 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			return
 		if not prototype_mode.is_empty() and e.keycode in [KEY_J,KEY_K]:
 			return
+		if e.keycode==KEY_6:
+			handling_bay=not handling_bay
+			kinetic_floor_bay=false
+			kinetic_lane=false
+			reset_arena()
+			notify("Symmetric handling bay "+("ON" if handling_bay else "OFF"))
+			return
 		if e.keycode==KEY_P:
+			handling_bay=false
 			kinetic_floor_bay=not kinetic_floor_bay
 			kinetic_lane=false
 			reset_arena()
@@ -423,6 +445,7 @@ func _unhandled_key_input(e:InputEvent) -> void:
 				kinetic_field.call("release_weight")
 			return
 		if e.keycode==KEY_N:
+			handling_bay=false
 			kinetic_floor_bay=false
 			kinetic_lane=not kinetic_lane
 			reset_arena()
@@ -1001,9 +1024,9 @@ func _physics_process(dt:float) -> void:
 			play_kinetic("charge_ready")
 			notify("CHARGE READY • release K")
 	if seated and not wreck.failed and not inspect_car:
-		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • N wall • P floor / Z drop • Brake+E exit" % roundi(boost_ms/16)
+		bottom_line.text="Shift boost %d%% • W/S drive • A/D steer • X view • N wall • P floor / Z drop • 6 handling • Brake+E exit" % roundi(boost_ms/16)
 	elif not seated and message_time<=0:
-		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 1–3 loadout / 5 use • 4 marks • B parry"
+		bottom_line.text="Shift+L high • Q+direction evade • Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 1–3 loadout / 5 use • 4 marks • B parry"
 	kinetic_loop("charge_loop",charge_tick>=0)
 	if (not seated or wreck.failed) and boost_active:
 		boost_active=false
