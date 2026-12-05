@@ -1,0 +1,117 @@
+{
+  "task_id": "SIM-006",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "dependencies": {
+    "sim005": {
+      "pr": 64,
+      "commit": "f827cd47dc5435fcbc9c04920d3a7e506b3bfc60",
+      "path": "data/simulation/sim005/v0.1.0/policies.json"
+    },
+    "gp003": {
+      "pr": 66,
+      "commit": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+      "path": "data/gameplay/combat_v2/rules.json"
+    },
+    "gp004": {
+      "issue": 78,
+      "commit": "bf34963dd4eba8bb90c79a6e64a934340e3a5e74",
+      "path": "data/gameplay/combat_v3/rules.json",
+      "status": "pinned coordination draft, not final PR"
+    }
+  },
+  "coordination": {
+    "gp004": 78,
+    "art009": 77,
+    "engine013": 75,
+    "local_map": "Confirmed #75; pinned GP004 draft matches keys and movement limits; exact final GP004/ART009 assets still pending"
+  },
+  "units": {
+    "time": "integer simulated ms; ART clip seconds converted once",
+    "distance": "m; GP reach mm converted once",
+    "speed": "m/s actual horizontal",
+    "heading": "actor-local millidegrees",
+    "stamina": "GP milli-points; option costs same units",
+    "root": "cumulative actor-local m, +Z forward +X left, engine collision clips delta"
+  },
+  "action_ids": [
+    "light_L",
+    "light_R",
+    "heavy_L",
+    "heavy_R",
+    "kick_L",
+    "kick_R",
+    "grounded_L",
+    "grounded_R",
+    "high_kick_L",
+    "high_kick_R",
+    "grounded_hand_L",
+    "grounded_hand_R",
+    "grounded_foot_L",
+    "grounded_foot_R"
+  ],
+  "defense_ids": [
+    "guard_L",
+    "guard_R",
+    "evade_L",
+    "evade_R",
+    "evade_back"
+  ],
+  "encounter_mapping": {
+    "toybox.brace": "brawler",
+    "toybox.rebound": "duelist",
+    "toybox.rare_showboat": "heavy"
+  },
+  "limits": {
+    "plant_speed_mps": 0.12,
+    "max_sample_gap_ms": 160,
+    "ack_timeout_ms": 450,
+    "max_observations": 32,
+    "reach_margin_m": 0.06,
+    "max_turn_error_mdeg": 25000,
+    "min_range_fraction": 0.45,
+    "max_root_step_m": 0.22,
+    "high_min_startup_ms": 300,
+    "high_min_end_ms": 980,
+    "high_max_per_window": 1,
+    "high_window_ms": 6000,
+    "brake_decel_hint_mps2": 15,
+    "max_brake_lead_m": 0.3,
+    "max_root_lateral_m": 0.06,
+    "max_clip_end_ms": 1800,
+    "max_foot_drift_m": 0.035
+  },
+  "tier_overrides": {
+    "brawler": {
+      "plant_ms": 160,
+      "approach_band_fraction": 0.83,
+      "extra_exposure_ms": 420,
+      "high_weight": 5,
+      "high_extra_exposure_ms": 300
+    },
+    "duelist": {
+      "plant_ms": 120,
+      "approach_band_fraction": 0.88,
+      "extra_exposure_ms": 320,
+      "high_weight": 10,
+      "high_extra_exposure_ms": 350
+    },
+    "heavy": {
+      "plant_ms": 220,
+      "approach_band_fraction": 0.88,
+      "extra_exposure_ms": 650,
+      "high_weight": 35,
+      "high_extra_exposure_ms": 500
+    }
+  },
+  "policy": {
+    "inherit": "Use pinned SIM005 reaction/decision, defense/feint budgets, pattern and counter chances, encounter identities. SIM006 is replacement decision layer, not a second concurrent attack planner. SIM004 remains lifecycle/identity authority.",
+    "spacing": "Effective available option reach, no invisible range bonus; approach to within fraction of best legal reach, retreat if too close only if clear, optional circle when no slot and actual lateral clearance; brake then stable support/speed dwell. If no legal attack, hold; no artificial homing. Own turn intent only in free phase with clearance. Plant samples must be consecutive and not stale; actual engine support authority. Brake before desired band using bounded stopping-distance hint from measured speed, not direct acceleration or physics. Plant suppresses locomotion and turning; brake cancels voluntary travel and engine decelerates physically. GP004 draft brake deceleration used only as stopping-distance hint; stricter tier dwell and speed threshold than draft minimum. Engine provides plant/drift and root clearance.",
+    "commitment": "Request once after plant. Authored clip startup is the readable tell; no synthetic duplicate windup. Pending acknowledgement suppresses movement/turn/defense; authoritative active/recovery locks regardless of reference timer, accepted heading frozen by engine. Only engine-collision-clipped authored root delta, max step proposal 0.22m pre-active; zero voluntary root during plant/contact; recoil external. No motion delta output, no heading chasing, no forced hit. Denied/timeout requests incur brief exposure; engine must reject stale acceptance.",
+    "recovery": "Post-clip tier exposure suppresses new action/defense/movement, extended for high kick. Ordinary recovery makes a player opening without checking parry. Actual GP004 player combo legality/buffer/cost remains external; no automatic guarantee or new NPC combos. Preserve existing grounded choices and Paddle binding via legal options. Minimum clip floor starts at confirmed acknowledgement; if authoritative clip is still busy past floor, exposure starts at first observed free phase, not from an already elapsed timer. Defense and feint exposure are advisory minimums.",
+    "fairness": "Delayed visible authored threat/completed/recovery observations only; one defense attempt per cue; seeded capped chance, finite rolling tokens and exposure; consecutive light streak only, mixed breaks. Counter after visible recovery or own protected opportunity only if authorized startup fits GP002 220ms remaining, normal plant and no high kick bypass. No input reading/perfect defense.",
+    "high": "High kick requires explicit side-specific verified option and standing target, sufficient cost, support and clearance, bounded frequency, planned marker minima are provisional fixture gates (replace only by approved ART/GP binding); long recovery exposes NPC. No impulse, damage or launch authority.",
+    "group": "One per-target reservation; retain active owner while engine reports commitment, even if eligibility/lease expires; rest after release; rotate stable IDs. Defense independent. No simultaneous attack requests. Conflicting authoritative active owners fail closed: no additional reservation; log conflict, lead resolves real active locks.",
+    "continuity": "Terminal or zero-health wins; unsafe physical phases suppress actions without erasing SIM004 grievance; no new target, damage, gear, rewards, progression or world changes."
+  }
+}

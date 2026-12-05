@@ -1,0 +1,55 @@
+{
+  "request_id": "ART-001C",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/world/canada_place.glb",
+  "units": "metres, Y up, +Z forward",
+  "sha256": "f8c2cdcf0d0153951baa4191323058155dc7861b71205f4debfe248a3767a136",
+  "bytes": 63036,
+  "status": {
+    "delivered": true,
+    "tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "compatibility": "contracts/interfaces.md v0.3; engine-neutral glTF 2.0",
+  "provenance": {
+    "origin": "Original procedural geometry and authored palette/variant metadata generated specifically for STICKMAN: VANCOUVER for this delivery; no imported models, images, textures, third-party fonts in geometry, logos, recordings or game assets.",
+    "license": "Intended for project use and commercial redistribution subject to the project owner’s applicable rights and terms; no third-party asset-license obligations identified. No external source mesh or texture was used.",
+    "method": "Reproducible Python/NumPy/trimesh primitives and hand-authored geometry, glTF 2.0 serialization. Contact sheets are software-rendered from imported geometry."
+  },
+  "acceptance_evidence": {
+    "path": "assets/art/_delivery/ART-001/validation.json",
+    "request_id": "ART-001C",
+    "passed_checks": 10,
+    "total_checks": 10
+  },
+  "known_limitations": [
+    "Five stylized sail surfaces; scale fictionalized and waterfront base simplified. No accessible roof or interior."
+  ],
+  "technical_sidecar": {
+    "path": "assets/art/world/canada_place.colliders.json",
+    "sha256": "71a11bcae51d61d32fb91087640e48b4d56952d2510d169496806252d3915723"
+  },
+  "bounds_m": [
+    [
+      -17.0,
+      0.0,
+      -58.0
+    ],
+    [
+      17.0,
+      20.799999,
+      58.0
+    ]
+  ],
+  "triangles": 1860,
+  "materials": [
+    "concrete",
+    "dark_concrete",
+    "glass",
+    "sail_edge",
+    "steel",
+    "sail"
+  ]
+}

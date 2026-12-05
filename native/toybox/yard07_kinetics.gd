@@ -1,0 +1,493 @@
+extends Node3D
+# ENGINE-014: bounded authored masonry/floor experiment. The solver remains
+# authoritative. No impulse or HP write is made by this module's observation path.
+const SENSOR=preload("res://impact_car.gd")
+var host:Node
+var maps:Dictionary={}
+var policy:Dictionary={}
+var epoch:=0
+var tick:=0
+var modules:Dictionary={}
+var sources:Dictionary={}
+var previous:Dictionary={}
+var episodes:Dictionary={}
+var queue:Array=[]
+var dynamic_count:=0
+var car_id:=0
+var weight:RigidBody3D
+var observed_count:=0
+var car_group_tokens:Dictionary={}
+var car_group_members:Dictionary={}
+var car_group_touches:Dictionary={}
+var chain_fixtures:Dictionary={}
+var fixture_pending:Dictionary={}
+
+func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
+	host=owner_node
+	maps=manifest.modules
+	policy=sim
+	epoch=run_epoch
+	car_id=vehicle.get_instance_id()
+	# Isolated from the existing sparring/chain/forward-crash test routes.
+	add_module("wall_panel","kinetic.wall.01",Vector3(7,0,7.6) if lane_mode else Vector3(-6,0,9.5),26.0)
+	add_module("floor_tile","kinetic.floor.01",Vector3(0,.22,.8) if floor_bay else (Vector3(-10,.22,10) if chain_bay else Vector3(-6,.22,7.5)),16.0)
+	if floor_bay:
+		setup_weight()
+	if chain_bay:
+		setup_chain_fixture("Wall",Vector3(-6,6.6,-4.0),Vector3(-6,.08,7.7))
+		setup_chain_fixture("Vehicle",Vector3(7,6.6,-9.0),Vector3(7,.08,2.7))
+	register_source(vehicle,"sedan")
+	print("RY07_ENV_READY epoch=",epoch," modules=",modules.size()," mounted=",mounted_count())
+
+# Ordinary-control, gravity-only fixture. No impulse is applied by this path.
+func setup_weight() -> void:
+	weight=SENSOR.new()
+	add_child(weight)
+	weight.name="FloorTestWeight"
+	weight.position=Vector3(0,4.5,.8)
+	weight.mass=100.0
+	weight.freeze=true
+	weight.continuous_cd=true
+	weight.set("min_impulse",.05)
+	var c:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=Vector3(.72,.55,.72)
+	c.shape=box
+	weight.add_child(c)
+	var mesh:=MeshInstance3D.new()
+	var cube:=BoxMesh.new()
+	cube.size=box.size
+	mesh.mesh=cube
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=Color("#e9a64b")
+	mesh.material_override=material
+	weight.add_child(mesh)
+	register_source(weight,"gravity_weight")
+
+func release_weight() -> void:
+	if not is_instance_valid(weight) or not weight.freeze:
+		return
+	weight.freeze=false
+	weight.sleeping=false
+	print("RY07_FLOOR_WEIGHT_RELEASE epoch=",epoch," tick=",tick," mass=",weight.mass," height=",weight.position.y)
+	host.call("notify","Gravity weight released • solver contact determines damage")
+
+# Visible, optional solver lab: the weight collides with a mounted test
+# fragment. Only that resolved impact can release the mount; gravity/ramp
+# subsequently transfer motion. No impulse or damage is written to targets.
+func setup_chain_fixture(label:String,top:Vector3,bottom:Vector3) -> void:
+	var direction:=(bottom-top).normalized()
+	var ramp_basis:=Basis(Quaternion(Vector3.BACK,direction))
+	var normal:=ramp_basis.y
+	var ramp:=StaticBody3D.new()
+	add_child(ramp)
+	ramp.name="ChainRamp"+label
+	ramp.global_transform=Transform3D(ramp_basis,(top+bottom)*.5-normal*.10)
+	var shape:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=Vector3(1.8,.20,top.distance_to(bottom))
+	shape.shape=box
+	ramp.add_child(shape)
+	var mesh:=MeshInstance3D.new()
+	var cube:=BoxMesh.new()
+	cube.size=box.size
+	mesh.mesh=cube
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=Color("#546c73")
+	mesh.material_override=material
+	ramp.add_child(mesh)
+	var friction:=PhysicsMaterial.new()
+	friction.friction=.08
+	friction.bounce=.02
+	ramp.physics_material_override=friction
+	var block:RigidBody3D=SENSOR.new()
+	add_child(block)
+	block.name="ChainDebris"+label
+	block.mass=float(policy.debris.max_fragment_kg)
+	block.freeze=true
+	block.continuous_cd=true
+	block.linear_damp=.04
+	block.angular_damp=.05
+	block.physics_material_override=friction
+	block.set("min_impulse",.05)
+	var start:=top+direction*.65+normal*.43
+	block.global_position=start
+	var sphere_shape:=CollisionShape3D.new()
+	var sphere:=SphereShape3D.new()
+	sphere.radius=.42
+	sphere_shape.shape=sphere
+	block.add_child(sphere_shape)
+	var sphere_visual:=MeshInstance3D.new()
+	var sphere_mesh:=SphereMesh.new()
+	sphere_mesh.radius=.42
+	sphere_mesh.height=.84
+	sphere_mesh.radial_segments=12
+	sphere_mesh.rings=6
+	sphere_visual.mesh=sphere_mesh
+	var fragment_material:=StandardMaterial3D.new()
+	fragment_material.albedo_color=Color("#a49a86")
+	sphere_visual.material_override=fragment_material
+	block.add_child(sphere_visual)
+	var weight_body:RigidBody3D=SENSOR.new()
+	add_child(weight_body)
+	weight_body.name="ChainReleaseWeight"+label
+	weight_body.position=start+Vector3.UP*2.2
+	weight_body.mass=40.0
+	weight_body.freeze=true
+	weight_body.continuous_cd=true
+	weight_body.axis_lock_linear_x=true
+	weight_body.axis_lock_linear_z=true
+	weight_body.axis_lock_angular_x=true
+	weight_body.axis_lock_angular_y=true
+	weight_body.axis_lock_angular_z=true
+	weight_body.set("min_impulse",.05)
+	weight_body.contact_monitor=true
+	weight_body.max_contacts_reported=8
+	var weight_shape:=CollisionShape3D.new()
+	var weight_box:=BoxShape3D.new()
+	weight_box.size=Vector3(.66,.48,.66)
+	weight_shape.shape=weight_box
+	weight_body.add_child(weight_shape)
+	var weight_visual:=MeshInstance3D.new()
+	var weight_mesh:=BoxMesh.new()
+	weight_mesh.size=weight_box.size
+	weight_visual.mesh=weight_mesh
+	var weight_material:=StandardMaterial3D.new()
+	weight_material.albedo_color=Color("#e9a64b")
+	weight_visual.material_override=weight_material
+	weight_body.add_child(weight_visual)
+	var id:=weight_body.get_instance_id()
+	chain_fixtures[id]={"weight":weight_body,"block":block,"label":label,"armed":false,"released":false}
+	weight_body.connect("impact",fixture_mount_impact)
+	print("RY07_FIXTURE_READY label=",label," mounted=true mass_kg=",block.mass," height_m=",start.y)
+
+func release_chain_weights() -> void:
+	for f in chain_fixtures.values():
+		if bool(f.armed):
+			continue
+		f.armed=true
+		f.weight.freeze=false
+		f.weight.sleeping=false
+		print("RY07_FIXTURE_WEIGHT_RELEASE label=",f.label," tick=",tick)
+
+func fixture_mount_impact(body_id:int,impulse:Vector3,_relative:Vector3,_point:Vector3,_normal:Vector3,source_id:int) -> void:
+	if not chain_fixtures.has(source_id):
+		return
+	var f:Dictionary=chain_fixtures[source_id]
+	if not bool(f.armed) or bool(f.released) or body_id!=f.block.get_instance_id() or impulse.length()<5.0:
+		return
+	if not fixture_pending.has(source_id):
+		fixture_pending[source_id]=impulse.length()
+
+func release_confirmed_fixtures() -> void:
+	for id in fixture_pending:
+		var f:Dictionary=chain_fixtures[id]
+		if bool(f.released) or dynamic_count>=int(policy.debris.max_dynamic):
+			continue
+		f.released=true
+		var block:RigidBody3D=f.block
+		block.freeze=false
+		block.sleeping=false
+		register_source(block,"fixture_debris")
+		dynamic_count+=1
+		print("RY07_FIXTURE_DETACH label=",f.label," tick=",tick," impulse_Ns=",fixture_pending[id]," mass_kg=",block.mass," dynamic=",dynamic_count)
+	fixture_pending.clear()
+
+func v3(row:Array) -> Vector3:
+	return Vector3(float(row[0]),float(row[1]),float(row[2]))
+
+func load_stage(family:String,state:String,origin:Vector3) -> Node3D:
+	var row:Dictionary=maps[family].states[state]
+	var packed:=load("res://assets/ry07/"+str(row.path).get_file()) as PackedScene
+	if packed==null:
+		push_error("RY07 environmental asset missing "+str(row.path))
+		return null
+	var scene:=packed.instantiate() as Node3D
+	add_child(scene)
+	scene.position=origin
+	return scene
+
+func shape_for(row:Dictionary) -> ConvexPolygonShape3D:
+	var points:=PackedVector3Array()
+	for p in row.proxy.points_local_m:
+		points.append(v3(p))
+	var shape:=ConvexPolygonShape3D.new()
+	shape.points=points
+	return shape
+
+func add_module(family:String,id:String,origin:Vector3,total_mass:float) -> void:
+	var scene:=load_stage(family,"intact",origin)
+	if scene==null:
+		return
+	var cells:Dictionary={}
+	for row in maps[family].states.intact.nodes:
+		var visual:=scene.find_child(str(row.node),true,false) as Node3D
+		if visual==null:
+			push_error("RY07 environmental cell missing "+str(row.node))
+			continue
+		var b:RigidBody3D=SENSOR.new()
+		add_child(b)
+		b.name=id.replace(".","_")+"_"+str(row.node)
+		b.global_transform=visual.global_transform.orthonormalized()
+		b.freeze=true
+		b.mass=clampf(total_mass*float(row.mass_weight_fraction),.25,float(policy.debris.max_fragment_kg))
+		b.collision_layer=1
+		b.collision_mask=3
+		b.continuous_cd=true
+		b.linear_damp=.12
+		b.angular_damp=.18
+		b.set("min_impulse",.05)
+		b.set_meta("ry07_module",id)
+		b.set_meta("ry07_fragment",str(row.fragment_id))
+		b.set_meta("ry07_mounted",true)
+		b.set_meta("weak_panel",true)
+		var material:=PhysicsMaterial.new()
+		material.friction=.6
+		material.bounce=.05
+		b.physics_material_override=material
+		visual.reparent(b,true)
+		var c:=CollisionShape3D.new()
+		c.shape=shape_for(row)
+		b.add_child(c)
+		c.transform=visual.transform
+		cells[str(row.fragment_id)]={"body":b,"visual":visual,"shape":c,"eligible":bool(row.eligible_detach),"detached":false}
+	scene.queue_free()
+	modules[id]={"family":family,"origin":origin,"energy":0.0,"stage":"intact","cells":cells}
+	# A non-colliding ledger key represents the stationary authored module,
+	# not a new physics body. Actual impulse/point/normal still come from solver.
+	var token:=Node3D.new()
+	add_child(token)
+	token.name="KineticModule_"+id.replace(".","_")
+	token.set_meta("weak_panel",true)
+	car_group_tokens[id]=token
+	car_group_touches[id]={}
+
+# The existing vehicle resolver receives one logical mounted-module episode.
+# A detached cell still touching the sedan retains its old logical key until
+# a genuine exit. On subsequent separate contact it is an independent body.
+func car_group_key(body:Node) -> String:
+	var id:=body.get_instance_id()
+	if car_group_members.has(id):
+		return str(car_group_members[id])
+	if bool(body.get_meta("ry07_mounted",false)):
+		return str(body.get_meta("ry07_module",""))
+	return ""
+
+func car_group_enter(body:Node) -> Dictionary:
+	var group:=car_group_key(body)
+	if group.is_empty() or not car_group_tokens.has(group):
+		return {}
+	var touches:Dictionary=car_group_touches[group]
+	var first:=touches.is_empty()
+	var id:=body.get_instance_id()
+	touches[id]=true
+	car_group_members[id]=group
+	return {"token":car_group_tokens[group],"edge":first}
+
+func car_group_exit(body:Node) -> Dictionary:
+	var id:=body.get_instance_id()
+	if not car_group_members.has(id):
+		return {}
+	var group:String=car_group_members[id]
+	car_group_members.erase(id)
+	var touches:Dictionary=car_group_touches[group]
+	touches.erase(id)
+	return {"token":car_group_tokens[group],"edge":touches.is_empty()}
+
+func canonical_car_contact(body:Node) -> Node:
+	var group:=car_group_key(body)
+	return car_group_tokens.get(group)
+
+func mounted_count() -> int:
+	var count:=0
+	for m in modules.values():
+		for c in m.cells.values():
+			if not bool(c.detached):
+				count+=1
+	return count
+
+func register_source(body:RigidBody3D,kind:String) -> void:
+	var id:=body.get_instance_id()
+	if sources.has(id):
+		return
+	sources[id]=kind
+	previous[id]=body.linear_velocity
+	body.set_meta("ry07_source_kind",kind)
+	body.contact_monitor=true
+	body.max_contacts_reported=maxi(body.max_contacts_reported,16)
+	body.connect("impact",record_impact)
+	body.body_entered.connect(entered.bind(id))
+	body.body_exited.connect(exited.bind(id))
+
+func pair_key(source:int,module_id:String) -> String:
+	return str(source)+":"+module_id
+
+func new_pair() -> Dictionary:
+	return {"touching":{},"left":-999,"seq":1,"consumed":false,"observed":false}
+
+func entered(other:Node,source:int) -> void:
+	if not is_instance_valid(other) or (not other.has_meta("ry07_module") and other.get_instance_id()!=car_id):
+		return
+	var id:String=str(other.get_meta("ry07_module",""))
+	var key:=pair_key(source,id)
+	if not episodes.has(key) and episodes.size()>=int(policy.kinetic.max_epoch_records):
+		return
+	var row:Dictionary=episodes.get(key,new_pair())
+	if row.touching.is_empty() and int(row.left)>=0 and tick-int(row.left)>=5:
+		row.seq=int(row.seq)+1
+		row.consumed=false
+		row.observed=false
+	row.touching[other.get_instance_id()]=true
+	episodes[key]=row
+
+func exited(other:Node,source:int) -> void:
+	if not is_instance_valid(other) or (not other.has_meta("ry07_module") and other.get_instance_id()!=car_id):
+		return
+	var key:=pair_key(source,str(other.get_meta("ry07_module","")))
+	if not episodes.has(key):
+		return
+	var row:Dictionary=episodes[key]
+	row.touching.erase(other.get_instance_id())
+	if row.touching.is_empty():
+		row.left=tick
+
+func record_impact(body_id:int,impulse:Vector3,relative:Vector3,point:Vector3,normal:Vector3,source_id:int) -> void:
+	if queue.size()>=256 or not sources.has(source_id):
+		return
+	if not is_instance_id_valid(body_id):
+		return
+	var other:=instance_from_id(body_id) as Node3D
+	if not is_instance_valid(other):
+		return
+	if other.has_meta("ry07_module") and bool(other.get_meta("ry07_mounted",false)):
+		queue.append({"source":source_id,"other":body_id,"module":str(other.get_meta("ry07_module")),"impulse":impulse,"relative":relative,"point":point,"normal":normal})
+	elif body_id==car_id and source_id!=car_id:
+		# The existing vehicle solver/episode resolver receives its own contact.
+		# This is only an observational marker, never a second car-damage path.
+		queue.append({"source":source_id,"other":body_id,"module":"","impulse":impulse,"relative":relative,"point":point,"normal":normal})
+
+func step(now:int) -> void:
+	tick=now
+	release_confirmed_fixtures()
+	var grouped:Dictionary={}
+	for e in queue:
+		var key:=pair_key(int(e.source),str(e.module))
+		if not grouped.has(key) or Vector3(e.impulse).length_squared()>Vector3(grouped[key].impulse).length_squared():
+			grouped[key]=e
+	queue.clear()
+	for key in grouped:
+		var e:Dictionary=grouped[key]
+		if not sources.has(int(e.source)) or not is_instance_id_valid(int(e.source)) or not is_instance_id_valid(int(e.other)):
+			continue
+		var source:=instance_from_id(int(e.source)) as RigidBody3D
+		var other:=instance_from_id(int(e.other)) as Node3D
+		if not is_instance_valid(source) or not is_instance_valid(other):
+			continue
+		var is_vehicle:bool=str(e.module).is_empty()
+		if not is_vehicle and (not bool(other.get_meta("ry07_mounted",false)) or not modules.has(e.module)):
+			continue
+		if not episodes.has(key):
+			if episodes.size()>=int(policy.kinetic.max_epoch_records):
+				continue
+			episodes[key]=new_pair()
+		var pair:Dictionary=episodes[key]
+		# Contact observations are distinct from accepted damage energy. A low
+		# mass ragdoll can transfer real impulse without earning a fracture.
+		if not bool(pair.observed) and Vector3(e.impulse).length()>.05 and observed_count<int(policy.kinetic.max_epoch_records):
+			pair.observed=true
+			pair.touching[int(e.other)]=true
+			observed_count+=1
+			print("RY07_KINETIC_CONTACT epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," target=",("sedan" if is_vehicle else str(e.module))," source=",source.get_meta("ry07_source_kind","unknown")," actor=",source.get_meta("actor_id","none")," launch=",source.get_meta("ry07_launch_id","none")," impulse_Ns=",Vector3(e.impulse).length())
+		if is_vehicle:
+			continue
+		# Fail closed once the observation ledger saturates. Unrecorded contacts
+		# must never earn optional energy credit; already-observed pairs may earn it once.
+		if not bool(pair.observed) or bool(pair.consumed):
+			continue
+		# A manifold's strongest resolved normal contact is counted once for
+		# the source/module episode; simultaneous cells cannot multiply its energy.
+		var n:=Vector3(e.normal).normalized()
+		var incoming:=absf(Vector3(previous.get(int(e.source),Vector3.ZERO)).dot(n))
+		var outgoing:=absf(source.linear_velocity.dot(n))
+		var mass:=minf(source.mass,float(policy.kinetic.max_effective_mass_kg))
+		var normal_j:=absf(Vector3(e.impulse).dot(n))
+		incoming=minf(incoming,float(policy.kinetic.max_normal_speed_mps))
+		if incoming<.5 or normal_j<.05 or normal_j>minf(2.0*mass*incoming,float(policy.kinetic.max_normal_impulse_ns))+float(policy.kinetic.impulse_tolerance_ns):
+			continue
+		var loss:=maxf(0.0,.5*mass*(incoming*incoming-outgoing*outgoing))
+		var credit:=minf(minf(loss,.5*normal_j*incoming),float(policy.kinetic.max_energy_j))
+		if credit<=.05:
+			continue
+		pair.consumed=true
+		pair.touching[int(e.other)]=true
+		var m:Dictionary=modules[e.module]
+		m.energy=float(m.energy)+credit
+		var point:Vector3=e.point
+		if point.distance_to(other.global_position)>2.5:
+			point=other.global_position
+		print("RY07_ENV_EPISODE epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," fragment=",other.get_meta("ry07_fragment")," source=",source.get_meta("ry07_source_kind")," mass_kg=",mass," normal_speed=",incoming," normal_impulse=",normal_j," credit_J=",credit," total_J=",m.energy)
+		var threshold:Dictionary=policy.kinetic.environment[maps[m.family].family_id]
+		if float(m.energy)>=float(threshold.fractured_j) and m.stage!="fractured":
+			stage_module(str(e.module),"fractured",point)
+		elif float(m.energy)>=float(threshold.damaged_j) and m.stage=="intact":
+			stage_module(str(e.module),"damaged",point)
+	for id in sources.keys():
+		if is_instance_id_valid(int(id)):
+			var body:=instance_from_id(int(id)) as RigidBody3D
+			if is_instance_valid(body) and not body.is_queued_for_deletion():
+				previous[id]=body.linear_velocity
+				continue
+		sources.erase(id)
+		previous.erase(id)
+
+func stage_module(id:String,state:String,point:Vector3) -> void:
+	var m:Dictionary=modules[id]
+	var scene:=load_stage(str(m.family),state,m.origin)
+	if scene==null:
+		return
+	# Swap only still-mounted cells. Detached IDs retain their actual rigid body.
+	for row in maps[m.family].states[state].nodes:
+		var c:Dictionary=m.cells.get(str(row.fragment_id),{})
+		if c.is_empty() or bool(c.detached):
+			continue
+		var visual:=scene.find_child(str(row.node),true,false) as Node3D
+		if visual==null:
+			push_error("RY07 environmental replacement missing "+str(row.node))
+			continue
+		var body:RigidBody3D=c.body
+		var old:Node3D=c.visual
+		body.remove_child(old)
+		old.queue_free()
+		visual.reparent(body,true)
+		c.visual=visual
+		c.shape.set_deferred("shape",shape_for(row))
+		c.shape.set_deferred("transform",visual.transform)
+	scene.queue_free()
+	m.stage=state
+	var released:=0
+	if state=="fractured":
+		var limit:=mini(int(policy.debris.max_per_fracture),int(policy.debris.max_dynamic)-dynamic_count)
+		for i in range(maxi(0,limit)):
+			var selected:Dictionary={}
+			var best:=INF
+			for c in m.cells.values():
+				if not bool(c.eligible) or bool(c.detached):
+					continue
+				var d:float=Vector3(c.body.global_position).distance_squared_to(point)
+				if d<best:
+					best=d
+					selected=c
+			if selected.is_empty():
+				break
+			var b:RigidBody3D=selected.body
+			selected.detached=true
+			b.set_meta("ry07_mounted",false)
+			b.freeze=false
+			b.sleeping=false
+			register_source(b,"module_debris")
+			dynamic_count+=1
+			released+=1
+			# No new force: released cells only move from gravity/actual solver contact.
+			print("RY07_ENV_DETACH epoch=",epoch," module=",id," fragment=",b.get_meta("ry07_fragment")," dynamic=",dynamic_count," tick=",tick)
+	print("RY07_ENV_STAGE epoch=",epoch," module=",id," state=",state," energy_J=",m.energy," released=",released," tick=",tick)
+	host.call("play_kinetic",("wall_fracture" if state=="fractured" else "wall_hit") if m.family=="wall_panel" else ("floor_crater" if state=="fractured" else "floor_hit"))

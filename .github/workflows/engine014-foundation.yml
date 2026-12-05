@@ -1,0 +1,61 @@
+name: ENGINE-014 initial integration (not a release)
+on:
+  workflow_dispatch:
+    inputs:
+      full_regression:
+        description: "Run all inherited graphical regression checks on Yard07"
+        type: boolean
+        default: false
+      export_candidate:
+        description: "After exact full source gate, build private engineering candidate"
+        type: boolean
+        default: false
+  push:
+    branches: [work/engine-014-rainline-07]
+    paths:
+      - 'native/toybox/yard07*'
+      - 'tools/test_godot014*'
+      - 'tools/check_engine014_candidate.py'
+      - 'tools/package_engine014_windows.py'
+      - 'tools/export_engine014_candidate.sh'
+      - 'tools/transfer_pub_014_internal.pem'
+      - '.github/workflows/engine014-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install graphical test dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
+      - name: Verify pinned specialist bytes and execute Yard07 source gate
+        env:
+          ENGINE014_FULL: ${{ (inputs.full_regression || inputs.export_candidate || contains(github.event.head_commit.message, '[full-regression]') || contains(github.event.head_commit.message, '[export-candidate]')) && '1' || '0' }}
+          ENGINE014_EXPORT: ${{ (inputs.export_candidate || contains(github.event.head_commit.message, '[export-candidate]')) && '1' || '0' }}
+          ENGINE014_APPROVED_SOURCE: ${{ github.sha }}
+          ENGINE014_EXTRA: ${{ contains(github.event.head_commit.message, '[extra-gate]') && '1' || '0' }}
+          ENGINE014_CHAIN: ${{ contains(github.event.head_commit.message, '[chain-gate]') && '1' || '0' }}
+        run: bash tools/test_godot014_foundation.sh
+      - name: Encrypt private engineering evidence
+        if: always()
+        run: |
+          if [ ! -d builds/engine014-foundation ]; then exit 0; fi
+          mkdir -p builds/private014
+          (cd builds/engine014-foundation && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          tar -czf builds/evidence014.tar.gz -C builds engine014-foundation
+          sha256sum builds/evidence014.tar.gz > builds/private014/plaintext.sha256
+          password=$(mktemp)
+          trap 'rm -f "$password" builds/evidence014.tar.gz' EXIT
+          openssl rand -hex 32 > "$password"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in builds/evidence014.tar.gz -out builds/private014/evidence014.enc -pass file:"$password"
+          openssl pkeyutl -encrypt -pubin -inkey tools/transfer_pub_014_internal.pem -in "$password" -out builds/private014/key.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          sha256sum builds/private014/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: private-engine014-initial-evidence
+          path: builds/private014/*
+          retention-days: 1
+          if-no-files-found: ignore

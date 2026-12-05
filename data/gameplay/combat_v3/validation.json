@@ -1,0 +1,191 @@
+{
+  "status": "offline_passed",
+  "runner": "V8 complete serialized CommonJS with pinned actual upstream modules; final reference readback rerun after additional regression fixtures; Node CLI not executed",
+  "upstream": {
+    "gp001": {
+      "commit": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+      "passed": 32
+    },
+    "gp002": {
+      "commit": "365370afe523c475620e1acc484d294a56c5171f",
+      "passed": 44
+    },
+    "gp003": {
+      "commit": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+      "passed": 46
+    }
+  },
+  "prior_issue": "Initial source assembly syntax failure before commit; corrected and serialized tests rerun.",
+  "passed": 61,
+  "tests": [
+    "pinned compatibility",
+    "J K L Shift L and grounded priority",
+    "brake accelerates/decelerates within bounds",
+    "start rejects speed_mmps",
+    "start rejects dwell_ms",
+    "start rejects drift_mm",
+    "start rejects floor",
+    "start rejects support_confirmed",
+    "reject excess step",
+    "reject root motion during contact/recovery",
+    "reject speed excess and wrong support",
+    "held W no glide, authored bounded step, no catchup",
+    "same movement authority NPC/player",
+    "physical recoil remains independent during down",
+    "ordinary early J-J-K no parry",
+    "ordinary early J-L no parry",
+    "readiness and finite buffer",
+    "no auto-start or auto-hit",
+    "whiff breaks early buffer full cost",
+    "guarded contact breaks buffered chain",
+    "interrupt cancels pending chain",
+    "terminal target no followup",
+    "target switch still real hit but no finisher",
+    "reject contact contact_confirmed",
+    "reject contact posed_segment_confirmed",
+    "reject contact obstructed",
+    "reject contact source_bone",
+    "reject contact target_bone",
+    "reject contact distance_mm",
+    "reject contact plant",
+    "first confirmed hit one global target",
+    "high kick different commitment and physical launch intent",
+    "high kick guard prevents launch",
+    "protected high kick positive damage no forced launch",
+    "high kick cannot strike grounded or recovering target",
+    "high kick respects kick affinity and immunity",
+    "high kick requires support and stamina",
+    "all four grounded hand foot variants preserve actual contact",
+    "functional leg mobility matches Yard05 36-point sample",
+    "bilateral mobility floor, severe leg blocks high kick including support",
+    "injured arm decreases actual HP damage",
+    "guard break at rearm threshold",
+    "optional target-bound parry critical credit and dedupe",
+    "parry expires or wrong target does not grant bonus",
+    "unconfirmed parry cannot grant credit",
+    "existing paddle actual source and recovery tradeoff",
+    "reset preserves claims gear and no repeated reward",
+    "evasion clearance and no invulnerability",
+    "protected counter action survives positive damage",
+    "moving strike prepare brakes despite held W and commits once planted",
+    "prepare expires without attack or stamina debit",
+    "movement input does not affect committed displacement",
+    "actual launch budget bounded and no duplicate application",
+    "SIM view exposes actual mobility and plant readiness without double penalty",
+    "parry bonus changes actual seeded critical outcome",
+    "guarded contact does not consume parry credit",
+    "lethal guard stays terminal with no subsequent attack or reward",
+    "GP002 wearable detachment and injury reset remain intact",
+    "bleed and same identity recovery no healing",
+    "prepared strike interruption clears pending action",
+    "guard rearm requires lock and restored integrity"
+  ],
+  "evidence": {
+    "motion": {
+      "healthy_first_100ms": 900,
+      "brake_first_100ms": 2500,
+      "root_delta_mm": 120,
+      "blocked_delta_mm": 0,
+      "injured_steady_mmps": 2560
+    },
+    "jjk": [
+      {
+        "at": 120,
+        "damage": 12,
+        "finisher": false,
+        "counter_bonus_bp": 0,
+        "reaction": "stagger"
+      },
+      {
+        "at": 405,
+        "damage": 12,
+        "finisher": false,
+        "counter_bonus_bp": 0,
+        "reaction": "stagger_resisted"
+      },
+      {
+        "at": 790,
+        "damage": 38,
+        "finisher": true,
+        "counter_bonus_bp": 0,
+        "reaction": "stagger_resisted"
+      }
+    ],
+    "jl": [
+      {
+        "at": 120,
+        "damage": 12,
+        "finisher": false
+      },
+      {
+        "at": 485,
+        "damage": 19,
+        "finisher": true
+      }
+    ],
+    "kicks": {
+      "low": {
+        "cost": 16,
+        "active_ms": 200,
+        "ready_ms": 560,
+        "damage": 19,
+        "launch": null
+      },
+      "high": {
+        "cost": 32,
+        "active_ms": 300,
+        "ready_ms": 980,
+        "damage": 29,
+        "launch": {
+          "intensity_permille": 1450,
+          "lift_permille": 450,
+          "identity": [
+            "e1",
+            "A",
+            "same",
+            "B"
+          ],
+          "mode": "actual_contact_normal_and_physics_only",
+          "requires_engine_confirmation": true
+        }
+      }
+    },
+    "grounded": [
+      {
+        "action": "grounded_hand_L",
+        "damage": 16,
+        "region": "leg_L"
+      },
+      {
+        "action": "grounded_hand_R",
+        "damage": 16,
+        "region": "leg_L"
+      },
+      {
+        "action": "grounded_foot_L",
+        "damage": 24,
+        "region": "leg_L"
+      },
+      {
+        "action": "grounded_foot_R",
+        "damage": 16,
+        "region": "leg_L"
+      }
+    ],
+    "arm": {
+      "healthy": 25,
+      "injured": 19
+    },
+    "launch_budget": {
+      "fixture_base_Ns": 20,
+      "fixture_cap_Ns": 25,
+      "solver_Ns": 5,
+      "additional_Ns": 20,
+      "vector_Ns": [
+        0,
+        9,
+        17.86057109949175
+      ]
+    }
+  }
+}
