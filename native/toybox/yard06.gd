@@ -1346,6 +1346,23 @@ func shutdown() -> void:
 
 # Full conservative vehicle silhouette must fit inside HUD-safe bounds. Rays
 # include lower body and ends; report partial visibility honestly.
+# Current rendered body bounds, excluding detached bodies and hidden source meshes.
+# Recompute only when the cached inspection search runs.
+func inspection_body_bounds() -> AABB:
+	var bounds:=AABB()
+	var valid:=false
+	var inverse:=car.global_transform.affine_inverse()
+	for child in active_car_visual.find_children("*","MeshInstance3D",true,false):
+		var mesh:=child as MeshInstance3D
+		if mesh==null or not mesh.is_visible_in_tree() or mesh.mesh==null:
+			continue
+		var local_box:AABB=(inverse*mesh.global_transform)*mesh.get_aabb()
+		if not local_box.has_volume():
+			continue
+		bounds=bounds.merge(local_box) if valid else local_box
+		valid=true
+	return bounds if valid else AABB(Vector3(-1.04,-.53,-2.42),Vector3(2.08,1.66,4.84))
+
 func update_inspection_camera() -> void:
 	var side:=inspection_side
 	if side<1 or side>4:
@@ -1357,23 +1374,29 @@ func update_inspection_camera() -> void:
 		var directions:Array[Vector3]=[Vector3.ZERO,Vector3.BACK,Vector3.RIGHT,Vector3.FORWARD,Vector3.LEFT]
 		var dir:Vector3=directions[side]
 		var lateral:=Vector3(-dir.z,0,dir.x)
-		var extent:=2.05 if side==1 or side==3 else .91
-		var half_width:=.80 if side==1 or side==3 else 1.45
+		var bounds:=inspection_body_bounds()
+		var center:=bounds.get_center()
+		var half:=bounds.size*.5
+		var longitudinal:=side==1 or side==3
+		var extent:float=half.z if longitudinal else half.x
+		var half_width:float=(half.x if longitudinal else half.z)*.76
 		var basis:=car.global_basis.orthonormalized()
 		var anchors:Array[Vector3]=[]
-		for h in [-.18,.05,.40,.75]:
+		# A conservative inset samples the actual current body silhouette, not
+		# the missing intact bumper. Camera scoring still checks every ray.
+		for h in [-.64,-.18,.30,.70]:
 			for w in [-half_width,0.0,half_width]:
-				anchors.append(car.global_position+basis*(dir*extent+lateral*float(w)+Vector3.UP*float(h)))
+				anchors.append(car.global_position+basis*(center+dir*maxf(.05,extent-.13)+lateral*float(w)+Vector3.UP*float(h)*half.y))
 		var corners:Array[Vector3]=[]
-		for x in [-1.04,1.04]:
-			for y in [-.53,1.13]:
-				for z in [-2.42,2.42]:
+		for x in [bounds.position.x,bounds.end.x]:
+			for y in [bounds.position.y,bounds.end.y]:
+				for z in [bounds.position.z,bounds.end.z]:
 					corners.append(car.global_position+basis*Vector3(x,y,z))
 		var exclude:Array[RID]=[car.get_rid(),player.get_rid()]
 		var space:=get_world_3d().direct_space_state
 		var probe:=SphereShape3D.new()
 		probe.radius=.24
-		var target:=car.global_position+basis*Vector3(0,.30,0)
+		var target:=car.global_position+basis*center
 		var best:=-INF
 		var best_position:=target+Vector3.UP*8+dir*3
 		var best_fov:=75.0
@@ -1383,15 +1406,15 @@ func update_inspection_camera() -> void:
 		var size:=get_viewport().get_visible_rect().size
 		var safe:=Rect2(size*Vector2(.10,.25),size*Vector2(.80,.56))
 		var complete:=false
-		for height in [3.3,4.7,6.0,7.8]:
+		for height in [3.3,4.7,6.0,7.8,9.5]:
 			if complete:
 				break
-			for angle in [0.0,25.0,-25.0,43.0,-43.0]:
+			for angle in [0.0,25.0,-25.0,43.0,-43.0,60.0,-60.0]:
 				if complete:
 					break
 				var orbit:=dir.rotated(Vector3.UP,deg_to_rad(angle))
-				for radius in [7.0,5.8,4.5,3.0,1.8]:
-					var candidate:=car.global_position+basis*(orbit*float(radius)+Vector3.UP*float(height))
+				for radius in [7.0,5.8,4.5,3.0,1.8,1.1,.55]:
+					var candidate:=target+basis*(orbit*float(radius)+Vector3.UP*float(height))
 					var clearance:=PhysicsShapeQueryParameters3D.new()
 					clearance.shape=probe
 					clearance.transform=Transform3D(Basis.IDENTITY,candidate)
@@ -1436,7 +1459,7 @@ func update_inspection_camera() -> void:
 		inspection_aim=target
 		inspection_fov=best_fov
 		if trace_mode and (changed or inspection_last_visible!=best_visible or tick%30==0):
-			print("RY06_FRAMING tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," frame_ok=",best_frame," rect=",best_rect," fov=",best_fov)
+			print("RY06_FRAMING tick=",tick," side=",["chase","front","left","rear","right"][side]," visible=",best_visible," total=",anchors.size()," frame_ok=",best_frame," rect=",best_rect," fov=",best_fov," local_bounds=",bounds)
 		inspection_last_visible=best_visible
 	camera.global_position=inspection_cached
 	camera.fov=inspection_fov
