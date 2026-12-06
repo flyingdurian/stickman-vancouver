@@ -187,6 +187,10 @@ for row in manifest['new_assets']:
 print('RY07_AUDIO_EXACT',len(manifest['new_assets']))
 PY
 
+if [ -f "$root/tools/test_godot015_stage.sh" ]; then
+  bash "$root/tools/test_godot015_stage.sh" "$root" "$work" "$out" 2>&1 | tee "$out/engine015-stage.log"
+fi
+
 version=4.5.1-stable
 url="https://github.com/godotengine/godot-builds/releases/download/$version"
 editor="Godot_v${version}_linux.x86_64.zip"
@@ -199,6 +203,20 @@ engine="$work/bin/Godot_v${version}_linux.x86_64"
 chmod +x "$engine"
 "$engine" --headless --path "$work/project" --editor --import --quit 2>&1 | tee "$out/import.log"
 if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/import.log"; then exit 1; fi
+if [ -d "$work/project/assets/ry08" ]; then
+  python3 - "$work/project" <<'PY'
+import re,sys
+from pathlib import Path
+p=Path(sys.argv[1]);assets=list((p/'assets/ry08').rglob('*.glb'))
+assert len(assets)==34
+for asset in assets:
+ remap=asset.with_suffix('.glb.import')
+ assert remap.is_file(),remap
+ match=re.search(r'^path="res://([^"]+)"',remap.read_text(),re.M)
+ assert match and (p/match.group(1)).is_file(),asset
+print('ENGINE015_GODOT_IMPORT_PASS',len(assets))
+PY
+fi
 timeout 60 "$engine" --headless --path "$work/project" -- --toybox-test 2>&1 | tee "$out/runtime.log"
 grep -q 'TOYBOX_RESULT pass=true' "$out/runtime.log"
 if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/runtime.log"; then exit 1; fi
