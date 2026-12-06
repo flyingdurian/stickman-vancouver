@@ -467,6 +467,17 @@ try:
  mark_n=len(rows("RY07_MARK_SETTING "));tap("4");wait_ticks(12);tap("4");wait_ticks(12)
  marks=rows("RY07_MARK_SETTING ")[mark_n:]
  report("optional_mark_toggle",len(marks)==2 and "enabled=true " in marks[0] and "enabled=false " in marks[1])
+ # Additive source-only AUDIO008 evidence; inherited checks stay mandatory.
+ if (project/"assets/ry08/audio008_manifest.json").exists():
+  audio8=rows("RY08_AUDIO_START ")
+  report("impact8_bank",any("assets=71 groups=30" in l for l in rows("RY08_AUDIO_BANK ")))
+  report("impact8_actual_contact",any("category=player_contact " in l for l in audio8) and any("category=vehicle_damage " in l for l in audio8))
+  primary={}
+  for l in audio8:
+   if "category=player_contact " in l:
+    key8=(re.search(r"epoch=(\d+)",l)[1],re.search(r"attack=(\d+)",l)[1])
+    primary[key8]=primary.get(key8,0)+1
+  report("impact8_primary_budget",bool(primary) and max(primary.values())<=3)
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -486,4 +497,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==47 and all(results.values()) else 1)
+expected=50 if (project/"assets/ry08/audio008_manifest.json").exists() else 47
+sys.exit(0 if len(results)==expected and all(results.values()) else 1)

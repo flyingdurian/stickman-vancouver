@@ -10,7 +10,7 @@ func check(name:String,ok:bool) -> void:
 	count+=1
 	if not ok:
 		failures.append(name)
-func cmd(m:RefCounted,hp:int,support:int,throttle:float=1.0,speed:float=0.0,brake:bool=false) -> Dictionary:
+func cmd(m,hp:int,support:int,throttle:float=1.0,speed:float=0.0,brake:bool=false) -> Dictionary:
 	var state:Dictionary=m.condition(hp)
 	return Adapter.command(policy,state,1000.0,hp,support,4-int(state.missing_wheels),throttle,speed,brake)
 func _initialize() -> void:

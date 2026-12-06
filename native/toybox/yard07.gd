@@ -9,6 +9,10 @@ var visual7:Dictionary={}
 var action7:Dictionary={}
 var environment7:Dictionary={}
 var kinetic_bank:Dictionary={}
+var impact8_bank:Dictionary={}
+var impact8_serial:=0
+var impact8_activation:=-1
+var impact8_primary_count:=0
 var kinetic_serial:=0
 var kinetic_loops:Dictionary={}
 var power_pending:=""
@@ -111,6 +115,8 @@ func reset_arena() -> void:
 	prototype_mode="" # T always restores ordinary unarmed/equipped-tool controls.
 	if is_instance_valid(controls_help):
 		controls_help.hide()
+	impact8_activation=-1
+	impact8_primary_count=0
 	print("RY08_RESET_LOADOUT standard tick=",tick)
 	power_pending=""
 	power_active=""
@@ -405,6 +411,59 @@ func load_new_audio() -> void:
 			stream.loop_end=int(row.loop_end_sample_exclusive)
 		kinetic_bank[label].append({"stream":stream,"gain":float(row.gain_db),"loop":bool(row.loop),"priority":int(row.priority)})
 	print("RY07_AUDIO groups=",kinetic_bank.size())
+	load_impact8_audio()
+
+# AUDIO-008 uses a separate verified bank. Preserve all prior cues and loop
+# semantics. These one-shots are admitted once from resolved contact/edges.
+func load_impact8_audio() -> void:
+	var manifest_path:="res://assets/ry08/audio008_manifest.json"
+	if not FileAccess.file_exists(manifest_path):
+		return
+	var bank:=read_json(manifest_path)
+	var count:=0
+	for row in bank.get("new_assets",[]):
+		var path:="res://audio/ry08/"+str(row.runtime_path).get_file()
+		var stream:=load(path) as AudioStream
+		if stream==null:
+			push_error("RY08 missing verified audio "+path)
+			continue
+		var cue:String=row.cue_label
+		if not impact8_bank.has(cue):
+			impact8_bank[cue]=[]
+		# Hold loops until a real swing/constraint lifetime is wired.
+		impact8_bank[cue].append({"stream":stream,"gain":float(row.gain_db),"priority":int(row.priority),"cap":int(row.group_voice_cap),"loop":bool(row.loop)})
+		count+=1
+	print("RY08_AUDIO_BANK assets=",count," groups=",impact8_bank.size())
+	if count!=71:
+		push_error("RY08 incomplete impact bank")
+
+func play_impact8(cue:String,category:String) -> bool:
+	if not impact8_bank.has(cue):
+		return false
+	var variants:Array=impact8_bank[cue]
+	var row:Dictionary=variants[impact8_serial%variants.size()]
+	impact8_serial+=1
+	if row.loop:
+		return false
+	var active:=0
+	for voice in voices:
+		if not voice.playing:
+			continue
+		for variant in variants:
+			if voice.stream==variant.stream:
+				active+=1
+				break
+	if active>=int(row.cap):
+		return false
+	var key:="ry08_"+cue
+	audio[key]=row.stream
+	var before:=audio_starts
+	# Manifest gain is applied once; existing master remains -3 dB.
+	play_layer(key,float(row.gain),4 if int(row.priority)>=95 else 2)
+	if audio_starts>before:
+		print("RY08_AUDIO_START cue=",cue," category=",category," attack=",attack_count," tick=",tick," epoch=",combat_epoch)
+		return true
+	return false
 
 func play_kinetic(cue:String) -> void:
 	if not kinetic_bank.has(cue):
@@ -445,6 +504,30 @@ func combat_audio(outcome:String,guard:bool,grounded:bool,kick:bool,crit:bool,af
 	if actual<=0:
 		super.combat_audio(outcome,guard,grounded,kick,crit,affinity,actual)
 		return
+	if not impact8_bank.is_empty():
+		if impact8_activation!=attack_count:
+			impact8_activation=attack_count
+			impact8_primary_count=0
+		if impact8_primary_count>=3:
+			return
+		impact8_primary_count+=1
+		var primary:="heavy_contact" if attack_heavy else "clean_punch"
+		if guard:
+			primary="guard_deflect"
+		elif high_active:
+			primary="snap_kick"
+		elif power_active=="spin":
+			primary="spin_contact"
+		elif power_active=="burst":
+			primary="push_contact"
+		elif grounded or kick:
+			# Retain previous dedicated low/grounded kick cues as one primary.
+			play_sound("grounded" if grounded else "kick",-3.0)
+			return
+		var started:=play_impact8(primary,"player_contact")
+		if started and crit and not guard:
+			play_impact8("critical_accent","confirmed_critical")
+		return
 	var cue:="guard_clack" if guard else ("fight_heavy" if attack_heavy else "fight_light")
 	if not kinetic_bank.has(cue):
 		super.combat_audio(outcome,guard,grounded,kick,crit,affinity,actual)
@@ -458,6 +541,12 @@ func combat_audio(outcome:String,guard:bool,grounded:bool,kick:bool,crit:bool,af
 		play_kinetic("kick_power")
 
 func crash_audio(dv:float) -> void:
+	# The inherited resolver calls this only after consuming a real chassis
+	# damage episode. No speculative material cue or second primary.
+	if not impact8_bank.is_empty():
+		play_impact8("chassis_heavy" if dv>=4.0 else "chassis_light","vehicle_damage")
+		print("RY02_CRASH_AUDIO intensity=",clampf(dv/7.0,0,1)," delta_v=",dv)
+		return
 	super.crash_audio(dv)
 	if dv>=4.0:
 		play_kinetic("vehicle_slam")
@@ -696,7 +785,10 @@ func attack_step(dt:float) -> void:
 		print("RY07_POWER_COMMIT kind=",kind," clip=",active_clip," tick=",tick," stamina=",player_stamina," plant_ticks=",plant_ticks)
 		notify(kind.to_upper())
 		if kind in ["charge","spin","burst"]:
-			play_kinetic("charge_release" if kind=="charge" else ("spin_sweep" if kind=="spin" else "area_pulse"))
+			if not impact8_bank.is_empty() and kind!="charge":
+				play_impact8("spin_motion" if kind=="spin" else "area_release","motion")
+			else:
+				play_kinetic("charge_release" if kind=="charge" else ("spin_sweep" if kind=="spin" else "area_pulse"))
 	if power_active.is_empty():
 		super.attack_step(dt)
 		return
@@ -1474,10 +1566,11 @@ func resolve_contact(tip:Vector3) -> bool:
 	hit_serial+=1
 	camera_kick=.18 if crit else (.13 if attack_heavy else .065)
 	combat_audio(outcome,guard,grounded,kicking,crit,affinity,actual)
-	if crit and affinity<1000:
-		schedule_layer("critical",-8,1,2)
-	elif crit and affinity>1000:
-		schedule_layer("effective",-10,3,2)
+	if impact8_bank.is_empty():
+		if crit and affinity<1000:
+			schedule_layer("critical",-8,1,2)
+		elif crit and affinity>1000:
+			schedule_layer("effective",-10,3,2)
 	damage_fx(tip,actual,outcome)
 	if crit and affinity!=1000:
 		preset_fx(tip+Vector3.UP*.13,"effective" if affinity>1000 else "resisted")
@@ -1485,7 +1578,8 @@ func resolve_contact(tip:Vector3) -> bool:
 		preset_fx(tip,"stagger_resisted")
 	notify("%s  %s  -%d HP" % [archetypes[a.id].label,outcome.to_upper(),actual])
 	if kind=="high_kick" and actual>0 and not guard:
-		play_new("high_kick")
+		if impact8_bank.is_empty():
+			play_new("high_kick")
 		camera_kick=maxf(camera_kick,.24)
 		preset_fx(tip,"effective")
 	if equipped.tool==gp3.tool.id and kind=="heavy" and active_side=="R":
@@ -2014,7 +2108,10 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		parry_flash_until=tick+30
 		last_guard_recoil=tick+22
 		guard_recoil_clip="guard_recoil_L" if Vector3(p.facing).cross(dir).y>0 else "guard_recoil_R"
-		play_sound("guard",-3)
+		if impact8_bank.is_empty():
+			play_sound("guard",-3)
+		else:
+			play_impact8("parry_reward","confirmed_parry")
 		preset_fx(point,"effective")
 		var burst:=Label3D.new()
 		arena.add_child(burst)
@@ -2088,7 +2185,10 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 		p.stagger=0
 		p.knock=Vector3(p.knock)*.25
 	enemy_hits+=1
-	play_kinetic("guard_clack" if guard else ("fight_heavy" if boss_power or heavy else "fight_light"))
+	if impact8_bank.is_empty():
+		play_kinetic("guard_clack" if guard else ("fight_heavy" if boss_power or heavy else "fight_light"))
+	elif amount>0:
+		play_impact8("guard_deflect" if guard else ("heavy_contact" if boss_power or heavy else "clean_punch"),"npc_contact")
 	damage_fx(point,amount,"resisted" if guard else "hit")
 	print("TOYBOX_CONTACT ",a.id,"->player hp=",player_hp)
 	if boss_power:
