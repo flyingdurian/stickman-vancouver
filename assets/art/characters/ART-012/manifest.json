@@ -1,0 +1,1534 @@
+{
+  "request_id": "ART-012",
+  "issue": 107,
+  "version": "0.3",
+  "baseline": "e06bb4330aaf4542fe609586dfe3b9ef8c6c6834",
+  "units": "metres; +Y up +Z forward",
+  "status": "partial_prototype_pending_rig_import_runtime",
+  "assets": [
+    {
+      "name": "head_swept",
+      "joint": "head",
+      "binding": "replacement head-local mesh only; hide old head mesh, never skeleton",
+      "variant": "head_swept",
+      "path": "assets/art/characters/ART-012/head_swept.glb",
+      "sha256": "637f3de951e7bcdc91ddcaa6487f68eba771c5c0da7ff0736e29ff54a2d45f8c",
+      "triangles": 3204,
+      "nodes": [
+        {
+          "id": "cranium",
+          "translation_m": [
+            0,
+            0.026,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.39,
+            0.43,
+            0.37
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "jaw",
+          "translation_m": [
+            0,
+            -0.077,
+            0.012
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.29,
+            0.27,
+            0.32
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "nose",
+          "translation_m": [
+            0,
+            -0.025,
+            0.178
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.066,
+            0.09,
+            0.085
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ear_L",
+          "translation_m": [
+            0.197,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.075,
+            0.115,
+            0.065
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ear_R",
+          "translation_m": [
+            -0.197,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.075,
+            0.115,
+            0.065
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "mouth",
+          "translation_m": [
+            0,
+            -0.092,
+            0.164
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.085,
+            0.013,
+            0.012
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "eye_-1",
+          "translation_m": [
+            -0.082,
+            0.025,
+            0.177
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.083,
+            0.043,
+            0.021
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "iris_-1",
+          "translation_m": [
+            -0.082,
+            0.025,
+            0.19
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.029,
+            0.033,
+            0.015
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "brow_-1",
+          "translation_m": [
+            -0.083,
+            0.071,
+            0.177
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.084,
+            0.018,
+            0.02
+          ],
+          "roll_rad": -0.14
+        },
+        {
+          "id": "eye_1",
+          "translation_m": [
+            0.082,
+            0.025,
+            0.177
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.083,
+            0.043,
+            0.021
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "iris_1",
+          "translation_m": [
+            0.082,
+            0.025,
+            0.19
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.029,
+            0.033,
+            0.015
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "brow_1",
+          "translation_m": [
+            0.083,
+            0.071,
+            0.177
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.084,
+            0.018,
+            0.02
+          ],
+          "roll_rad": 0.14
+        },
+        {
+          "id": "swept_crown",
+          "translation_m": [
+            0,
+            0.17,
+            -0.018
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.4,
+            0.17,
+            0.37
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "fringe",
+          "translation_m": [
+            0.045,
+            0.125,
+            0.145
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.25,
+            0.1,
+            0.12
+          ],
+          "roll_rad": -0.25
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "head_curls",
+      "joint": "head",
+      "binding": "replacement head-local mesh only; hide old head mesh, never skeleton",
+      "variant": "head_curls",
+      "path": "assets/art/characters/ART-012/head_curls.glb",
+      "sha256": "c1b64c15a5fd6f073eab043be080401648bf5d2e2a7de3e268d4d60d6973e117",
+      "triangles": 4644,
+      "nodes": [
+        {
+          "id": "cranium",
+          "translation_m": [
+            0,
+            0.026,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.39,
+            0.43,
+            0.37
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "jaw",
+          "translation_m": [
+            0,
+            -0.077,
+            0.012
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.29,
+            0.27,
+            0.32
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "nose",
+          "translation_m": [
+            0,
+            -0.025,
+            0.178
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.066,
+            0.09,
+            0.085
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ear_L",
+          "translation_m": [
+            0.197,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.075,
+            0.115,
+            0.065
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ear_R",
+          "translation_m": [
+            -0.197,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.075,
+            0.115,
+            0.065
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "mouth",
+          "translation_m": [
+            0,
+            -0.092,
+            0.164
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.085,
+            0.013,
+            0.012
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "eye_-1",
+          "translation_m": [
+            -0.082,
+            0.025,
+            0.177
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.083,
+            0.043,
+            0.021
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "iris_-1",
+          "translation_m": [
+            -0.082,
+            0.025,
+            0.19
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.029,
+            0.033,
+            0.015
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "brow_-1",
+          "translation_m": [
+            -0.083,
+            0.071,
+            0.177
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.084,
+            0.018,
+            0.02
+          ],
+          "roll_rad": -0.14
+        },
+        {
+          "id": "eye_1",
+          "translation_m": [
+            0.082,
+            0.025,
+            0.177
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.083,
+            0.043,
+            0.021
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "iris_1",
+          "translation_m": [
+            0.082,
+            0.025,
+            0.19
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.029,
+            0.033,
+            0.015
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "brow_1",
+          "translation_m": [
+            0.083,
+            0.071,
+            0.177
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.084,
+            0.018,
+            0.02
+          ],
+          "roll_rad": 0.14
+        },
+        {
+          "id": "curl_0",
+          "translation_m": [
+            0.14,
+            0.17,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "curl_1",
+          "translation_m": [
+            0.08702539555789303,
+            0.1910367746201974,
+            0.08616596005902318
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "curl_2",
+          "translation_m": [
+            -0.031808293257032196,
+            0.19273243567064205,
+            0.10712323939660147
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "curl_3",
+          "translation_m": [
+            -0.12657009988238857,
+            0.1735280002014967,
+            0.047011786825721276
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "curl_4",
+          "translation_m": [
+            -0.12554617828678058,
+            0.15107993761730182,
+            -0.04867724876243377
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "curl_5",
+          "translation_m": [
+            -0.02951141192030916,
+            0.14602689313342154,
+            -0.10752831294316068
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "curl_6",
+          "translation_m": [
+            0.08885700263196887,
+            0.16301461254502686,
+            -0.08500409363115859
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.13,
+            0.14
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "head_crop",
+      "joint": "head",
+      "binding": "replacement head-local mesh only; hide old head mesh, never skeleton",
+      "variant": "head_crop",
+      "path": "assets/art/characters/ART-012/head_crop.glb",
+      "sha256": "add50d98b2a697a07733504d793379c511111c21e874eac53c61274e4ed0b20e",
+      "triangles": 2928,
+      "nodes": [
+        {
+          "id": "cranium",
+          "translation_m": [
+            0,
+            0.026,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.39,
+            0.43,
+            0.37
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "jaw",
+          "translation_m": [
+            0,
+            -0.077,
+            0.012
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.29,
+            0.27,
+            0.32
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "nose",
+          "translation_m": [
+            0,
+            -0.025,
+            0.178
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.066,
+            0.09,
+            0.085
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ear_L",
+          "translation_m": [
+            0.197,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.075,
+            0.115,
+            0.065
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ear_R",
+          "translation_m": [
+            -0.197,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.075,
+            0.115,
+            0.065
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "mouth",
+          "translation_m": [
+            0,
+            -0.092,
+            0.164
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.085,
+            0.013,
+            0.012
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "eye_-1",
+          "translation_m": [
+            -0.082,
+            0.025,
+            0.177
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.083,
+            0.043,
+            0.021
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "iris_-1",
+          "translation_m": [
+            -0.082,
+            0.025,
+            0.19
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.029,
+            0.033,
+            0.015
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "brow_-1",
+          "translation_m": [
+            -0.083,
+            0.071,
+            0.177
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.084,
+            0.018,
+            0.02
+          ],
+          "roll_rad": -0.14
+        },
+        {
+          "id": "eye_1",
+          "translation_m": [
+            0.082,
+            0.025,
+            0.177
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.083,
+            0.043,
+            0.021
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "iris_1",
+          "translation_m": [
+            0.082,
+            0.025,
+            0.19
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.029,
+            0.033,
+            0.015
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "brow_1",
+          "translation_m": [
+            0.083,
+            0.071,
+            0.177
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.084,
+            0.018,
+            0.02
+          ],
+          "roll_rad": 0.14
+        },
+        {
+          "id": "crop",
+          "translation_m": [
+            0,
+            0.19,
+            -0.01
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.39,
+            0.1,
+            0.36
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "sidepart",
+          "translation_m": [
+            -0.07,
+            0.235,
+            0.03
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.14,
+            0.018,
+            0.13
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "street_boot",
+      "joint": "foot_L/foot_R",
+      "catalog_id": "gp.boots.grip",
+      "rarity": "uncommon",
+      "path": "assets/art/characters/ART-012/street_boot.glb",
+      "sha256": "917dfc93126962c5e6f72abe1392922d5785c5025f351564fed8ae80d0999b06",
+      "triangles": 708,
+      "nodes": [
+        {
+          "id": "toe",
+          "translation_m": [
+            0,
+            -0.035,
+            0.062
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.126,
+            0.105,
+            0.22
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "sole",
+          "translation_m": [
+            0,
+            -0.08,
+            0.055
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.132,
+            0.028,
+            0.25
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "ankle",
+          "translation_m": [
+            0,
+            0.022,
+            -0.012
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.13,
+            0.15,
+            0.13
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "lace_0",
+          "translation_m": [
+            0,
+            0.013,
+            0.035
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.08,
+            0.009,
+            0.013
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "lace_1",
+          "translation_m": [
+            0,
+            0.006999999999999999,
+            0.05600000000000001
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.08,
+            0.009,
+            0.013
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "lace_2",
+          "translation_m": [
+            0,
+            0.0009999999999999992,
+            0.07700000000000001
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.08,
+            0.009,
+            0.013
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "lace_3",
+          "translation_m": [
+            0,
+            -0.005000000000000003,
+            0.098
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.08,
+            0.009,
+            0.013
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "lace_4",
+          "translation_m": [
+            0,
+            -0.011000000000000001,
+            0.11900000000000001
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.08,
+            0.009,
+            0.013
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "tread_0",
+          "translation_m": [
+            0,
+            -0.09,
+            -0.04
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.12,
+            0.012,
+            0.025
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "tread_1",
+          "translation_m": [
+            0,
+            -0.09,
+            0.0020000000000000018
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.12,
+            0.012,
+            0.025
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "tread_2",
+          "translation_m": [
+            0,
+            -0.09,
+            0.044000000000000004
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.12,
+            0.012,
+            0.025
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "tread_3",
+          "translation_m": [
+            0,
+            -0.09,
+            0.086
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.12,
+            0.012,
+            0.025
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "tread_4",
+          "translation_m": [
+            0,
+            -0.09,
+            0.128
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.12,
+            0.012,
+            0.025
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "lamellar_vest",
+      "joint": "chest",
+      "catalog_id": "gp.vest.breakwater",
+      "rarity": "epic",
+      "path": "assets/art/characters/ART-012/lamellar_vest.glb",
+      "sha256": "498c8e5a792877218bed92e1d0c0fc1c28e38181266f4d52783315952094269e",
+      "triangles": 420,
+      "nodes": [
+        {
+          "id": "underlay",
+          "translation_m": [
+            0,
+            -0.02,
+            0
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.39,
+            0.36,
+            0.23
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "shoulder_-1",
+          "translation_m": [
+            -0.19,
+            0.09,
+            0
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.09,
+            0.12,
+            0.2
+          ],
+          "roll_rad": -0.22
+        },
+        {
+          "id": "lamella_-1_0",
+          "translation_m": [
+            -0.085,
+            0.075,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": -0.07
+        },
+        {
+          "id": "lamella_-1_1",
+          "translation_m": [
+            -0.085,
+            0.0030000000000000027,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": -0.07
+        },
+        {
+          "id": "lamella_-1_2",
+          "translation_m": [
+            -0.085,
+            -0.06899999999999999,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": -0.07
+        },
+        {
+          "id": "lamella_-1_3",
+          "translation_m": [
+            -0.085,
+            -0.14099999999999996,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": -0.07
+        },
+        {
+          "id": "shoulder_1",
+          "translation_m": [
+            0.19,
+            0.09,
+            0
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.09,
+            0.12,
+            0.2
+          ],
+          "roll_rad": 0.22
+        },
+        {
+          "id": "lamella_1_0",
+          "translation_m": [
+            0.085,
+            0.075,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": 0.07
+        },
+        {
+          "id": "lamella_1_1",
+          "translation_m": [
+            0.085,
+            0.0030000000000000027,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": 0.07
+        },
+        {
+          "id": "lamella_1_2",
+          "translation_m": [
+            0.085,
+            -0.06899999999999999,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": 0.07
+        },
+        {
+          "id": "lamella_1_3",
+          "translation_m": [
+            0.085,
+            -0.14099999999999996,
+            0.105
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.16,
+            0.063,
+            0.034
+          ],
+          "roll_rad": 0.07
+        },
+        {
+          "id": "zip",
+          "translation_m": [
+            0,
+            -0.03,
+            0.135
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.018,
+            0.3,
+            0.025
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "ribbon_blade",
+      "joint": "hand_R",
+      "prototype_id": "blade_arc_R",
+      "path": "assets/art/characters/ART-012/ribbon_blade.glb",
+      "sha256": "02c9a037fba1ff69ea99ca4809dbad2ad33500d57859bf79b52229b0283944c1",
+      "triangles": 336,
+      "nodes": [
+        {
+          "id": "grip",
+          "translation_m": [
+            0,
+            0,
+            0
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.07,
+            0.07,
+            0.15
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "guard",
+          "translation_m": [
+            0,
+            0,
+            0.09
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.2,
+            0.055,
+            0.05
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "blade",
+          "translation_m": [
+            0,
+            0,
+            0.37
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.08,
+            0.032,
+            0.5
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "edge_light",
+          "translation_m": [
+            0.025,
+            0,
+            0.38
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.018,
+            0.04,
+            0.47
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "tip",
+          "translation_m": [
+            0,
+            0,
+            0.64
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.07,
+            0.03,
+            0.1
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "glow_caster",
+      "joint": "hand_R",
+      "prototype_id": "pulse_cast_R",
+      "path": "assets/art/characters/ART-012/glow_caster.glb",
+      "sha256": "9a197d944c537064c3b1072af8abc337b5feb710b8632778c22fb9c3b59d7a87",
+      "triangles": 912,
+      "nodes": [
+        {
+          "id": "grip",
+          "translation_m": [
+            0,
+            -0.04,
+            0
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.065,
+            0.15,
+            0.07
+          ],
+          "roll_rad": -0.16
+        },
+        {
+          "id": "body",
+          "translation_m": [
+            0,
+            0.045,
+            0.12
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.16,
+            0.15,
+            0.28
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "front_emitter",
+          "translation_m": [
+            0,
+            0.045,
+            0.265
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.145,
+            0.13,
+            0.085
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "energy_core",
+          "translation_m": [
+            0,
+            0.045,
+            0.305
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.08,
+            0.08,
+            0.06
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "top_fin",
+          "translation_m": [
+            0,
+            0.14,
+            0.1
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.05,
+            0.05,
+            0.13
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "side_trim_L",
+          "translation_m": [
+            0.083,
+            0.05,
+            0.12
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.019,
+            0.05,
+            0.13
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "side_trim_R",
+          "translation_m": [
+            -0.083,
+            0.05,
+            0.12
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.019,
+            0.05,
+            0.13
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    },
+    {
+      "name": "legendary_cloud_bopper",
+      "joint": "hand_R",
+      "catalog_id": "gp.tool.spring",
+      "rarity": "legendary",
+      "path": "assets/art/characters/ART-012/legendary_cloud_bopper.glb",
+      "sha256": "378e1f3e76d702794793c661fd805b70b2293df8463f951d68762ecbeecf930e",
+      "triangles": 2316,
+      "nodes": [
+        {
+          "id": "grip",
+          "translation_m": [
+            0,
+            0,
+            0.02
+          ],
+          "kind": "box",
+          "proxy_hint": [
+            0.07,
+            0.07,
+            0.19
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "spring_band_0",
+          "translation_m": [
+            0,
+            0,
+            0.13
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.11,
+            0.11,
+            0.035
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "spring_band_1",
+          "translation_m": [
+            0,
+            0,
+            0.175
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.11,
+            0.11,
+            0.035
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "spring_band_2",
+          "translation_m": [
+            0,
+            0,
+            0.22
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.11,
+            0.11,
+            0.035
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "spring_band_3",
+          "translation_m": [
+            0,
+            0,
+            0.265
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.11,
+            0.11,
+            0.035
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "spring_band_4",
+          "translation_m": [
+            0,
+            0,
+            0.31
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.11,
+            0.11,
+            0.035
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "cushion",
+          "translation_m": [
+            0,
+            0,
+            0.43
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.28,
+            0.25,
+            0.2
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "face_pad",
+          "translation_m": [
+            0,
+            0,
+            0.52
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.25,
+            0.22,
+            0.09
+          ],
+          "roll_rad": 0
+        },
+        {
+          "id": "center_patch",
+          "translation_m": [
+            0,
+            0,
+            0.57
+          ],
+          "kind": "ellipsoid",
+          "proxy_hint": [
+            0.12,
+            0.12,
+            0.04
+          ],
+          "roll_rad": 0
+        }
+      ],
+      "units": "m; Y up, +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural prototype, no third-party assets",
+      "status": "delivered_structural_checks_only"
+    }
+  ],
+  "validation": {
+    "sha256_known_vector": true,
+    "checks": 15678,
+    "glb_count": 8,
+    "scope": "generated GLB header, JSON parse, buffer lengths, finite vertex positions, nondegenerate triangles, unique node names; no engine import, no visual acceptance"
+  },
+  "limitations": [
+    "head overlays replace mesh only; fit with cap/hair and rig must be checked",
+    "weapon silhouettes are original fictional visual prototypes; no new catalog IDs or stats",
+    "authored combat motions not included in this commit; follow-up required"
+  ]
+}
