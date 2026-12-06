@@ -6,6 +6,11 @@ var gp5:Dictionary={}
 var sim7:Dictionary={}
 var sim8:Dictionary={}
 var visual7:Dictionary={}
+var visual8:Dictionary={}
+var vehicle8:Dictionary={}
+var wreck8_nodes:Dictionary={}
+var wreck8_stages:Dictionary={}
+var glass8_pattern:=""
 var action7:Dictionary={}
 var environment7:Dictionary={}
 var kinetic_bank:Dictionary={}
@@ -68,6 +73,9 @@ func _ready() -> void:
 	if FileAccess.file_exists("res://assets/ry08/sim008_policies.json"):
 		sim8=read_json("res://assets/ry08/sim008_policies.json")
 	visual7=read_json("res://assets/ry07/ART-010_visual_map.json")
+	if FileAccess.file_exists("res://assets/ry08/characters/ART-012/integration_binding.json"):
+		visual8=read_json("res://assets/ry08/characters/ART-012/integration_binding.json")
+		vehicle8=read_json("res://assets/ry08/vehicles/damage/ART-013/vehicle_visual_map.json")
 	action7=read_json("res://assets/ry07/ART-010_action_map.json")
 	environment7=read_json("res://assets/ry07/environment_map.json")
 	support_visual7=read_json("res://assets/ry07/vehicle_visual_map.json")
@@ -109,6 +117,9 @@ func reset_arena() -> void:
 	rear_sled_spent=false
 	kinetic_field=null
 	support_nodes7.clear()
+	wreck8_nodes.clear()
+	wreck8_stages.clear()
+	glass8_pattern=""
 	last_underbody_tick=-999
 	underbody_logged_tick=-999
 	prototype_visual=null
@@ -209,6 +220,8 @@ func make_actor(p:Vector3,id:String,is_player:bool) -> Dictionary:
 	var a:=super.make_actor(p,id,is_player)
 	if visual_look!="stylized" or visual7.is_empty():
 		return a
+	if not is_player and not visual8.is_empty():
+		install_identity8(a,id)
 	var sk:Skeleton3D=a.sk
 	if not is_player:
 		for child in sk.get_children():
@@ -223,12 +236,46 @@ func make_actor(p:Vector3,id:String,is_player:bool) -> Dictionary:
 				var v:=gear_mesh(a,row)
 				if v!=null:
 					a.gear.append(v)
+	# Full-rig heads include their own facial geometry. Do not overlay ART010 faces.
+	if a.get("identity8",false):
+		return a
 	var expression:="focused" if is_player else ("brace" if id=="toybox.brace" else ("rebound" if id=="toybox.rebound" else "showboat"))
 	for row in visual7.assets:
 		if row.get("expression_id","")==expression:
 			a.face=gear_mesh(a,row)
 			break
 	return a
+
+# Full canonical skinned replacement, not a second head overlay. Existing
+# body physics, joint indices, progression, and actor IDs stay unchanged.
+func install_identity8(a:Dictionary,id:String) -> void:
+	var variant:="head_crop" if id=="toybox.brace" else ("head_swept" if id=="toybox.rebound" else "head_curls")
+	var path:="res://assets/ry08/characters/ART-012/full_rig_variants/"+variant+"_full.glb"
+	var scene:=load(path) as PackedScene
+	if scene==null:
+		push_error("RY08 missing identity "+path)
+		return
+	var previous:Node3D=a.rig
+	var old_sk:Skeleton3D=a.sk
+	var rig:=scene.instantiate() as Node3D
+	a.body.add_child(rig)
+	rig.transform=previous.transform
+	var sk:=find_skeleton(rig)
+	if sk==null or sk.get_bone_count()!=old_sk.get_bone_count():
+		rig.queue_free()
+		push_error("RY08 identity rig count "+id)
+		return
+	for i in range(sk.get_bone_count()):
+		if sk.get_bone_name(i)!=old_sk.get_bone_name(i) or sk.get_bone_parent(i)!=old_sk.get_bone_parent(i) or not sk.get_bone_rest(i).is_equal_approx(old_sk.get_bone_rest(i)):
+			rig.queue_free()
+			push_error("RY08 identity rig rest "+id)
+			return
+	a.body.remove_child(previous)
+	previous.queue_free()
+	a.rig=rig
+	a.sk=sk
+	a.identity8=true
+	print("RY08_IDENTITY actor=",id," variant=",variant," bones=",sk.get_bone_count())
 
 func rebuild_player_gear() -> void:
 	if visual_look!="stylized" or visual7.is_empty():
@@ -627,13 +674,13 @@ func _unhandled_key_input(e:InputEvent) -> void:
 		if e.keycode==KEY_5 and not prototype_mode.is_empty():
 			queue_power(prototype_mode)
 			return
-		if not prototype_mode.is_empty() and e.keycode in [KEY_J,KEY_K]:
+		if not prototype_mode.is_empty() and e.keycode in [KEY_J,KEY_K,KEY_L]:
 			# Standard attacks stow the experimental weapon on the same key press.
 			if not can_power() or not grip_target.is_empty() or charge_tick>=0:
 				notify("Finish current action before using punches")
 				return
 			set_prototype("")
-			print("RY08_AUTO_STOW key=",("J" if e.keycode==KEY_J else "K")," tick=",tick)
+			print("RY08_AUTO_STOW key=",("J" if e.keycode==KEY_J else ("K" if e.keycode==KEY_K else "L"))," tick=",tick)
 		if e.keycode==KEY_7:
 			chain_bay=not chain_bay
 			handling_bay=false
@@ -1237,6 +1284,52 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 			if is_instance_valid(old.get("node")):
 				old.node.hide()
 		print("RY07_WRECK_VISUAL key=",key," tick=",tick," detached=",detached_components.has(key))
+	update_wreck8(point)
+
+# Staged severe accordion and glass visuals follow the existing authoritative
+# damage stages; no new damage, collision shape, or detachment authority.
+func update_wreck8(point:Vector3) -> void:
+	if vehicle8.is_empty():
+		return
+	var glass_stage:=int(component_state.get("windshield",0))
+	if glass_stage==1 and glass8_pattern.is_empty():
+		glass8_pattern="windshield_driver_star" if car.to_local(point).x>=0.0 else "windshield_passenger_spider"
+	for row in vehicle8.assets:
+		var key:=str(row.get("region_id",row.get("component_id","")))
+		var stage:=int(row.get("minimum_stage",row.get("stage",-1)))
+		if stage<0:
+			continue # Engine detach needs a separate approved physical binding.
+		if key=="windshield":
+			if detached_components.has(key) or glass_stage!=stage or (stage==1 and row.name!=glass8_pattern):
+				continue
+		elif int(last_stage.get(key,0))!=stage or not detached_components.has("front_hood" if key=="front" else "rear_trunk_lid"):
+			continue
+		if int(wreck8_stages.get(key,-1))==stage:
+			# The inherited stage updater may install a new underlying module.
+			hide_wreck8_sources(row,key)
+			continue
+		var path:="res://assets/ry08/vehicles/damage/ART-013/"+str(row.path).get_file()
+		var scene:=load(path) as PackedScene
+		if scene==null:
+			push_error("RY08 missing wreck visual "+path)
+			continue
+		var node:=scene.instantiate() as Node3D
+		active_car_visual.add_child(node)
+		if is_instance_valid(wreck8_nodes.get(key)):
+			wreck8_nodes[key].hide()
+			wreck8_nodes[key].queue_free()
+		wreck8_nodes[key]=node
+		wreck8_stages[key]=stage
+		hide_wreck8_sources(row,key)
+		print("RY08_WRECK_VISUAL key=",key," stage=",stage," asset=",row.name," tick=",tick)
+
+func hide_wreck8_sources(row:Dictionary,key:String) -> void:
+	for name_id in row.get("replace_ART008_nodes",[]):
+		var previous:Dictionary=module_records.get(str(name_id),{})
+		if is_instance_valid(previous.get("node")):
+			previous.node.hide()
+	if is_instance_valid(support_nodes7.get(key)):
+		support_nodes7[key].hide()
 
 func supported_wheels() -> int:
 	var count:=0
@@ -1289,7 +1382,7 @@ func _physics_process(dt:float) -> void:
 	update_grip(dt)
 	if is_instance_valid(kinetic_field):
 		kinetic_field.call("step",tick)
-	if parry_count>old_parry:
+	if parry_count>old_parry and impact8_bank.is_empty():
 		play_kinetic("parry_confirm")
 	if charge_tick>=0:
 		if tick-charge_tick>72 or seated or shop_open or actors[0].down>0 or actors[0].stagger>0:

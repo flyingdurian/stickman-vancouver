@@ -290,9 +290,18 @@ try:
  window=subprocess.check_output(["xdotool","search","--onlyvisible","--name","STICKMAN"],text=True).splitlines()[-1]
  key("windowfocus",window);wait_ticks(60)
  for trial in range(3):
-  reset();enter();a=drive_row();exitcar()
+  reset()
+  # This is a parked-seat transaction test, not a pedestrian impact test.
+  # The previous timed route crossed the sedan's front corner and caused
+  # real 4 HP damage before entry on trial 2. Approach from the open side.
+  hold(["a"],70);wait_ticks(18);hold(["s"],26);wait_ticks(18)
+  pos=walk_row()
+  before=len(rows("FEEL_ENTER"));tap("e");wait_for(lambda:len(rows("FEEL_ENTER"))>before)
+  wait_ticks(30);a=drive_row()
+  print("PARKED_APPROACH",trial,pos,a,flush=True)
+  exitcar()
   n=len(rows("RY02_ENTER"));tap("e");wait_for(lambda:len(rows("RY02_ENTER"))>n);wait_ticks(30)
-  b=drive_row();report("parked_cycle_"+str(trial),dist(a["pos"],b["pos"])<.12 and ang(a["yaw"],b["yaw"])<.06 and b["hp"]==100)
+  b=drive_row();report("parked_cycle_"+str(trial),dist(a["pos"],b["pos"])<.12 and ang(a["yaw"],b["yaw"])<.06 and a["hp"]==100 and b["hp"]==100)
  # Compare weak wall and cargo in an actual driving trial.
  reset();enter()
  if "hard=true" in rows("RY03_TARGET")[-1]:

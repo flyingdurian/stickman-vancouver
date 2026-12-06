@@ -478,6 +478,7 @@ try:
     key8=(re.search(r"epoch=(\d+)",l)[1],re.search(r"attack=(\d+)",l)[1])
     primary[key8]=primary.get(key8,0)+1
   report("impact8_primary_budget",bool(primary) and max(primary.values())<=3)
+  report("identity8_three_distinct",len({re.search(r"variant=(\S+)",l)[1] for l in rows("RY08_IDENTITY ")})==3 and all("bones=18" in l for l in rows("RY08_IDENTITY ")))
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -497,5 +498,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=50 if (project/"assets/ry08/audio008_manifest.json").exists() else 47
+expected=51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)
