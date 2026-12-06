@@ -11,7 +11,8 @@
     "runtime": "82b4f6476282fce56c04af1a2736ac25974d12cb",
     "ci": 47674198444,
     "job": 146160059579,
-    "lead_comment": 7461420815
+    "lead_comment": 7461420815,
+    "sim120": "8de764a708a7eb479b68bd87774bc2d633648832"
   },
   "unchanged": {
     "lift": -950,
@@ -103,7 +104,8 @@
       "target/side/gear/strength/attack rate",
       "actual socket stage/transform",
       "approach and grip pose",
-      "actual release body masses, positions, velocities, constraint age, heading, prior impulse/work and residual caps"
+      "actual release body masses, positions, velocities, constraint age, heading, prior impulse/work and residual caps",
+      "actual stable segment identities and observed collision proxy extents; body center is diagnostic only"
     ],
     "metrics": [
       "all trials incl whiffs and timeouts",
@@ -134,7 +136,8 @@
       "retain_failures": true,
       "stage_credit_at_confirmation": true,
       "do_not_reset_within_trial": true
-    }
+    },
+    "stage_cutoff": "strictly earlier tick or authoritative event ordinal before stage within same tick; unknown same-tick order excluded and flagged"
   },
   "authority": "advisory only; no hit, force, damage, movement, target transform, readiness override or acceptance output",
   "notes": [

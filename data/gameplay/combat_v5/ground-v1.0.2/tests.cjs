@@ -27,4 +27,6 @@ const m={seed:123,target:"B",side:"R",loadout:"pinned",socket_stage:0,initial_sn
 T("predeclared A/B matched evidence",()=>a.compareReleaseMatch(p,m,n).matched);
 T("nonmatched release retained",()=>{const x=cp(n);x.bodies[0].pos_m[0]+=.10;const z=a.compareReleaseMatch(p,m,x);return !z.matched&&z.retain_trial&&z.reason.includes("body:segment0")});
 T("A/B cannot compare different seeds, heading, caps or same angle",()=>!a.compareReleaseMatch(p,m,{...n,seed:124}).matched&&!a.compareReleaseMatch(p,m,{...n,heading_xz:[1,0]}).matched&&!a.compareReleaseMatch(p,m,{...n,activation_remaining_work_j:850}).matched&&!a.compareReleaseMatch(p,m,m).matched);
+T("same tick requires authoritative earlier ordinal; unknown excluded",()=>{const x=cp(e);x.credits.push({...x.credits.at(-1),seq:99,tick:e.stage.tick,credit_j:5});let y=a.audit(p,x);return y.ambiguous_stage_order===1&&near(y.stage_linked_j,d.stage_linked_j)});
+T("same tick after stage cannot backdate; earlier ordinal counted",()=>{const x=cp(e);x.stage.ordinal=50;x.credits.push({...x.credits.at(-1),seq:99,tick:e.stage.tick,ordinal:51,credit_j:5});let y=a.audit(p,x);x.credits.at(-1).ordinal=49;let z=a.audit(p,x);return near(y.stage_linked_j,d.stage_linked_j)&&near(z.stage_linked_j,d.stage_linked_j+5)&&!z.ambiguous_stage_order});
 console.log(JSON.stringify({passed:tests.length,tests,diagnostic:d,ab},null,2));
