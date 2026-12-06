@@ -6,6 +6,8 @@ var gp5:Dictionary={}
 var gp6:Dictionary={}
 var motion8:Dictionary={}
 const AIR8_ACTIONS=["jump_punch","jump_kick","flying_knee"]
+# Query-only NPC membership bit. Existing physical collision layer/masks stay intact.
+const NPC_BURST_QUERY_LAYER:=1<<19
 var takeoff8_tick:=-999
 var takeoff8_height:=0.0
 var takeoff8_speed:=0.0
@@ -411,6 +413,9 @@ func gear_mesh(a:Dictionary,row:Dictionary) -> Node3D:
 
 func make_actor(p:Vector3,id:String,is_player:bool) -> Dictionary:
 	var a:=super.make_actor(p,id,is_player)
+	if not is_player:
+		var npc_body:CharacterBody3D=a.body
+		npc_body.collision_layer=npc_body.collision_layer|NPC_BURST_QUERY_LAYER
 	if visual_look!="stylized" or visual7.is_empty():
 		return a
 	if not is_player and not visual8.is_empty():
@@ -1117,7 +1122,10 @@ func attack_step(dt:float) -> void:
 			sphere.radius=float(gp5.powers.burst.reach)/1000.0
 			q.shape=sphere
 			q.transform=Transform3D(Basis.IDENTITY,player.global_position+Vector3.UP*.8)
-			q.collision_mask=1
+			# The shared world layer can saturate the query with static mesh
+			# shapes before a nearby NPC is returned. Query only NPC bodies;
+			# the original physical overlap, posed volume and LOS checks remain.
+			q.collision_mask=NPC_BURST_QUERY_LAYER
 			q.exclude=[player.get_rid()]
 			var overlaps:=get_world_3d().direct_space_state.intersect_shape(q,64)
 			if trace_mode and tick%3==0:
@@ -1300,7 +1308,11 @@ func acquire_grip(tip:Vector3) -> bool:
 		if hit.is_empty():
 			continue
 		var point:Vector3=hit.point
+		# A grip is a constraint acquisition, not an impact. Avoid the base
+		# fall impulse/torque being queued before the grip velocity reset.
+		passive_doll_start=true
 		start_doll(a,Vector3.ZERO)
+		passive_doll_start=false
 		if a.dolls.is_empty():
 			return false
 		var nearest:=INF
@@ -1426,6 +1438,8 @@ func update_grip(dt:float) -> void:
 		return
 	var separation:=grip_body.to_global(grip_local).distance_to(grip_anchor.global_position)
 	if separation>.60 or planar(grip_anchor.global_position-player.global_position).length()>1.2:
+		if trace_mode:
+			print("RY08_GRIP_BREAK id=",grip_id," tick=",tick," separation_m=",separation," anchor=",grip_anchor.global_position," body_point=",grip_body.to_global(grip_local)," anchor_range_m=",planar(grip_anchor.global_position-player.global_position).length())
 		release_grip("constraint_break")
 		return
 	if tick-grip_start>=ceili(float(gp5.grapple.escape_after_ms)*.06) and not grip_escape_checked:

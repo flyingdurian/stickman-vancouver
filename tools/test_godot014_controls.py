@@ -149,10 +149,12 @@ def world_drive(button,x,z,max_ticks,done=None,limit=0):
 def freeplay_facade8():
  # The visible facade faces the open westbound reverse lane. Turn in the
  # open area before the rear barrier, using physical steering only.
- for attempt in range(4):
+ for attempt in range(8):
   reset();enter()
   n=len(rows("RY08_FACADE_RELEASE "));episode_n=len(rows("RY07_ENV_EPISODE "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
-  world_drive("w",7,-2.5+attempt*.65,120,limit=4.5)
+  # Extra starting alignments only; preserve the four original routes.
+  turn_z=(-2.5,-1.85,-1.20,-.55,-2.15,-1.50,-.85,.10)[attempt]
+  world_drive("w",7,turn_z,120,limit=4.5)
   hold(["space"],24)
   start=tick()
   key("keydown","s");key("keydown","d")
@@ -163,7 +165,8 @@ def freeplay_facade8():
   hold(["space"],24)
   print("RY08_FACADE_APPROACH",attempt,drive_row(),flush=True)
   for strike in range(3):
-   world_drive("s",-6,-16.5,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
+   target_z=(-16.5,-16.5,-16.5,-16.5,-16.1,-16.9,-16.3,-16.7)[attempt]
+   world_drive("s",-6,target_z,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
    wait_ticks(30)
    if len(rows("RY08_FACADE_RELEASE "))>n:
     shot("freeplay_facade");return True
@@ -289,6 +292,8 @@ def freeplay_slam8():
       ready=next((l for l in reversed(rows("RY08_HELD_READY ")) if "id="+gid+" " in l),None)
       if ready and "ready=true" in ready and tick()-int(re.search(r"tick=(\d+)",ready)[1])<=6:return "ready"
       return None
+     # Retain the earlier verified release delay in half the trials.
+     if trial%2:wait_ticks(9)
      status=wait_for(held_status,timeout=2)
      if status=="ready":
       slam_end=len(rows("RY07_POWER_END "));tap("k")
@@ -324,6 +329,7 @@ def freeplay_slam8():
   dent_any=dent_any or bool(contact and stages and confirmed)
   print("RY08_GROUND_LINKED_SUBTOTAL",trial,subtotals,"unique_episodes",len(seen),"confirmed",confirmed,flush=True)
   print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
+  print("RY08_GROUND_CONSTRAINT_BREAKS",trial,[l for l in rows("RY08_GRIP_BREAK ") if any("id="+gid+" " in l for gid in {re.search(r"id=(\S+)",v)[1] for v in rows("RY07_GRIP_ACQUIRED ")[grip_n:]})],flush=True)
   print("RY08_GROUND_RELEASE_AUDIT",trial,rows("RY08_SLAM_ENVELOPE ")[env_n:],rows("RY08_SLAM_BODY ")[body_n:],rows("RY07_GRIP_ACQUIRED ")[grip_n:],rows("RY08_TARGET_LAND ")[land_n:],rows("TOYBOX_RECOVERY ")[recover_n:],rows("RY08_POWER_REJECT ")[reject_power_n:],flush=True)
   print("RY08_GROUND_ENERGY",trial,[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=ground8.socket " in l][-20:],flush=True)
   if dent_any:break

@@ -675,6 +675,8 @@ func joint(a: RigidBody3D,b: RigidBody3D,p: Vector3) -> PinJoint3D:
 	j.node_b = j.get_path_to(b)
 	return j
 
+var passive_doll_start:=false # Only true during an already-confirmed paired grip acquisition.
+
 func start_doll(a: Dictionary, dir: Vector3) -> void:
 	if a.down > 0:
 		return
@@ -702,8 +704,9 @@ func start_doll(a: Dictionary, dir: Vector3) -> void:
 		a.doll_bones.append(id)
 		if a.dolls.size()>1:
 			a.joints.append(joint(a.dolls[0],b,p.origin))
-		b.apply_central_impulse(dir*4.5+Vector3.UP*2.0)
-		b.apply_torque_impulse(Vector3(.6,0,.4))
+		if not passive_doll_start:
+			b.apply_central_impulse(dir*4.5+Vector3.UP*2.0)
+			b.apply_torque_impulse(Vector3(.6,0,.4))
 	play_sound("fall",-8)
 	print("FEEL_FALL id=",a.id," bodies=",a.dolls.size()," rig_visible=",a.rig.visible)
 
