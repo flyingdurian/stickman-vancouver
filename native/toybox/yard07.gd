@@ -89,6 +89,7 @@ var underbody_logged_tick:=-999
 var chassis8_ready:=false
 var wheel8_shapes:Dictionary={}
 var chassis8_clearance:=0.0
+var launch8_activations:Dictionary={}
 var sheets8:Dictionary={}
 var sheet8_queue:Array=[]
 
@@ -192,6 +193,7 @@ func evade8_root(phase:float) -> Vector3:
 	return (Vector3(evade8_heading.z,0,-evade8_heading.x)*float(last[1])+evade8_heading*float(last[3]))*evade8_scale
 
 func reset_arena() -> void:
+	launch8_activations.clear()
 	release_grip("reset")
 	rear_test_sled=null
 	rear_sled_spent=false
@@ -1106,9 +1108,23 @@ func finish_power(interrupted:bool) -> void:
 	power_targets.clear()
 
 func power_launch(target:Dictionary,dir:Vector3,kind:String) -> void:
-	var key:=str(combat_epoch)+":"+str(attack_count)+":"+str(target.id)
+	var activation:=str(combat_epoch)+":"+str(attack_count)
+	var key:=activation+":"+str(target.id)
 	if launch_events.has(key) or target.dolls.is_empty():
 		return
+	if sim8.is_empty():
+		legacy_power_launch(target,dir,kind)
+		return
+	launch_events[key]=true
+	var row:Dictionary=gp5.powers[kind]
+	var lift:=float(row.lift)/1000.0
+	var extra:=launch8_budget(target,dir*sqrt(1-lift*lift)+Vector3.UP*lift,float(row.launch)/1000.0,key,activation,float(stats.strength),true)
+	if extra>0:
+		play_kinetic("launch_rise")
+	print("RY07_POWER_LAUNCH target=",target.id," extra_Ns=",extra," terminal=",target.terminal," tick=",tick)
+
+func legacy_power_launch(target:Dictionary,dir:Vector3,kind:String) -> void:
+	var key:=str(combat_epoch)+":"+str(attack_count)+":"+str(target.id)
 	launch_events[key]=true
 	var existing:=Vector2(4.5,2.0).length()*float(target.dolls.size())
 	var row:Dictionary=gp5.powers[kind]
@@ -1122,8 +1138,36 @@ func power_launch(target:Dictionary,dir:Vector3,kind:String) -> void:
 		play_kinetic("launch_rise")
 	print("RY07_POWER_LAUNCH target=",target.id," extra_Ns=",extra," terminal=",target.terminal," tick=",tick)
 
-# The hand anchor owns only a bounded, real solver joint; it never writes a
-# victim transform. Acquisition is a posed contact with guard/commit/protection checks.
+func apply_high_launch(target:Dictionary,dir:Vector3) -> void:
+	if sim8.is_empty():
+		super.apply_high_launch(target,dir)
+		return
+	var activation:=str(combat_epoch)+":"+str(attack_count)
+	var key:=activation+":"+str(target.id)
+	if launch_events.has(key) or target.dolls.is_empty() or target.terminal:
+		return
+	launch_events[key]=true
+	var lift:=float(gp4.high.launch_lift_permille)/1000.0
+	var extra:=launch8_budget(target,dir*sqrt(1-lift*lift)+Vector3.UP*lift,float(gp4.high.launch_intensity_permille)/1000.0,key,activation,float(stats.strength),true)
+	print("RY06_LAUNCH target=",target.id," action=",attack_count," base_Ns=",Vector2(4.5,2.0).length()*float(target.dolls.size())," extra_Ns=",extra," bodies=",target.dolls.size()," tick=",tick)
+	if extra>0:
+		play_new("launch_accent")
+
+func apply_npc_launch(source:Dictionary,target:Dictionary,dir:Vector3) -> void:
+	if sim8.is_empty():
+		super.apply_npc_launch(source,target,dir)
+		return
+	var activation:=str(combat_epoch)+":"+str(source.id)+":"+str(source.npc_serial)
+	var key:=activation+":"+str(target.id)
+	if launch_events.has(key) or target.dolls.is_empty() or target.terminal:
+		return
+	launch_events[key]=true
+	var lift:=float(gp4.high.launch_lift_permille)/1000.0
+	var extra:=launch8_budget(target,dir*sqrt(1-lift*lift)+Vector3.UP*lift,float(gp4.high.launch_intensity_permille)/1000.0,key,activation,100.0,true)
+	print("RY06_LAUNCH target=",target.id," source=",source.id," extra_Ns=",extra," tick=",tick)
+	if extra>0:
+		play_new("launch_accent")
+
 func acquire_grip(tip:Vector3) -> bool:
 	if not grip_target.is_empty():
 		return false
@@ -1341,35 +1385,58 @@ func commit_throw(tip:Vector3) -> void:
 	print("RY07_POWER_CONTACT action=",action," serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
 
 func launch8_grip(a:Dictionary,direction:Vector3,intensity:float,id:String) -> float:
+	return launch8_budget(a,direction,intensity,id,str(combat_epoch)+":"+str(attack_count),float(stats.strength),false)
+
+# A single activation ledger for every high kick, power and grip release.
+# Preserve prior heavy transfer, debit it once; never allocate a fresh cap
+# per target. NPCs use the neutral reference strength, not player equipment.
+func launch8_budget(a:Dictionary,direction:Vector3,intensity:float,id:String,activation:String,strength_percent:float,base_transferred:bool) -> float:
 	var mass:=0.0
 	var momentum:=Vector3.ZERO
+	var segment_work:=0.0
 	for b in a.dolls:
 		if is_instance_valid(b):
 			mass+=float(b.mass)
 			momentum+=b.linear_velocity*float(b.mass)
-	if mass<=0:
-		return 0.0
+			segment_work+=.5*float(b.mass)*b.linear_velocity.length_squared()
 	var policy:Dictionary=sim8.launch
+	if mass<float(policy.mass_min_kg) or mass>float(policy.mass_max_kg) or direction.length()<.01:
+		return 0.0
+	if not launch8_activations.has(activation) and launch8_activations.size()>=4096:
+		return 0.0
+	var debit:Dictionary=launch8_activations.get(activation,{"impulse":0.0,"work":0.0})
 	var velocity:=momentum/mass
-	var strength:=clampf(float(stats.strength)*10.0,float(policy.strength_min_permille),float(policy.strength_max_permille))/1000.0
-	var legacy_mass:=9.0 # six original 1.5kg solver segments
+	var speed:=velocity.length()
+	var strength:=clampf(strength_percent*10.0,float(policy.strength_min_permille),float(policy.strength_max_permille))/1000.0
+	var legacy_mass:=9.0
 	var legacy_heavy:=Vector2(4.5,2.0).length()*6.0
-	# Convert the previously authorized actual 9kg impulse to the policy's
-	# fixed reference-mass basis exactly once; then scale by actual target mass.
-	# This preserves the legacy launch at reference strength, not a new cap.
 	var nominal:=legacy_heavy*sqrt(float(policy.nominal_mass_kg)/legacy_mass)*intensity
-	var cap:=minf(float(policy.absolute_impulse_cap_ns),nominal*strength*sqrt(clampf(mass,float(policy.mass_min_kg),float(policy.mass_max_kg))/float(policy.nominal_mass_kg)))
+	var authorized:=48.0 if base_transferred else float(policy.absolute_impulse_cap_ns)
+	var cap:=minf(authorized,minf(float(policy.absolute_impulse_cap_ns),nominal*strength*sqrt(mass/float(policy.nominal_mass_kg))))
 	var used:=momentum.length()
-	var work_left:=maxf(0.0,float(policy.absolute_work_cap_j)-.5*mass*velocity.length_squared())
-	# Conservative aligned-velocity bound; never add force above speed/work limits.
-	var budget:=maxf(0.0,minf(cap-used,minf(mass*maxf(0.0,float(policy.speed_cap_mps)-velocity.length()),mass*(sqrt(velocity.length_squared()+2.0*work_left/mass)-velocity.length()))))
+	# The inherited start_doll applies impulses immediately before this call.
+	# Some solver backends have not exposed that velocity yet; count the
+	# known physical transfer as a conservative lower bound, not twice.
+	if base_transferred:
+		used=maxf(used,Vector2(4.5,2.0).length()*float(a.dolls.size()))
+		speed=maxf(speed,used/mass)
+	var used_work:=maxf(segment_work,.5*mass*speed*speed)
+	var work_left:=maxf(0.0,minf(float(policy.absolute_work_cap_j),float(policy.activation_work_cap_j)-float(debit.work))-used_work)
+	var impulse_left:=maxf(0.0,minf(cap,float(policy.activation_impulse_cap_ns)-float(debit.impulse))-used)
+	var budget:=maxf(0.0,minf(impulse_left,minf(mass*maxf(0.0,float(policy.speed_cap_mps)-speed),mass*(sqrt(speed*speed+2.0*work_left/mass)-speed))))
 	for b in a.dolls:
 		if is_instance_valid(b):
 			b.set_meta("ry07_launch_id",id)
-			b.apply_central_impulse(direction.normalized()*budget*float(b.mass)/mass)
+			if budget>0:
+				b.apply_central_impulse(direction.normalized()*budget*float(b.mass)/mass)
+	var added_work:=speed*budget+budget*budget/(2.0*mass)
+	debit.impulse=float(debit.impulse)+used+budget
+	debit.work=float(debit.work)+used_work+added_work
+	launch8_activations[activation]=debit
 	a.ry08_landing_required=true
 	a.ry08_ground_ticks=0
 	print("RY08_LAUNCH_BUDGET id=",id," mass_kg=",mass," impulse_Ns=",budget," existing_Ns=",used," cap_Ns=",cap," work_left_J=",work_left)
+	print("RY08_LAUNCH_ACTIVATION id=",activation," target=",a.id," transferred_Ns=",debit.impulse," work_J=",debit.work," tick=",tick)
 	return budget
 
 func landed8(a:Dictionary) -> bool:
@@ -2330,17 +2397,22 @@ func release_npc_slot(a:Dictionary) -> void:
 		npc_slot_rest_until=maxi(npc_slot_rest_until,tick+ceili(float(sim7.crowd.rest_ms)*.06))
 
 func boss_launch(source:Dictionary,target:Dictionary,dir:Vector3,kind:String) -> void:
-	var key:=str(combat_epoch)+":"+str(source.id)+":"+str(source.npc_serial)+":"+str(target.id)
+	var activation:=str(combat_epoch)+":"+str(source.id)+":"+str(source.npc_serial)
+	var key:=activation+":"+str(target.id)
 	if launch_events.has(key) or target.dolls.is_empty():
 		return
 	launch_events[key]=true
-	var existing:=Vector2(4.5,2.0).length()*float(target.dolls.size())
 	var rule:Dictionary=gp5.powers[kind]
-	var extra:=maxf(0,minf(48.0,existing*float(rule.launch)/1000.0)-existing)
 	var lift:=float(rule.lift)/1000.0
-	for body in target.dolls:
-		if is_instance_valid(body):
-			body.apply_central_impulse((dir*sqrt(1-lift*lift)+Vector3.UP*lift)*extra/float(target.dolls.size()))
+	var extra:=0.0
+	if sim8.is_empty():
+		var existing:=Vector2(4.5,2.0).length()*float(target.dolls.size())
+		extra=maxf(0,minf(48.0,existing*float(rule.launch)/1000.0)-existing)
+		for body in target.dolls:
+			if is_instance_valid(body):
+				body.apply_central_impulse((dir*sqrt(1-lift*lift)+Vector3.UP*lift)*extra/float(target.dolls.size()))
+	else:
+		extra=launch8_budget(target,dir*sqrt(1-lift*lift)+Vector3.UP*lift,float(rule.launch)/1000.0,key,activation,100.0,true)
 	if extra>0:
 		play_kinetic("launch_rise")
 	print("RY07_BOSS_LAUNCH actor=",source.id," target=",target.id," extra_Ns=",extra," tick=",tick)
