@@ -3,6 +3,20 @@ extends "res://yard06.gd"
 # Initial playable slice: visual assets, sprint, camera, charge/spin/burst, finite boost.
 # Grapple/throw, boss skills and solver-driven modular fracture are separate remaining gates.
 var gp5:Dictionary={}
+var gp6:Dictionary={}
+var motion8:Dictionary={}
+const AIR8_ACTIONS=["jump_punch","jump_kick","flying_knee"]
+var takeoff8_tick:=-999
+var takeoff8_height:=0.0
+var takeoff8_speed:=0.0
+var takeoff8_sprint:=false
+var takeoff8_spent:=false
+var takeoff8_live:=false
+var air8_motion:=Vector3.ZERO
+var land8_tick:=-999
+var evade8_heading:=Vector3.FORWARD
+var evade8_kind:=""
+var evade8_scale:=1.0
 var sim7:Dictionary={}
 var sim8:Dictionary={}
 var visual7:Dictionary={}
@@ -69,6 +83,8 @@ var underbody_logged_tick:=-999
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
+	if FileAccess.file_exists("res://assets/ry08/gp006_rules.json"):
+		gp6=read_json("res://assets/ry08/gp006_rules.json")
 	sim7=read_json("res://assets/ry07/sim007_policies.json")
 	if FileAccess.file_exists("res://assets/ry08/sim008_policies.json"):
 		sim8=read_json("res://assets/ry08/sim008_policies.json")
@@ -96,6 +112,7 @@ func _ready() -> void:
 		rule.detach=false
 		combat_rules.actions[key]=rule
 		gp3.actions[key]=gp5.actions[key]
+	install_combat8()
 	inspection_probe=Camera3D.new()
 	inspection_probe.current=false
 	add_child(inspection_probe)
@@ -103,13 +120,63 @@ func _ready() -> void:
 	camera.make_current()
 	for label in title_panel.find_children("*","Label",true,false):
 		if label.text=="RAINLINE YARD 06":
-			label.text="RAINLINE YARD 07"
+			label.text="RAINLINE YARD 08" if not gp6.is_empty() else "RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
 			label.text="F1 controls • J/K punch (stows weapon) • L kick • 5 use selected prototype • T reset"
 			label.add_theme_font_size_override("font_size",12)
 	build_controls_help()
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
+
+# Admit actual authored source joints and clip times only; these are not
+# authorization to hit. Every accepted contact still uses the posed resolver.
+func install_combat8() -> void:
+	if gp6.is_empty():
+		return
+	var base:="res://assets/ry08/characters/motion/ART-012/"
+	var pack:=read_json(base+"ART-012_motion.json")
+	var mapping:=read_json(base+"ART-012_action_map.json")
+	if pack.source_rig.joint_names!=motion_names:
+		push_error("RY08 motion joint order mismatch")
+		return
+	var ids:Array=["high_kick_L","high_kick_R","bob","weave_L","weave_R","sidestep_L","sidestep_R","evade_back","air_land_recover"]
+	for action in AIR8_ACTIONS:
+		ids.append(action+"_L")
+		ids.append(action+"_R")
+		var power:Dictionary=gp6.powers[action]
+		gp5.powers[action]=power
+		gp3.actions[action]=gp6.actions[action]
+		var rule:Dictionary=combat_rules.actions.heavy.duplicate(true)
+		for field in ["hp","poise","injury","critical_bp"]:
+			rule[field]=power[field]
+		rule.can_down=power.has("launch")
+		rule.detach=false
+		combat_rules.actions[action]=rule
+	for row in pack.clips:
+		if row.id in ids:
+			clips[row.id]=row
+			var binding:Dictionary=mapping.action_bindings[row.id]
+			motion8[row.id]=binding
+			if binding.markers_s.has("contact_start"):
+				art9.clip_adapters[row.id]=binding
+	print("RY08_MOTION admitted=",motion8.size())
+
+func air8_valid() -> bool:
+	return not gp6.is_empty() and takeoff8_live and not player.is_on_floor() and player.global_position.y-takeoff8_height>=float(gp6.air.min_height_mm)/1000.0
+
+func evade8_root(phase:float) -> Vector3:
+	var samples:Array=motion8.get(evade8_kind,{}).get("cumulative_root_samples_s_m",[])
+	if samples.size()<2:
+		return Vector3.ZERO
+	for i in range(1,samples.size()):
+		if phase<=float(samples[i][0]):
+			var a:Array=samples[i-1]
+			var b:Array=samples[i]
+			var w:=clampf((phase-float(a[0]))/maxf(.0001,float(b[0])-float(a[0])),0,1)
+			var local:=Vector3(float(a[1]),0,float(a[3])).lerp(Vector3(float(b[1]),0,float(b[3])),w)
+			return (Vector3(evade8_heading.z,0,-evade8_heading.x)*local.x+evade8_heading*local.z)*evade8_scale
+	var last:Array=samples.back()
+	return (Vector3(evade8_heading.z,0,-evade8_heading.x)*float(last[1])+evade8_heading*float(last[3]))*evade8_scale
 
 func reset_arena() -> void:
 	release_grip("reset")
@@ -120,6 +187,12 @@ func reset_arena() -> void:
 	wreck8_nodes.clear()
 	wreck8_stages.clear()
 	glass8_pattern=""
+	takeoff8_tick=-999
+	takeoff8_live=false
+	takeoff8_spent=false
+	air8_motion=Vector3.ZERO
+	land8_tick=-999
+	evade8_kind=""
 	last_underbody_tick=-999
 	underbody_logged_tick=-999
 	prototype_visual=null
@@ -356,7 +429,7 @@ func build_controls_help() -> void:
 	controls_help_title.add_theme_font_size_override("font_size",23)
 	body.add_child(controls_help_title)
 	var sub:=Label.new()
-	sub.text="F1 / Esc close guide  •  Live game continues  •  J or K stows experimental weapons"
+	sub.text="F1 / Esc close guide  •  Live game continues  •  J/K/L stow experimental weapons"
 	sub.add_theme_font_size_override("font_size",13)
 	body.add_child(sub)
 	var scroll:=ScrollContainer.new()
@@ -370,7 +443,7 @@ func build_controls_help() -> void:
 	groups.add_theme_constant_override("v_separation",10)
 	scroll.add_child(groups)
 	for section in [
-		["MOVE / FIGHT",["W A S D|Move / steer","Shift + move|Sprint","Space|Jump / vehicle brake","J / K / L|Light / heavy / low kick","Shift + L|High kick","B|Guard / timed parry","Q / direction + Q|Evade / bob / sidestep","F / R|Combat focus / aim"]],
+		["MOVE / FIGHT",["W A S D|Move / steer","Shift + move|Sprint","Space|Jump / vehicle brake","J / K / L|Light / heavy / low kick","Shift + L|High kick","Airborne J/K/L|Punch / kick / sprint knee","B|Guard / timed parry","Q / direction + Q|Evade / bob / sidestep","F / R|Combat focus / aim"]],
 		["POWERS / GEAR",["Shift + K (hold)|Charge, release K","U / O|Spin / area burst","G / G / Q|Grab / throw / release","1 / 2 / 3|Standard / blade / pulse","5|Use selected prototype","J / K|Stow and punch","4 / H|Optional / all injury marks","I|Shop"]],
 		["DRIVE / EXPLORE",["E|Interact / enter / exit","W / S / A / D|Accelerate / reverse / steer","Shift / Space|Boost / brake","X|Cycle inspection views","T|Reset arena and prototype","Y|Character look","M|Group sparring","Esc|Quit (guide closed)"]],
 		["OPTIONAL TEST BAYS",["C|Switch crash target / reset","N|Modular wall bay","P / Z|Floor bay / gravity release","6 / 8|Handling bay / rear sled","7 / Z|Debris transfer bay / release","V|Reinforced impact sled","F1|Open / close this guide"]]
@@ -563,6 +636,8 @@ func combat_audio(outcome:String,guard:bool,grounded:bool,kick:bool,crit:bool,af
 			primary="guard_deflect"
 		elif high_active:
 			primary="snap_kick"
+		elif power_active in AIR8_ACTIONS:
+			primary="air_punch" if power_active=="jump_punch" else ("air_kick" if power_active=="jump_kick" else "flying_knee")
 		elif power_active=="spin":
 			primary="spin_contact"
 		elif power_active=="burst":
@@ -602,6 +677,14 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 	super.pose(a,dt,speed)
 	if not a.is_player or a.down>0 or a.terminal or seated:
 		return
+	if not evade8_kind.is_empty() and tick<dodge_until and attack_elapsed<0:
+		a.facing=evade8_heading
+		a.rig.rotation.y=atan2(evade8_heading.x,evade8_heading.z)
+		sample_clip(a,evade8_kind,float(tick-evasion_start)/60.0,1.0)
+		return
+	if tick-land8_tick<16 and attack_elapsed<0 and clips.has("air_land_recover"):
+		sample_clip(a,"air_land_recover",float(tick-land8_tick)/60.0,1.0)
+		return
 	if not grip_target.is_empty() and attack_elapsed<0:
 		a.facing=grip_heading
 		a.rig.rotation.y=atan2(grip_heading.x,grip_heading.z)
@@ -629,8 +712,9 @@ func queue_power(kind:String) -> void:
 	if not can_power() or tick<int(power_ready.get(kind,0)) or player_stamina<float(gp5.powers[kind].cost):
 		notify("Power unavailable • recover first")
 		return
-	if limb_level(actors[0],"arm_R")>=3 and limb_level(actors[0],"arm_L")>=3:
-		notify("Power unavailable • arm injury")
+	var limb:="leg_" if kind in ["jump_kick","flying_knee"] else "arm_"
+	if limb_level(actors[0],limb+"R")>=3 and limb_level(actors[0],limb+"L")>=3:
+		notify("Power unavailable • limb injury")
 		return
 	power_pending=kind
 	attack_buffer=.23
@@ -739,6 +823,13 @@ func _unhandled_key_input(e:InputEvent) -> void:
 				return
 			if e.keycode in [KEY_E,KEY_I,KEY_J,KEY_K,KEY_L,KEY_U,KEY_O,KEY_B]:
 				return
+		if not gp6.is_empty() and takeoff8_live and not player.is_on_floor() and e.keycode in [KEY_J,KEY_K,KEY_L] and not seated and not shop_open:
+			if air8_valid() and not takeoff8_spent and tick-takeoff8_tick<=ceili(float(gp6.air.max_takeoff_age_ms)*.06):
+				var air_kind:="jump_punch" if e.keycode!=KEY_L else ("flying_knee" if takeoff8_sprint else "jump_kick")
+				queue_power(air_kind)
+			else:
+				notify("Aerial action unavailable • land first")
+			return
 		if e.keycode==KEY_K and e.shift_pressed and not seated and not shop_open:
 			if can_power() and player_stamina>=35 and tick>=int(power_ready.get("charge",0)):
 				charge_tick=tick
@@ -772,6 +863,8 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			return
 		if e.keycode==KEY_Q:
 			var before:=dodge_until
+			var previous_knock:=Vector3(actors[0].knock)
+			var heading:=planar(Vector3(actors[0].facing)).normalized()
 			super._unhandled_key_input(e)
 			if dodge_until>before:
 				var side:=float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D))
@@ -782,6 +875,12 @@ func _unhandled_key_input(e:InputEvent) -> void:
 					evasion_clip="fight_weave_L" if side>0 else "fight_weave_R"
 				else:
 					evasion_clip="evade_back"
+				if not gp6.is_empty() and motion8.has("bob"):
+					evade8_kind="bob" if Input.is_physical_key_pressed(KEY_W) else (("sidestep_" if Input.is_physical_key_pressed(KEY_SHIFT) else "weave_")+("L" if side>0 else "R") if side!=0 else "evade_back")
+					evade8_heading=heading
+					evade8_scale=float(gp3.limbs.evade[maxi(limb_level(actors[0],"leg_L"),limb_level(actors[0],"leg_R"))])/1000.0
+					actors[0].knock=previous_knock
+					print("RY08_EVADE_PATH kind=",evade8_kind," tick=",tick," scale=",evade8_scale)
 				print("RY07_EVADE clip=",evasion_clip," tick=",tick)
 			return
 	super._unhandled_key_input(e)
@@ -804,8 +903,11 @@ func attack_step(dt:float) -> void:
 			return
 		if kind=="throw" and grip_target.is_empty():
 			return
-		active_side="R" if kind in ["blade_arc","pulse_cast"] else (grip_side if kind=="throw" else ("R" if limb_level(actors[0],"arm_R")<3 else "L"))
-		if limb_level(actors[0],"arm_"+active_side)>=3:
+		var limb:="leg_" if kind in ["jump_kick","flying_knee"] else "arm_"
+		if kind in AIR8_ACTIONS and (not air8_valid() or takeoff8_spent):
+			return
+		active_side="R" if kind in ["blade_arc","pulse_cast"] else (grip_side if kind=="throw" else ("R" if limb_level(actors[0],limb+"R")<3 else "L"))
+		if limb_level(actors[0],limb+active_side)>=3:
 			return
 		active_clip=kind+"_"+active_side
 		if not clips.has(active_clip):
@@ -819,7 +921,11 @@ func attack_step(dt:float) -> void:
 		power_ready[kind]=tick+ceili(float(rule.cooldown)*.06)
 		attack_elapsed=0
 		attack_heavy=true
-		kicking=false
+		kicking=kind in ["jump_kick","flying_knee"]
+		if kind in AIR8_ACTIONS:
+			takeoff8_spent=true
+			air8_motion=planar(player.velocity).limit_length(takeoff8_speed)
+			print("RY08_AIR_COMMIT kind=",kind," takeoff=",takeoff8_tick," tick=",tick," height=",player.global_position.y-takeoff8_height," speed=",takeoff8_speed," sprint=",takeoff8_sprint)
 		grounded_action=false
 		high_active=false
 		commit_heading=grip_heading if kind=="throw" else planar(Vector3(actors[0].facing)).normalized()
@@ -848,7 +954,7 @@ func attack_step(dt:float) -> void:
 	pose(actors[0],0,0)
 	var tip:=attack_tip(actors[0])
 	var cap:=int(gp5.powers[power_active].cap)
-	if phase>=float(clip.markers_s.contact_start) and phase<=float(clip.markers_s.contact_end) and power_targets.size()<cap:
+	if phase>=float(clip.markers_s.contact_start) and phase<=float(clip.markers_s.contact_end) and power_targets.size()<cap and (not power_active in AIR8_ACTIONS or air8_valid()):
 		if power_active=="grapple":
 			for n in range(7):
 				if acquire_grip(previous_tip.lerp(tip,float(n)/6.0)):
@@ -1452,7 +1558,12 @@ func step_core(dt: float) -> void:
 		else:
 			plant_ticks=0
 		var old_position:=player.position
+		if power_active in AIR8_ACTIONS and not player.is_on_floor():
+			horizontal=air8_motion
 		var root_delta:=authored_delta(active_clip,attack_elapsed,dt,float(stats.attack_rate)/100,commit_heading) if committed else Vector3.ZERO
+		if not evade8_kind.is_empty() and tick<dodge_until and not committed:
+			var phase8:=float(tick-evasion_start)/60.0
+			root_delta+=evade8_root(phase8)-evade8_root(maxf(0.0,phase8-dt))
 		p.knock = Vector3(p.knock).move_toward(Vector3.ZERO,dt*7)
 		player.velocity.x = horizontal.x+Vector3(p.knock).x+root_delta.x/dt
 		player.velocity.z = horizontal.z+Vector3(p.knock).z+root_delta.z/dt
@@ -1462,6 +1573,13 @@ func step_core(dt: float) -> void:
 			player.velocity.y = 0
 			if Input.is_physical_key_pressed(KEY_SPACE) and not shop_open and not planted:
 				player.velocity.y = 5
+				if not gp6.is_empty():
+					takeoff8_tick=tick
+					takeoff8_height=player.global_position.y
+					takeoff8_speed=horizontal.length()
+					takeoff8_sprint=Input.is_physical_key_pressed(KEY_SHIFT) and takeoff8_speed>=float(gp6.air.min_sprint_mmps)/1000.0
+					takeoff8_spent=false
+					takeoff8_live=true
 		if committed:
 			p.facing=commit_heading
 		elif not grip_target.is_empty():
@@ -1469,10 +1587,24 @@ func step_core(dt: float) -> void:
 		elif move.length()>.1 and tick>=dodge_until:
 			p.facing = move.normalized()
 		player.move_and_slide()
+		if takeoff8_live and player.is_on_floor() and tick>takeoff8_tick:
+			if power_active in AIR8_ACTIONS:
+				finish_power(false)
+			if takeoff8_spent:
+				land8_tick=tick
+				cooldown=maxf(cooldown,float(gp6.air.landing_recovery_ms)/1000.0)
+				print("RY08_AIR_LAND takeoff=",takeoff8_tick," tick=",tick," floor=true")
+				play_impact8("heavy_land","actual_landing")
+			takeoff8_live=false
+			air8_motion=Vector3.ZERO
+		elif power_active in AIR8_ACTIONS:
+			air8_motion=planar(player.get_real_velocity()).limit_length(takeoff8_speed)
+		if not evade8_kind.is_empty() and tick<dodge_until and trace_mode:
+			print("RY08_EVADE_STEP kind=",evade8_kind," tick=",tick," requested_m=",root_delta.length()," actual_m=",planar(player.position-old_position).length())
 		pose(p,dt,horizontal.length())
 		if committed:
 			root_applied+=planar(player.position-old_position)-Vector3(p.knock)*dt
-		if not pending or committed or plant_ticks>=ceili(float(gp4.motion.plant_dwell_ms)*.06):
+		if not pending or committed or power_pending in AIR8_ACTIONS or plant_ticks>=ceili(float(gp4.motion.plant_dwell_ms)*.06):
 			attack_step(dt)
 		if trace_mode and (committed or pending) and tick%3==0:
 			print("RY06_PLANT tick=",tick," committed=",committed," input=",move.length()," voluntary_mps=",horizontal.length()," recoil_mps=",planar(Vector3(p.knock)).length()," actual_delta_m=",planar(player.position-old_position).length()," root_request_m=",root_delta.length()," clip=",active_clip)
@@ -1498,7 +1630,7 @@ func step_core(dt: float) -> void:
 		var goal:=focus+offset
 		var aim:=focus+Vector3(0,1,1.25)
 		present_camera(goal,aim,Vector3.UP,75.0,dt)
-	hud.text = "STICKMAN: VANCOUVER   /   RAINLINE 07\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E interact • F1 controls • T reset\nLoadout: %s" % [player_hp,int(stats.health),cash,items[equipped.tool].name,("Standard" if prototype_mode.is_empty() else ("Ribbon Arc" if prototype_mode=="blade_arc" else "Glow Popper"))]
+	hud.text = "STICKMAN: VANCOUVER   /   RAINLINE 08\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E interact • F1 controls • T reset\nLoadout: %s" % [player_hp,int(stats.health),cash,items[equipped.tool].name,("Standard" if prototype_mode.is_empty() else ("Ribbon Arc" if prototype_mode=="blade_arc" else "Glow Popper"))]
 	status_line.text = message if message_time>0 else ("Wall: %d   Vehicle: %d%%   Drops: %d" % [maxi(0,wall_hp),car_hp,drops.size()])
 	if seated:
 		status_line.text = "%s   |   Speed %.1f m/s   |   Integrity %d%%" % [message if message_time>0 else "Driving",planar(car.linear_velocity).length(),car_hp]
@@ -1521,8 +1653,10 @@ func step_core(dt: float) -> void:
 # ART-009 explicitly binds the legacy and new authored contact trajectories.
 
 func resolve_contact(tip:Vector3) -> bool:
+	if power_active in AIR8_ACTIONS and not air8_valid():
+		return false
 	var radius:=.30 if attack_heavy else .25
-	if equipped.tool==gp3.tool.id and attack_heavy and not kicking:
+	if equipped.tool==gp3.tool.id and attack_heavy and not kicking and power_active.is_empty():
 		radius+=.065
 	var selected:Dictionary={}
 	var target:Node3D
@@ -1532,7 +1666,7 @@ func resolve_contact(tip:Vector3) -> bool:
 	for candidate in actors:
 		if candidate.is_player or candidate.terminal or (not power_candidate_filter.is_empty() and candidate.id!=power_candidate_filter) or (not power_active.is_empty() and power_targets.has(candidate.id)) or not clear_strike(actors[0],candidate,tip):
 			continue
-		if power_active in ["blade_arc","pulse_cast"] and planar(Vector3(candidate.body.position)-player.position).length()>float(gp5.powers[power_active].reach)/1000.0:
+		if (power_active in ["blade_arc","pulse_cast"] or power_active in AIR8_ACTIONS) and planar(Vector3(candidate.body.position)-player.position).length()>float(gp5.powers[power_active].reach)/1000.0:
 			continue
 		if candidate.down>0:
 			if not grounded_action:

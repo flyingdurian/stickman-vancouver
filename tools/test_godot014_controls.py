@@ -479,6 +479,20 @@ try:
     primary[key8]=primary.get(key8,0)+1
   report("impact8_primary_budget",bool(primary) and max(primary.values())<=3)
   report("identity8_three_distinct",len({re.search(r"variant=(\S+)",l)[1] for l in rows("RY08_IDENTITY ")})==3 and all("bones=18" in l for l in rows("RY08_IDENTITY ")))
+ if (project/"assets/ry08/gp006_rules.json").exists():
+  # Ordinary jump input at empty spawn: verify a real takeoff, one commit,
+  # then actual floor contact and recovery. No state or timer injection.
+  air_n=len(rows("RY08_AIR_COMMIT "));land_n=len(rows("RY08_AIR_LAND "))
+  reset();hold(["space"],6);tap("j");wait_ticks(6);tap("j");wait_ticks(70)
+  reset();hold(["space"],6);tap("l");wait_ticks(70)
+  actions=rows("RY08_AIR_COMMIT ")[air_n:];lands=rows("RY08_AIR_LAND ")[land_n:]
+  report("air8_normal_jump_actions",len(actions)==2 and any("kind=jump_punch " in l for l in actions) and any("kind=jump_kick " in l for l in actions))
+  report("air8_actual_landing",len(lands)==2 and all("floor=true" in l for l in lands))
+  reset();n=len(rows("RY08_EVADE_STEP "));key("keydown","a")
+  try:tap("q")
+  finally:key("keyup","a")
+  wait_ticks(30);ev=rows("RY08_EVADE_STEP ")[n:]
+  report("evade8_physical_root",bool(ev) and sum(float(re.search(r"actual_m=([\d.eE+-]+)",l)[1]) for l in ev)>.15 and sum(float(re.search(r"requested_m=([\d.eE+-]+)",l)[1]) for l in ev)<=.61)
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -498,5 +512,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47
+expected=54 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)

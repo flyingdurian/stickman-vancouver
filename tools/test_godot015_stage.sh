@@ -44,6 +44,7 @@ for rel in paths:
    count+=p.suffix=='.glb'
 assert count==34,count
 shutil.copyfile(root/'data/simulation/sim008/v0.1.0/policies.json',dest/'sim008_policies.json')
+shutil.copyfile(root/'data/gameplay/combat_v5/rules.json',dest/'gp006_rules.json')
 shutil.copyfile(root/'assets/audio/_delivery/AUDIO-008/runtime_manifest.json',dest/'audio008_manifest.json')
 print('ENGINE015_ART_STAGED',count)
 PY
