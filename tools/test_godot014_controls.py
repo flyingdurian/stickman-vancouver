@@ -99,6 +99,102 @@ def drive_toward(button,x,z,max_ticks,stop_on_impact=False):
   key("keyup",button)
  return False
 
+def world_drive(button,x,z,max_ticks,done=None,limit=0):
+ # Ordinary steering based solely on observed vehicle pose.
+ start=tick();direction=1 if button=="w" else -1;held=set()
+ try:
+  while tick()-start<max_ticks:
+   if done and done():return True
+   q=drive_row();px,_,pz=q["pos"]
+   if any("failed=true" in l for l in rows("RY06_FORCE ")[-2:]):return False
+   if math.hypot(x-px,z-pz)<.65:return bool(done and done())
+   desired=math.atan2(direction*(x-px),direction*(z-pz))
+   error=math.atan2(math.sin(desired-q["yaw"]),math.cos(desired-q["yaw"]))
+   speed=abs(q["speed"]);want=set()
+   if not limit or speed<limit:want.add(button)
+   if abs(error)>.055 and speed>.25:want.add("a" if error*direction>0 else "d")
+   for k in held-want:key("keyup",k)
+   for k in want-held:key("keydown",k)
+   held=want;wait_ticks(6)
+ finally:
+  for k in held:key("keyup",k)
+ return bool(done and done())
+
+def reverse_turn8():
+ start=tick();held=set()
+ try:
+  while tick()-start<520:
+   q=drive_row()
+   if ang(q["yaw"],math.pi)<.27 and q["pos"][0]<-4:return True
+   if any("failed=true" in l for l in rows("RY06_FORCE ")[-2:]):return False
+   want={"d"}|({"s"} if abs(q["speed"])<5.4 else set())
+   for k in held-want:key("keyup",k)
+   for k in want-held:key("keydown",k)
+   held=want;wait_ticks(6)
+ finally:
+  for k in held:key("keyup",k)
+ return False
+
+def freeplay_facade8():
+ # Default yard, no N/P/Z/8 fixtures or injected transform/impulse.
+ for attempt in range(2):
+  reset();enter()
+  n=len(rows("RY08_FACADE_RELEASE "))
+  turned=reverse_turn8();hold(["space"],35)
+  print("RY08_FACADE_ROUTE",attempt,turned,drive_row(),flush=True)
+  if turned:
+   world_drive("w",-6,-12.5,260,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
+   wait_ticks(45);shot("freeplay_facade")
+   if len(rows("RY08_FACADE_RELEASE "))>n:return True
+ return False
+
+def freeplay_sheet8():
+ passed=set()
+ for x in [5.3,3.8,4.5]:
+  reset();enter()
+  world_drive("w",7,-.5,210);hold(["space"],35)
+  before=len(rows("RY08_SHEET_PASS "))
+  world_drive("s",x,-12.65,360,lambda:len(rows("RY08_SHEET_PASS "))>before)
+  wait_ticks(30)
+  observed=rows("RY08_SHEET_PASS ")[before:]
+  passed.update(re.search(r"family=(\S+)",l)[1] for l in observed)
+  print("RY08_SHEET_ROUTE",x,drive_row(),rows("RY08_SHEET_CONTACT ")[-6:],observed,flush=True)
+  shot("freeplay_sheet_"+str(x))
+  if passed=={"sheet_cardboard","sheet_plastic"}:break
+ return passed
+
+def freeplay_slam8():
+ engage()
+ tap("j");wait_ticks(32)
+ for _ in range(25):
+  p=walk_row()
+  if p[2]<=-6.0:break
+  hold(["s"],8);wait_ticks(4)
+  q=actor_row("toybox.brace")
+  if q and dist(p,q[0])>2.8:wait_ticks(12)
+ n=len(rows("RY08_SLAM "));contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "))
+ for attempt in range(5):
+  if player_hp_now()<=0:break
+  q=actor_row("toybox.brace")
+  if not q or q[1]<=0:break
+  if not approach_actor("toybox.brace",.8):continue
+  p=walk_row();q=actor_row("toybox.brace")
+  if q:
+   dx=q[0][0]-p[0];dz=q[0][2]-p[2]
+   hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],2);wait_ticks(9)
+  end=len(rows("RY07_POWER_END "));tap("g")
+  try:
+   done=wait_for(lambda:next((l for l in rows("RY07_POWER_END ")[end:] if "kind=grapple " in l),None),timeout=5)
+   if "targets=1" in done:wait_ticks(9);tap("k");wait_ticks(125)
+  except RuntimeError as e:print("RY08_GROUND_ROUTE_GRIP",attempt,str(e),flush=True)
+  if len(rows("RY08_GROUND_STAGE "))>stage_n:break
+  wait_ticks(40)
+ slams=rows("RY08_SLAM ")[n:];ids={re.search(r"id=(\S+)",l)[1] for l in slams}
+ contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
+ stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]
+ print("RY08_GROUND_ROUTE",slams,contact,stages,flush=True);shot("freeplay_slam")
+ return bool(contact),bool(stages)
+
 def engage():
  reset()
  tap("f");wait_ticks(6)
@@ -531,6 +627,13 @@ try:
   report("ground8_actual_socket_proxy",any("stage=0 actual_depth_m=0 perimeter=true " in l for l in rows("RY08_GROUND_PROXY ")))
   report("chassis8_runtime_assembly",any("wheel_proxies=4 " in l for l in rows("RY08_CHASSIS_READY ")))
   report("sheet8_runtime_assembly",all(any("family="+family+" " in l for l in rows("RY08_SHEET_READY ")) for family in ["sheet_cardboard","sheet_plastic"]))
+  report("freeplay8_facade_real_release",freeplay_facade8())
+  passed_sheets=freeplay_sheet8()
+  report("freeplay8_cardboard_pass_under","sheet_cardboard" in passed_sheets)
+  report("freeplay8_plastic_pass_under","sheet_plastic" in passed_sheets)
+  contact,dent=freeplay_slam8()
+  report("freeplay8_slam_ground_contact",contact)
+  report("freeplay8_ground_dent_confirmed",dent)
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -550,5 +653,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=61 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
+expected=66 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)

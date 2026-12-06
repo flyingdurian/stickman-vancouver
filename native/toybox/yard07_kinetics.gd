@@ -24,7 +24,7 @@ var fixture_pending:Dictionary={}
 var art8:Dictionary={}
 var sim8:Dictionary={}
 var facade8_origin:=Vector3(-6,0,-12.5)
-var ground8_origin:=Vector3(-6,0,-10.6)
+var ground8_origin:=Vector3(0,0,-5.35)
 var ground8_body:StaticBody3D
 var ground8_shape:CollisionShape3D
 var ground8_visual:Node3D
@@ -723,7 +723,11 @@ func ground_probe8(stage:int) -> bool:
 	var depth:float=float(art8.ground[stage].depth_m)
 	for offset in [Vector3.ZERO,Vector3(.68,0,0),Vector3(-.68,0,0),Vector3(0,0,.68),Vector3(0,0,-.68)]:
 		var p:=ground8_origin+Vector3(offset)
-		var query:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*.4,p-Vector3.UP*.35,1)
+		var excluded:Array[RID]=[]
+		for body in host.arena.find_children("*","PhysicsBody3D",true,false):
+			if body is CharacterBody3D or body is RigidBody3D:
+				excluded.append(body.get_rid())
+		var query:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*.4,p-Vector3.UP*.35,1,excluded)
 		var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 		var expected:float=-depth if Vector3(offset).is_zero_approx() else 0.0
 		if hit.is_empty() or hit.collider!=ground8_body or absf(Vector3(hit.position).y-p.y-expected)>.015:
@@ -750,6 +754,8 @@ func confirm_ground8() -> void:
 		print("RY08_GROUND_STAGE stage=",p.stage," depth_m=",art8.ground[int(p.stage)].depth_m," energy_J=",modules[p.id].energy," tick=",tick," proxy_confirmed=true")
 		host.call("play_kinetic","floor_crater" if int(p.stage)==2 else "floor_hit")
 		ground8_pending={}
+		if int(p.stage)==1 and float(modules[p.id].energy)>=float(sim8.structure.families["yard08.ground_patch"].fractured_j):
+			stage_structure8(str(p.id),"fractured")
 	elif tick-int(p.tick)>180:
 		ground8_shape.set_deferred("shape",p.previous)
 		p.visual.queue_free()

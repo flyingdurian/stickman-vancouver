@@ -2687,7 +2687,7 @@ func setup_sheets8(map8:Dictionary) -> void:
 		var body:RigidBody3D=preload("res://impact_car.gd").new()
 		arena.add_child(body)
 		body.name="Yard08_"+family
-		body.position=Vector3(3.8 if family=="sheet_cardboard" else 5.3,.012,-12.3)
+		body.position=Vector3(3.8 if family=="sheet_cardboard" else 5.3,.012,-9.4)
 		body.mass=float(fresh.mass_hint_kg)
 		body.continuous_cd=true
 		body.contact_monitor=true
