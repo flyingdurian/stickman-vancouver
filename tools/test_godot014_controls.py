@@ -151,7 +151,7 @@ def freeplay_facade8():
  # open area before the rear barrier, using physical steering only.
  for attempt in range(4):
   reset();enter()
-  n=len(rows("RY08_FACADE_RELEASE "));episode_n=len(rows("RY07_ENV_EPISODE "))
+  n=len(rows("RY08_FACADE_RELEASE "));episode_n=len(rows("RY07_ENV_EPISODE "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
   world_drive("w",7,-2.5+attempt*.65,120,limit=4.5)
   hold(["space"],24)
   start=tick()
@@ -163,13 +163,13 @@ def freeplay_facade8():
   hold(["space"],24)
   print("RY08_FACADE_APPROACH",attempt,drive_row(),flush=True)
   for strike in range(3):
-   world_drive("s",-6,-10.0,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
+   world_drive("s",-6,-16.5,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
    wait_ticks(30)
    if len(rows("RY08_FACADE_RELEASE "))>n:
     shot("freeplay_facade");return True
-   print("RY08_FACADE_ROUTE",attempt,strike,drive_row(),[l for l in rows("RY07_ENV_EPISODE ")[episode_n:] if "facade_f" in l],flush=True)
+   print("RY08_FACADE_ROUTE",attempt,strike,drive_row(),[l for l in rows("RY07_ENV_EPISODE ")[episode_n:] if "facade_f" in l], [l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=facade" in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=facade" in l][-8:],flush=True)
    if drive_row()["hp"]<=0:break
-   world_drive("w",2,-10.0,160,limit=4)
+   world_drive("w",0,-16.5,160,limit=4)
    hold(["space"],24)
  return False
 
@@ -198,16 +198,31 @@ def freeplay_slam8():
  contact_any=False;dent_any=False
  for trial,approach in enumerate((41,35,47,29,44)):
   reset();tap("f");wait_ticks(6);hold(["w"],approach);wait_ticks(15)
-  contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "))
+  contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
   for attempt in range(4):
    if player_hp_now()<=0:break
    target=actor_row("toybox.brace")
    if not target or target[1]<=0:break
    if attempt:
-    if not approach_actor("toybox.brace",.82):break
-    pos=walk_row();target=actor_row("toybox.brace")
-    dx,dz=target[0][0]-pos[0],target[0][2]-pos[2]
-    hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],2);wait_ticks(8)
+    # Recover the same southern approach to the socket, rather than chase
+    # the launched NPC away from it. Wait for its actual approach/standing
+    # state, then face it with a short normal step.
+    start=tick()
+    ready=False
+    while tick()-start<360 and player_hp_now()>0:
+     pos=walk_row();target=actor_row("toybox.brace")
+     if not target or target[1]<=0:break
+     dx,dz=-pos[0],-1.2-pos[2]
+     if math.hypot(dx,dz)>.35:
+      hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],6)
+      wait_ticks(6);continue
+     q=target[0];gap=dist(pos,q)
+     if q[2]>pos[2] and abs(q[0])<.65 and .55<=gap<=.85:
+      proof=[l for l in rows("RY06_NPC_PROOF ") if "actor=toybox.brace " in l]
+      if proof and "committed=false" in proof[-1]:
+       hold(["w"],2);wait_ticks(6);ready=True;break
+     wait_ticks(6)
+    if not ready:break
    n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
    tap("g")
    try:
@@ -223,6 +238,7 @@ def freeplay_slam8():
   contact_any=contact_any or bool(contact)
   dent_any=dent_any or bool(contact and stages)
   print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
+  print("RY08_GROUND_ENERGY",trial,[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=ground8.socket " in l][-20:],flush=True)
   if dent_any:break
  shot("freeplay_slam")
  return contact_any,dent_any
@@ -609,6 +625,18 @@ try:
  # Car damage and module energy are independent accounting paths, both
  # tied to real solver contacts. A logical mounted-module episode may
  # consume exactly once even when several convex cells touch the sedan.
+ # Exercise genuine simultaneous mounted-cell contact if the initial
+ # impact contacted only one cell. Keep all earlier fracture/debris checks
+ # scoped to their original run and require actual grouped samples here.
+ for alignment in (7.0,6.85,7.15):
+  if any(int(re.search(r"samples=(\d+)",l)[1])>1 for l in rows("RY07_CAR_MODULE_GROUP ")):break
+  reset();enter()
+  if alignment==7.0:
+   hold(["Shift_L","w"],180)
+  else:
+   drive_toward("w",alignment,5.0,180)
+   hold(["Shift_L","w"],90)
+  wait_ticks(30)
  module_damage=[l for l in rows("RY03_IMPACT ") if "body=KineticModule_kinetic_wall_01 " in l]
  grouped_samples=[l for l in rows("RY07_CAR_MODULE_GROUP ") if int(re.search(r"samples=(\d+)",l)[1])>1]
  starts=[re.search(r"episode_start=(\d+)",l)[1] for l in module_damage]
