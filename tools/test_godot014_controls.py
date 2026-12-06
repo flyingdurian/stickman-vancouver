@@ -147,32 +147,29 @@ def world_drive(button,x,z,max_ticks,done=None,limit=0):
  return bool(done and done())
 
 def freeplay_facade8():
- # Reach the real mounted panels from ordinary free driving. A partial turn
- # is not an impact; track actual release and keep a single epoch per trial.
- for attempt in range(3):
+ # The visible facade faces the open westbound reverse lane. Turn in the
+ # open area before the rear barrier, using physical steering only.
+ for attempt in range(4):
   reset();enter()
   n=len(rows("RY08_FACADE_RELEASE "));episode_n=len(rows("RY07_ENV_EPISODE "))
-  if attempt==0:
-   world_drive("s",-2.5,-9.0,260,limit=4.5)
-   hold(["space"],24)
-   button="s"
-  else:
-   world_drive("w",7,-1.5,130,limit=4)
-   world_drive("w",0,-1.0,250,limit=3.5)
-   world_drive("w",-6,-5.0,250,limit=4)
-   hold(["space"],24)
-   button="w"
+  world_drive("w",7,-2.5+attempt*.65,120,limit=4.5)
+  hold(["space"],24)
+  start=tick()
+  key("keydown","s");key("keydown","d")
+  try:
+   while tick()-start<240 and ang(drive_row()["yaw"],math.pi/2)>.16:
+    wait_ticks(6)
+  finally:key("keyup","d");key("keyup","s")
+  hold(["space"],24)
   print("RY08_FACADE_APPROACH",attempt,drive_row(),flush=True)
   for strike in range(3):
-   world_drive(button,-6,-12.5,280,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
+   world_drive("s",-6,-10.0,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
    wait_ticks(30)
    if len(rows("RY08_FACADE_RELEASE "))>n:
     shot("freeplay_facade");return True
    print("RY08_FACADE_ROUTE",attempt,strike,drive_row(),[l for l in rows("RY07_ENV_EPISODE ")[episode_n:] if "facade_f" in l],flush=True)
    if drive_row()["hp"]<=0:break
-   # Back off to a physically separated approach before another impact.
-   opposite="w" if button=="s" else "s"
-   world_drive(opposite,-6,-7.0,160,limit=4)
+   world_drive("w",2,-10.0,160,limit=4)
    hold(["space"],24)
  return False
 
@@ -194,43 +191,41 @@ def freeplay_sheet8():
  return passed
 
 def freeplay_slam8():
- # Lure Brace over the real patch at (0,-5.35), then use an ordinary
- # parry opening to acquire the grab rather than chasing during a windup.
- contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "))
- for trial in range(3):
-  engage();tap("j");wait_ticks(30)
-  for _ in range(35):
-   pos=walk_row()
-   if pos[2]<=-6.0-trial*.15:break
-   hold(["s"],6);wait_ticks(4)
-  start=tick()
-  for attempt in range(7):
-   if tick()-start>1050 or player_hp_now()<=0:break
-   q=actor_row("toybox.brace");pos=walk_row()
-   if not q or q[1]<=0:break
-   gap=dist(pos,q[0]);patch=math.hypot(q[0][0],q[0][2]+5.35)
-   print("RY08_GROUND_POSITION",trial,attempt,pos,q,"gap",round(gap,2),"patch",round(patch,2),"hp",player_hp_now(),flush=True)
-   if gap>1.05:
-    wait_ticks(30);continue
-   # Face the approaching target via combat focus and a short normal step.
-   dx,dz=q[0][0]-pos[0],q[0][2]-pos[2]
-   hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],2)
-   wait_ticks(8)
-   boss_parry("toybox.brace")
-   end=len(rows("RY07_POWER_END "));tap("g")
+ # The actual damageable socket is in the standard sparring contact zone.
+ # Use the same ordinary input acquisition as the independently passed
+ # grapple trial. Never grant damage, move actors, or reset between slams
+ # within one accumulation attempt.
+ contact_any=False;dent_any=False
+ for trial,approach in enumerate((41,35,47,29,44)):
+  reset();tap("f");wait_ticks(6);hold(["w"],approach);wait_ticks(15)
+  contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "))
+  for attempt in range(4):
+   if player_hp_now()<=0:break
+   target=actor_row("toybox.brace")
+   if not target or target[1]<=0:break
+   if attempt:
+    if not approach_actor("toybox.brace",.82):break
+    pos=walk_row();target=actor_row("toybox.brace")
+    dx,dz=target[0][0]-pos[0],target[0][2]-pos[2]
+    hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],2);wait_ticks(8)
+   n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
+   tap("g")
    try:
     done=wait_power_end("grapple",end)
-    if "targets=1" in done:
-     wait_ticks(9);tap("k");wait_ticks(125)
+    if "targets=1" in done and len(rows("RY07_GRIP_ACQUIRED "))>n:
+     wait_ticks(9);tap("k");wait_ticks(145)
    except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),flush=True)
    if len(rows("RY08_GROUND_STAGE "))>stage_n:break
-   wait_ticks(24)
+   wait_ticks(45)
   slams=rows("RY08_SLAM ")[slam_n:];ids={re.search(r"id=(\S+)",l)[1] for l in slams}
   contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
   stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]
-  if contact and stages:break
- print("RY08_GROUND_ROUTE",slams,contact,stages,flush=True);shot("freeplay_slam")
- return bool(contact),bool(stages)
+  contact_any=contact_any or bool(contact)
+  dent_any=dent_any or bool(contact and stages)
+  print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
+  if dent_any:break
+ shot("freeplay_slam")
+ return contact_any,dent_any
 
 def engage():
  reset()
