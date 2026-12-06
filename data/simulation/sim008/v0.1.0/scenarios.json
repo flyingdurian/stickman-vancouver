@@ -1,0 +1,6606 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.0",
+  "format": "Synthetic local engine-neutral fixtures; not runtime evidence",
+  "cases": [
+    {
+      "id": "cardboard_underbody_crush",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate"
+        ]
+      }
+    },
+    {
+      "id": "plastic_underbody_crush",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_plastic",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "compression_candidate"
+        ]
+      }
+    },
+    {
+      "id": "rigid_crate_never_pass_under",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "rigid_crate",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.5,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_rigid_contact"
+        ]
+      }
+    },
+    {
+      "id": "masonry_metal_never_pass_under",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "metal",
+          "logical_target": "metal",
+          "registered": true,
+          "material": "metal",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_rigid_contact",
+          "preserve_rigid_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_no_actual_contact",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": false,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": false,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "reject_optional",
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_insufficient_clearance",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.03,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": false,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "3",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": false,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact",
+          "preserve_contact",
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_mass_and_credit",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 5,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 1,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact",
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "unknown_registration_fail_closed",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": false,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "unknown",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "reject_optional",
+          "preserve_rigid_contact"
+        ]
+      }
+    },
+    {
+      "id": "mounted_group_no_farming",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.1",
+          "logical_target": "wall",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.2",
+          "logical_target": "wall",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.2",
+          "logical_target": "wall",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 0,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": false
+        },
+        {
+          "id": "3",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.2",
+          "logical_target": "wall",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "accepted": 2,
+        "credits": [
+          50,
+          50
+        ],
+        "decisions": [
+          "preserve_rigid_contact",
+          "reject_optional",
+          "reject_optional",
+          "preserve_rigid_contact"
+        ]
+      }
+    },
+    {
+      "id": "detached_contact_independent",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.1",
+          "logical_target": "wall",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.1",
+          "logical_target": "cell.1",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "detached": true,
+          "detached_separated": false,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "3",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "cell.1",
+          "logical_target": "cell.1",
+          "registered": true,
+          "material": "masonry",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "detached": true,
+          "detached_separated": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "accepted": 2
+      }
+    },
+    {
+      "id": "energy_cap_and_invalid",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 1000,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 1000,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "3",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 0,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "credits": [
+          80
+        ],
+        "accepted": 1
+      }
+    },
+    {
+      "id": "stale_epoch",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "2",
+          "epoch": "old",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "accepted": 1
+      }
+    },
+    {
+      "id": "sheet_not_recompress",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "already_compressed": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "healthy_and_mild_crash",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 80,
+          "crush": {
+            "front": 0.8,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          1000,
+          745
+        ],
+        "terminal": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "front_vs_side",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 60,
+          "crush": {
+            "front": 2,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 60,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 2,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 60,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 2
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          624,
+          893,
+          893
+        ]
+      }
+    },
+    {
+      "id": "three_wheel_bilateral",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e2",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "reset_authorized": true
+        }
+      ],
+      "expected": {
+        "drive": [
+          750,
+          750
+        ]
+      }
+    },
+    {
+      "id": "two_wheel_limp_boost_off",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e2",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_R",
+            "wheel_rear_L"
+          ],
+          "supported": [
+            "wheel_front_R",
+            "wheel_rear_L"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": -1,
+          "boost": true,
+          "brake": false,
+          "reset_authorized": true
+        }
+      ],
+      "expected": {
+        "drive": [
+          480,
+          -480
+        ],
+        "boost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "attached_support_intersection",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_L",
+            "wheel_rear_R",
+            "fake"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          0
+        ],
+        "terminal": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "terminal_engine_threshold",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 3.25,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": -1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "terminal_wheels_health_flags",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L"
+          ],
+          "supported": [
+            "wheel_front_L"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e2",
+          "health": 0,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "reset_authorized": true
+        },
+        {
+          "t": 200,
+          "epoch": "e3",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": false,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "reset_authorized": true
+        },
+        {
+          "t": 300,
+          "epoch": "e3",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "authorized_new_epoch",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": true,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e2",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 200,
+          "epoch": "e2",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "reset_authorized": true
+        },
+        {
+          "t": 300,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "reset_authorized": true
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0,
+          1000,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "brake_and_no_traction",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": true
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": false,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "boost_and_exhaustion",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 300,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 400,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 500,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 600,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 700,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 800,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 900,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1000,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1200,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1300,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1400,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1500,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1600,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1700,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "last_remaining": 0,
+        "last_boost": false
+      }
+    },
+    {
+      "id": "boost_recharge_only_released",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 200,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 300,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 400,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 500,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 600,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 700,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 800,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 900,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 1000,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 1100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 1200,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 1300,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 1400,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 1500,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "last_remaining": 1450,
+        "last_boost": true
+      }
+    },
+    {
+      "id": "stale_tick_and_long_step",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1000,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": true,
+          "brake": false
+        },
+        {
+          "t": 1100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          1000,
+          1000,
+          0,
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "structural_facade_staged",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "panel",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 160,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "panel",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 340,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "panel",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "e1"
+        }
+      ],
+      "expected": {
+        "candidates": [
+          "panel:damaged",
+          "panel:fractured"
+        ],
+        "confirmed": [
+          "panel:fractured"
+        ],
+        "unsupported": []
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "support_loss_any_all",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "post.L",
+            "logical_target": "post.L",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 1200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "post.L",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "e1"
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "post.R",
+            "logical_target": "post.R",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 1200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "post.R",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "e2"
+        }
+      ],
+      "expected": {
+        "unsupported": [
+          "lintel",
+          "panel"
+        ],
+        "confirmed": [
+          "post.L:fractured",
+          "post.R:fractured"
+        ]
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "protected_substrate",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "substrate",
+            "logical_target": "substrate",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 1200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "substrate",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "x"
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "ground",
+            "logical_target": "ground",
+            "registered": true,
+            "material": "concrete_surface",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 500,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "ground",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "y"
+        }
+      ],
+      "expected": {
+        "candidates": [
+          "ground:fractured"
+        ],
+        "confirmed": [
+          "ground:fractured"
+        ],
+        "protected_intact": true
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "no_unconfirmed_fracture",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "confirm",
+          "id": "panel",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "a"
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "panel",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 500,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "panel",
+          "stage": "fractured",
+          "authorized": false,
+          "edge": "b"
+        }
+      ],
+      "expected": {
+        "candidates": [
+          "panel:fractured"
+        ],
+        "confirmed": []
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "no_repeat_structural_credit",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "panel",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "panel",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "panel",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 0,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": false
+          }
+        }
+      ],
+      "expected": {
+        "candidates": [
+          "panel:damaged"
+        ],
+        "confirmed": []
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "cycle_invalid_graph",
+      "kind": "structure",
+      "steps": [],
+      "expected": {
+        "valid_graph": false
+      },
+      "graph": [
+        {
+          "id": "a",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "b"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "b",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "a"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "unknown_support_invalid_graph",
+      "kind": "structure",
+      "steps": [],
+      "expected": {
+        "valid_graph": false
+      },
+      "graph": [
+        {
+          "id": "a",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "missing"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "support_cannot_release_anchor",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "post.L",
+            "logical_target": "post.L",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 1200,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "post.L",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "x"
+        },
+        {
+          "kind": "release_support",
+          "id": "anchor",
+          "authorized": true,
+          "edge": "y"
+        },
+        {
+          "kind": "release_support",
+          "id": "lintel",
+          "authorized": true,
+          "edge": "z"
+        }
+      ],
+      "expected": {
+        "unsupported": [
+          "lintel"
+        ],
+        "released": [
+          "lintel"
+        ],
+        "protected_intact": true
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "launch_mass_scaling",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 120,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          202.907,
+          240
+        ],
+        "delta_v": [
+          3.382,
+          2
+        ]
+      }
+    },
+    {
+      "id": "launch_strength_scaling",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 750,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1350,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 500,
+          "already_transferred_ns": 0,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          137.18,
+          309.839
+        ],
+        "delta_v": [
+          2.286,
+          5.164
+        ]
+      }
+    },
+    {
+      "id": "launch_remaining_budget",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 290,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 300,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "launch_work_budget",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 100,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 300,
+          "already_work_j": 0,
+          "velocity_mps": [
+            10,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "launch_duplicate_no_double",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "3",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": false,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          202.907,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "launch_vertical_cap",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 10,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 500,
+          "already_transferred_ns": 0,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          80
+        ],
+        "delta_v": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "launch_terminal_target_not_revive",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "target_terminal": true,
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          202.907
+        ],
+        "recovery_allowed": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "throw_requires_actual_release",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "kind": "throw",
+          "action": "throw_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": false,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "constraint_confirmed": true,
+          "release_confirmed": false,
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "2",
+          "epoch": "e1",
+          "kind": "throw",
+          "action": "throw_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": false,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "constraint_confirmed": true,
+          "release_confirmed": true,
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          0,
+          202.907
+        ]
+      }
+    },
+    {
+      "id": "swing_constraint_lifecycle",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 280,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 300,
+          "kind": "throw_start",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "active_end_ms": 720
+        },
+        {
+          "t": 600,
+          "kind": "release",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "release_confirmed": true,
+          "solver_confirmed": true,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ],
+          "sample_at_ms": 600
+        },
+        {
+          "t": 700,
+          "kind": "release",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "release_confirmed": true,
+          "sample_at_ms": 700
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "released",
+          "idle"
+        ],
+        "releases": 1
+      }
+    },
+    {
+      "id": "swing_break_on_obstruction",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 100,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": false,
+          "holder_ready": true
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "break_candidate"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_timeout_and_escape",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 900,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 1000,
+          "kind": "acquire",
+          "constraint_id": "c2",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 1100,
+          "kind": "swing",
+          "constraint_id": "c2",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "escape": true
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "break_candidate",
+          "held",
+          "break_candidate"
+        ]
+      }
+    },
+    {
+      "id": "landing_actual_not_timer",
+      "kind": "landing",
+      "steps": [
+        {
+          "t": 0,
+          "actual_contact": false,
+          "support": false,
+          "safe": false
+        },
+        {
+          "t": 1000,
+          "actual_contact": false,
+          "support": false,
+          "safe": false
+        },
+        {
+          "t": 1100,
+          "actual_contact": true,
+          "support": true,
+          "safe": true
+        },
+        {
+          "t": 1200,
+          "actual_contact": true,
+          "support": true,
+          "safe": true
+        },
+        {
+          "t": 1220,
+          "actual_contact": true,
+          "support": true,
+          "safe": true
+        }
+      ],
+      "expected": {
+        "recover": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "landing_terminal_no_recover",
+      "kind": "landing",
+      "steps": [
+        {
+          "t": 0,
+          "actual_contact": true,
+          "support": true,
+          "safe": true,
+          "terminal": true
+        },
+        {
+          "t": 200,
+          "actual_contact": true,
+          "support": true,
+          "safe": true,
+          "terminal": true
+        }
+      ],
+      "expected": {
+        "recover": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "launch_stale_id",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "b",
+          "epoch": "old",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          202.907,
+          0
+        ]
+      }
+    },
+    {
+      "id": "launch_work_limited_at_speed",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 150,
+          "already_work_j": 0,
+          "velocity_mps": [
+            3,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          44.499
+        ]
+      }
+    },
+    {
+      "id": "launch_invalid_strength_or_action",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1500,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "b",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "fake",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "slam_actual_release",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "slam",
+          "action": "slam_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "constraint_confirmed": false,
+          "release_confirmed": false,
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "b",
+          "epoch": "e1",
+          "kind": "slam",
+          "action": "slam_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.2",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ],
+          "constraint_confirmed": true,
+          "release_confirmed": true,
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          0,
+          202.907
+        ]
+      }
+    },
+    {
+      "id": "swing_reject_unconfirmed_travel",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 280,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": false,
+          "radius_m": 1,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 300,
+          "kind": "throw_start",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "active_end_ms": 720
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "held",
+          "sample_rejected",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_rate_and_radius",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 280,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1.2,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 300,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1,
+          "travel_mrad": 999,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 320,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "held",
+          "sample_rejected",
+          "sample_rejected",
+          "held"
+        ]
+      }
+    },
+    {
+      "id": "swing_constraint_identity",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "wrong",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 200,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "break_candidate",
+          "idle"
+        ]
+      }
+    },
+    {
+      "id": "sheet_invalid_replay",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": false,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "accepted": 0
+      }
+    },
+    {
+      "id": "unknown_zero_credit",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "unregistered_alias",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "credits": [
+          0
+        ],
+        "decisions": [
+          "preserve_rigid_contact"
+        ]
+      }
+    },
+    {
+      "id": "terminal_latch_no_boost",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": true,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": -1,
+          "boost": true,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "terminal": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "detached_wheel_no_repair",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          750,
+          750
+        ],
+        "lost": [
+          [
+            "wheel_front_L"
+          ],
+          [
+            "wheel_front_L"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "engine_detached_terminal",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "engine_detached": true
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": -1,
+          "boost": true,
+          "brake": false,
+          "engine_detached": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "door_glass_no_motor_cut",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false,
+          "detached_components": [
+            "door_front_L",
+            "windshield"
+          ]
+        }
+      ],
+      "expected": {
+        "drive": [
+          1000
+        ],
+        "terminal": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "side_alignment_bilateral",
+      "kind": "vehicle",
+      "steps": [
+        {
+          "t": 0,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 2,
+            "side_R": 0
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        },
+        {
+          "t": 100,
+          "epoch": "e1",
+          "health": 100,
+          "crush": {
+            "front": 0,
+            "rear": 0,
+            "side_L": 0,
+            "side_R": 2
+          },
+          "attached": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "supported": [
+            "wheel_front_L",
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          "propulsion_ok": true,
+          "traction_ok": true,
+          "terminal": false,
+          "throttle": 1,
+          "boost": false,
+          "brake": false
+        }
+      ],
+      "expected": {
+        "drive": [
+          930,
+          930
+        ],
+        "steering": [
+          640,
+          640
+        ]
+      }
+    },
+    {
+      "id": "no_timer_only_separation",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        },
+        {
+          "id": "b",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 500,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.02,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": false
+        }
+      ],
+      "expected": {
+        "accepted": 1
+      }
+    },
+    {
+      "id": "wrong_material_no_structural_credit",
+      "kind": "structure",
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "sedan",
+            "body": "sheet.1",
+            "logical_target": "panel",
+            "registered": true,
+            "material": "sheet_cardboard",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 10,
+            "closing_mps": 4,
+            "normal_impulse_ns": 40,
+            "dissipated_j": 50,
+            "actual_underbody": true,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "sedan",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "panel",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "a"
+        }
+      ],
+      "expected": {
+        "candidates": [],
+        "confirmed": []
+      },
+      "graph": [
+        {
+          "id": "anchor",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "substrate",
+          "family": "static",
+          "protected": true,
+          "anchor": true,
+          "supports": []
+        },
+        {
+          "id": "post.L",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "post.R",
+          "family": "yard08.support_piece",
+          "supports": [
+            "anchor"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "panel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "any"
+        },
+        {
+          "id": "lintel",
+          "family": "yard08.facade_panel",
+          "supports": [
+            "post.L",
+            "post.R"
+          ],
+          "mode": "all"
+        },
+        {
+          "id": "ground",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "substrate"
+          ],
+          "mode": "all"
+        }
+      ]
+    },
+    {
+      "id": "debris_cap_5_edges",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f1",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f2",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f2.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f2.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f3",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f3.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f3.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f4",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f4.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f4.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f5",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f5.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f5.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 24,
+        "suppressed": 16,
+        "active": 24
+      }
+    },
+    {
+      "id": "structural_overflow_defers",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "struct.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 6,
+        "deferred": 2,
+        "active": 6
+      }
+    },
+    {
+      "id": "debris_cleanup_preserve_functional",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "wheel",
+              "mass_kg": 10,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "dust",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "cleanup": [
+            {
+              "id": "wheel",
+              "authorized": true,
+              "settled_ms": 2000,
+              "distance_m": 30,
+              "occupied": false
+            },
+            {
+              "id": "dust",
+              "authorized": true,
+              "settled_ms": 2000,
+              "distance_m": 30,
+              "occupied": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 2,
+        "active": 1,
+        "retired": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "id": "debris_no_replay_after_cleanup",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "cleanup": [
+            {
+              "id": "f.0",
+              "authorized": true,
+              "settled_ms": 1500,
+              "distance_m": 18,
+              "occupied": false
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f2",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 1,
+        "active": 0,
+        "retired": [
+          "f.0"
+        ],
+        "suppressed": 1
+      }
+    },
+    {
+      "id": "debris_unconfirmed_and_ineligible",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": false,
+          "fragments": [
+            {
+              "id": "f.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "g",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "g.0",
+              "mass_kg": 2,
+              "eligible": false,
+              "cosmetic": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 0,
+        "active": 0,
+        "suppressed": 1
+      }
+    },
+    {
+      "id": "debris_occupied_and_near",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "cleanup": [
+            {
+              "id": "f.0",
+              "authorized": true,
+              "settled_ms": 2000,
+              "distance_m": 30,
+              "occupied": true
+            },
+            {
+              "id": "f.1",
+              "authorized": true,
+              "settled_ms": 2000,
+              "distance_m": 17,
+              "occupied": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 2,
+        "active": 2,
+        "retired": []
+      }
+    },
+    {
+      "id": "launch_speed_cap",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            7.9,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 900
+        }
+      ],
+      "expected": {
+        "approved": [
+          6
+        ],
+        "delta_v": [
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "landing_gap_no_fake_dwell",
+      "kind": "landing",
+      "steps": [
+        {
+          "t": 0,
+          "actual_contact": true,
+          "support": true,
+          "safe": true
+        },
+        {
+          "t": 300,
+          "actual_contact": true,
+          "support": true,
+          "safe": true
+        },
+        {
+          "t": 420,
+          "actual_contact": true,
+          "support": true,
+          "safe": true
+        }
+      ],
+      "expected": {
+        "recover": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "shared_activation_budget",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 100,
+          "activation_remaining_work_j": 900
+        },
+        {
+          "id": "b",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc2",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 60,
+          "activation_remaining_work_j": 700
+        },
+        {
+          "id": "c",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc3",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 0,
+          "activation_remaining_work_j": 0
+        }
+      ],
+      "expected": {
+        "approved": [
+          40,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "activation_work_exhausted",
+      "kind": "launch",
+      "steps": [
+        {
+          "id": "a",
+          "epoch": "e1",
+          "kind": "launch",
+          "action": "charge_R",
+          "actor": "player",
+          "target": "npc",
+          "activation": "act.1",
+          "confirmed_contact": true,
+          "authorized": true,
+          "mass_kg": 60,
+          "strength_permille": 1000,
+          "nominal_impulse_ns": 240,
+          "authorized_impulse_ns": 300,
+          "already_transferred_ns": 60,
+          "authorized_work_j": 1200,
+          "already_work_j": 100,
+          "velocity_mps": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "activation_remaining_impulse_ns": 420,
+          "activation_remaining_work_j": 100
+        }
+      ],
+      "expected": {
+        "approved": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "swing_release_stale_sample",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 280,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 300,
+          "kind": "throw_start",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "active_end_ms": 720
+        },
+        {
+          "t": 600,
+          "kind": "release",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "release_confirmed": true,
+          "solver_confirmed": true,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ],
+          "sample_at_ms": 300
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_release_wrong_tangent",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 280,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 300,
+          "kind": "throw_start",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "active_end_ms": 720
+        },
+        {
+          "t": 600,
+          "kind": "release",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "release_confirmed": true,
+          "solver_confirmed": true,
+          "travel_mrad": 650,
+          "tangent": [
+            0,
+            1
+          ],
+          "sample_at_ms": 600
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_release_future_sample",
+      "kind": "swing",
+      "steps": [
+        {
+          "t": 0,
+          "kind": "acquire",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 180,
+          "kind": "swing_begin",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true
+        },
+        {
+          "t": 280,
+          "kind": "swing",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "solver_confirmed": true,
+          "radius_m": 1,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ]
+        },
+        {
+          "t": 300,
+          "kind": "throw_start",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "active_end_ms": 720
+        },
+        {
+          "t": 600,
+          "kind": "release",
+          "constraint_id": "c1",
+          "constraint_confirmed": true,
+          "clear": true,
+          "holder_ready": true,
+          "release_confirmed": true,
+          "solver_confirmed": true,
+          "travel_mrad": 650,
+          "tangent": [
+            1,
+            0
+          ],
+          "sample_at_ms": 601
+        }
+      ],
+      "expected": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "deferred_structural_retry",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "struct.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "struct.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "retry": true,
+          "retry_authorized": false
+        },
+        {
+          "epoch": "e1",
+          "edge": "f",
+          "retry": true,
+          "retry_authorized": true
+        }
+      ],
+      "expected": {
+        "admitted": 8,
+        "deferred": 2,
+        "active": 8,
+        "pending": []
+      }
+    },
+    {
+      "id": "suppressed_cosmetic_no_respawn",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "f1",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.0",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.1",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.2",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.3",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.4",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.5",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.6",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "new",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "f1.7",
+              "mass_kg": 2,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 6,
+        "suppressed": 3,
+        "active": 6
+      }
+    }
+  ]
+}

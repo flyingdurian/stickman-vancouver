@@ -1,0 +1,116 @@
+{
+  "status": "offline_passed",
+  "runner": "V8 serialized CommonJS with pinned actual upstream modules; Node CLI not independently run",
+  "runtime_baseline": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "upstream": {
+    "gp001": {
+      "commit": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+      "passed": 32
+    },
+    "gp002": {
+      "commit": "365370afe523c475620e1acc484d294a56c5171f",
+      "passed": 44
+    },
+    "gp003": {
+      "commit": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+      "passed": 46
+    },
+    "gp004": {
+      "commit": "7a32559c0f271a711fc3b0280039fc34ad7e5110",
+      "passed": 61
+    },
+    "gp005": {
+      "commit": "959f10f23a0cb8d5fd56f562520de7af0f8200fa",
+      "passed": 49
+    }
+  },
+  "passed": 43,
+  "tests": [
+    "pinned compatibility",
+    "actual Yard07 keys not stale I mapping",
+    "prototype selection ordinary J/K and reset stow without inventory loss",
+    "mode cannot select during commitment but explicit stow works",
+    "context input acknowledgements and no repeat",
+    "ordinary combos and grounded priority unaffected",
+    "airborne intent routes contextual J/L/knee",
+    "air action cannot use ground start or fake takeoff",
+    "aerial punch/kick/knee require actual source and airborne contact",
+    "knee requires sprint provenance and speed",
+    "air root translation rejected",
+    "landing before contact prevents hit, then recovery and one takeoff",
+    "actual landing latch prevents timer-only recovery",
+    "high kick requires snap metadata and actual foot contact",
+    "evade actual missed overlap within window only",
+    "confirmed hit during evade still damages",
+    "swing actual constraint and angular rate required",
+    "swing one fee, no repeated start or teleport",
+    "circular throw measured release tangent, one hit",
+    "escape during swing prevents release damage",
+    "hold timeout and physical loss clear both",
+    "slam only paired and downward impulse request",
+    "mass and strength scaling plus energy cap",
+    "launch confirmation requires exact pending identity and actual physics",
+    "spin and burst stronger, bounded feedback per activation",
+    "whiff guard immune and reduced motion distinguished",
+    "normal Paddle and economy preserved",
+    "parry and four grounded variants remain valid",
+    "solver event dedupe and no scripted damage",
+    "evade curve collision clipping and no accumulated debt",
+    "bob moves authored pose only and returns upright",
+    "swing rejects radial fake tangent and wrong direction",
+    "kinetic budget activation cap does not reset per target",
+    "stale launch intent cannot latch a later flight",
+    "charge hold and real release preserved",
+    "ordinary J-L no parry preserved",
+    "ordinary boss and multi-target skills retain profile gate",
+    "launched downed body cannot recover before actual landing",
+    "terminal landing stays terminal and never re-enables action",
+    "spin three distinct target contacts and fourth denied",
+    "swing third party confirmed hit releases constraint",
+    "airborne contact with wrong source denied and no reward",
+    "optional injury visuals unchanged by feedback"
+  ],
+  "evidence": {
+    "aerial": [
+      {
+        "action": "jump_punch_R",
+        "damage": 18,
+        "source": "hand_R"
+      },
+      {
+        "action": "jump_kick_L",
+        "damage": 24,
+        "source": "foot_L"
+      },
+      {
+        "action": "flying_knee_R",
+        "damage": 29,
+        "source": "shin_R"
+      }
+    ],
+    "swing": {
+      "travel_mrad": 1600,
+      "damage": 23,
+      "impulse": [
+        149.3919676555604,
+        65.2,
+        0
+      ]
+    },
+    "kinetic": {
+      "mass50_Ns": 147.25,
+      "mass90_Ns": 199.2648097446058,
+      "lowStrength_Ns": 96.5,
+      "cap_energy_J": 10
+    },
+    "feedback": {
+      "pause": 90,
+      "camera": 500,
+      "voices": 3
+    },
+    "evade_motion": {
+      "free_mm": 850,
+      "clipped_mm": 598
+    }
+  }
+}
