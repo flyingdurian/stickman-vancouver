@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [work/engine-014-rainline-07]
+    branches: [work/engine-014-rainline-07, work/engine-015-rainline-08]
     paths:
       - 'native/toybox/yard07*'
       - 'tools/test_godot014*'

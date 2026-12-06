@@ -51,6 +51,8 @@ var support_nodes7:Dictionary={}
 var mark_map7:Dictionary={}
 var marks_enabled7:=false
 var prototype_mode:=""
+var controls_help:PanelContainer
+var controls_help_title:Label
 var prototype_visual:Node3D
 var last_underbody_tick:=-999
 var underbody_logged_tick:=-999
@@ -89,8 +91,9 @@ func _ready() -> void:
 			label.text="RAINLINE YARD 07"
 	for label in bottom_line.get_parent().find_children("*","Label",true,false):
 		if label.text.begins_with("WASD"):
-			label.text="Shift run • Q evade • Shift+L high kick • Hold Shift+K charge • U spin • O burst • G grab/throw • M group • N wall • P floor / Z drop • 6 handling • 7 debris • 1–3 loadout / 5 use • I shop"
+			label.text="F1 controls • J/K punch (stows weapon) • L kick • 5 use selected prototype • T reset"
 			label.add_theme_font_size_override("font_size",12)
+	build_controls_help()
 	print("RY07_DELIVERIES clips=",clips.size()," gear_rows=",visual7.get("assets",[]).size()," audio_groups=",kinetic_bank.size()," sim=",sim7.get("asset_version","missing"))
 
 func reset_arena() -> void:
@@ -102,6 +105,10 @@ func reset_arena() -> void:
 	last_underbody_tick=-999
 	underbody_logged_tick=-999
 	prototype_visual=null
+	prototype_mode="" # T always restores ordinary unarmed/equipped-tool controls.
+	if is_instance_valid(controls_help):
+		controls_help.hide()
+	print("RY08_RESET_LOADOUT standard tick=",tick)
 	power_pending=""
 	power_active=""
 	power_targets.clear()
@@ -251,12 +258,91 @@ func install_prototype_visual() -> void:
 			break
 
 func set_prototype(kind:String) -> void:
-	if not can_power() or not grip_target.is_empty() or charge_tick>=0 or visual_look!="stylized":
+	if not can_power() or not grip_target.is_empty() or charge_tick>=0 or (not kind.is_empty() and visual_look!="stylized"):
+		notify("Finish current action before changing loadout")
 		return
 	prototype_mode=kind
 	rebuild_player_gear()
 	print("RY07_PROTOTYPE mode=",("standard" if kind.is_empty() else kind)," equipped_tool=",equipped.tool," cash=",cash," tick=",tick)
 	notify("Standard gear" if kind.is_empty() else ("Ribbon Arc • 5 use" if kind=="blade_arc" else "Glow Popper • 5 use"))
+
+# Nonmodal, on-demand keyboard guide; no simulation or physics changes.
+func build_controls_help() -> void:
+	var layer:=CanvasLayer.new()
+	layer.layer=20
+	add_child(layer)
+	var root:=Control.new()
+	layer.add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	controls_help=PanelContainer.new()
+	root.add_child(controls_help)
+	controls_help.anchor_left=.05
+	controls_help.anchor_right=.95
+	controls_help.anchor_top=.055
+	controls_help.anchor_bottom=.945
+	controls_help.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var panel_style:=StyleBoxFlat.new()
+	panel_style.bg_color=Color(.045,.065,.085,.97)
+	panel_style.border_color=Color("#729ca7")
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(12)
+	panel_style.content_margin_left=16
+	panel_style.content_margin_right=16
+	panel_style.content_margin_top=12
+	panel_style.content_margin_bottom=12
+	controls_help.add_theme_stylebox_override("panel",panel_style)
+	var body:=VBoxContainer.new()
+	controls_help.add_child(body)
+	body.add_theme_constant_override("separation",7)
+	controls_help_title=Label.new()
+	controls_help_title.text="CONTROLS / Standard"
+	controls_help_title.add_theme_font_size_override("font_size",23)
+	body.add_child(controls_help_title)
+	var sub:=Label.new()
+	sub.text="F1 / Esc close guide  •  Live game continues  •  J or K stows experimental weapons"
+	sub.add_theme_font_size_override("font_size",13)
+	body.add_child(sub)
+	var scroll:=ScrollContainer.new()
+	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(scroll)
+	var groups:=GridContainer.new()
+	groups.columns=2
+	groups.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	groups.add_theme_constant_override("h_separation",16)
+	groups.add_theme_constant_override("v_separation",10)
+	scroll.add_child(groups)
+	for section in [
+		["MOVE / FIGHT",["W A S D|Move / steer","Shift + move|Sprint","Space|Jump / vehicle brake","J / K / L|Light / heavy / low kick","Shift + L|High kick","B|Guard / timed parry","Q / direction + Q|Evade / bob / sidestep","F / R|Combat focus / aim"]],
+		["POWERS / GEAR",["Shift + K (hold)|Charge, release K","U / O|Spin / area burst","G / G / Q|Grab / throw / release","1 / 2 / 3|Standard / blade / pulse","5|Use selected prototype","J / K|Stow and punch","4 / H|Optional / all injury marks","I|Shop"]],
+		["DRIVE / EXPLORE",["E|Interact / enter / exit","W / S / A / D|Accelerate / reverse / steer","Shift / Space|Boost / brake","X|Cycle inspection views","T|Reset arena and prototype","Y|Character look","M|Group sparring","Esc|Quit (guide closed)"]],
+		["OPTIONAL TEST BAYS",["C|Switch crash target / reset","N|Modular wall bay","P / Z|Floor bay / gravity release","6 / 8|Handling bay / rear sled","7 / Z|Debris transfer bay / release","V|Reinforced impact sled","F1|Open / close this guide"]]
+	]:
+		var block:=VBoxContainer.new()
+		block.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		groups.add_child(block)
+		var heading:=Label.new()
+		heading.text=section[0]
+		heading.modulate=Color("#a2e8ed")
+		heading.add_theme_font_size_override("font_size",15)
+		block.add_child(heading)
+		for item in section[1]:
+			var split:Array=item.split("|",true,1)
+			var row:=HBoxContainer.new()
+			row.add_theme_constant_override("separation",8)
+			block.add_child(row)
+			var cap:=Label.new()
+			cap.text=split[0]
+			cap.custom_minimum_size.x=145
+			cap.add_theme_font_size_override("font_size",13)
+			cap.modulate=Color("#ffd49a")
+			row.add_child(cap)
+			var action:=Label.new()
+			action.text=split[1]
+			action.add_theme_font_size_override("font_size",13)
+			row.add_child(action)
+	controls_help.hide()
 
 func add_injury(a:Dictionary,region:String) -> void:
 	super.add_injury(a,region)
@@ -416,6 +502,13 @@ func queue_power(kind:String) -> void:
 	print("RY07_POWER_REQUEST kind=",kind," tick=",tick)
 
 func _unhandled_key_input(e:InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and is_instance_valid(controls_help):
+		if e.keycode==KEY_F1 or (e.keycode==KEY_ESCAPE and controls_help.visible):
+			controls_help.visible=not controls_help.visible
+			controls_help_title.text="CONTROLS / "+("Standard" if prototype_mode.is_empty() else ("Ribbon Arc" if prototype_mode=="blade_arc" else "Glow Popper"))
+			print("RY08_HELP visible=",controls_help.visible," tick=",tick)
+			get_viewport().set_input_as_handled()
+			return
 	if e is InputEventKey and e.keycode==KEY_K and not e.pressed and charge_tick>=0:
 		var held:=tick-charge_tick
 		charge_tick=-1
@@ -443,7 +536,12 @@ func _unhandled_key_input(e:InputEvent) -> void:
 			queue_power(prototype_mode)
 			return
 		if not prototype_mode.is_empty() and e.keycode in [KEY_J,KEY_K]:
-			return
+			# Standard attacks stow the experimental weapon on the same key press.
+			if not can_power() or not grip_target.is_empty() or charge_tick>=0:
+				notify("Finish current action before using punches")
+				return
+			set_prototype("")
+			print("RY08_AUTO_STOW key=",("J" if e.keycode==KEY_J else "K")," tick=",tick)
 		if e.keycode==KEY_7:
 			chain_bay=not chain_bay
 			handling_bay=false
@@ -1212,7 +1310,7 @@ func step_core(dt: float) -> void:
 		var goal:=focus+offset
 		var aim:=focus+Vector3(0,1,1.25)
 		present_camera(goal,aim,Vector3.UP,75.0,dt)
-	hud.text = "STICKMAN: VANCOUVER   /   RAINLINE 07\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E collect/drive • I shop • T reset" % [player_hp,int(stats.health),cash,items[equipped.tool].name]
+	hud.text = "STICKMAN: VANCOUVER   /   RAINLINE 07\nHP %d/%d    Credits %d    Tool: %s\nWASD move • J/K attack • B guard • E interact • F1 controls • T reset\nLoadout: %s" % [player_hp,int(stats.health),cash,items[equipped.tool].name,("Standard" if prototype_mode.is_empty() else ("Ribbon Arc" if prototype_mode=="blade_arc" else "Glow Popper"))]
 	status_line.text = message if message_time>0 else ("Wall: %d   Vehicle: %d%%   Drops: %d" % [maxi(0,wall_hp),car_hp,drops.size()])
 	if seated:
 		status_line.text = "%s   |   Speed %.1f m/s   |   Integrity %d%%" % [message if message_time>0 else "Driving",planar(car.linear_velocity).length(),car_hp]

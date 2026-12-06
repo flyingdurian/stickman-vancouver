@@ -448,6 +448,22 @@ try:
  selections=rows("RY07_PROTOTYPE ")[selection_n:]
  inventories={(re.search(r"equipped_tool=(\S+)",l)[1],re.search(r"cash=(\d+)",l)[1]) for l in selections}
  report("prototype_inventory_unchanged",len(inventories)==1 and any("mode=standard " in l for l in selections) and any("mode=blade_arc " in l for l in selections) and any("mode=pulse_cast " in l for l in selections))
+ # ENGINE-015: hidden-mode defect regression; ordinary keyboard only.
+ reset();help_n=len(rows("RY08_HELP "))
+ tap("F1");wait_ticks(12);shot("controls_overlay")
+ tap("Escape");wait_ticks(12);tap("F1");wait_ticks(12);tap("F1");wait_ticks(12)
+ help_rows=rows("RY08_HELP ")[help_n:]
+ report("help_overlay_on_demand",len(help_rows)==4 and all(("visible=true " if i%2==0 else "visible=false ") in row for i,row in enumerate(help_rows)))
+ def punch_from_prototype(selector,button):
+  reset();tap(selector);wait_ticks(15)
+  stow=len(rows("RY08_AUTO_STOW "));begin=len(rows("RY06_COMMIT "))
+  tap(button)
+  wait_ticks(65)
+  return len(rows("RY08_AUTO_STOW "))==stow+1 and any("kind="+("light" if button=="j" else "heavy")+" " in row for row in rows("RY06_COMMIT ")[begin:])
+ report("prototype_punch_auto_stow",punch_from_prototype("2","j") and punch_from_prototype("3","k"))
+ reset();tap("3");wait_ticks(12);reset()
+ before=len(rows("RY06_COMMIT "));tap("j");wait_ticks(65);tap("k");wait_ticks(90)
+ report("reset_restores_punches",any("kind=light " in row for row in rows("RY06_COMMIT ")[before:]) and any("kind=heavy " in row for row in rows("RY06_COMMIT ")[before:]))
  mark_n=len(rows("RY07_MARK_SETTING "));tap("4");wait_ticks(12);tap("4");wait_ticks(12)
  marks=rows("RY07_MARK_SETTING ")[mark_n:]
  report("optional_mark_toggle",len(marks)==2 and "enabled=true " in marks[0] and "enabled=false " in marks[1])
@@ -470,4 +486,4 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-sys.exit(0 if len(results)==44 and all(results.values()) else 1)
+sys.exit(0 if len(results)==47 and all(results.values()) else 1)
