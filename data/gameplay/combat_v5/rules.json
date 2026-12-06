@@ -973,7 +973,8 @@
     "one_action_per_takeoff": true,
     "source_knee": "shin_L/R",
     "flight_never_forces_position": true,
-    "max_contact_age_ms": 1800
+    "max_contact_age_ms": 1800,
+    "down_recovery": "if GP002 grounded phase and confirmed flight, hold grounded phase until actual floor contact; after landing run existing grounded+recovery timers, preserve bleed and terminal"
   },
   "swing": {
     "hold_max_ms": 1450,
@@ -1277,6 +1278,8 @@
     "max_contact_voices": 3,
     "simulation_clock_paused": false,
     "reduced_motion_optional": true,
-    "contact_visual": "per-confirmed-target accent; no extra physics or damage; critical/guard/immune distinct"
+    "contact_visual": "per-confirmed-target accent; no extra physics or damage; critical/guard/immune distinct",
+    "audio_priority": "one primary contact voice per resolved target within activation cap, mixer prioritizes actual critical/guard; contact metadata always emitted even when presentation budget spent",
+    "no_damage_from_presentation": true
   }
 }

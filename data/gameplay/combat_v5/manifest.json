@@ -1,0 +1,60 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.0",
+  "status": "delivered_offline_tested_pending_integration",
+  "provenance": "Original fictional project code/data; commercial redistribution/modification permitted for project",
+  "compatibility": {
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "gp002": "365370afe523c475620e1acc484d294a56c5171f",
+    "gp003": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+    "gp004": "7a32559c0f271a711fc3b0280039fc34ad7e5110",
+    "gp005": "959f10f23a0cb8d5fd56f562520de7af0f8200fa"
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "reach": "mm fictional rig envelope",
+    "resource": "milli-points",
+    "scale": "per mille",
+    "heading": "actor-local millidegrees",
+    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless",
+    "launch": "N s only from existing engine-calibrated impulse budgets; dimensionless intensity/lift multipliers; no fixed velocity",
+    "kinetic": "engine-resolved N s, kg, m/s, J; no authored real-world weapon model",
+    "air": "integer ms/mm, actual airborne confirmation",
+    "swing": "mrad, mm, planar unit vectors",
+    "energy": "kg, m/s, Ns, J, actual solver budgets",
+    "feedback": "integer ms and normalized per mille"
+  },
+  "limitations": [
+    "Earlier pinned GP PRs not merged main",
+    "Exact ART012/013 and SIM008/AUDIO008 binding pending",
+    "No native runtime, Node CLI or creative acceptance"
+  ],
+  "evidence": "data/gameplay/combat_v5/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v5/rules.json",
+      "sha256": "05432d2b6befca767ad86d4db021197d7379f8695eef61720f622f705b3ec8e7",
+      "bytes": 24821
+    },
+    {
+      "path": "data/gameplay/combat_v5/reference.cjs",
+      "sha256": "4160302135ac0fac7e8025e45a5646bd728489098910de360c3c3b0f414596f3",
+      "bytes": 43286
+    },
+    {
+      "path": "data/gameplay/combat_v5/tests.cjs",
+      "sha256": "510ea766fcf09d2f858873394e3d7b588c5355598822c50b54e7cec6aaa0f42e",
+      "bytes": 20348
+    },
+    {
+      "path": "data/gameplay/combat_v5/README.md",
+      "sha256": "858bedbff45677c720e95935b42a159ec444cba6e5e5698def9f0ad9b2e6ad1d",
+      "bytes": 9938
+    },
+    {
+      "path": "data/gameplay/combat_v5/validation.json",
+      "sha256": "6ad13f95b977eadff9154de79d8e271748a7d0a897078028e2867f019ad2d488",
+      "bytes": 3975
+    }
+  ]
+}
