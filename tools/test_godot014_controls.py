@@ -425,6 +425,7 @@ try:
  module_damage=[l for l in rows("RY03_IMPACT ") if "body=KineticModule_kinetic_wall_01 " in l]
  grouped_samples=[l for l in rows("RY07_CAR_MODULE_GROUP ") if int(re.search(r"samples=(\d+)",l)[1])>1]
  starts=[re.search(r"episode_start=(\d+)",l)[1] for l in module_damage]
+ print("RY08_MODULE_AUDIT grouped_samples=",len(grouped_samples)," damage_events=",len(module_damage)," duplicate_starts=",len(starts)-len(set(starts)),flush=True)
  report("mounted_module_single_vehicle_damage",bool(grouped_samples) and bool(module_damage) and len(starts)==len(set(starts)))
  episode_keys=[(re.search(r"epoch=(\d+)",l)[1],re.search(r"pair=(\S+)",l)[1],re.search(r"seq=(\d+)",l)[1]) for l in episodes]
  fragment_keys=[(re.search(r"epoch=(\d+)",l)[1],re.search(r"module=(\S+)",l)[1],re.search(r"fragment=(\S+)",l)[1]) for l in detaches]
@@ -447,6 +448,7 @@ try:
    floor_contact=floor_contact or any("target=kinetic.floor.01 " in l for l in contacts)
    car_contact=car_contact or any("target=sedan " in l for l in contacts)
    print("RY07_CHARACTER_CHAIN",attempt,contacts,flush=True)
+   print("RY08_THROW_AUDIT",[l for l in rows("RY08_LAUNCH_BUDGET ") if re.search(r"id=(\\S+)",l)[1] in ids],flush=True)
    if floor_contact and car_contact:break
  report("character_floor_contact",floor_contact)
  report("character_vehicle_contact",car_contact)
@@ -526,6 +528,7 @@ try:
   budgets=rows("RY08_LAUNCH_BUDGET ")
   report("grip8_measured_mass_budget",bool(budgets) and all(8<=float(re.search(r"mass_kg=([\d.eE+-]+)",l)[1])<=180 and 0<=float(re.search(r"impulse_Ns=([\d.eE+-]+)",l)[1])<=float(re.search(r"cap_Ns=([\d.eE+-]+)",l)[1])<=420 for l in budgets))
   report("structure8_runtime_assembly",any("parents=2 mounted_children=4 " in l for l in rows("RY08_FACADE_READY ")) and bool(rows("RY08_GROUND_READY ")))
+  report("ground8_actual_socket_proxy",any("stage=0 actual_depth_m=0 perimeter=true " in l for l in rows("RY08_GROUND_PROXY ")))
   report("chassis8_runtime_assembly",any("wheel_proxies=4 " in l for l in rows("RY08_CHASSIS_READY ")))
   report("sheet8_runtime_assembly",all(any("family="+family+" " in l for l in rows("RY08_SHEET_READY ")) for family in ["sheet_cardboard","sheet_plastic"]))
  tap("Escape")
@@ -547,5 +550,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=60 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
+expected=61 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)

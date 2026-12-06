@@ -2728,24 +2728,36 @@ func observe_sheet8(body_id:int,impulse:Vector3,relative:Vector3,point:Vector3,n
 	var collider:Node=car.shape_owner_get_owner(shape_owner)
 	sheet8_queue.append({"id":source_id,"seq":row.sequence,"impulse":impulse,"relative":relative,"point":point,"normal":normal,"underbody":collider==vehicle_body_shape})
 
-func clearance8(row:Dictionary,new_box:BoxShape3D,center:Vector3) -> float:
+func clearance8(row:Dictionary,new_box:BoxShape3D,center:Vector3,contact_point:Vector3) -> float:
 	var body:RigidBody3D=row.body
 	if body.global_basis.y.y<.97 or car.global_basis.y.y<.95:
 		return 0.0
 	var min_clearance:=INF
 	var chassis_box:=vehicle_body_shape.shape as BoxShape3D
+	# The incoming edge is not yet wholly under the car. Measure the actual
+	# overlapping portion, including the resolved contact projection; verify
+	# every corner is on the ground and the complete replacement fits.
+	var samples:Array[Vector3]=[]
 	for x in [-.5,.5]:
 		for z in [-.5,.5]:
-			var corner:=body.to_global(Vector3(float(x)*new_box.size.x,0,float(z)*new_box.size.z))
-			var local:=car.to_local(corner)
-			if absf(local.x-vehicle_body_shape.position.x)>chassis_box.size.x*.5 or absf(local.z-vehicle_body_shape.position.z)>chassis_box.size.z*.5:
-				return 0.0
-			var under:=car.to_global(Vector3(local.x,vehicle_body_shape.position.y-chassis_box.size.y*.5,local.z))
-			var ray:=PhysicsRayQueryParameters3D.create(corner+Vector3.UP*.2,corner-Vector3.UP*.35,1,[car.get_rid(),body.get_rid(),player.get_rid()])
-			var floor_hit:=get_world_3d().direct_space_state.intersect_ray(ray)
-			if floor_hit.is_empty() or not floor_hit.collider.has_meta("ground") or Vector3(floor_hit.normal).y<.8 or absf(corner.y-Vector3(floor_hit.position).y)>.025:
-				return 0.0
-			min_clearance=minf(min_clearance,under.y-Vector3(floor_hit.position).y)
+			samples.append(body.to_global(Vector3(float(x)*new_box.size.x,0,float(z)*new_box.size.z)))
+	samples.append(body.global_position)
+	var cp:=body.to_local(contact_point)
+	samples.append(body.to_global(Vector3(clampf(cp.x,-new_box.size.x*.5,new_box.size.x*.5),0,clampf(cp.z,-new_box.size.z*.5,new_box.size.z*.5))))
+	var overlap_samples:=0
+	for corner in samples:
+		var ray:=PhysicsRayQueryParameters3D.create(corner+Vector3.UP*.2,corner-Vector3.UP*.35,1,[car.get_rid(),body.get_rid(),player.get_rid()])
+		var floor_hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+		if floor_hit.is_empty() or not floor_hit.collider.has_meta("ground") or Vector3(floor_hit.normal).y<.8 or absf(corner.y-Vector3(floor_hit.position).y)>.025:
+			return 0.0
+		var local:=car.to_local(corner)
+		if absf(local.x-vehicle_body_shape.position.x)>chassis_box.size.x*.5+.015 or absf(local.z-vehicle_body_shape.position.z)>chassis_box.size.z*.5+.015:
+			continue
+		var under:=car.to_global(Vector3(local.x,vehicle_body_shape.position.y-chassis_box.size.y*.5,local.z))
+		min_clearance=minf(min_clearance,under.y-Vector3(floor_hit.position).y)
+		overlap_samples+=1
+	if overlap_samples==0:
+		return 0.0
 	var query:=PhysicsShapeQueryParameters3D.new()
 	query.shape=new_box
 	query.transform=body.global_transform*Transform3D(Basis.IDENTITY,center)
@@ -2779,6 +2791,8 @@ func process_sheets8() -> void:
 		var material:Dictionary=sim8.materials[row.family]
 		var local:=car.to_local(Vector3(e.point))
 		var chassis_box:=vehicle_body_shape.shape as BoxShape3D
+		if trace_mode:
+			print("RY08_SHEET_CONTACT family=",row.family," seq=",row.sequence," underbody=",e.underbody," local=",local," speed=",car_pre_velocity.length()," tick=",tick)
 		if not bool(e.underbody) or local.y>vehicle_body_shape.position.y-chassis_box.size.y*.5+.10 or body.mass>float(material.max_mass_kg):
 			continue
 		var n:=Vector3(e.normal).normalized()
@@ -2796,7 +2810,9 @@ func process_sheets8() -> void:
 		var center:=v_from(next.compressed_proxy.center_m)
 		if credit<float(material.min_crush_j) or box.size.y>float(material.max_compressed_height_m):
 			continue
-		var clearance:=clearance8(row,box,center)
+		var clearance:=clearance8(row,box,center,Vector3(e.point))
+		if trace_mode:
+			print("RY08_SHEET_CANDIDATE family=",row.family," seq=",row.sequence," credit_J=",credit," clearance_m=",clearance," required_m=",box.size.y+float(material.clearance_margin_m)," tick=",tick)
 		if clearance<box.size.y+float(material.clearance_margin_m):
 			continue
 		var visual:=sheet_scene8(next)
@@ -2821,5 +2837,13 @@ func process_sheets8() -> void:
 			row.erase("next_visual")
 			row.pending=false
 			row.stage=1
+			row.pass_side=signf(car.to_local(body.global_position).z-vehicle_body_shape.position.z)
+			row.pass_reported=false
 			print("RY08_SHEET_COMPRESSED family=",row.family," episode=",row.sequence," credit_J=",row.credit," height_m=",row.collider.shape.size.y," clearance_m=",row.clearance," tick=",tick)
+		if int(row.stage)==1 and not bool(row.get("pass_reported",false)) and absf(float(row.get("pass_side",0)))>.5:
+			var offset:=car.to_local(body.global_position).z-vehicle_body_shape.position.z
+			var half_length:float=vehicle_body_shape.shape.size.z*.5
+			if signf(offset)==-float(row.pass_side) and absf(offset)>half_length+.4 and planar(car.linear_velocity).length()>.5 and not car.get_colliding_bodies().has(body):
+				row.pass_reported=true
+				print("RY08_SHEET_PASS family=",row.family," seq=",row.sequence," speed=",planar(car.linear_velocity).length()," tick=",tick)
 		row.pre=body.linear_velocity

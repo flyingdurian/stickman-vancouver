@@ -29,6 +29,9 @@ var ground8_body:StaticBody3D
 var ground8_shape:CollisionShape3D
 var ground8_visual:Node3D
 var structure8_credits:=0
+var structure8_seen:=0
+var ground8_pending:Dictionary={}
+var ground8_initial_probed:=false
 
 func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
 	host=owner_node
@@ -376,6 +379,7 @@ func record_impact(body_id:int,impulse:Vector3,relative:Vector3,point:Vector3,no
 
 func step(now:int) -> void:
 	tick=now
+	confirm_ground8()
 	release_confirmed_fixtures()
 	var grouped:Dictionary={}
 	for e in queue:
@@ -413,18 +417,24 @@ func step(now:int) -> void:
 		if not bool(pair.observed) or bool(pair.consumed):
 			continue
 		var is_structure8:bool=str(modules[e.module].family) in ["facade8","ground8"]
-		if is_structure8 and structure8_credits>=int(sim8.limits.epoch_episodes):
-			continue
+		if is_structure8:
+			if structure8_seen>=int(sim8.limits.epoch_episodes):
+				continue
+			structure8_seen+=1
+			pair.consumed=true # consume invalid first observations too
 		# A manifold's strongest resolved normal contact is counted once for
 		# the source/module episode; simultaneous cells cannot multiply its energy.
 		var n:=Vector3(e.normal).normalized()
-		var incoming:=absf(Vector3(previous.get(int(e.source),Vector3.ZERO)).dot(n))
+		var pre:=Vector3(previous.get(int(e.source),Vector3.ZERO))
+		var incoming:float=-pre.dot(n) if is_structure8 else absf(pre.dot(n))
 		var outgoing:=absf(source.linear_velocity.dot(n))
 		var mass:=minf(source.mass,float(sim8.limits.max_mass_kg if is_structure8 else policy.kinetic.max_effective_mass_kg))
 		var normal_j:=absf(Vector3(e.impulse).dot(n))
-		incoming=minf(incoming,float(sim8.limits.max_closing_mps if is_structure8 else policy.kinetic.max_normal_speed_mps))
 		if is_structure8:
-			pair.consumed=true # immutable first observed contact identity
+			if source.mass<=0 or source.mass>float(sim8.limits.max_mass_kg) or incoming<=0 or incoming>float(sim8.limits.max_closing_mps):
+				continue
+		else:
+			incoming=minf(incoming,float(policy.kinetic.max_normal_speed_mps))
 		if incoming<.5 or normal_j<.05 or normal_j>minf(2.0*mass*incoming,float(sim8.limits.max_impulse_ns if is_structure8 else policy.kinetic.max_normal_impulse_ns))+float(sim8.limits.contact_impulse_tolerance_ns if is_structure8 else policy.kinetic.impulse_tolerance_ns):
 			continue
 		var loss:=maxf(0.0,.5*mass*(incoming*incoming-outgoing*outgoing))
@@ -591,6 +601,9 @@ func ground_shape8(row:Dictionary) -> ConcavePolygonShape3D:
 			faces.append(v3(vertices[int(i)]))
 	var shape:=ConcavePolygonShape3D.new()
 	shape.set_faces(faces)
+	# The authored proxy is a closed solid. Use both faces, independent of
+	# importer winding, so top rays cannot incorrectly reach the substrate.
+	shape.backface_collision=true
 	return shape
 
 func setup_ground8(arena:Node3D) -> void:
@@ -646,20 +659,17 @@ func setup_ground8(arena:Node3D) -> void:
 func stage_structure8(id:String,state:String) -> void:
 	var m:Dictionary=modules[id]
 	if m.family=="ground8":
+		if not ground8_pending.is_empty():
+			return
 		var stage:=2 if state=="fractured" else 1
 		var row:Dictionary=art8.ground[stage]
 		var visual:=scene8(str(row.visual_path),ground8_origin)
 		if visual==null or not is_instance_valid(ground8_shape):
 			return
-		# Identical perimeter; depth only increases, so no raised collision can
-		# penetrate an occupant. Keep substrate and surrounding ground unchanged.
-		ground8_shape.set_deferred("shape",ground_shape8(row))
-		ground8_visual.hide()
-		ground8_visual.queue_free()
-		ground8_visual=visual
-		m.stage=state
-		print("RY08_GROUND_STAGE stage=",stage," depth_m=",row.depth_m," energy_J=",m.energy," tick=",tick)
-		host.call("play_kinetic","floor_crater" if stage==2 else "floor_hit")
+		visual.hide()
+		var candidate:=ground_shape8(row)
+		ground8_pending={"id":id,"state":state,"stage":stage,"visual":visual,"shape":candidate,"previous":ground8_shape.shape,"tick":tick}
+		ground8_shape.set_deferred("shape",candidate)
 		return
 	var scene:=scene8(str(art8.facade.stages[1].path),facade8_origin)
 	if scene==null:
@@ -705,3 +715,43 @@ func stage_structure8(id:String,state:String) -> void:
 	# do not hide protected cells or still-mounted deferred children.
 	print("RY08_FACADE_STAGE parent=",id," state=",m.stage," energy_J=",m.energy," tick=",tick)
 	host.call("play_kinetic","wall_fracture" if m.stage=="fractured" else "wall_hit")
+
+# Confirm actual physics-space proxy, not just an assigned resource or mesh.
+func ground_probe8(stage:int) -> bool:
+	if not is_instance_valid(ground8_body):
+		return false
+	var depth:float=float(art8.ground[stage].depth_m)
+	for offset in [Vector3.ZERO,Vector3(.68,0,0),Vector3(-.68,0,0),Vector3(0,0,.68),Vector3(0,0,-.68)]:
+		var p:=ground8_origin+Vector3(offset)
+		var query:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*.4,p-Vector3.UP*.35,1)
+		var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+		var expected:float=-depth if Vector3(offset).is_zero_approx() else 0.0
+		if hit.is_empty() or hit.collider!=ground8_body or absf(Vector3(hit.position).y-p.y-expected)>.015:
+			return false
+	return true
+
+func confirm_ground8() -> void:
+	if not is_instance_valid(ground8_body):
+		return
+	if not ground8_initial_probed and ground8_pending.is_empty() and str(modules["ground8.socket"].stage)=="intact" and ground_probe8(0):
+		ground8_initial_probed=true
+		print("RY08_GROUND_PROXY stage=0 actual_depth_m=0 perimeter=true tick=",tick)
+	if ground8_pending.is_empty() or tick<=int(ground8_pending.tick)+1:
+		return
+	var p:Dictionary=ground8_pending
+	# Nearby moving bodies can temporarily occlude a ray. Leave the old
+	# visual until actual surface confirmation; preserve continuous substrate.
+	if ground8_shape.shape==p.shape and ground_probe8(int(p.stage)):
+		ground8_visual.hide()
+		ground8_visual.queue_free()
+		ground8_visual=p.visual
+		ground8_visual.show()
+		modules[p.id].stage=p.state
+		print("RY08_GROUND_STAGE stage=",p.stage," depth_m=",art8.ground[int(p.stage)].depth_m," energy_J=",modules[p.id].energy," tick=",tick," proxy_confirmed=true")
+		host.call("play_kinetic","floor_crater" if int(p.stage)==2 else "floor_hit")
+		ground8_pending={}
+	elif tick-int(p.tick)>180:
+		ground8_shape.set_deferred("shape",p.previous)
+		p.visual.queue_free()
+		ground8_pending={}
+		push_error("RY08 ground collision probe failed; prior proxy retained")
