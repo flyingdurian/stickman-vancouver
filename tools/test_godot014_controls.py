@@ -328,6 +328,185 @@ def ground_crowd8(after,limit=600):
   else:hold(["b"],6);wait_ticks(3)
  return None
 
+def ground_comparator_ready8(actor,after=0):
+ target=[l for l in rows("RY08_GRIP_READY ") if "actor="+actor+" " in l]
+ player=rows("RY08_PLAYER_GRIP_READY ")
+ if not target or not player:return None
+ a,b=target[-1],player[-1]
+ at=int(re.search(r"tick=(\d+)",a)[1]);bt=int(re.search(r"tick=(\d+)",b)[1])
+ if min(at,bt)<max(after,tick()-18) or "ready=true" not in a or "ready=true" not in b:return None
+ q=tuple(map(float,re.search(r"pos=\(([^)]+)\)",a)[1].split(",")))
+ facing=tuple(map(float,re.search(r"facing=\(([^)]+)\)",b)[1].split(",")))
+ return q,facing
+
+def ground_comparator_position8(actor,stance,after=0,limit=420):
+ # Lure the existing opponent across the patch using only ordinary movement.
+ # A sideways approach avoids getting stuck behind its standing capsule.
+ start=tick()
+ while tick()-start<limit and player_hp_now()>0:
+  target=actor_row(actor)
+  if not target or target[1]<=0:return False
+  p=walk_row()
+  if dist(p,stance)>.24:
+   walk_waypoint8(stance[0],stance[2],limit=30)
+   continue
+  proof=ground_comparator_ready8(actor,after)
+  if proof:
+   q,facing=proof
+   dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+   if .48<=gap<=.94 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05:
+    if (dx*facing[0]+dz*facing[2])/gap>=.75:return True
+    keys=[]
+    if abs(dx)>.25*gap:keys.append("a" if dx>0 else "d")
+    if abs(dz)>.25*gap:keys.append("w" if dz>0 else "s")
+    if keys:hold(keys,2);wait_ticks(6)
+    proof=ground_comparator_ready8(actor,after)
+    if proof:
+     q,facing=proof;p=walk_row();gap=dist(p,q)
+     if .45<=gap<=.94 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05 and ((q[0]-p[0])*facing[0]+(q[2]-p[2])*facing[2])/gap>=.75:return True
+  # Defend during actual hostile recovery; release guard before any grip.
+  hold(["b"],6);wait_ticks(3)
+ return False
+
+def ground_comparator_lure8(actor,after,limit=600,side=1):
+ # Keep the opponent on the same physical patch, without moving it directly.
+ # When it recovers beyond an edge, retreat to the opposite edge so its
+ # ordinary pursuit crosses the socket. Circumvent its capsule rather than
+ # walking through it. No group toggle, damage, actor writes or reset.
+ start=tick()
+ center=(-.25,-.65)
+ destination=None
+ last_choice=-999
+ while tick()-start<limit and player_hp_now()>0:
+  target=actor_row(actor)
+  if not target or target[1]<=0:return False
+  p=walk_row()
+  q=target[0]
+  proof=ground_comparator_ready8(actor,after)
+  if proof:
+   q,facing=proof
+   dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+   if .48<=gap<=.88 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05:
+    if (dx*facing[0]+dz*facing[2])/gap>=.75:
+     print("RY08_GROUND_LURE_READY",actor,p,q,flush=True);return True
+  # Replan only at bounded intervals, so the destination does not oscillate
+  # with every observed NPC movement or contact.
+  if destination is None or tick()-last_choice>=72:
+   rx,rz=q[0]-center[0],q[2]-center[1]
+   radius=math.hypot(rx,rz)
+   if radius>.35:
+    ux,uz=rx/radius,rz/radius
+    destination=(center[0]-.90*ux,center[1]-.90*uz)
+   else:
+    destination=(center[0]+.83*side,center[1])
+   last_choice=tick()
+  dx,dz=destination[0]-p[0],destination[1]-p[2]
+  distance=math.hypot(dx,dz)
+  if distance>.22:
+   ux,uz=dx/distance,dz/distance
+   ax,az=q[0]-p[0],q[2]-p[2]
+   along=ax*ux+az*uz
+   cross=ax*uz-az*ux
+   # A short side step around the NPC capsule before resuming the retreat.
+   if 0<along<1.35 and abs(cross)<.72:
+    # cross is the projection ONTO (uz,-ux). Move away from it.
+    turn=side if abs(cross)<.12 else (-1 if cross>0 else 1)
+    ux,uz=uz*turn,-ux*turn
+   keys=[]
+   if abs(ux)>.30:keys.append("a" if ux>0 else "d")
+   if abs(uz)>.30:keys.append("w" if uz>0 else "s")
+   if keys:
+    # Use the existing sprint only for escape/reposition, then plant before
+    # checking normal grip eligibility. No speed or movement overrides.
+    if distance>1.2:keys.insert(0,"Shift_L")
+    hold(keys,8)
+   wait_ticks(3)
+  else:
+   hold(["b"],6);wait_ticks(3)
+ return False
+
+def ground_snapshot8(actor,after=0):
+ # Use one complete trace frame, not independently sampled player and target.
+ sync_log()
+ def frame(line):return int(re.search(r"tick=(\d+)",line)[1])
+ walk=rows("FEEL_WALK ")[-1]
+ bt=frame(walk)
+ if bt<max(after,tick()-6):return None
+ player=next((l for l in reversed(rows("RY08_PLAYER_GRIP_READY ")) if frame(l)==bt),None)
+ target=next((l for l in reversed(rows("RY08_GRIP_READY ")) if "actor="+actor+" " in l and frame(l)==bt),None)
+ if not player or not target:return None
+ def xyz(line,field):return tuple(map(float,re.search(field+r"=\(([^)]+)\)",line)[1].split(",")))
+ return xyz(walk,"pos"),xyz(target,"pos"),xyz(player,"facing"),"ready=true" in player and "ready=true" in target,bt
+
+def ground_live_approach8(actor,after=0,limit=600,side=1):
+ # Test-only ordinary keyboard controller. A standing NPC's preferred
+ # combat band is wider than the player's grip range: close the last gap
+ # rather than waiting indefinitely at a fixed stance or circling away.
+ start=tick()
+ center=(-.25,-.65)
+ last_log=-999
+ def move(dx,dz,n=6,sprint=False):
+  gap=math.hypot(dx,dz)
+  if gap<.02:return
+  keys=[]
+  if abs(dx)>.30*gap:keys.append("a" if dx>0 else "d")
+  if abs(dz)>.30*gap:keys.append("w" if dz>0 else "s")
+  if sprint:keys.insert(0,"Shift_L")
+  if keys:hold(keys,n)
+  wait_ticks(4)
+ while tick()-start<limit and player_hp_now()>0:
+  target=actor_row(actor)
+  if not target or target[1]<=0:return False
+  snap=ground_snapshot8(actor,after)
+  if not snap:
+   wait_ticks(6)
+   continue
+  p,q,facing,ready,ft=snap
+  dx,dz=q[0]-p[0],q[2]-p[2]
+  gap=math.hypot(dx,dz)
+  rx,rz=q[0]-center[0],q[2]-center[1]
+  inside=abs(rx)<=.58 and abs(rz)<=.58
+  dot=(dx*facing[0]+dz*facing[2])/max(gap,.001)
+  if ft-last_log>=60:
+   print("RY08_GROUND_LIVE_SAMPLE",actor,ft,"gap",round(gap,3),"inside",inside,"ready",ready,"dot",round(dot,3),"player",p,"target",q,flush=True)
+   last_log=ft
+  if inside and .48<=gap<=.70 and dot>=.75 and ready:
+   print("RY08_GROUND_LIVE_READY",actor,ft,p,q,flush=True)
+   return True
+  # Guard only on a recent actual attack telegraph; release and reobserve.
+  cue=next((l for l in reversed(rows("RY03_AI ")) if "actor="+actor+" " in l and "contact_at=" in l),None)
+  if cue:
+   hit=int(re.search(r"contact_at=(\d+)",cue)[1])
+   if ft<=hit<=ft+10:
+    hold(["b"],12);wait_ticks(6);continue
+  if inside:
+   if gap>.70:
+    # Stop short of target. This path must not invoke capsule bypass.
+    move(dx,dz,6,sprint=False)
+   elif gap<.48:
+    move(-dx,-dz,6)
+   elif dot<.75:
+    # Brief ordinary facing correction; actual G sweep and plant remain authoritative.
+    move(dx,dz,2)
+   else:
+    wait_ticks(6)
+   continue
+  # Lure from the opposite edge only when target is outside the inset.
+  radius=math.hypot(rx,rz)
+  dest=(center[0]-.90*rx/radius,center[1]-.90*rz/radius)
+  mx,mz=dest[0]-p[0],dest[1]-p[2]
+  d=math.hypot(mx,mz)
+  if d<=.12:
+   wait_ticks(6);continue
+  ux,uz=mx/d,mz/d
+  along=dx*ux+dz*uz
+  cross=dx*uz-dz*ux
+  if 0<along<min(d+.10,1.35) and abs(cross)<.72:
+   turn=side if abs(cross)<.12 else (-1 if cross>0 else 1)
+   ux,uz=uz*turn,-ux*turn
+  move(ux,uz,6,sprint=d>1.2)
+ return False
+
 def ground_stage_audit8(ordered,credits,stages,ids):
  # Single-process synchronous solver trace supplies event ordinal: complete
  # lines in emission order, not retrospective per-epoch credit totals.
@@ -359,6 +538,7 @@ def freeplay_slam8():
  # Keep the original southern controls as a comparison and add flanking routes.
  for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0,0,0,0,0,41,47,56,44)):
   reset();tap("f");wait_ticks(6)
+  print("RY08_GROUND_ROUTE_MODE",trial,"southern_comparator" if trial<8 else "live_approach",flush=True)
   crowd=trial>=16
   flank=8<=trial<16
   adaptive=12<=trial<16
@@ -385,6 +565,8 @@ def freeplay_slam8():
     if not crowd_on:
      tap("m");wait_ticks(6);crowd_on=True
     candidate=ground_crowd8(last)
+    if not candidate and ground_live_approach8("toybox.brace",last,limit=360,side=1 if trial%2 else -1):
+     candidate="toybox.brace"
     if not candidate:
      print("RY08_GROUND_CROWD_TIMEOUT",trial,attempt,flush=True);break
    else:
@@ -395,12 +577,7 @@ def freeplay_slam8():
    elif flank:
     previous=rows("RY08_SLAM ")[slam_n:]
     last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
-    if adaptive and previous:
-     ready=ground_lure8("toybox.brace",last,side=1 if trial%2 else -1)
-    else:
-     ready=ground_position8("toybox.brace",stance,last)
-    if not ready and previous and player_hp_now()>0:
-     ready=ground_lure8("toybox.brace",last,side=1 if trial%2 else -1)
+    ready=ground_live_approach8("toybox.brace",last,side=1 if trial%2 else -1)
     if not ready:
      print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
    elif attempt:
@@ -408,9 +585,13 @@ def freeplay_slam8():
     # made it hostile; guard while waiting rather than eat a stagger.
     previous=rows("RY08_SLAM ")[slam_n:]
     last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
-    ready=ground_position8("toybox.brace",stance,last,limit=480)
-    if not ready and previous and player_hp_now()>0:
-     ready=ground_lure8("toybox.brace",last,side=1 if trial%2 else -1)
+    if trial<8:
+     # Retain the earlier southern comparator, including the actual engine's unchanged grip authority.
+     ready=ground_comparator_position8("toybox.brace",stance,last,limit=480)
+     if not ready and previous and player_hp_now()>0:
+      ready=ground_comparator_lure8("toybox.brace",last,side=1 if trial%2 else -1)
+    else:
+     ready=ground_live_approach8("toybox.brace",last,side=1 if trial%2 else -1)
     if not ready:
      print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
    n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "));released=len(rows("RY07_GRIP_RELEASE "))
