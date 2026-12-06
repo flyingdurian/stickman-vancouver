@@ -89,6 +89,8 @@ var underbody_logged_tick:=-999
 var chassis8_ready:=false
 var wheel8_shapes:Dictionary={}
 var chassis8_clearance:=0.0
+var sheets8:Dictionary={}
+var sheet8_queue:Array=[]
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -196,6 +198,11 @@ func reset_arena() -> void:
 	chassis8_ready=false
 	wheel8_shapes.clear()
 	chassis8_clearance=0.0
+	for row in sheets8.values():
+		if is_instance_valid(row.get("next_visual")):
+			row.next_visual.queue_free()
+	sheets8.clear()
+	sheet8_queue.clear()
 	kinetic_field=null
 	support_nodes7.clear()
 	wreck8_nodes.clear()
@@ -266,6 +273,8 @@ func reset_arena() -> void:
 	if not sim8.is_empty() and not handling_bay and not kinetic_lane and not kinetic_floor_bay and not chain_bay:
 		var map8:=read_json("res://assets/ry08/world/destruction/ART-013/v0.4/environment_map.json")
 		kinetic_field.call("configure_structure8",map8,sim8,arena)
+		if chassis8_ready:
+			setup_sheets8(map8)
 	if chain_bay:
 		sign_at(Vector3(-1,2.4,6),"07 / DEBRIS TRANSFER • Z RELEASE",30,Color("#ffdb9b"),true)
 		print("RY07_CHAIN_BAY enabled=true tick=",tick)
@@ -1703,6 +1712,7 @@ func _physics_process(dt:float) -> void:
 	if not presentation_ready or quitting or actors.is_empty():
 		return
 	update_grip(dt)
+	process_sheets8()
 	if is_instance_valid(kinetic_field):
 		kinetic_field.call("step",tick)
 	if parry_count>old_parry and impact8_bank.is_empty():
@@ -2645,3 +2655,165 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	if boss_power:
 		print("RY07_BOSS_HIT actor=",a.id," skill=",kind," damage=",amount," guard=",guard," tick=",tick)
 	print("RY03_NPC_HIT actor=",a.id," region=",region," damage=",amount," guard=",guard," actual_pose=true"," kind=",kind)
+
+# Only these registered ART013 sheet instances may compress. Rigid crates,
+# facade fragments and previously detached vehicle components are untouched.
+func sheet_scene8(row:Dictionary) -> Node3D:
+	var path:="res://assets/ry08/world/destruction/ART-013/v0.4/"+str(row.name)+".glb"
+	var packed:=load(path) as PackedScene
+	return packed.instantiate() as Node3D if packed!=null else null
+
+func setup_sheets8(map8:Dictionary) -> void:
+	for family in ["sheet_cardboard","sheet_plastic"]:
+		var fresh:Dictionary={}
+		var compressed:Dictionary={}
+		for row in map8.sheets:
+			if row.material_family==family:
+				if int(row.stage)==0:
+					fresh=row
+				else:
+					compressed=row
+		if fresh.is_empty() or compressed.is_empty():
+			continue
+		var visual:=sheet_scene8(fresh)
+		if visual==null:
+			continue
+		var body:RigidBody3D=preload("res://impact_car.gd").new()
+		arena.add_child(body)
+		body.name="Yard08_"+family
+		body.position=Vector3(3.8 if family=="sheet_cardboard" else 5.3,.012,-12.3)
+		body.mass=float(fresh.mass_hint_kg)
+		body.continuous_cd=true
+		body.contact_monitor=true
+		body.max_contacts_reported=12
+		body.set("min_impulse",.05)
+		body.add_child(visual)
+		var collider:=CollisionShape3D.new()
+		var box:=BoxShape3D.new()
+		box.size=v_from(fresh.current_proxy.size_m)
+		collider.shape=box
+		body.add_child(collider)
+		collider.position=v_from(fresh.current_proxy.center_m)
+		var id:=body.get_instance_id()
+		sheets8[id]={"body":body,"visual":visual,"collider":collider,"fresh":fresh,"compressed":compressed,"family":family,"stage":0,"pending":false,"consumed":false,"last_exit":-999,"sequence":1,"pre":Vector3.ZERO}
+		body.connect("shaped_impact",observe_sheet8)
+		body.body_entered.connect(sheet_enter8.bind(id))
+		body.body_exited.connect(sheet_exit8.bind(id))
+		print("RY08_SHEET_READY family=",family," mass_kg=",body.mass," height_m=",box.size.y," tick=",tick)
+
+func sheet_enter8(other:Node,id:int) -> void:
+	if other==car and sheets8.has(id):
+		var row:Dictionary=sheets8[id]
+		if int(row.last_exit)>=0 and tick-int(row.last_exit)>=5:
+			row.sequence=int(row.sequence)+1
+			row.consumed=false
+
+func sheet_exit8(other:Node,id:int) -> void:
+	if other==car and sheets8.has(id):
+		sheets8[id].last_exit=tick
+
+func observe_sheet8(body_id:int,impulse:Vector3,relative:Vector3,point:Vector3,normal:Vector3,source_id:int,collider_shape:int) -> void:
+	if not is_instance_valid(car) or body_id!=car.get_instance_id() or not sheets8.has(source_id) or sheet8_queue.size()>=32:
+		return
+	var row:Dictionary=sheets8[source_id]
+	if int(row.stage)!=0 or bool(row.consumed) or bool(row.pending):
+		return
+	var shape_owner:=car.shape_find_owner(collider_shape)
+	var collider:Node=car.shape_owner_get_owner(shape_owner)
+	sheet8_queue.append({"id":source_id,"seq":row.sequence,"impulse":impulse,"relative":relative,"point":point,"normal":normal,"underbody":collider==vehicle_body_shape})
+
+func clearance8(row:Dictionary,new_box:BoxShape3D,center:Vector3) -> float:
+	var body:RigidBody3D=row.body
+	if body.global_basis.y.y<.97 or car.global_basis.y.y<.95:
+		return 0.0
+	var min_clearance:=INF
+	var chassis_box:=vehicle_body_shape.shape as BoxShape3D
+	for x in [-.5,.5]:
+		for z in [-.5,.5]:
+			var corner:=body.to_global(Vector3(float(x)*new_box.size.x,0,float(z)*new_box.size.z))
+			var local:=car.to_local(corner)
+			if absf(local.x-vehicle_body_shape.position.x)>chassis_box.size.x*.5 or absf(local.z-vehicle_body_shape.position.z)>chassis_box.size.z*.5:
+				return 0.0
+			var under:=car.to_global(Vector3(local.x,vehicle_body_shape.position.y-chassis_box.size.y*.5,local.z))
+			var ray:=PhysicsRayQueryParameters3D.create(corner+Vector3.UP*.2,corner-Vector3.UP*.35,1,[car.get_rid(),body.get_rid(),player.get_rid()])
+			var floor_hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+			if floor_hit.is_empty() or not floor_hit.collider.has_meta("ground") or Vector3(floor_hit.normal).y<.8 or absf(corner.y-Vector3(floor_hit.position).y)>.025:
+				return 0.0
+			min_clearance=minf(min_clearance,under.y-Vector3(floor_hit.position).y)
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=new_box
+	query.transform=body.global_transform*Transform3D(Basis.IDENTITY,center)
+	query.exclude=[body.get_rid()]
+	query.collision_mask=3
+	for hit in get_world_3d().direct_space_state.intersect_shape(query,16):
+		# Ground touching is expected; the corner probes above confirm no
+		# penetration. No other overlap, especially no attached wheel.
+		if not hit.collider.has_meta("ground"):
+			return 0.0
+	return min_clearance
+
+func process_sheets8() -> void:
+	if sheets8.is_empty():
+		return
+	var grouped:Dictionary={}
+	for sample in sheet8_queue:
+		var id:int=int(sample.id)
+		if not grouped.has(id) or Vector3(sample.impulse).length_squared()>Vector3(grouped[id].impulse).length_squared():
+			grouped[id]=sample
+	sheet8_queue.clear()
+	for id in grouped:
+		if not sheets8.has(id):
+			continue
+		var row:Dictionary=sheets8[id]
+		var body:RigidBody3D=row.body
+		var e:Dictionary=grouped[id]
+		if not is_instance_valid(body) or bool(row.consumed) or bool(row.pending) or int(row.stage)!=0 or int(e.seq)!=int(row.sequence):
+			continue
+		row.consumed=true
+		var material:Dictionary=sim8.materials[row.family]
+		var local:=car.to_local(Vector3(e.point))
+		var chassis_box:=vehicle_body_shape.shape as BoxShape3D
+		if not bool(e.underbody) or local.y>vehicle_body_shape.position.y-chassis_box.size.y*.5+.10 or body.mass>float(material.max_mass_kg):
+			continue
+		var n:=Vector3(e.normal).normalized()
+		var incoming:=absf((car_pre_velocity-Vector3(row.pre)).dot(n))
+		var outgoing:=absf((car.linear_velocity-body.linear_velocity).dot(n))
+		var mass:=1.0/(1.0/car.mass+1.0/body.mass)
+		var j:=absf(Vector3(e.impulse).dot(n))
+		if incoming<=0 or incoming>float(sim8.limits.max_closing_mps) or j<=0 or j>minf(2.0*mass*incoming,float(sim8.limits.max_impulse_ns))+float(sim8.limits.contact_impulse_tolerance_ns):
+			continue
+		var loss:=maxf(0,.5*mass*(incoming*incoming-outgoing*outgoing))
+		var credit:=minf(minf(loss,.5*j*incoming),float(sim8.limits.max_credit_j))
+		var next:Dictionary=row.compressed
+		var box:=BoxShape3D.new()
+		box.size=v_from(next.compressed_proxy.size_m)
+		var center:=v_from(next.compressed_proxy.center_m)
+		if credit<float(material.min_crush_j) or box.size.y>float(material.max_compressed_height_m):
+			continue
+		var clearance:=clearance8(row,box,center)
+		if clearance<box.size.y+float(material.clearance_margin_m):
+			continue
+		var visual:=sheet_scene8(next)
+		if visual==null:
+			continue
+		row.pending=true
+		row.next_visual=visual
+		row.credit=credit
+		row.clearance=clearance
+		row.collider.set_deferred("shape",box)
+		row.collider.set_deferred("position",center)
+	for id in sheets8:
+		var row:Dictionary=sheets8[id]
+		var body:RigidBody3D=row.body
+		if not is_instance_valid(body):
+			continue
+		if bool(row.pending) and row.collider.shape.size.is_equal_approx(v_from(row.compressed.compressed_proxy.size_m)) and row.collider.position.is_equal_approx(v_from(row.compressed.compressed_proxy.center_m)):
+			body.add_child(row.next_visual)
+			row.visual.hide()
+			row.visual.queue_free()
+			row.visual=row.next_visual
+			row.erase("next_visual")
+			row.pending=false
+			row.stage=1
+			print("RY08_SHEET_COMPRESSED family=",row.family," episode=",row.sequence," credit_J=",row.credit," height_m=",row.collider.shape.size.y," clearance_m=",row.clearance," tick=",tick)
+		row.pre=body.linear_velocity
