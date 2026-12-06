@@ -544,7 +544,7 @@ try:
    floor_contact=floor_contact or any("target=kinetic.floor.01 " in l for l in contacts)
    car_contact=car_contact or any("target=sedan " in l for l in contacts)
    print("RY07_CHARACTER_CHAIN",attempt,contacts,flush=True)
-   print("RY08_THROW_AUDIT",[l for l in rows("RY08_LAUNCH_BUDGET ") if re.search(r"id=(\\S+)",l)[1] in ids],flush=True)
+   print("RY08_THROW_AUDIT",[l for l in rows("RY08_LAUNCH_BUDGET ") if any("id="+gid+" " in l for gid in ids)],flush=True)
    if floor_contact and car_contact:break
  report("character_floor_contact",floor_contact)
  report("character_vehicle_contact",car_contact)
