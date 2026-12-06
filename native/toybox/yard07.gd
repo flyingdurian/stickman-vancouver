@@ -1118,13 +1118,21 @@ func attack_step(dt:float) -> void:
 				for a in actors:
 					if not a.is_player and not a.terminal and a.down<=0 and a.body==hit.collider and not power_targets.has(a.id):
 						var sk:Skeleton3D=a.sk
-						var bone:=sk.find_bone("chest")
-						if bone>=0:
+						# Area strikes may touch any exposed posed region inside the
+						# actual overlap, not only one potentially occluded chest
+						# point. Keep the identical reach, LOS and per-target cap.
+						for joint_name in ["chest","pelvis","neck","head","upper_arm_L","upper_arm_R","thigh_L","thigh_R"]:
+							var bone:=sk.find_bone(joint_name)
+							if bone<0:
+								continue
 							var point:Vector3=sk.global_transform*sk.get_bone_global_pose(bone).origin
-							if point.distance_to(q.transform.origin)<=sphere.radius and clear_strike(actors[0],a,point):
-								power_candidate_filter=a.id
-								resolve_contact(point)
-								power_candidate_filter=""
+							if point.distance_to(q.transform.origin)>sphere.radius or not clear_strike(actors[0],a,point):
+								continue
+							power_candidate_filter=a.id
+							var connected:=resolve_contact(point)
+							power_candidate_filter=""
+							if connected or power_targets.has(a.id):
+								break
 		else:
 			for n in range(7):
 				if power_targets.size()>=cap:
