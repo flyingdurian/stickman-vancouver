@@ -1,0 +1,90 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.1-ground",
+  "status": "NOT_RUN_RUNTIME",
+  "scope": "ground only",
+  "baseline_ref": "80d0e740a05f18206c50011386e81ae24ee52468",
+  "baseline_ci": 47626995098,
+  "required_review": [
+    "GP006 approval of candidate lift -950 only; if declined preserve -550",
+    "Lead approval local adapter and exact ordinary positioning/regrip evidence"
+  ],
+  "invariants": {
+    "unchanged_threshold_j": [
+      120,
+      420
+    ],
+    "unchanged_ground_proxy_depths_m": [
+      0,
+      0.065,
+      0.17
+    ],
+    "protected_substrate": true,
+    "unchanged_gp_action": {
+      "intensity": 1500,
+      "target_cap": 1,
+      "cost": 25,
+      "damage_base": 28,
+      "cooldown_ms": 1800
+    },
+    "unchanged_caps": {
+      "impulse_ns": 420,
+      "work_j": 900,
+      "speed_mps": 8
+    },
+    "preserve_all_prior_acceptance": true,
+    "no_synthetic_or_unrelated_credit": true
+  },
+  "cases": [
+    {
+      "id": "GROUND-ANGLE-AB",
+      "status": "NOT_RUN_RUNTIME",
+      "action": "Compare original and candidate direction with same ordinary input and matched actor/strength/mass, actual release conditions; test normal approach/footprint. Keep failed routes.",
+      "evidence": [
+        "actual each body mass and ID",
+        "actual COM and segment velocities before release",
+        "prior impulse/work and residual activation caps",
+        "normalized release heading/lift and applied impulse once",
+        "actual socket contact per body and accepted/rejected credit"
+      ],
+      "pass": "Candidate remains inside all GP caps, physically reaches actual socket without teleport; demonstrate actual improvement, not just theoretical downward energy."
+    },
+    {
+      "id": "GROUND-SAME-EPOCH",
+      "status": "NOT_RUN_RUNTIME",
+      "action": "Normal G grip then K slam; wait for actual stable landing and completed recovery blend, legal regrip, cooldown, reach/guard/protection/stamina. Reposition with normal controls. Use fresh activation/constraint, another existing eligible NPC if necessary; never reset during accumulation.",
+      "evidence": [
+        "epoch",
+        "actual release/landing/recovery/regrip IDs and times",
+        "same actor HP/terminal state",
+        "distinct solver episode body IDs and actual separation",
+        "linked credit subtotal and separate total"
+      ],
+      "pass": "At least 120J qualifying linked solver credit in one epoch, with actual proxy-confirmed dent and protected substrate. Preserve 420J fracture requirement if higher stage reached. No scripted damage, car/unrelated credit or fixture substitute."
+    },
+    {
+      "id": "GROUND-PROXY",
+      "status": "NOT_RUN_RUNTIME",
+      "action": "Inspect ground before/after stage, walk across local patch; run original probe.",
+      "evidence": [
+        "stage identity",
+        "actual shape swap and raycast depths",
+        "protected substrate",
+        "continuous footage"
+      ],
+      "pass": "Original actual proxy and slam-contact gates plus physical dent gate all pass; no overlapping flat blocker or removed surrounding collision."
+    },
+    {
+      "id": "GROUND-NEGATIVE",
+      "status": "NOT_RUN_RUNTIME",
+      "action": "Observe whiff/invalid grip, unlinked fall, repeated manifold and sustained contact; verify negative audit outcomes.",
+      "pass": "No unauthorized launch, no duplicate credited episode, no qualifying slam subtotal from vehicle/unlinked contact or stale epoch."
+    },
+    {
+      "id": "REGRESSION",
+      "status": "NOT_RUN_RUNTIME",
+      "action": "Re-run all original acceptance gates on exact new lead revision, not modify tests except stronger additive evidence instrumentation.",
+      "pass": "All original gates preserved; no claim from reference tests alone."
+    }
+  ]
+}

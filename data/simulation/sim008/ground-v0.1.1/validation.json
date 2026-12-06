@@ -1457,5 +1457,21 @@
     }
   ],
   "execution": "V8 exact pinned sources and GP final planner executed; no native runtime or CLI execution.",
-  "runtime_gate": "HOLD; CI47626995098 failed; ground slam contact and actual initial proxy demonstrated but ground deformation absent. No other gate modified."
+  "runtime_gate": "HOLD; CI47626995098 failed; ground slam contact and actual initial proxy demonstrated but ground deformation absent. No other gate modified.",
+  "prior_sim008": {
+    "commit": "dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af",
+    "cases": 77,
+    "expected_fields": 136,
+    "metamorphic_checks": 170,
+    "result": "PASS",
+    "method": "Exact unchanged evaluator and original dependencies retrieved and executed in V8."
+  },
+  "prior_sim007": {
+    "commit": "b0fb1158eb2a31b37f90c02253359c1c2de7d783",
+    "cases": 60,
+    "expected_fields": 123,
+    "metamorphic_checks": 81,
+    "result": "PASS",
+    "method": "Exact unchanged evaluator and original dependencies retrieved and executed in V8."
+  }
 }
