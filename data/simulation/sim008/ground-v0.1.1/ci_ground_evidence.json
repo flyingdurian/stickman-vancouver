@@ -1,0 +1,161 @@
+{
+  "ci": 47626995098,
+  "job": 146010608059,
+  "revision": "80d0e740a05f18206c50011386e81ae24ee52468",
+  "conclusion": "failure",
+  "source_refs": [
+    "native/toybox/toybox.gd:start_doll/recover",
+    "native/toybox/yard07.gd:doll_part/commit_throw/launch8_budget/landed8/acquire_grip",
+    "native/toybox/yard07_kinetics.gd:step/confirm_ground8",
+    "tools/test_godot014_controls.py:ground route"
+  ],
+  "trials": [
+    {
+      "trial": 0,
+      "slam_count": 1,
+      "slam": [
+        "RY08_SLAM id=61:62:toybox.brace target=toybox.brace damage=29 impulse_Ns=34.0496865272522 tick=20630 player_pos=(0.0, -0.005, -1.2225) contact_tip=(-0.181019, 0.713216, -0.749029) direction=(0.0, -0.55, 0.835165)"
+      ],
+      "contacts": [
+        "RY07_KINETIC_CONTACT epoch=61 tick=20640 pair=4587796830011:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=61:62:toybox.brace impulse_Ns=6.22562265396118",
+        "RY07_KINETIC_CONTACT epoch=61 tick=20640 pair=4587863939370:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=61:62:toybox.brace impulse_Ns=7.22073221206665",
+        "RY07_KINETIC_CONTACT epoch=61 tick=20640 pair=4587746495138:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=61:62:toybox.brace impulse_Ns=4.89154291152954",
+        "RY07_KINETIC_CONTACT epoch=61 tick=20643 pair=4587931047732:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=61:62:toybox.brace impulse_Ns=4.5420069694519"
+      ],
+      "credits": [
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=4.98958006829344 total_J=4.98958006829344 launch=none closing_mps=3.19952392578125 outgoing_mps=0.49552798271179 tick=20599",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=12.8639383781921 total_J=17.8535184464855 launch=61:62:toybox.brace closing_mps=5.41901445388794 outgoing_mps=0.38953107595444 tick=20640",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=13.0869358764386 total_J=30.9404543229241 launch=61:62:toybox.brace closing_mps=4.18757438659668 outgoing_mps=0.29416221380234 tick=20640",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=7.59959187489585 total_J=38.54004619782 launch=61:62:toybox.brace closing_mps=4.47964429855347 outgoing_mps=0.00449325703084 tick=20640",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=7.70163282852332 total_J=46.2416790263433 launch=61:62:toybox.brace closing_mps=3.40018725395203 outgoing_mps=0.45863428711891 tick=20643"
+      ],
+      "rejects": [],
+      "linked_credit_j": 41.25209895804988,
+      "total_credit_j": 46.24167902634331,
+      "supplemental_impulse_ns": 34.0496865272522,
+      "isolated_impulse_only_energy_j": 64.41006403356333,
+      "baseline_downward_impulse_only_energy_j": 19.484044370152912,
+      "proposed_downward_impulse_only_energy_j": 58.130082790290906,
+      "actual_stage": false,
+      "repeat_grip_timeout": true
+    },
+    {
+      "trial": 1,
+      "slam_count": 1,
+      "slam": [
+        "RY08_SLAM id=62:64:toybox.brace target=toybox.brace damage=29 impulse_Ns=37.6413117408753 tick=21694 player_pos=(0.0, -0.005, -1.2225) contact_tip=(-0.181019, 0.713216, -0.749029) direction=(0.0, -0.55, 0.835165)"
+      ],
+      "contacts": [
+        "RY07_KINETIC_CONTACT epoch=62 tick=21698 pair=4704331368742:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=62:64:toybox.brace impulse_Ns=6.27598428726196",
+        "RY07_KINETIC_CONTACT epoch=62 tick=21724 pair=4704264263933:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=62:64:toybox.brace impulse_Ns=0.95497876405716",
+        "RY07_KINETIC_CONTACT epoch=62 tick=21728 pair=4704130044373:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=62:64:toybox.brace impulse_Ns=4.46901559829712",
+        "RY07_KINETIC_CONTACT epoch=62 tick=21730 pair=4704012605234:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=62:64:toybox.brace impulse_Ns=0.29573985934258",
+        "RY07_KINETIC_CONTACT epoch=62 tick=21776 pair=4704197154417:ground8.socket seq=2 target=ground8.socket source=ragdoll actor=toybox.brace launch=62:64:toybox.brace impulse_Ns=0.29279577732086"
+      ],
+      "credits": [
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=12.7564434750904 total_J=12.7564434750904 launch=62:64:toybox.brace closing_mps=4.15684652328491 outgoing_mps=0.52036690711975 tick=21698",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=0.332337017157 total_J=13.0887804922474 launch=62:64:toybox.brace closing_mps=1.20734012126923 outgoing_mps=1.00725078582764 tick=21724",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=5.75086217709372 total_J=18.8396426693411 launch=62:64:toybox.brace closing_mps=3.11987257003784 outgoing_mps=0.01176712382585 tick=21728"
+      ],
+      "rejects": [
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=closing_or_mass mass_kg=1.5 closing_mps=-0.00575535092503 outgoing_mps=0.01513804495335 impulse_Ns=0.21025958657265 launch=62:64:toybox.brace tick=21730",
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=solver_envelope mass_kg=1.5 closing_mps=0.07442895323038 outgoing_mps=0.07294554263353 impulse_Ns=0.27870044112206 launch=62:64:toybox.brace tick=21776"
+      ],
+      "linked_credit_j": 18.83964266934112,
+      "total_credit_j": 18.83964266934112,
+      "supplemental_impulse_ns": 37.6413117408753,
+      "isolated_impulse_only_energy_j": 78.71490830965315,
+      "baseline_downward_impulse_only_energy_j": 23.811259763670083,
+      "proposed_downward_impulse_only_energy_j": 71.04020474946196,
+      "actual_stage": false,
+      "repeat_grip_timeout": false
+    },
+    {
+      "trial": 2,
+      "slam_count": 1,
+      "slam": [
+        "RY08_SLAM id=63:66:toybox.brace target=toybox.brace damage=29 impulse_Ns=37.8888388633728 tick=22463 player_pos=(0.0, -0.005, -1.201145) contact_tip=(-0.181019, 0.713216, -0.727674) direction=(0.0, -0.55, 0.835165)"
+      ],
+      "contacts": [
+        "RY07_KINETIC_CONTACT epoch=63 tick=22470 pair=4800531927255:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=63:66:toybox.brace impulse_Ns=5.90409994125366",
+        "RY07_KINETIC_CONTACT epoch=63 tick=22474 pair=4800599036503:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=63:66:toybox.brace impulse_Ns=1.78965854644775",
+        "RY07_KINETIC_CONTACT epoch=63 tick=22474 pair=4800481594709:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=63:66:toybox.brace impulse_Ns=2.2328929901123",
+        "RY07_KINETIC_CONTACT epoch=63 tick=22478 pair=4800666144416:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=63:66:toybox.brace impulse_Ns=1.26965045928955",
+        "RY07_KINETIC_CONTACT epoch=63 tick=22483 pair=4800733255639:ground8.socket seq=2 target=ground8.socket source=ragdoll actor=toybox.brace launch=63:66:toybox.brace impulse_Ns=3.12165451049805",
+        "RY07_KINETIC_CONTACT epoch=63 tick=22508 pair=4800666144416:ground8.socket seq=2 target=ground8.socket source=ragdoll actor=toybox.brace launch=63:66:toybox.brace impulse_Ns=0.34068012237549"
+      ],
+      "credits": [
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=4.63779225047512 total_J=4.63779225047512 launch=none closing_mps=2.70016527175903 outgoing_mps=0.33695533871651 tick=22437",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=9.61825040682368 total_J=14.2560426572988 launch=63:66:toybox.brace closing_mps=4.53429841995239 outgoing_mps=0.67235898971558 tick=22470",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=1.34094782517852 total_J=15.5969904824773 launch=63:66:toybox.brace closing_mps=2.01076531410217 outgoing_mps=0.55556946992874 tick=22474",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=2.2920649246295 total_J=17.8890554071068 launch=63:66:toybox.brace closing_mps=2.47595357894897 outgoing_mps=1.57484531402588 tick=22474",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=1.70352871907616 total_J=19.592584126183 launch=63:66:toybox.brace closing_mps=1.88939082622528 outgoing_mps=1.13948500156403 tick=22483"
+      ],
+      "rejects": [
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=solver_envelope mass_kg=1.5 closing_mps=0.42817896604538 outgoing_mps=0.64501261711121 impulse_Ns=0.94611549377441 launch=63:66:toybox.brace tick=22478",
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=solver_envelope mass_kg=1.5 closing_mps=0.13792352378368 outgoing_mps=0.12098798155785 impulse_Ns=0.23981596529484 launch=63:66:toybox.brace tick=22508"
+      ],
+      "linked_credit_j": 14.954791875707862,
+      "total_credit_j": 19.59258412618298,
+      "supplemental_impulse_ns": 37.8888388633728,
+      "isolated_impulse_only_energy_j": 79.7535616897016,
+      "baseline_downward_impulse_only_energy_j": 24.125452411134738,
+      "proposed_downward_impulse_only_energy_j": 71.9775894249557,
+      "actual_stage": false,
+      "repeat_grip_timeout": false
+    },
+    {
+      "trial": 3,
+      "slam_count": 0,
+      "slam": [],
+      "contacts": [],
+      "credits": [],
+      "rejects": [],
+      "linked_credit_j": 0,
+      "total_credit_j": 0,
+      "supplemental_impulse_ns": null,
+      "isolated_impulse_only_energy_j": null,
+      "baseline_downward_impulse_only_energy_j": null,
+      "proposed_downward_impulse_only_energy_j": null,
+      "actual_stage": false,
+      "repeat_grip_timeout": false
+    },
+    {
+      "trial": 4,
+      "slam_count": 1,
+      "slam": [
+        "RY08_SLAM id=65:69:toybox.brace target=toybox.brace damage=29 impulse_Ns=34.7649117469788 tick=23795 player_pos=(0.0, -0.005, -1.201145) contact_tip=(-0.181019, 0.713216, -0.727674) direction=(0.0, -0.55, 0.835165)"
+      ],
+      "contacts": [
+        "RY07_KINETIC_CONTACT epoch=65 tick=23802 pair=4963505803215:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=5.41453313827515",
+        "RY07_KINETIC_CONTACT epoch=65 tick=23803 pair=4963572911758:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=2.02630114555359",
+        "RY07_KINETIC_CONTACT epoch=65 tick=23810 pair=4963640023526:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=1.5179009437561",
+        "RY07_KINETIC_CONTACT epoch=65 tick=23810 pair=4963455473555:ground8.socket seq=1 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=0.72221606969833",
+        "RY07_KINETIC_CONTACT epoch=65 tick=23820 pair=4963572911758:ground8.socket seq=2 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=2.19430065155029",
+        "RY07_KINETIC_CONTACT epoch=65 tick=23835 pair=4963455473555:ground8.socket seq=2 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=0.37340930104256",
+        "RY07_KINETIC_CONTACT epoch=65 tick=23843 pair=4963640023526:ground8.socket seq=2 target=ground8.socket source=ragdoll actor=toybox.brace launch=65:69:toybox.brace impulse_Ns=0.83088898658752"
+      ],
+      "credits": [
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=1.34868237878139 total_J=1.34868237878139 launch=none closing_mps=1.38464140892029 outgoing_mps=0.09283047914505 tick=23768",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=13.0414536406779 total_J=14.3901360194593 launch=65:69:toybox.brace closing_mps=4.87053298950195 outgoing_mps=0.95480751991272 tick=23802",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=0.94513066372798 total_J=15.3352666831873 launch=65:69:toybox.brace closing_mps=2.35133838653564 outgoing_mps=2.06606340408325 tick=23803",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=0.17654929764524 total_J=15.5118159808325 launch=65:69:toybox.brace closing_mps=0.76126956939697 outgoing_mps=0.58662790060043 tick=23810",
+        "RY08_STRUCTURE_CREDIT module=ground8.socket credit_J=1.11731663644527 total_J=16.6291326172778 launch=65:69:toybox.brace closing_mps=1.51333022117615 outgoing_mps=0.06532841175795 tick=23820"
+      ],
+      "rejects": [
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=solver_envelope mass_kg=1.5 closing_mps=0.44111898541451 outgoing_mps=0.17655415832996 impulse_Ns=0.45988789200783 launch=65:69:toybox.brace tick=23810",
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=solver_envelope mass_kg=1.5 closing_mps=0.05007115751505 outgoing_mps=0.00731970136985 impulse_Ns=0.3315235376358 launch=65:69:toybox.brace tick=23835",
+        "RY08_STRUCTURE_REJECT module=ground8.socket reason=solver_envelope mass_kg=1.5 closing_mps=0.3115286231041 outgoing_mps=0.00177472364157 impulse_Ns=0.59504693746567 launch=65:69:toybox.brace tick=23843"
+      ],
+      "linked_credit_j": 15.28045023849639,
+      "total_credit_j": 16.62913261727778,
+      "supplemental_impulse_ns": 34.7649117469788,
+      "isolated_impulse_only_energy_j": 67.14439382084579,
+      "baseline_downward_impulse_only_energy_j": 20.311179130805854,
+      "proposed_downward_impulse_only_energy_j": 60.59781542331333,
+      "actual_stage": false,
+      "repeat_grip_timeout": false
+    }
+  ],
+  "interpretation": "Contact counts are solver observations, not all credited. Recorded credit lines do not include body ID or normal impulse; cannot independently pair every credit to its manifold or recompute it from this log. Per-body distribution from source; no aggregate substitution. Directional energy is an impulse-only diagnostic from rest, not measured impact energy, not guaranteed credit; existing velocity, gravity, joints, damping, footprint and post-contact motion affect actual credit. Trial3 no slam, retained. Each trial used reset; never sum across epochs."
+}
