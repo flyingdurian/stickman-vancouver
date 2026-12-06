@@ -669,8 +669,12 @@ func doll_part(pose_world: Transform3D, size: Vector3, offset: Vector3) -> Rigid
 
 func joint(a: RigidBody3D,b: RigidBody3D,p: Vector3) -> PinJoint3D:
 	var j := PinJoint3D.new()
-	arena.add_child(j)
-	j.position = p
+	if passive_doll_start:
+		j.position=arena.to_local(p)
+		arena.add_child(j)
+	else:
+		arena.add_child(j)
+		j.position = p
 	j.node_a = j.get_path_to(a)
 	j.node_b = j.get_path_to(b)
 	return j
@@ -700,6 +704,11 @@ func start_doll(a: Dictionary, dir: Vector3) -> void:
 		var p: Transform3D = s.global_transform*s.get_bone_global_pose(id)
 		p.basis = p.basis.orthonormalized()
 		var b := doll_part(p,spec[1],spec[2])
+		if passive_doll_start:
+			# The standing proxy is being retired deferred. Never let it
+			# depenetrate its own replacement bodies on the first step.
+			b.add_collision_exception_with(a.body)
+			a.body.add_collision_exception_with(b)
 		a.dolls.append(b)
 		a.doll_bones.append(id)
 		if a.dolls.size()>1:

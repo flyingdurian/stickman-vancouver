@@ -337,14 +337,21 @@ func reset_arena() -> void:
 # Same ragdoll shapes/mass/solver as Yard06; add contact monitoring only.
 func doll_part(pose_world:Transform3D,size:Vector3,offset:Vector3) -> RigidBody3D:
 	var b:RigidBody3D=preload("res://impact_car.gd").new()
-	arena.add_child(b)
-	b.global_transform=pose_world
+	# Publish the final pose and shape before registering a passive grip body
+	# with the physics server. Ordinary impact ragdolls retain their old path.
+	if passive_doll_start:
+		b.transform=arena.global_transform.affine_inverse()*pose_world
+	else:
+		arena.add_child(b)
+		b.global_transform=pose_world
 	b.mass=1.5
 	b.collision_layer=2
 	b.collision_mask=1
 	b.linear_damp=.5
 	b.angular_damp=1.0
 	shape_box(b,size,offset)
+	if passive_doll_start:
+		arena.add_child(b)
 	b.set("min_impulse",.05)
 	if is_instance_valid(kinetic_field):
 		kinetic_field.call("register_source",b,"ragdoll")
@@ -1320,6 +1327,10 @@ func acquire_grip(tip:Vector3) -> bool:
 			var body:RigidBody3D=doll
 			body.linear_velocity=Vector3.ZERO
 			body.angular_velocity=Vector3.ZERO
+			# A held body and its holder are one constrained pair, not
+			# independent collision opponents. Restore the pair on release.
+			body.add_collision_exception_with(player)
+			player.add_collision_exception_with(body)
 			var gap:=body.global_position.distance_squared_to(point)
 			if gap<nearest:
 				nearest=gap
@@ -1328,11 +1339,11 @@ func acquire_grip(tip:Vector3) -> bool:
 		grip_anchor.collision_layer=0
 		grip_anchor.collision_mask=0
 		grip_anchor.sync_to_physics=false
+		grip_anchor.position=arena.to_local(point)
 		arena.add_child(grip_anchor)
-		grip_anchor.global_position=point
 		grip_joint=PinJoint3D.new()
+		grip_joint.position=arena.to_local(point)
 		arena.add_child(grip_joint)
-		grip_joint.global_position=point
 		grip_joint.node_a=grip_joint.get_path_to(grip_anchor)
 		grip_joint.node_b=grip_joint.get_path_to(grip_body)
 		# Jolt ignores pin impulse clamps. Bound anchor travel, hold duration and separation instead.
@@ -1357,6 +1368,8 @@ func acquire_grip(tip:Vector3) -> bool:
 		power_targets[a.id]=true
 		notify("GRAB • A/D swing / G throw / K slam / Q release")
 		print("RY07_GRIP_ACQUIRED id=",grip_id," target=",a.id," hp=",a.hp," tick=",tick," joint=",grip_joint.get_instance_id()," body=",grip_body.get_instance_id()," distance=",delta.length())
+		if trace_mode:
+			print("RY08_GRIP_INITIAL id=",grip_id," tick=",tick," anchor=",grip_anchor.global_position," body_point=",grip_body.to_global(grip_local)," body_pos=",grip_body.global_position," local=",grip_local," pair_exceptions=",a.dolls.size())
 		return true
 	return false
 
@@ -1373,6 +1386,12 @@ func release_grip(reason:String) -> void:
 		grip_joint.queue_free()
 	if is_instance_valid(grip_anchor):
 		grip_anchor.queue_free()
+	# Restore all holder contacts before any release impulse; never disable
+	# world, vehicle or third-party contacts during a hold.
+	for doll in grip_target.dolls:
+		if is_instance_valid(doll) and is_instance_valid(player):
+			doll.remove_collision_exception_with(player)
+			player.remove_collision_exception_with(doll)
 	if not grip_target.terminal:
 		grip_target.down=minf(float(grip_target.down),1.1)
 	print("RY07_GRIP_RELEASE id=",grip_id," target=",target_id," reason=",reason," tick=",tick)
@@ -1437,6 +1456,8 @@ func update_grip(dt:float) -> void:
 		release_grip("expired_or_interrupted")
 		return
 	var separation:=grip_body.to_global(grip_local).distance_to(grip_anchor.global_position)
+	if trace_mode and tick-grip_start<=3:
+		print("RY08_GRIP_FIRST_STEP id=",grip_id," tick=",tick," age=",tick-grip_start," separation_m=",separation," velocity=",grip_body.linear_velocity," anchor=",grip_anchor.global_position," body_point=",grip_body.to_global(grip_local))
 	if separation>.60 or planar(grip_anchor.global_position-player.global_position).length()>1.2:
 		if trace_mode:
 			print("RY08_GRIP_BREAK id=",grip_id," tick=",tick," separation_m=",separation," anchor=",grip_anchor.global_position," body_point=",grip_body.to_global(grip_local)," anchor_range_m=",planar(grip_anchor.global_position-player.global_position).length())
