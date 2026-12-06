@@ -43,6 +43,7 @@ for rel in paths:
    shutil.copyfile(p,target)
    count+=p.suffix=='.glb'
 assert count==34,count
+shutil.copyfile(root/'data/simulation/sim008/v0.1.0/policies.json',dest/'sim008_policies.json')
 print('ENGINE015_ART_STAGED',count)
 PY
 # Replay against the exact final GP006 source; separately retain the earlier

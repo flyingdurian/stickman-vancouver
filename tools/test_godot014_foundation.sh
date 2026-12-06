@@ -227,6 +227,11 @@ if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/condition.log"; then exit 1;
 "$engine" --headless --path "$work/project" --script res://test_yard07_support.gd 2>&1 | tee "$out/support.log"
 grep -q 'RY07_SUPPORT_RESULT passed=8 total=8' "$out/support.log"
 if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/support.log"; then exit 1; fi
+if [ -f "$work/project/test_yard08_mobility.gd" ]; then
+  "$engine" --headless --path "$work/project" --script res://test_yard08_mobility.gd 2>&1 | tee "$out/mobility08.log"
+  grep -q 'RY08_MOBILITY_RESULT passed=12 total=12' "$out/mobility08.log"
+  if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/mobility08.log"; then exit 1; fi
+fi
 
 # Stage-specific actual normal-input proof; not a release or full acceptance.
 mkdir -p "$out/yard07"

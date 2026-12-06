@@ -4,6 +4,7 @@ extends "res://yard06.gd"
 # Grapple/throw, boss skills and solver-driven modular fracture are separate remaining gates.
 var gp5:Dictionary={}
 var sim7:Dictionary={}
+var sim8:Dictionary={}
 var visual7:Dictionary={}
 var action7:Dictionary={}
 var environment7:Dictionary={}
@@ -60,6 +61,8 @@ var underbody_logged_tick:=-999
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
 	sim7=read_json("res://assets/ry07/sim007_policies.json")
+	if FileAccess.file_exists("res://assets/ry08/sim008_policies.json"):
+		sim8=read_json("res://assets/ry08/sim008_policies.json")
 	visual7=read_json("res://assets/ry07/ART-010_visual_map.json")
 	action7=read_json("res://assets/ry07/ART-010_action_map.json")
 	environment7=read_json("res://assets/ry07/environment_map.json")
@@ -1512,6 +1515,14 @@ func drive(dt:float,move:Vector3) -> void:
 	# Condition already penalizes lost wheels; ratio only covers remaining unsupported wheels.
 	var thrust:float=float(cmd.thrust_N)*float(factors.drive)
 	var limit:float=maxf(.01,float(cmd.limit_mps)*float(factors.speed))
+	var effective_power:float=float(state.power)*float(factors.drive)
+	if not sim8.is_empty():
+		# Replace the inherited compounded power product, never multiply it again.
+		# Existing condition ledger alone owns terminal failure; steering/brake/grip stay physical.
+		var revised:Dictionary=preload("res://yard08_mobility.gd").command(sim8.vehicle,state,car.mass,car_hp,support,attached,throttle,longitudinal,brake)
+		thrust=float(revised.thrust_N)
+		limit=maxf(.01,float(revised.limit_mps))
+		effective_power=float(revised.power)
 	if absf(longitudinal)>=limit and signf(thrust)==signf(longitudinal):
 		thrust=0.0
 	var requested_boost:=Input.is_physical_key_pressed(KEY_SHIFT) and throttle>.5 and not brake and not bool(state.failed) and boost_ms>0 and support>=int(sim7.vehicle.boost.min_wheels) and thrust>0
@@ -1539,7 +1550,7 @@ func drive(dt:float,move:Vector3) -> void:
 		print("FEEL_DRIVE tick=",tick," pos=",car.position," yaw=",car.rotation.y," speed=",longitudinal," lateral=",lateral," steer=",move.x," throttle=",throttle," brake=",brake," hp=",car_hp)
 		print("RY02_OCCUPANT layer=",player.collision_layer," mask=",player.collision_mask," disabled=",actors[0].collision.disabled," pos=",player.position)
 		print("RY07_TRACTION tick=",tick," supported=",support," attached=",attached," thrust_N=",thrust," boost=",requested_boost," failed=",state.failed," speed_cap=",limit)
-		print("RY06_FORCE tick=",tick," failed=",state.failed," thrust_N=",thrust," power=",state.power," steering=",state.steering," grip=",state.grip," brake_scale=",state.brake," missing_wheels=",state.missing_wheels," throttle=",throttle," speed=",longitudinal)
+		print("RY06_FORCE tick=",tick," failed=",state.failed," thrust_N=",thrust," power=",effective_power," steering=",state.steering," grip=",state.grip," brake_scale=",state.brake," missing_wheels=",state.missing_wheels," throttle=",throttle," speed=",longitudinal)
 	var v:=planar(car.linear_velocity).length()
 	if not approach_logged and car.position.z>=5.5 and car.position.z<6.6:
 		approach_speed=v
