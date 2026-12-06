@@ -1,0 +1,221 @@
+{
+  "status": "offline_passed_runtime_not_run",
+  "runner": "V8 serialized CommonJS, pinned actual dependencies; standalone Node CLI and Godot not executed",
+  "dependencies": {
+    "gp006": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "ground119": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "sim118": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+    "art012": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+    "runtime": "82b4f6476282fce56c04af1a2736ac25974d12cb",
+    "ci": 47674198444,
+    "job": 146160059579,
+    "lead_comment": 7461420815,
+    "sim120": "8de764a708a7eb479b68bd87774bc2d633648832"
+  },
+  "new_suite": {
+    "passed": 62,
+    "tests": [
+      "exact pinned immutable overlay compatibility",
+      "fresh legal candidate G only advisory",
+      "stale epoch",
+      "timeout",
+      "attempt cap",
+      "terminal",
+      "KO",
+      "stale snapshot",
+      "unsynced snapshot",
+      "future snapshot",
+      "guard held",
+      "moving",
+      "no plant",
+      "cooldown",
+      "protected",
+      "guarded",
+      "stamina",
+      "out of actual reach",
+      "inside legal reach but outside preferred margin",
+      "wrong facing",
+      "outside patch inset",
+      "blocked",
+      "no posed candidate",
+      "no landing",
+      "no blend",
+      "repeat after real recovery",
+      "threat",
+      "parry is not a grip",
+      "evade legal",
+      "evade blocked",
+      "first legal held K no fixed extra delay",
+      "not before earliest",
+      "expired grip",
+      "low margin",
+      "stale held sample",
+      "wrong target",
+      "constraint lost",
+      "swing not matched",
+      "already committed",
+      "stage exact linked vs final, no unlinked credit",
+      "body centers not all in patch on second release",
+      "third grip timeout outside reach despite player ready",
+      "same scalar cap, prior momentum explains budget difference",
+      "duplicate audit credit unchanged",
+      "post-stage credit never changes stage subtotal",
+      "matched A/B 58:75:toybox.brace/70",
+      "matched A/B 58:75:toybox.brace/105",
+      "matched A/B 58:75:toybox.brace/135",
+      "matched A/B 58:78:toybox.brace/70",
+      "matched A/B 58:78:toybox.brace/105",
+      "matched A/B 58:78:toybox.brace/135",
+      "no input mutation deterministic replay",
+      "bounded verified nearest pregrip stance",
+      "lure opposite edge only from actual live socket",
+      "route blocked no forced path",
+      "replan bounded and no held steering",
+      "held requires synchronized player sample",
+      "predeclared A/B matched evidence",
+      "nonmatched release retained",
+      "A/B cannot compare different seeds, heading, caps or same angle",
+      "same tick requires authoritative earlier ordinal; unknown excluded",
+      "same tick after stage cannot backdate; earlier ordinal counted"
+    ],
+    "diagnostic": {
+      "stage_linked_j": 116.43154235586107,
+      "final_linked_j": 117.15650256943351,
+      "unlinked_j": 6.11765797294866,
+      "ambiguous_stage_order": 0,
+      "stage_shortfall_j": 3.568457644138931,
+      "third_gap_m": 2.4285913024817494,
+      "release_diagnostics": [
+        {
+          "id": "58:75:toybox.brace",
+          "hold_ticks": 62,
+          "inside_centers": 6,
+          "body_count": 6,
+          "nominal_cap_ns": 46.53585348129272,
+          "prior_speed_mps": 0.7458918366076948,
+          "prior_impulse_ns": 6.71302843093872,
+          "impulse_ns": 39.822825050354,
+          "actual_work_j": 117.806717139875
+        },
+        {
+          "id": "58:78:toybox.brace",
+          "hold_ticks": 64,
+          "inside_centers": 3,
+          "body_count": 6,
+          "nominal_cap_ns": 46.535853481292705,
+          "prior_speed_mps": 2.0314486598400663,
+          "prior_impulse_ns": 18.2830410003662,
+          "impulse_ns": 28.2528124809265,
+          "actual_work_j": 101.739777232185
+        }
+      ],
+      "authority": "read_only_diagnostic_not_acceptance"
+    },
+    "ab": [
+      {
+        "id": "58:75:toybox.brace",
+        "strength": 70,
+        "eligible": true,
+        "scalar_equal": true,
+        "work_equal": true,
+        "budget_ns": 24.310873644719006,
+        "work_bound_j": 50.96764760181335,
+        "baseline_downward_impulse_only_j": 9.932395536348428,
+        "candidate_downward_impulse_only_j": 29.633014781998195,
+        "force_applied": false
+      },
+      {
+        "id": "58:75:toybox.brace",
+        "strength": 105,
+        "eligible": true,
+        "scalar_equal": true,
+        "work_equal": true,
+        "budget_ns": 39.82282468254787,
+        "work_bound_j": 117.80670682453541,
+        "baseline_downward_impulse_only_j": 26.651214062406975,
+        "candidate_downward_impulse_only_j": 79.51312625230509,
+        "force_applied": false
+      },
+      {
+        "id": "58:75:toybox.brace",
+        "strength": 135,
+        "eligible": true,
+        "scalar_equal": true,
+        "work_equal": true,
+        "budget_ns": 53.1187827149726,
+        "work_bound_j": 196.37670401544,
+        "baseline_downward_impulse_only_j": 47.41864087938572,
+        "candidate_downward_impulse_only_j": 141.47214345006813,
+        "force_applied": false
+      },
+      {
+        "id": "58:78:toybox.brace",
+        "strength": 70,
+        "eligible": true,
+        "scalar_equal": true,
+        "work_equal": true,
+        "budget_ns": 12.740861075291527,
+        "work_bound_j": 34.9007129866027,
+        "baseline_downward_impulse_only_j": 2.728038118572963,
+        "candidate_downward_impulse_only_j": 8.139022816568922,
+        "force_applied": false
+      },
+      {
+        "id": "58:78:toybox.brace",
+        "strength": 105,
+        "eligible": true,
+        "scalar_equal": true,
+        "work_equal": true,
+        "budget_ns": 28.252812113120388,
+        "work_bound_j": 101.73977020942728,
+        "baseline_downward_impulse_only_j": 13.414553953918492,
+        "candidate_downward_impulse_only_j": 40.021933697227894,
+        "force_applied": false
+      },
+      {
+        "id": "58:78:toybox.brace",
+        "strength": 135,
+        "eligible": true,
+        "scalar_equal": true,
+        "work_equal": true,
+        "budget_ns": 41.54877014554512,
+        "work_bound_j": 180.30976568613403,
+        "baseline_downward_impulse_only_j": 29.01143560742894,
+        "candidate_downward_impulse_only_j": 86.55477896100699,
+        "force_applied": false
+      }
+    ]
+  },
+  "gp006_baseline": {
+    "commit": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "passed": 43
+  },
+  "gp006_effective": {
+    "passed": 43,
+    "complete_output_identical": true
+  },
+  "ground119": {
+    "commit": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "passed": 51
+  },
+  "sim118": {
+    "commit": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+    "cases": 41,
+    "expected_fields": 64,
+    "replay_checks": 41,
+    "planner_comparisons": 18,
+    "committed_detail_match": true
+  },
+  "sim120": {
+    "commit": "8de764a708a7eb479b68bd87774bc2d633648832",
+    "reported_cases": 34,
+    "policy_and_reference_reviewed": true,
+    "independent_rerun": false
+  },
+  "prior_gp001_005": {
+    "passed": 232,
+    "status": "inherited_not_rerun"
+  },
+  "runtime_gate": "HOLD",
+  "scope": "advisory diagnostic only"
+}
