@@ -1,0 +1,338 @@
+[
+  {
+    "time_s": 0.4,
+    "cue": "fight_heavy",
+    "old": true,
+    "event_gain_db": -6,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 2,
+    "cue": "fight_heavy",
+    "old": true,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 3.6,
+    "cue": "heavy_contact",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 5,
+    "cue": "clean_punch",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 6.2,
+    "cue": "guard_deflect",
+    "old": false,
+    "event_gain_db": -3,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 7.3,
+    "cue": "parry_reward",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 8.6,
+    "cue": "heavy_contact",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 8.612,
+    "cue": "critical_accent",
+    "old": false,
+    "event_gain_db": -9,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 10,
+    "cue": "attack_whiff",
+    "old": false,
+    "event_gain_db": -8,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 11.1,
+    "cue": "snap_kick",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 12.3,
+    "cue": "air_punch",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 13.5,
+    "cue": "air_kick",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 14.7,
+    "cue": "flying_knee",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 15.1,
+    "cue": "heavy_land",
+    "old": false,
+    "event_gain_db": -2,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 16,
+    "cue": "spin_motion",
+    "old": false,
+    "event_gain_db": -9,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 16.16,
+    "cue": "spin_contact",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 17.6,
+    "cue": "push_contact",
+    "old": false,
+    "event_gain_db": -3,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 19,
+    "cue": "swing_hold",
+    "old": false,
+    "event_gain_db": -14,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 20.55,
+    "cue": "swing_release",
+    "old": false,
+    "event_gain_db": -5,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 21.15,
+    "cue": "heavy_land",
+    "old": false,
+    "event_gain_db": -2,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 23,
+    "cue": "area_release",
+    "old": false,
+    "event_gain_db": -8,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 23.09,
+    "cue": "spin_contact",
+    "old": false,
+    "event_gain_db": -1,
+    "master_db": -3,
+    "pan": -0.25
+  },
+  {
+    "time_s": 23.145,
+    "cue": "air_punch",
+    "old": false,
+    "event_gain_db": -5,
+    "master_db": -3,
+    "pan": 0.3
+  },
+  {
+    "time_s": 23.22,
+    "cue": "spin_contact",
+    "old": false,
+    "event_gain_db": -6,
+    "master_db": -3,
+    "pan": 0.2
+  },
+  {
+    "time_s": 25,
+    "cue": "sheet_crush",
+    "old": false,
+    "event_gain_db": -8,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 25.35,
+    "cue": "sheet_scuff",
+    "old": false,
+    "event_gain_db": -11,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 26.4,
+    "cue": "glass_craze",
+    "old": false,
+    "event_gain_db": -7,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 27.5,
+    "cue": "glass_break",
+    "old": false,
+    "event_gain_db": -6,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 28.8,
+    "cue": "metal_panel",
+    "old": false,
+    "event_gain_db": -7,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 30,
+    "cue": "masonry_hit",
+    "old": false,
+    "event_gain_db": -5,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 31.1,
+    "cue": "masonry_fracture",
+    "old": false,
+    "event_gain_db": -5,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 32.6,
+    "cue": "concrete_slam",
+    "old": false,
+    "event_gain_db": -3,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 32.665,
+    "cue": "concrete_dent",
+    "old": false,
+    "event_gain_db": -12,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 34,
+    "cue": "chassis_light",
+    "old": false,
+    "event_gain_db": -5,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 35.3,
+    "cue": "chassis_heavy",
+    "old": false,
+    "event_gain_db": -2,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 35.318,
+    "cue": "metal_panel",
+    "old": false,
+    "event_gain_db": -9,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 35.43,
+    "cue": "engine_detach",
+    "old": false,
+    "event_gain_db": -10,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 37.3,
+    "cue": "engine_fail",
+    "old": false,
+    "event_gain_db": -5,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 38.1,
+    "cue": "engine_cutout",
+    "old": true,
+    "event_gain_db": -6,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 39.3,
+    "cue": "wheel_scrape",
+    "old": true,
+    "event_gain_db": -12,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 41.4,
+    "cue": "chassis_heavy",
+    "old": false,
+    "event_gain_db": -4,
+    "master_db": -3,
+    "pan": 0
+  },
+  {
+    "time_s": 42.3,
+    "cue": "sheet_crush",
+    "old": false,
+    "event_gain_db": -8,
+    "master_db": -3,
+    "pan": 0
+  }
+]

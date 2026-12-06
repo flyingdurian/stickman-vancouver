@@ -1,0 +1,2963 @@
+{
+  "request_id": "AUDIO-008",
+  "environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "soundfile": "0.13.1"
+  },
+  "prior_archive": {
+    "sha256": "bbbf993eca2bd07065a97f492af30445b91ac8d74664e4de50580ab52d289bf8",
+    "crc_pass": true,
+    "listed_hashes": 209,
+    "runtime_rows_verified": 128,
+    "reused_count": 87
+  },
+  "asset_pairs": [
+    {
+      "asset_id": "AUDIO-008.clean_punch.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.clean_punch.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.clean_punch.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.heavy_contact.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.heavy_contact.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.heavy_contact.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.guard_deflect.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.guard_deflect.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.critical_accent.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.critical_accent.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.parry_reward.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.parry_reward.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.attack_whiff.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.attack_whiff.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.snap_kick.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.snap_kick.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.snap_kick.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.air_punch.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.air_punch.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.air_kick.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.air_kick.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.flying_knee.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.flying_knee.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.spin_motion.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.spin_motion.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.spin_contact.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.spin_contact.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.spin_contact.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.push_contact.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.push_contact.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.swing_hold.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.00274658203125,
+      "loop_boundary_rms_db": 0.0006634091668829001
+    },
+    {
+      "asset_id": "AUDIO-008.swing_hold.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0010986328125,
+      "loop_boundary_rms_db": 0.0004760989413767902
+    },
+    {
+      "asset_id": "AUDIO-008.swing_release.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.swing_release.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.heavy_land.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.heavy_land.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.heavy_land.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.area_release.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.area_release.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.sheet_crush.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.sheet_crush.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.sheet_crush.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.sheet_scuff.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.sheet_scuff.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.glass_craze.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.glass_craze.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.glass_break.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.glass_break.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.glass_break.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.metal_panel.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.metal_panel.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.metal_panel.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.masonry_hit.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.masonry_hit.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.masonry_fracture.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.masonry_fracture.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.masonry_fracture.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.concrete_slam.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.concrete_slam.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.concrete_slam.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.concrete_dent.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.concrete_dent.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.chassis_light.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.chassis_light.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.chassis_heavy.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.chassis_heavy.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.chassis_heavy.03",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.engine_detach.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.engine_detach.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.engine_fail.01",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    },
+    {
+      "asset_id": "AUDIO-008.engine_fail.02",
+      "format": true,
+      "sample_rate_channels": true,
+      "frame_count": true,
+      "finite": true,
+      "peak_ceiling": true,
+      "zero_clipping": true,
+      "dc": true,
+      "quantization_error": true,
+      "endpoint": true,
+      "loop_local_rms": true,
+      "pass": true,
+      "quantization_max_abs": 3.039836883544922e-05,
+      "seam_delta": 0.0,
+      "loop_boundary_rms_db": null
+    }
+  ],
+  "asset_passed": 71,
+  "layer_recipes": [
+    {
+      "recipe": "punch",
+      "variants": [
+        0
+      ],
+      "peak_dbfs": -8.0,
+      "true_peak_est_dbtp": -7.84,
+      "rms_dbfs": -36.198,
+      "max_50ms_rms_dbfs": -20.86,
+      "dc_abs": 1.0613876914297248e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "punch",
+      "variants": [
+        1
+      ],
+      "peak_dbfs": -8.0,
+      "true_peak_est_dbtp": -7.985,
+      "rms_dbfs": -36.835,
+      "max_50ms_rms_dbfs": -21.594,
+      "dc_abs": 4.7999827737031075e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "punch",
+      "variants": [
+        2
+      ],
+      "peak_dbfs": -8.0,
+      "true_peak_est_dbtp": -7.908,
+      "rms_dbfs": -34.687,
+      "max_50ms_rms_dbfs": -19.373,
+      "dc_abs": 1.1774409291909722e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "critical_punch",
+      "variants": [
+        0,
+        0
+      ],
+      "peak_dbfs": -4.976,
+      "true_peak_est_dbtp": -4.964,
+      "rms_dbfs": -25.173,
+      "max_50ms_rms_dbfs": -11.833,
+      "dc_abs": 3.266829602946903e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "critical_punch",
+      "variants": [
+        0,
+        1
+      ],
+      "peak_dbfs": -4.834,
+      "true_peak_est_dbtp": -4.829,
+      "rms_dbfs": -25.205,
+      "max_50ms_rms_dbfs": -11.887,
+      "dc_abs": 3.242004014353243e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "critical_punch",
+      "variants": [
+        1,
+        0
+      ],
+      "peak_dbfs": -5.336,
+      "true_peak_est_dbtp": -5.324,
+      "rms_dbfs": -25.841,
+      "max_50ms_rms_dbfs": -11.92,
+      "dc_abs": 2.5548050804293223e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "critical_punch",
+      "variants": [
+        1,
+        1
+      ],
+      "peak_dbfs": -5.765,
+      "true_peak_est_dbtp": -5.732,
+      "rms_dbfs": -25.887,
+      "max_50ms_rms_dbfs": -11.981,
+      "dc_abs": 2.529979491835637e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "critical_punch",
+      "variants": [
+        2,
+        0
+      ],
+      "peak_dbfs": -5.502,
+      "true_peak_est_dbtp": -5.497,
+      "rms_dbfs": -26.408,
+      "max_50ms_rms_dbfs": -12.593,
+      "dc_abs": 2.002800041295643e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "critical_punch",
+      "variants": [
+        2,
+        1
+      ],
+      "peak_dbfs": -5.215,
+      "true_peak_est_dbtp": -5.209,
+      "rms_dbfs": -26.429,
+      "max_50ms_rms_dbfs": -12.62,
+      "dc_abs": 1.977974452701971e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "snap_kick",
+      "variants": [
+        0
+      ],
+      "peak_dbfs": -7.0,
+      "true_peak_est_dbtp": -6.516,
+      "rms_dbfs": -33.867,
+      "max_50ms_rms_dbfs": -18.993,
+      "dc_abs": 1.4564019438442045e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "snap_kick",
+      "variants": [
+        1
+      ],
+      "peak_dbfs": -7.0,
+      "true_peak_est_dbtp": -6.901,
+      "rms_dbfs": -33.431,
+      "max_50ms_rms_dbfs": -18.579,
+      "dc_abs": 1.3254860290727264e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "snap_kick",
+      "variants": [
+        2
+      ],
+      "peak_dbfs": -7.0,
+      "true_peak_est_dbtp": -6.985,
+      "rms_dbfs": -32.361,
+      "max_50ms_rms_dbfs": -17.529,
+      "dc_abs": 7.96928317098208e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "air_kick",
+      "variants": [
+        0
+      ],
+      "peak_dbfs": -7.0,
+      "true_peak_est_dbtp": -6.99,
+      "rms_dbfs": -31.212,
+      "max_50ms_rms_dbfs": -16.616,
+      "dc_abs": 3.1360047915610274e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "air_kick",
+      "variants": [
+        1
+      ],
+      "peak_dbfs": -7.0,
+      "true_peak_est_dbtp": -6.931,
+      "rms_dbfs": -32.975,
+      "max_50ms_rms_dbfs": -18.373,
+      "dc_abs": 1.3790598621284351e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "spin",
+      "variants": [
+        0,
+        0
+      ],
+      "peak_dbfs": -6.787,
+      "true_peak_est_dbtp": -6.775,
+      "rms_dbfs": -27.228,
+      "max_50ms_rms_dbfs": -13.141,
+      "dc_abs": 2.809422874486258e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "spin",
+      "variants": [
+        0,
+        1
+      ],
+      "peak_dbfs": -6.873,
+      "true_peak_est_dbtp": -6.863,
+      "rms_dbfs": -27.339,
+      "max_50ms_rms_dbfs": -13.062,
+      "dc_abs": 3.063011032974929e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "spin",
+      "variants": [
+        0,
+        2
+      ],
+      "peak_dbfs": -6.922,
+      "true_peak_est_dbtp": -6.917,
+      "rms_dbfs": -27.062,
+      "max_50ms_rms_dbfs": -12.817,
+      "dc_abs": 2.750232915164852e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "spin",
+      "variants": [
+        1,
+        0
+      ],
+      "peak_dbfs": -6.783,
+      "true_peak_est_dbtp": -6.764,
+      "rms_dbfs": -27.253,
+      "max_50ms_rms_dbfs": -13.144,
+      "dc_abs": 2.839462715042518e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "spin",
+      "variants": [
+        1,
+        1
+      ],
+      "peak_dbfs": -7.041,
+      "true_peak_est_dbtp": -7.009,
+      "rms_dbfs": -27.363,
+      "max_50ms_rms_dbfs": -13.064,
+      "dc_abs": 3.09305087353121e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "spin",
+      "variants": [
+        1,
+        2
+      ],
+      "peak_dbfs": -6.821,
+      "true_peak_est_dbtp": -6.815,
+      "rms_dbfs": -27.091,
+      "max_50ms_rms_dbfs": -12.829,
+      "dc_abs": 2.7802727557211322e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_minor",
+      "variants": [
+        0,
+        0
+      ],
+      "peak_dbfs": -14.0,
+      "true_peak_est_dbtp": -13.995,
+      "rms_dbfs": -37.584,
+      "max_50ms_rms_dbfs": -23.353,
+      "dc_abs": 1.1335733711971176e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_minor",
+      "variants": [
+        0,
+        1
+      ],
+      "peak_dbfs": -13.987,
+      "true_peak_est_dbtp": -13.92,
+      "rms_dbfs": -37.684,
+      "max_50ms_rms_dbfs": -23.027,
+      "dc_abs": 1.0628261011959043e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_minor",
+      "variants": [
+        0,
+        2
+      ],
+      "peak_dbfs": -14.0,
+      "true_peak_est_dbtp": -13.995,
+      "rms_dbfs": -37.777,
+      "max_50ms_rms_dbfs": -23.152,
+      "dc_abs": 1.073775958326737e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_minor",
+      "variants": [
+        1,
+        0
+      ],
+      "peak_dbfs": -14.535,
+      "true_peak_est_dbtp": -14.527,
+      "rms_dbfs": -37.825,
+      "max_50ms_rms_dbfs": -23.721,
+      "dc_abs": 1.2928932860180394e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_minor",
+      "variants": [
+        1,
+        1
+      ],
+      "peak_dbfs": -13.299,
+      "true_peak_est_dbtp": -13.28,
+      "rms_dbfs": -38.827,
+      "max_50ms_rms_dbfs": -24.109,
+      "dc_abs": 1.2221460160168303e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_minor",
+      "variants": [
+        1,
+        2
+      ],
+      "peak_dbfs": -14.535,
+      "true_peak_est_dbtp": -14.527,
+      "rms_dbfs": -38.347,
+      "max_50ms_rms_dbfs": -23.819,
+      "dc_abs": 1.23309587314766e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        0,
+        0
+      ],
+      "peak_dbfs": -6.953,
+      "true_peak_est_dbtp": -6.937,
+      "rms_dbfs": -24.448,
+      "max_50ms_rms_dbfs": -12.473,
+      "dc_abs": 4.391820329642957e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        0,
+        1
+      ],
+      "peak_dbfs": -6.467,
+      "true_peak_est_dbtp": -6.417,
+      "rms_dbfs": -24.516,
+      "max_50ms_rms_dbfs": -12.482,
+      "dc_abs": 4.291887154586712e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        0,
+        2
+      ],
+      "peak_dbfs": -6.992,
+      "true_peak_est_dbtp": -6.987,
+      "rms_dbfs": -24.499,
+      "max_50ms_rms_dbfs": -12.478,
+      "dc_abs": 4.30735423889226e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        1,
+        0
+      ],
+      "peak_dbfs": -6.942,
+      "true_peak_est_dbtp": -6.83,
+      "rms_dbfs": -25.558,
+      "max_50ms_rms_dbfs": -13.199,
+      "dc_abs": 2.6704172741593044e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        1,
+        1
+      ],
+      "peak_dbfs": -6.165,
+      "true_peak_est_dbtp": -6.151,
+      "rms_dbfs": -25.473,
+      "max_50ms_rms_dbfs": -13.171,
+      "dc_abs": 2.5704840991030172e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        1,
+        2
+      ],
+      "peak_dbfs": -6.102,
+      "true_peak_est_dbtp": -6.077,
+      "rms_dbfs": -25.58,
+      "max_50ms_rms_dbfs": -13.175,
+      "dc_abs": 2.585951183408549e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        2,
+        0
+      ],
+      "peak_dbfs": -6.721,
+      "true_peak_est_dbtp": -6.688,
+      "rms_dbfs": -24.472,
+      "max_50ms_rms_dbfs": -12.236,
+      "dc_abs": 4.138512460114915e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        2,
+        1
+      ],
+      "peak_dbfs": -6.138,
+      "true_peak_est_dbtp": -6.096,
+      "rms_dbfs": -24.437,
+      "max_50ms_rms_dbfs": -12.186,
+      "dc_abs": 4.038579285058628e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "chassis_major",
+      "variants": [
+        2,
+        2
+      ],
+      "peak_dbfs": -6.756,
+      "true_peak_est_dbtp": -6.688,
+      "rms_dbfs": -24.531,
+      "max_50ms_rms_dbfs": -12.217,
+      "dc_abs": 4.054046369364181e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        0,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.393,
+      "true_peak_est_dbtp": -6.387,
+      "rms_dbfs": -24.248,
+      "max_50ms_rms_dbfs": -12.473,
+      "dc_abs": 5.0235558071808684e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        0,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.953,
+      "true_peak_est_dbtp": -6.937,
+      "rms_dbfs": -24.327,
+      "max_50ms_rms_dbfs": -12.473,
+      "dc_abs": 5.088068718408804e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        0,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.467,
+      "true_peak_est_dbtp": -6.417,
+      "rms_dbfs": -24.316,
+      "max_50ms_rms_dbfs": -12.482,
+      "dc_abs": 4.9236226321246026e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        0,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.467,
+      "true_peak_est_dbtp": -6.417,
+      "rms_dbfs": -24.395,
+      "max_50ms_rms_dbfs": -12.482,
+      "dc_abs": 4.988135543352538e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        0,
+        2,
+        0
+      ],
+      "peak_dbfs": -6.992,
+      "true_peak_est_dbtp": -6.987,
+      "rms_dbfs": -24.299,
+      "max_50ms_rms_dbfs": -12.478,
+      "dc_abs": 4.939089716430149e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        0,
+        2,
+        1
+      ],
+      "peak_dbfs": -6.992,
+      "true_peak_est_dbtp": -6.987,
+      "rms_dbfs": -24.376,
+      "max_50ms_rms_dbfs": -12.478,
+      "dc_abs": 5.003602627658077e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        1,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.942,
+      "true_peak_est_dbtp": -6.83,
+      "rms_dbfs": -25.397,
+      "max_50ms_rms_dbfs": -13.199,
+      "dc_abs": 3.302152751697196e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        1,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.942,
+      "true_peak_est_dbtp": -6.83,
+      "rms_dbfs": -25.367,
+      "max_50ms_rms_dbfs": -13.199,
+      "dc_abs": 3.366665662925132e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        1,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.165,
+      "true_peak_est_dbtp": -6.151,
+      "rms_dbfs": -25.318,
+      "max_50ms_rms_dbfs": -13.171,
+      "dc_abs": 3.202219576640925e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        1,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.165,
+      "true_peak_est_dbtp": -6.151,
+      "rms_dbfs": -25.288,
+      "max_50ms_rms_dbfs": -13.171,
+      "dc_abs": 3.2667324878688565e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        1,
+        2,
+        0
+      ],
+      "peak_dbfs": -6.102,
+      "true_peak_est_dbtp": -6.077,
+      "rms_dbfs": -25.419,
+      "max_50ms_rms_dbfs": -13.175,
+      "dc_abs": 3.217686660946458e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        1,
+        2,
+        1
+      ],
+      "peak_dbfs": -6.102,
+      "true_peak_est_dbtp": -6.077,
+      "rms_dbfs": -25.386,
+      "max_50ms_rms_dbfs": -13.175,
+      "dc_abs": 3.282199572174395e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        2,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.721,
+      "true_peak_est_dbtp": -6.688,
+      "rms_dbfs": -24.329,
+      "max_50ms_rms_dbfs": -12.236,
+      "dc_abs": 4.7702479376528183e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        2,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.721,
+      "true_peak_est_dbtp": -6.688,
+      "rms_dbfs": -24.291,
+      "max_50ms_rms_dbfs": -12.236,
+      "dc_abs": 4.8347608488807386e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        2,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.138,
+      "true_peak_est_dbtp": -6.096,
+      "rms_dbfs": -24.297,
+      "max_50ms_rms_dbfs": -12.186,
+      "dc_abs": 4.670314762596541e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        2,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.138,
+      "true_peak_est_dbtp": -6.096,
+      "rms_dbfs": -24.259,
+      "max_50ms_rms_dbfs": -12.186,
+      "dc_abs": 4.734827673824475e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        2,
+        2,
+        0
+      ],
+      "peak_dbfs": -6.756,
+      "true_peak_est_dbtp": -6.688,
+      "rms_dbfs": -24.387,
+      "max_50ms_rms_dbfs": -12.217,
+      "dc_abs": 4.685781846902072e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "engine_detached",
+      "variants": [
+        2,
+        2,
+        1
+      ],
+      "peak_dbfs": -6.756,
+      "true_peak_est_dbtp": -6.688,
+      "rms_dbfs": -24.346,
+      "max_50ms_rms_dbfs": -12.217,
+      "dc_abs": 4.750294758130025e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "glass_fracture",
+      "variants": [
+        0,
+        0
+      ],
+      "peak_dbfs": -12.96,
+      "true_peak_est_dbtp": -12.653,
+      "rms_dbfs": -36.27,
+      "max_50ms_rms_dbfs": -22.894,
+      "dc_abs": 8.3186365668591e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "glass_fracture",
+      "variants": [
+        0,
+        1
+      ],
+      "peak_dbfs": -13.927,
+      "true_peak_est_dbtp": -13.817,
+      "rms_dbfs": -37.194,
+      "max_50ms_rms_dbfs": -22.974,
+      "dc_abs": 8.292027154647188e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "glass_fracture",
+      "variants": [
+        0,
+        2
+      ],
+      "peak_dbfs": -13.804,
+      "true_peak_est_dbtp": -13.716,
+      "rms_dbfs": -35.786,
+      "max_50ms_rms_dbfs": -22.589,
+      "dc_abs": 8.385921646223214e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "glass_fracture",
+      "variants": [
+        1,
+        0
+      ],
+      "peak_dbfs": -12.867,
+      "true_peak_est_dbtp": -12.629,
+      "rms_dbfs": -36.788,
+      "max_50ms_rms_dbfs": -23.751,
+      "dc_abs": 9.911835715068341e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "glass_fracture",
+      "variants": [
+        1,
+        1
+      ],
+      "peak_dbfs": -14.0,
+      "true_peak_est_dbtp": -13.994,
+      "rms_dbfs": -37.845,
+      "max_50ms_rms_dbfs": -23.856,
+      "dc_abs": 9.88522630285639e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "glass_fracture",
+      "variants": [
+        1,
+        2
+      ],
+      "peak_dbfs": -12.656,
+      "true_peak_est_dbtp": -12.651,
+      "rms_dbfs": -36.257,
+      "max_50ms_rms_dbfs": -23.413,
+      "dc_abs": 9.979120794432454e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "masonry_fracture",
+      "variants": [
+        0
+      ],
+      "peak_dbfs": -12.0,
+      "true_peak_est_dbtp": -11.994,
+      "rms_dbfs": -38.168,
+      "max_50ms_rms_dbfs": -25.394,
+      "dc_abs": 3.7966458373403674e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "masonry_fracture",
+      "variants": [
+        1
+      ],
+      "peak_dbfs": -12.0,
+      "true_peak_est_dbtp": -11.715,
+      "rms_dbfs": -33.916,
+      "max_50ms_rms_dbfs": -22.276,
+      "dc_abs": 2.8071133772681286e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "masonry_fracture",
+      "variants": [
+        2
+      ],
+      "peak_dbfs": -12.0,
+      "true_peak_est_dbtp": -11.773,
+      "rms_dbfs": -33.508,
+      "max_50ms_rms_dbfs": -21.112,
+      "dc_abs": 5.62637602121583e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "floor_dent",
+      "variants": [
+        0,
+        0
+      ],
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.967,
+      "rms_dbfs": -33.07,
+      "max_50ms_rms_dbfs": -18.69,
+      "dc_abs": 9.501604720180832e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "floor_dent",
+      "variants": [
+        0,
+        1
+      ],
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.967,
+      "rms_dbfs": -32.629,
+      "max_50ms_rms_dbfs": -18.69,
+      "dc_abs": 1.000805681122431e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "floor_dent",
+      "variants": [
+        1,
+        0
+      ],
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.994,
+      "rms_dbfs": -34.331,
+      "max_50ms_rms_dbfs": -20.083,
+      "dc_abs": 1.1650714431636618e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "floor_dent",
+      "variants": [
+        1,
+        1
+      ],
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.994,
+      "rms_dbfs": -33.843,
+      "max_50ms_rms_dbfs": -20.083,
+      "dc_abs": 1.2157166522680021e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "floor_dent",
+      "variants": [
+        2,
+        0
+      ],
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.982,
+      "rms_dbfs": -34.416,
+      "max_50ms_rms_dbfs": -20.784,
+      "dc_abs": 5.538601164487422e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "floor_dent",
+      "variants": [
+        2,
+        1
+      ],
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.982,
+      "rms_dbfs": -34.26,
+      "max_50ms_rms_dbfs": -20.784,
+      "dc_abs": 6.0450532555307994e-06,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.499,
+      "true_peak_est_dbtp": -6.414,
+      "rms_dbfs": -25.509,
+      "max_50ms_rms_dbfs": -13.088,
+      "dc_abs": 4.964591740540106e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.499,
+      "true_peak_est_dbtp": -6.414,
+      "rms_dbfs": -25.915,
+      "max_50ms_rms_dbfs": -13.088,
+      "dc_abs": 5.107194841637209e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "peak_dbfs": -6.499,
+      "true_peak_est_dbtp": -6.414,
+      "rms_dbfs": -25.447,
+      "max_50ms_rms_dbfs": -13.088,
+      "dc_abs": 4.931306780377382e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.499,
+      "true_peak_est_dbtp": -6.414,
+      "rms_dbfs": -25.601,
+      "max_50ms_rms_dbfs": -13.088,
+      "dc_abs": 5.150260377472188e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.499,
+      "true_peak_est_dbtp": -6.414,
+      "rms_dbfs": -26.021,
+      "max_50ms_rms_dbfs": -13.088,
+      "dc_abs": 5.292863478569305e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "peak_dbfs": -6.499,
+      "true_peak_est_dbtp": -6.414,
+      "rms_dbfs": -25.526,
+      "max_50ms_rms_dbfs": -13.088,
+      "dc_abs": 5.1169754173094354e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.455,
+      "true_peak_est_dbtp": -6.444,
+      "rms_dbfs": -25.863,
+      "max_50ms_rms_dbfs": -13.017,
+      "dc_abs": 5.2181798990288225e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.455,
+      "true_peak_est_dbtp": -6.444,
+      "rms_dbfs": -26.352,
+      "max_50ms_rms_dbfs": -13.017,
+      "dc_abs": 5.3607830001259356e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "peak_dbfs": -6.455,
+      "true_peak_est_dbtp": -6.444,
+      "rms_dbfs": -25.799,
+      "max_50ms_rms_dbfs": -13.017,
+      "dc_abs": 5.1848949388660754e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "peak_dbfs": -5.862,
+      "true_peak_est_dbtp": -5.857,
+      "rms_dbfs": -25.914,
+      "max_50ms_rms_dbfs": -13.017,
+      "dc_abs": 5.403848535960887e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "peak_dbfs": -5.862,
+      "true_peak_est_dbtp": -5.857,
+      "rms_dbfs": -26.414,
+      "max_50ms_rms_dbfs": -13.017,
+      "dc_abs": 5.5464516370579965e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "peak_dbfs": -5.862,
+      "true_peak_est_dbtp": -5.857,
+      "rms_dbfs": -25.837,
+      "max_50ms_rms_dbfs": -13.017,
+      "dc_abs": 5.370563575798127e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.052,
+      "true_peak_est_dbtp": -6.012,
+      "rms_dbfs": -26.062,
+      "max_50ms_rms_dbfs": -12.787,
+      "dc_abs": 4.9054017812187524e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.052,
+      "true_peak_est_dbtp": -6.012,
+      "rms_dbfs": -25.974,
+      "max_50ms_rms_dbfs": -12.787,
+      "dc_abs": 5.048004882315864e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "peak_dbfs": -6.052,
+      "true_peak_est_dbtp": -6.012,
+      "rms_dbfs": -25.805,
+      "max_50ms_rms_dbfs": -12.787,
+      "dc_abs": 4.8721168210559966e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.052,
+      "true_peak_est_dbtp": -6.012,
+      "rms_dbfs": -26.137,
+      "max_50ms_rms_dbfs": -12.787,
+      "dc_abs": 5.091070418150834e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.052,
+      "true_peak_est_dbtp": -6.012,
+      "rms_dbfs": -26.053,
+      "max_50ms_rms_dbfs": -12.787,
+      "dc_abs": 5.2336735192479434e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "peak_dbfs": -6.052,
+      "true_peak_est_dbtp": -6.012,
+      "rms_dbfs": -25.864,
+      "max_50ms_rms_dbfs": -12.787,
+      "dc_abs": 5.057785457988081e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.151,
+      "true_peak_est_dbtp": -6.145,
+      "rms_dbfs": -25.49,
+      "max_50ms_rms_dbfs": -13.102,
+      "dc_abs": 4.973210681465337e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.151,
+      "true_peak_est_dbtp": -6.145,
+      "rms_dbfs": -25.894,
+      "max_50ms_rms_dbfs": -13.102,
+      "dc_abs": 5.115813782562429e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "peak_dbfs": -6.151,
+      "true_peak_est_dbtp": -6.145,
+      "rms_dbfs": -25.427,
+      "max_50ms_rms_dbfs": -13.102,
+      "dc_abs": 4.9399257213025766e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.151,
+      "true_peak_est_dbtp": -6.145,
+      "rms_dbfs": -25.581,
+      "max_50ms_rms_dbfs": -13.102,
+      "dc_abs": 5.1588793183973934e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.151,
+      "true_peak_est_dbtp": -6.145,
+      "rms_dbfs": -25.998,
+      "max_50ms_rms_dbfs": -13.102,
+      "dc_abs": 5.301482419494498e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "peak_dbfs": -6.151,
+      "true_peak_est_dbtp": -6.145,
+      "rms_dbfs": -25.505,
+      "max_50ms_rms_dbfs": -13.102,
+      "dc_abs": 5.125594358234656e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.347,
+      "true_peak_est_dbtp": -6.24,
+      "rms_dbfs": -25.82,
+      "max_50ms_rms_dbfs": -12.987,
+      "dc_abs": 5.226798839954022e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.347,
+      "true_peak_est_dbtp": -6.24,
+      "rms_dbfs": -26.303,
+      "max_50ms_rms_dbfs": -12.987,
+      "dc_abs": 5.36940194105113e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "peak_dbfs": -6.347,
+      "true_peak_est_dbtp": -6.24,
+      "rms_dbfs": -25.755,
+      "max_50ms_rms_dbfs": -12.987,
+      "dc_abs": 5.193513879791281e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peak_dbfs": -5.958,
+      "true_peak_est_dbtp": -5.953,
+      "rms_dbfs": -25.87,
+      "max_50ms_rms_dbfs": -12.987,
+      "dc_abs": 5.412467476886091e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "peak_dbfs": -5.958,
+      "true_peak_est_dbtp": -5.953,
+      "rms_dbfs": -26.364,
+      "max_50ms_rms_dbfs": -12.987,
+      "dc_abs": 5.555070577983187e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "peak_dbfs": -5.958,
+      "true_peak_est_dbtp": -5.953,
+      "rms_dbfs": -25.792,
+      "max_50ms_rms_dbfs": -12.987,
+      "dc_abs": 5.379182516723339e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "peak_dbfs": -6.193,
+      "true_peak_est_dbtp": -6.16,
+      "rms_dbfs": -26.038,
+      "max_50ms_rms_dbfs": -12.789,
+      "dc_abs": 4.9140207221439525e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "peak_dbfs": -6.193,
+      "true_peak_est_dbtp": -6.16,
+      "rms_dbfs": -25.95,
+      "max_50ms_rms_dbfs": -12.789,
+      "dc_abs": 5.05662382324107e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "peak_dbfs": -6.193,
+      "true_peak_est_dbtp": -6.16,
+      "rms_dbfs": -25.781,
+      "max_50ms_rms_dbfs": -12.789,
+      "dc_abs": 4.880735761981213e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "peak_dbfs": -6.193,
+      "true_peak_est_dbtp": -6.16,
+      "rms_dbfs": -26.112,
+      "max_50ms_rms_dbfs": -12.789,
+      "dc_abs": 5.099689359076032e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "peak_dbfs": -6.193,
+      "true_peak_est_dbtp": -6.16,
+      "rms_dbfs": -26.027,
+      "max_50ms_rms_dbfs": -12.789,
+      "dc_abs": 5.2422924601731455e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    },
+    {
+      "recipe": "area",
+      "variants": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "peak_dbfs": -6.193,
+      "true_peak_est_dbtp": -6.16,
+      "rms_dbfs": -25.839,
+      "max_50ms_rms_dbfs": -12.789,
+      "dc_abs": 5.066404398913296e-05,
+      "clipped_samples": 0,
+      "finite": true,
+      "passed": true
+    }
+  ],
+  "layer_passed": 104,
+  "equal_peak_ab": [
+    {
+      "time_s": 0.4,
+      "cue": "fight_heavy",
+      "old": true,
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.994,
+      "rms_dbfs": -18.512,
+      "max_50ms_rms_dbfs": -12.873,
+      "dc_abs": 0.00021082535543068693,
+      "clipped_samples": 0,
+      "finite": true
+    },
+    {
+      "time_s": 2,
+      "cue": "heavy_contact",
+      "old": false,
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.994,
+      "rms_dbfs": -19.584,
+      "max_50ms_rms_dbfs": -14.001,
+      "dc_abs": 0.00014375107247923018,
+      "clipped_samples": 0,
+      "finite": true
+    },
+    {
+      "time_s": 4,
+      "cue": "guard_clack",
+      "old": true,
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.994,
+      "rms_dbfs": -26.67,
+      "max_50ms_rms_dbfs": -20.532,
+      "dc_abs": 7.737968786069682e-05,
+      "clipped_samples": 0,
+      "finite": true
+    },
+    {
+      "time_s": 5.6,
+      "cue": "parry_reward",
+      "old": false,
+      "peak_dbfs": -9.0,
+      "true_peak_est_dbtp": -8.622,
+      "rms_dbfs": -25.742,
+      "max_50ms_rms_dbfs": -19.535,
+      "dc_abs": 8.817731113261061e-05,
+      "clipped_samples": 0,
+      "finite": true
+    }
+  ],
+  "reel": {
+    "peak_dbfs": -4.975752663011438,
+    "true_peak_est_dbtp": -4.964,
+    "rms_dbfs": -28.417354588531435,
+    "clipped_samples": 0,
+    "duration_s": 44.0
+  },
+  "stress": {
+    "requests": 30,
+    "admitted": 10,
+    "primary_admitted": 3,
+    "primary_trim_db": -1.921686482894419,
+    "secondary_trim_db": 0.0,
+    "unbounded": {
+      "peak_dbfs": 1.761,
+      "true_peak_est_dbtp": 1.767,
+      "rms_dbfs": -18.299,
+      "max_50ms_rms_dbfs": -6.973,
+      "dc_abs": 0.00022105417208140936,
+      "clipped_samples": 46,
+      "finite": true
+    },
+    "bounded": {
+      "peak_dbfs": -3.616,
+      "true_peak_est_dbtp": -3.611,
+      "rms_dbfs": -22.862,
+      "max_50ms_rms_dbfs": -11.488,
+      "dc_abs": 8.536596660521401e-05,
+      "clipped_samples": 0,
+      "finite": true
+    },
+    "note": "offline sum and conservative trim; no actual runtime scheduler, distance/panning model or listening tested"
+  },
+  "scope": "Offline numeric measurements only; no Godot playback, actual speaker/headphone or creative approval.",
+  "loudness_ffmpeg": {
+    "integrated_lufs": -21.8,
+    "lra_lu": 11.3,
+    "true_peak_dbtp_reported": -5.0
+  },
+  "adapter_tests_passed": 46,
+  "iteration_notes": [
+    "swing_hold.02 boundary local RMS 3.004 dB failed <3 dB; quiet seam selection corrected and rerun",
+    "NumPy bool serialization failed, corrected and rerun",
+    "heavy body added low-mid modes and soft saturation after first equal-peak comparison; new remains slightly lower RMS than old, retain both",
+    "packaging cross-reference identified missing reused kick_power variants; restored three exact prior WAVs, reran all tests"
+  ]
+}
