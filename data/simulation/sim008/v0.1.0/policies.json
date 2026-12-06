@@ -1,0 +1,298 @@
+{
+  "task_id": "SIM-008",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "dependencies": {
+    "yard07": "b19d432916409f23f5293bce039c48ab8bbea126",
+    "sim007": {
+      "commit": "b0fb1158eb2a31b37f90c02253359c1c2de7d783",
+      "path": "data/simulation/sim007/v0.1.0/policies.json"
+    },
+    "art011": {
+      "commit": "142dc7cb",
+      "path": "assets/art/world/destruction/ART-011/environment_map.json"
+    },
+    "gp005": {
+      "commit": "959f10f2",
+      "path": "data/gameplay/combat_v4/rules.json"
+    },
+    "gp006_issue": 105,
+    "art012_issue": 107,
+    "art013_issue": 108,
+    "audio008_issue": 109,
+    "status": "Final new specialist bindings pending; local aliases proposals only.",
+    "gp006": {
+      "commit": "a842fbb24d4d2eecf188e9ac9163bb2f1806873a",
+      "path": "data/gameplay/combat_v5/rules.json",
+      "status": "pinned coordination draft; final runtime binding pending"
+    }
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "length": "m",
+    "mass": "kg",
+    "velocity": "m/s",
+    "impulse": "N s",
+    "energy": "J",
+    "factor": "per mille"
+  },
+  "identity": {
+    "old_families": [
+      "yard07.wall_panel",
+      "yard07.floor_tile"
+    ],
+    "wheel_ids": [
+      "wheel_front_L",
+      "wheel_front_R",
+      "wheel_rear_L",
+      "wheel_rear_R"
+    ],
+    "detachment_components": [
+      "front_bumper",
+      "rear_bumper",
+      "front_hood",
+      "rear_trunk_lid",
+      "headlamp_L",
+      "headlamp_R",
+      "taillamp_L",
+      "taillamp_R",
+      "mirror_L",
+      "mirror_R",
+      "door_front_L",
+      "wheel_front_L",
+      "door_front_R",
+      "wheel_front_R",
+      "door_rear_L",
+      "wheel_rear_L",
+      "door_rear_R",
+      "wheel_rear_R",
+      "roof",
+      "windshield",
+      "rear_window",
+      "side_window_front_L",
+      "side_window_front_R",
+      "side_window_rear_L",
+      "side_window_rear_R"
+    ],
+    "regions": [
+      "front",
+      "rear",
+      "side_L",
+      "side_R",
+      "roof"
+    ],
+    "old_actions": [
+      "light_L",
+      "light_R",
+      "heavy_L",
+      "heavy_R",
+      "kick_L",
+      "kick_R",
+      "grounded_L",
+      "grounded_R",
+      "high_kick_L",
+      "high_kick_R",
+      "grounded_hand_L",
+      "grounded_hand_R",
+      "grounded_foot_L",
+      "grounded_foot_R",
+      "charge_L",
+      "charge_R",
+      "spin_L",
+      "spin_R",
+      "burst_L",
+      "burst_R",
+      "grapple_L",
+      "grapple_R",
+      "throw_L",
+      "throw_R",
+      "shoulder_rush_L",
+      "shoulder_rush_R",
+      "rebound_spin_L",
+      "rebound_spin_R",
+      "showboat_burst_L",
+      "showboat_burst_R",
+      "blade_arc_R",
+      "pulse_cast_R"
+    ],
+    "encounters": {
+      "toybox.brace": "brawler",
+      "toybox.rebound": "duelist",
+      "toybox.rare_showboat": "heavy"
+    },
+    "new_actions": [
+      "jump_punch_L",
+      "jump_punch_R",
+      "jump_kick_L",
+      "jump_kick_R",
+      "flying_knee_L",
+      "flying_knee_R",
+      "slam_L",
+      "slam_R"
+    ],
+    "swing_intents": [
+      "swing_L",
+      "swing_R"
+    ]
+  },
+  "limits": {
+    "epoch_episodes": 2048,
+    "min_separation_ms": 84,
+    "max_mass_kg": 5000,
+    "max_closing_mps": 80,
+    "max_impulse_ns": 20000,
+    "max_credit_j": 100000,
+    "contact_impulse_tolerance_ns": 1,
+    "policy": "84 ms corresponds to at least five 60Hz ticks rounded up; engine provides actual exit and re-entry, not a timer alone."
+  },
+  "materials": {
+    "sheet_cardboard": {
+      "class": "compressible_sheet",
+      "max_mass_kg": 3,
+      "max_compressed_height_m": 0.035,
+      "min_crush_j": 5,
+      "clearance_margin_m": 0.015
+    },
+    "sheet_plastic": {
+      "class": "compressible_sheet",
+      "max_mass_kg": 2,
+      "max_compressed_height_m": 0.025,
+      "min_crush_j": 4,
+      "clearance_margin_m": 0.015
+    },
+    "rigid_crate": {
+      "class": "rigid_dynamic",
+      "credit_permille": 1000
+    },
+    "masonry": {
+      "class": "rigid_structural",
+      "credit_permille": 1000
+    },
+    "metal": {
+      "class": "rigid_dynamic",
+      "credit_permille": 1000
+    },
+    "concrete_surface": {
+      "class": "rigid_surface",
+      "credit_permille": 1000
+    },
+    "glass": {
+      "class": "brittle",
+      "credit_permille": 1000
+    },
+    "unknown": {
+      "class": "unknown_rigid",
+      "credit_permille": 0
+    }
+  },
+  "material_policy": "Registered instance/material/proxy, not name or mass alone. Only actual sedan underbody contact, compressible sheet, qualified mass/height, enough measured clearance, actual solver credit and verified approved compressed proxy can nominate compression. No global layer change, no automatic force, no target HP. Actual shape change only after engine confirms safe nonpenetrating swap; preserve wheel/chassis collision against rigid bodies. Rigid crate remains movable/collidable; unknown fails closed to unchanged collision. Group mounted cells by logical module; detached body becomes independent only after genuine separation. One credit per logical episode; physical contacts never dropped by audit cap. Unregistered or unknown materials preserve existing contact; unknown earns no optional material credit. Invalid first observation consumes immutable episode ID to fail closed on conflicting replay. No credit from sustained contact or logical cell renaming.",
+  "vehicle": {
+    "engine_failure_threshold": 0.08,
+    "max_crush": 3.25,
+    "engine_coeff": {
+      "front": 0.3,
+      "rear": 0.045,
+      "side_L": 0.035,
+      "side_R": 0.035
+    },
+    "preterminal_engine_floor": 0.65,
+    "hp_factor_floor": 0.9,
+    "support_factors": {
+      "0": 0,
+      "1": 0,
+      "2": 480,
+      "3": 750,
+      "4": 1000
+    },
+    "steer_factors": {
+      "0": 0,
+      "1": 0,
+      "2": 480,
+      "3": 740,
+      "4": 1000
+    },
+    "brake_factors": {
+      "0": 200,
+      "1": 300,
+      "2": 550,
+      "3": 800,
+      "4": 1000
+    },
+    "boost": {
+      "capacity_ms": 1600,
+      "refill_permille": 500,
+      "cooldown_ms": 1200,
+      "drive_multiplier_permille": 1450,
+      "min_wheels": 3,
+      "max_step_ms": 100
+    },
+    "policy": "Preserve actual failure flags, HP<=0, engine<=.08, >=3 detached wheels. Latch until authorized fresh epoch. No change to existing visual crush scores or damage resolver. Replace inherited power/traction product only after lead approval; one support factor not double penalty. Engine estimate uses existing Yard06 coefficients; side-specific steering via existing alignment is external. Boost finite forward only >=3 actual supported attached wheels, never after latch. No direct velocity, force, HP or resurrection; no damage credit from throttle. Use actual attached/support IDs; no invented support. Preserve actual coasting and later resolved impacts. Actual detached wheel IDs persist within epoch; support contact alone never removes an attachment or repairs one. Engine detach is an explicit terminal condition, glass and door detach alone do not cut motor. Side alignment scales steering by max local side crush, independently of drive. Speed cap is propulsion envelope only, never a forced body velocity. Preserve previous failure threshold; compare prior power product vs proposed factors with actual ordinary-play A/B.",
+    "speed_cap_mps_by_support": {
+      "0": 0,
+      "1": 0,
+      "2": 10,
+      "3": 15,
+      "4": 20
+    },
+    "side_alignment_floor": 0.3,
+    "side_alignment_coeff": 0.18
+  },
+  "structure": {
+    "families": {
+      "yard08.facade_panel": {
+        "material": "masonry",
+        "damaged_j": 150,
+        "fractured_j": 500
+      },
+      "yard08.support_piece": {
+        "material": "masonry",
+        "damaged_j": 300,
+        "fractured_j": 1100
+      },
+      "yard08.ground_patch": {
+        "material": "concrete_surface",
+        "damaged_j": 120,
+        "fractured_j": 420
+      }
+    },
+    "max_modules_sector": 64,
+    "max_support_depth": 8,
+    "max_dynamic_cosmetic": 24,
+    "max_per_fracture": 6,
+    "max_fragment_kg": 12,
+    "settled_ms": 1500,
+    "retire_distance_m": 18,
+    "policy": "Small local building/facade, replaceable surface patch, static walkable substrate retained. Explicit acyclic support graph with registered anchors and any/all support semantics. Impact energy credits only from actual separated module episode; stage candidate is monotonic, actual engine confirmation needed before release/audio. Unsupported dependent can nominate support-loss release, not automatic damage/velocity or collapse of protected anchors/substrate. Actual confirmed fracture and authored eligible fragment IDs only. No universal city fracture. Sector budgets, stable IDs and persistent sparse stage+detached ledger; unloaded sectors do not simulate dynamics, safe cosmetic retirement only; restore stage and support on reload, not replay damage. Protected anchors and continuous static substrate never removed. Persistent sparse stage/energy/accepted episode and confirmation edge ledger must restore before contact admission. Only confirmed structural release IDs authorize actual debris; no invisible replacement of rigid structural fragments with pass-under sheets. Dynamic structural overflow remains mounted or safely represented by engine-approved nonmoving collision, not silently deleted. Restore trusted sparse snapshot before processing subsequent episodes (reference split/replay test); bounded four parents, eight depth, 64 modules. Actual engine persistence and collision proxy reload pending. Keep gameplay-active fragments physical within separate shared sector dynamic cap; overflow defer release, not delete actual collision. Settled distant authorized cosmetic-only debris may retire; structural/functional pieces need separate engine-owned retirement and retained persistent state. Deferred structural fragments are retained mounted and can only retry under explicit engine authorization of the original confirmed edge; rejected cosmetic overflow IDs are consumed to prevent later respawn. Per-release batch max six, including retries. Ledger saturation retains existing collision; no automatic cleanup of structural or functional bodies.",
+    "max_support_parents": 4,
+    "max_seen_fragments": 2048
+  },
+  "launch": {
+    "strength_min_permille": 700,
+    "strength_max_permille": 1350,
+    "mass_min_kg": 8,
+    "mass_max_kg": 180,
+    "nominal_mass_kg": 50,
+    "absolute_impulse_cap_ns": 420,
+    "absolute_work_cap_j": 900,
+    "max_hold_ms": 900,
+    "max_swing_radius_m": 1.1,
+    "landing_stable_ms": 120,
+    "policy": "Matches pinned GP006 draft aggregate budget arithmetic: scaled total = authorized existing heavy impulse * actual ability intensity * strength/1000 * sqrt(total rig mass / reference mass); subtract solver transfer once after min(authorized cap, absolute cap, scaled total). Limit further by remaining work and current total speed. Input nominal_impulse_ns is already heavy budget times authorized intensity, not an extra force. Strength is converted from GP percent to per mille once. Return optional audit envelope only, not a second impulse plan. GP/engine chooses actual direction/constraint tangent, one application identity per activation/target; terminal target may launch, no revive. Swing_L/R are intent aliases, not action IDs; GP006 owns begin, sample, throw_start and release. Finite constraint hold, actual verified samples and tangent, bounded travel/rate/radius, no teleport. Normal grab throw requires actual constraint release and minimum hold, swing release requires actual accumulated travel and recent solver sample. Recovery requires stable actual landing, not elapsed flight time. Ground slam/facade damage only independent resolved contact. Preserve SIM006/007 fair action gates and actual AoE target caps. For each target GP/engine supplies residual activation-wide caps before this target's solver transfer; do not reset across targets. Reference verifies a single target envelope, not a budget allocator; runtime must decrement actual measured transfers across targets in deterministic resolver order. Swing release sample freshness and tangent change <=45 degrees are GP006 draft requirements; last accepted sample/constraint are solver-confirmed. Actual release confirmation and flight identity timeouts remain GP-owned. No SIM force request.",
+    "speed_cap_mps": 8,
+    "max_swing_hold_ms": 1450,
+    "min_swing_radius_m": 0.3,
+    "swing_start_ms": 180,
+    "max_angular_rate_mrad_s": 6500,
+    "max_travel_mrad": 6284,
+    "min_sample_ms": 20,
+    "max_sample_ms": 200,
+    "min_release_travel_mrad": 600,
+    "throw_earliest_ms": 200,
+    "release_extension_ms": 550,
+    "activation_impulse_cap_ns": 420,
+    "activation_work_cap_j": 900,
+    "release_sample_max_age_ms": 200,
+    "max_release_tangent_change_deg": 45,
+    "launch_confirmation_timeout_ms": 250
+  }
+}

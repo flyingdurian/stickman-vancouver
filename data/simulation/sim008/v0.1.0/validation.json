@@ -1,0 +1,4937 @@
+{
+  "result": "PASS",
+  "cases": 77,
+  "expected_fields": 136,
+  "metamorphic_checks": 170,
+  "dependencies_verified": {
+    "sim007": true,
+    "art011": true,
+    "gp005": true,
+    "gp006_draft": true
+  },
+  "detail": [
+    {
+      "id": "cardboard_underbody_crush",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "compression_candidate",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "plastic_underbody_crush",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "compression_candidate",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rigid_crate_never_pass_under",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_rigid_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "masonry_metal_never_pass_under",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2,
+        "credits": [
+          50,
+          50
+        ],
+        "decisions": [
+          "preserve_rigid_contact",
+          "preserve_rigid_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]",
+            "[\"metal\",\"sedan\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_no_actual_contact",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "reject_optional",
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_insufficient_clearance",
+      "result": "PASS",
+      "actual": {
+        "accepted": 3,
+        "credits": [
+          50,
+          50,
+          50
+        ],
+        "decisions": [
+          "preserve_contact",
+          "preserve_contact",
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2",
+            "3"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_mass_and_credit",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2,
+        "credits": [
+          50,
+          1
+        ],
+        "decisions": [
+          "preserve_contact",
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "preserve_contact",
+            "credit_j": 1,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown_registration_fail_closed",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          0
+        ],
+        "decisions": [
+          "reject_optional",
+          "preserve_rigid_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 0,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mounted_group_no_farming",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2,
+        "credits": [
+          50,
+          50
+        ],
+        "decisions": [
+          "preserve_rigid_contact",
+          "reject_optional",
+          "reject_optional",
+          "preserve_rigid_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "1",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2",
+            "3"
+          ],
+          "pairs": [
+            "[\"sedan\",\"wall\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detached_contact_independent",
+      "result": "PASS",
+      "actual": {
+        "accepted": 2,
+        "credits": [
+          50,
+          50
+        ],
+        "decisions": [
+          "preserve_rigid_contact",
+          "reject_optional",
+          "preserve_rigid_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2",
+            "3"
+          ],
+          "pairs": [
+            "[\"sedan\",\"wall\"]",
+            "[\"cell.1\",\"sedan\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "energy_cap_and_invalid",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          80
+        ],
+        "decisions": [
+          "compression_candidate",
+          "reject_optional",
+          "reject_optional"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "compression_candidate",
+            "credit_j": 80,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "3",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1",
+            "2",
+            "3"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stale_epoch",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate",
+          "reject_optional"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "compression_candidate",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "2",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_not_recompress",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "healthy_and_mild_crash",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          745
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 745,
+            "engine": 0.76,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "front_vs_side",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          624,
+          893,
+          893
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          640,
+          640
+        ],
+        "lost": [
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 624,
+            "engine": 0.4,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 893,
+            "engine": 0.93,
+            "support": 4,
+            "steer_permille": 640,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 893,
+            "engine": 0.93,
+            "support": 4,
+            "steer_permille": 640,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_wheel_bilateral",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          750,
+          750
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          740,
+          740
+        ],
+        "lost": [
+          [
+            "wheel_front_L"
+          ],
+          [
+            "wheel_front_R"
+          ]
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 750,
+            "engine": 1,
+            "support": 3,
+            "steer_permille": 740,
+            "brake_permille": 800,
+            "propulsion_speed_cap_mps": 15,
+            "lost_wheels": [
+              "wheel_front_L"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 750,
+            "engine": 1,
+            "support": 3,
+            "steer_permille": 740,
+            "brake_permille": 800,
+            "propulsion_speed_cap_mps": 15,
+            "lost_wheels": [
+              "wheel_front_R"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "two_wheel_limp_boost_off",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          480,
+          -480
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          480,
+          480
+        ],
+        "lost": [
+          [
+            "wheel_front_R",
+            "wheel_rear_L"
+          ],
+          [
+            "wheel_front_L",
+            "wheel_rear_R"
+          ]
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 480,
+            "engine": 1,
+            "support": 2,
+            "steer_permille": 480,
+            "brake_permille": 550,
+            "propulsion_speed_cap_mps": 10,
+            "lost_wheels": [
+              "wheel_front_R",
+              "wheel_rear_L"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": -480,
+            "engine": 1,
+            "support": 2,
+            "steer_permille": 480,
+            "brake_permille": 550,
+            "propulsion_speed_cap_mps": 10,
+            "lost_wheels": [
+              "wheel_front_L",
+              "wheel_rear_R"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "attached_support_intersection",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0
+        ],
+        "terminal": [
+          false
+        ],
+        "boost": [
+          false
+        ],
+        "remaining": [
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          0
+        ],
+        "lost": [
+          [
+            "wheel_rear_R"
+          ]
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 1,
+            "steer_permille": 0,
+            "brake_permille": 300,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [
+              "wheel_rear_R"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_engine_threshold",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          true
+        ],
+        "boost": [
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 0.025,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_wheels_health_flags",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          0,
+          1000,
+          1000,
+          1000
+        ],
+        "lost": [
+          [
+            "wheel_front_R",
+            "wheel_rear_L",
+            "wheel_rear_R"
+          ],
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 1,
+            "steer_permille": 0,
+            "brake_permille": 300,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [
+              "wheel_front_R",
+              "wheel_rear_L",
+              "wheel_rear_R"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "authorized_new_epoch",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0,
+          1000,
+          0
+        ],
+        "terminal": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 200,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "brake_and_no_traction",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "boost_and_exhaustion",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1450,
+          1000
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1400,
+          1300,
+          1200,
+          1100,
+          1000,
+          900,
+          800,
+          700,
+          600,
+          500,
+          400,
+          300,
+          200,
+          100,
+          0,
+          0
+        ],
+        "last_remaining": 0,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 400,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 500,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 600,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 700,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 800,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 900,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1000,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1100,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1200,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1300,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1400,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1500,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1600,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1700,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "boost_recharge_only_released",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          1450,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1450
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "remaining": [
+          1600,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1500,
+          1550,
+          1450
+        ],
+        "last_remaining": 1450,
+        "last_boost": true,
+        "steering": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 200,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 300,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 400,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 500,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 600,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 700,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 800,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 900,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1000,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1100,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1200,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1300,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1400,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 1500,
+            "drive_permille": 1450,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale_tick_and_long_step",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000,
+          1000,
+          0,
+          0,
+          1000
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 1000,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": false
+          },
+          {
+            "t": 1100,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "structural_facade_staged",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "panel:damaged",
+          "panel:fractured"
+        ],
+        "confirmed": [
+          "panel:fractured"
+        ],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"panel\"]"
+            ]
+          },
+          "energy": {
+            "panel": 500
+          },
+          "proposed": {
+            "panel": "fractured"
+          },
+          "actual": {
+            "panel": "fractured"
+          },
+          "released": [],
+          "confirmation_edges": [
+            "e1"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "support_loss_any_all",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "post.L:fractured",
+          "post.R:fractured"
+        ],
+        "confirmed": [
+          "post.L:fractured",
+          "post.R:fractured"
+        ],
+        "unsupported": [
+          "lintel",
+          "panel"
+        ],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"post.L\"]",
+              "[\"npc.launched\",\"post.R\"]"
+            ]
+          },
+          "energy": {
+            "post.L": 1200,
+            "post.R": 1200
+          },
+          "proposed": {
+            "post.L": "fractured",
+            "post.R": "fractured"
+          },
+          "actual": {
+            "post.L": "fractured",
+            "post.R": "fractured"
+          },
+          "released": [],
+          "confirmation_edges": [
+            "e1",
+            "e2"
+          ],
+          "unsupported": [
+            "lintel",
+            "panel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "protected_substrate",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "ground:fractured"
+        ],
+        "confirmed": [
+          "ground:fractured"
+        ],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"substrate\"]",
+              "[\"ground\",\"npc.launched\"]"
+            ]
+          },
+          "energy": {
+            "ground": 500
+          },
+          "proposed": {
+            "ground": "fractured"
+          },
+          "actual": {
+            "ground": "fractured"
+          },
+          "released": [],
+          "confirmation_edges": [
+            "y"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "no_unconfirmed_fracture",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "panel:fractured"
+        ],
+        "confirmed": [],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"panel\"]"
+            ]
+          },
+          "energy": {
+            "panel": 500
+          },
+          "proposed": {
+            "panel": "fractured"
+          },
+          "actual": {},
+          "released": [],
+          "confirmation_edges": [
+            "a"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "no_repeat_structural_credit",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "panel:damaged"
+        ],
+        "confirmed": [],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"panel\"]"
+            ]
+          },
+          "energy": {
+            "panel": 200
+          },
+          "proposed": {
+            "panel": "damaged"
+          },
+          "actual": {},
+          "released": [],
+          "confirmation_edges": [],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "cycle_invalid_graph",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": false
+      }
+    },
+    {
+      "id": "unknown_support_invalid_graph",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": false
+      }
+    },
+    {
+      "id": "support_cannot_release_anchor",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "post.L:fractured"
+        ],
+        "confirmed": [
+          "post.L:fractured"
+        ],
+        "unsupported": [
+          "lintel"
+        ],
+        "released": [
+          "lintel"
+        ],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"post.L\"]"
+            ]
+          },
+          "energy": {
+            "post.L": 1200
+          },
+          "proposed": {
+            "post.L": "fractured"
+          },
+          "actual": {
+            "post.L": "fractured"
+          },
+          "released": [
+            "lintel"
+          ],
+          "confirmation_edges": [
+            "x",
+            "z"
+          ],
+          "unsupported": [
+            "lintel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "launch_mass_scaling",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          202.907,
+          240
+        ],
+        "delta_v": [
+          3.382,
+          2
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 202.907,
+            "delta_v_upper_mps": 3.382,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "2",
+            "remaining_impulse_envelope_ns": 240,
+            "delta_v_upper_mps": 2,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_strength_scaling",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          137.18,
+          309.839
+        ],
+        "delta_v": [
+          2.286,
+          5.164
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 137.18,
+            "delta_v_upper_mps": 2.286,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "2",
+            "remaining_impulse_envelope_ns": 309.839,
+            "delta_v_upper_mps": 5.164,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_remaining_budget",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          0,
+          0
+        ],
+        "delta_v": [
+          0,
+          0
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "2",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_work_budget",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          0,
+          0
+        ],
+        "delta_v": [
+          0,
+          0
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "2",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_duplicate_no_double",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          202.907,
+          0,
+          0
+        ],
+        "delta_v": [
+          3.382,
+          0,
+          0
+        ],
+        "recovery_allowed": [
+          false,
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 202.907,
+            "delta_v_upper_mps": 3.382,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "2",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "3",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_vertical_cap",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          80
+        ],
+        "delta_v": [
+          8
+        ],
+        "recovery_allowed": [
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 80,
+            "delta_v_upper_mps": 8,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_terminal_target_not_revive",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          202.907
+        ],
+        "delta_v": [
+          3.382
+        ],
+        "recovery_allowed": [
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 202.907,
+            "delta_v_upper_mps": 3.382,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "throw_requires_actual_release",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          0,
+          202.907
+        ],
+        "delta_v": [
+          0,
+          3.382
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "2",
+            "remaining_impulse_envelope_ns": 202.907,
+            "delta_v_upper_mps": 3.382,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swing_constraint_lifecycle",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "released",
+          "idle"
+        ],
+        "releases": 1
+      }
+    },
+    {
+      "id": "swing_break_on_obstruction",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "break_candidate"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_timeout_and_escape",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "break_candidate",
+          "held",
+          "break_candidate"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "landing_actual_not_timer",
+      "result": "PASS",
+      "actual": {
+        "recover": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "landing_terminal_no_recover",
+      "result": "PASS",
+      "actual": {
+        "recover": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "launch_stale_id",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          202.907,
+          0
+        ],
+        "delta_v": [
+          3.382,
+          0
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 202.907,
+            "delta_v_upper_mps": 3.382,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "b",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_work_limited_at_speed",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          44.499
+        ],
+        "delta_v": [
+          0.742
+        ],
+        "recovery_allowed": [
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 44.499,
+            "delta_v_upper_mps": 0.742,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_invalid_strength_or_action",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          0,
+          0
+        ],
+        "delta_v": [
+          0,
+          0
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "b",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slam_actual_release",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          0,
+          202.907
+        ],
+        "delta_v": [
+          0,
+          3.382
+        ],
+        "recovery_allowed": [
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "b",
+            "remaining_impulse_envelope_ns": 202.907,
+            "delta_v_upper_mps": 3.382,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swing_reject_unconfirmed_travel",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "held",
+          "sample_rejected",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_rate_and_radius",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "held",
+          "sample_rejected",
+          "sample_rejected",
+          "held"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_constraint_identity",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "break_candidate",
+          "idle"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "sheet_invalid_replay",
+      "result": "PASS",
+      "actual": {
+        "accepted": 0,
+        "credits": [],
+        "decisions": [
+          "reject_optional",
+          "reject_optional"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          },
+          {
+            "id": "1",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": []
+        }
+      }
+    },
+    {
+      "id": "unknown_zero_credit",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          0
+        ],
+        "decisions": [
+          "preserve_rigid_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_rigid_contact",
+            "credit_j": 0,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "terminal_latch_no_boost",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "detached_wheel_no_repair",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          750,
+          750
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          740,
+          740
+        ],
+        "lost": [
+          [
+            "wheel_front_L"
+          ],
+          [
+            "wheel_front_L"
+          ]
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 750,
+            "engine": 1,
+            "support": 3,
+            "steer_permille": 740,
+            "brake_permille": 800,
+            "propulsion_speed_cap_mps": 15,
+            "lost_wheels": [
+              "wheel_front_L"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 750,
+            "engine": 1,
+            "support": 3,
+            "steer_permille": 740,
+            "brake_permille": 800,
+            "propulsion_speed_cap_mps": 15,
+            "lost_wheels": [
+              "wheel_front_L"
+            ],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "engine_detached_terminal",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          0,
+          0
+        ],
+        "terminal": [
+          true,
+          true
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000,
+          1000
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 0,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 0,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_glass_no_motor_cut",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          1000
+        ],
+        "terminal": [
+          false
+        ],
+        "boost": [
+          false
+        ],
+        "remaining": [
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          1000
+        ],
+        "lost": [
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 1000,
+            "engine": 1,
+            "support": 4,
+            "steer_permille": 1000,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "side_alignment_bilateral",
+      "result": "PASS",
+      "actual": {
+        "drive": [
+          930,
+          930
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "boost": [
+          false,
+          false
+        ],
+        "remaining": [
+          1600,
+          1600
+        ],
+        "last_remaining": 1600,
+        "last_boost": false,
+        "steering": [
+          640,
+          640
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "trace": [
+          {
+            "t": 0,
+            "drive_permille": 930,
+            "engine": 0.93,
+            "support": 4,
+            "steer_permille": 640,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          },
+          {
+            "t": 100,
+            "drive_permille": 930,
+            "engine": 0.93,
+            "support": 4,
+            "steer_permille": 640,
+            "brake_permille": 1000,
+            "propulsion_speed_cap_mps": 20,
+            "lost_wheels": [],
+            "coasting_unchanged": true,
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_timer_only_separation",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate",
+          "reject_optional"
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "decision": "compression_candidate",
+            "credit_j": 50,
+            "physics_unchanged": true
+          },
+          {
+            "id": "b",
+            "decision": "reject_optional",
+            "credit_j": 0,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "a",
+            "b"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wrong_material_no_structural_credit",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [],
+        "confirmed": [],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1"
+            ],
+            "pairs": [
+              "[\"panel\",\"sedan\"]"
+            ]
+          },
+          "energy": {},
+          "proposed": {},
+          "actual": {},
+          "released": [],
+          "confirmation_edges": [
+            "a"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "debris_cap_5_edges",
+      "result": "PASS",
+      "actual": {
+        "admitted": 24,
+        "deferred": 0,
+        "suppressed": 16,
+        "active": 24,
+        "retired": [],
+        "released": [
+          "f1.0",
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5",
+          "f2.0",
+          "f2.1",
+          "f2.2",
+          "f2.3",
+          "f2.4",
+          "f2.5",
+          "f3.0",
+          "f3.1",
+          "f3.2",
+          "f3.3",
+          "f3.4",
+          "f3.5",
+          "f4.0",
+          "f4.1",
+          "f4.2",
+          "f4.3",
+          "f4.4",
+          "f4.5"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "f1.0",
+            "f1.1",
+            "f1.2",
+            "f1.3",
+            "f1.4",
+            "f1.5",
+            "f1.6",
+            "f1.7",
+            "f2.0",
+            "f2.1",
+            "f2.2",
+            "f2.3",
+            "f2.4",
+            "f2.5",
+            "f2.6",
+            "f2.7",
+            "f3.0",
+            "f3.1",
+            "f3.2",
+            "f3.3",
+            "f3.4",
+            "f3.5",
+            "f3.6",
+            "f3.7",
+            "f4.0",
+            "f4.1",
+            "f4.2",
+            "f4.3",
+            "f4.4",
+            "f4.5",
+            "f4.6",
+            "f4.7",
+            "f5.0",
+            "f5.1",
+            "f5.2",
+            "f5.3",
+            "f5.4",
+            "f5.5",
+            "f5.6",
+            "f5.7"
+          ],
+          "edges": [
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5"
+          ],
+          "active": [
+            [
+              "f1.0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.5",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f2.0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f2.1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f2.2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f2.3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f2.4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f2.5",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f3.0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f3.1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f3.2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f3.3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f3.4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f3.5",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f4.0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f4.1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f4.2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f4.3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f4.4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f4.5",
+              {
+                "cosmetic": true
+              }
+            ]
+          ],
+          "released": [
+            "f1.0",
+            "f1.1",
+            "f1.2",
+            "f1.3",
+            "f1.4",
+            "f1.5",
+            "f2.0",
+            "f2.1",
+            "f2.2",
+            "f2.3",
+            "f2.4",
+            "f2.5",
+            "f3.0",
+            "f3.1",
+            "f3.2",
+            "f3.3",
+            "f3.4",
+            "f3.5",
+            "f4.0",
+            "f4.1",
+            "f4.2",
+            "f4.3",
+            "f4.4",
+            "f4.5"
+          ],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "structural_overflow_defers",
+      "result": "PASS",
+      "actual": {
+        "admitted": 6,
+        "deferred": 2,
+        "suppressed": 0,
+        "active": 6,
+        "retired": [],
+        "released": [
+          "struct.0",
+          "struct.1",
+          "struct.2",
+          "struct.3",
+          "struct.4",
+          "struct.5"
+        ],
+        "pending": [
+          "struct.6",
+          "struct.7"
+        ],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "struct.0",
+            "struct.1",
+            "struct.2",
+            "struct.3",
+            "struct.4",
+            "struct.5"
+          ],
+          "edges": [
+            "f"
+          ],
+          "active": [
+            [
+              "struct.0",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.1",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.2",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.3",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.4",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.5",
+              {
+                "cosmetic": false
+              }
+            ]
+          ],
+          "released": [
+            "struct.0",
+            "struct.1",
+            "struct.2",
+            "struct.3",
+            "struct.4",
+            "struct.5"
+          ],
+          "retired": [],
+          "pending": [
+            [
+              "struct.6",
+              {
+                "id": "struct.6",
+                "mass_kg": 2,
+                "eligible": true,
+                "cosmetic": false,
+                "edge": "f"
+              }
+            ],
+            [
+              "struct.7",
+              {
+                "id": "struct.7",
+                "mass_kg": 2,
+                "eligible": true,
+                "cosmetic": false,
+                "edge": "f"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "debris_cleanup_preserve_functional",
+      "result": "PASS",
+      "actual": {
+        "admitted": 2,
+        "deferred": 0,
+        "suppressed": 0,
+        "active": 1,
+        "retired": [
+          "dust"
+        ],
+        "released": [
+          "dust",
+          "wheel"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "dust",
+            "wheel"
+          ],
+          "edges": [
+            "f"
+          ],
+          "active": [
+            [
+              "wheel",
+              {
+                "cosmetic": false
+              }
+            ]
+          ],
+          "released": [
+            "dust",
+            "wheel"
+          ],
+          "retired": [
+            "dust"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "debris_no_replay_after_cleanup",
+      "result": "PASS",
+      "actual": {
+        "admitted": 1,
+        "deferred": 0,
+        "suppressed": 1,
+        "active": 0,
+        "retired": [
+          "f.0"
+        ],
+        "released": [
+          "f.0"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "f.0"
+          ],
+          "edges": [
+            "f",
+            "f2"
+          ],
+          "active": [],
+          "released": [
+            "f.0"
+          ],
+          "retired": [
+            "f.0"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "debris_unconfirmed_and_ineligible",
+      "result": "PASS",
+      "actual": {
+        "admitted": 0,
+        "deferred": 0,
+        "suppressed": 1,
+        "active": 0,
+        "retired": [],
+        "released": [],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [],
+          "edges": [
+            "g"
+          ],
+          "active": [],
+          "released": [],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "debris_occupied_and_near",
+      "result": "PASS",
+      "actual": {
+        "admitted": 2,
+        "deferred": 0,
+        "suppressed": 0,
+        "active": 2,
+        "retired": [],
+        "released": [
+          "f.0",
+          "f.1"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "f.0",
+            "f.1"
+          ],
+          "edges": [
+            "f"
+          ],
+          "active": [
+            [
+              "f.0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f.1",
+              {
+                "cosmetic": true
+              }
+            ]
+          ],
+          "released": [
+            "f.0",
+            "f.1"
+          ],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "launch_speed_cap",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          6
+        ],
+        "delta_v": [
+          0.1
+        ],
+        "recovery_allowed": [
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 6,
+            "delta_v_upper_mps": 0.1,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landing_gap_no_fake_dwell",
+      "result": "PASS",
+      "actual": {
+        "recover": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "shared_activation_budget",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          40,
+          0,
+          0
+        ],
+        "delta_v": [
+          0.667,
+          0,
+          0
+        ],
+        "recovery_allowed": [
+          false,
+          false,
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 40,
+            "delta_v_upper_mps": 0.667,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "b",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          },
+          {
+            "id": "c",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "activation_work_exhausted",
+      "result": "PASS",
+      "actual": {
+        "approved": [
+          0
+        ],
+        "delta_v": [
+          0
+        ],
+        "recovery_allowed": [
+          false
+        ],
+        "trace": [
+          {
+            "id": "a",
+            "remaining_impulse_envelope_ns": 0,
+            "delta_v_upper_mps": 0,
+            "force_not_applied": true,
+            "recovery": "actual_landing_required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swing_release_stale_sample",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_release_wrong_tangent",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "swing_release_future_sample",
+      "result": "PASS",
+      "actual": {
+        "states": [
+          "held",
+          "held",
+          "held",
+          "throw_ready",
+          "sample_rejected"
+        ],
+        "releases": 0
+      }
+    },
+    {
+      "id": "deferred_structural_retry",
+      "result": "PASS",
+      "actual": {
+        "admitted": 8,
+        "deferred": 2,
+        "suppressed": 0,
+        "active": 8,
+        "retired": [],
+        "released": [
+          "struct.0",
+          "struct.1",
+          "struct.2",
+          "struct.3",
+          "struct.4",
+          "struct.5",
+          "struct.6",
+          "struct.7"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "struct.0",
+            "struct.1",
+            "struct.2",
+            "struct.3",
+            "struct.4",
+            "struct.5",
+            "struct.6",
+            "struct.7"
+          ],
+          "edges": [
+            "f"
+          ],
+          "active": [
+            [
+              "struct.0",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.1",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.2",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.3",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.4",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.5",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.6",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "struct.7",
+              {
+                "cosmetic": false
+              }
+            ]
+          ],
+          "released": [
+            "struct.0",
+            "struct.1",
+            "struct.2",
+            "struct.3",
+            "struct.4",
+            "struct.5",
+            "struct.6",
+            "struct.7"
+          ],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "suppressed_cosmetic_no_respawn",
+      "result": "PASS",
+      "actual": {
+        "admitted": 6,
+        "deferred": 0,
+        "suppressed": 3,
+        "active": 6,
+        "retired": [],
+        "released": [
+          "f1.0",
+          "f1.1",
+          "f1.2",
+          "f1.3",
+          "f1.4",
+          "f1.5"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "f1.0",
+            "f1.1",
+            "f1.2",
+            "f1.3",
+            "f1.4",
+            "f1.5",
+            "f1.6",
+            "f1.7"
+          ],
+          "edges": [
+            "f1",
+            "new"
+          ],
+          "active": [
+            [
+              "f1.0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "f1.5",
+              {
+                "cosmetic": true
+              }
+            ]
+          ],
+          "released": [
+            "f1.0",
+            "f1.1",
+            "f1.2",
+            "f1.3",
+            "f1.4",
+            "f1.5"
+          ],
+          "retired": [],
+          "pending": []
+        }
+      }
+    }
+  ],
+  "prior_sim007": {
+    "cases": 60,
+    "expected_fields": 123,
+    "metamorphic_checks": 81,
+    "result": "PASS"
+  },
+  "gp006_direct": {
+    "commit": "a842fbb24d4d2eecf188e9ac9163bb2f1806873a",
+    "comparisons": 120,
+    "all_match": true,
+    "rows": [
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 7.2
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 7.2
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 7.2
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 7.2
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0.8
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0.8
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 36
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 36
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0.8
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0.8
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 64
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 40
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0.8
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0.8
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 8,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 70.132
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 70.132
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 3
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 3
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 125.903
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 125.903
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 3
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 3
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 190.969
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 146.854
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 3
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 3
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 30,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 124.035
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 124.035
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 6
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 6
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 202.907
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 178.329
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 6
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 6
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 240
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 178.329
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 6
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 6
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 60,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 200.264
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 200.264
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 12
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 12
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 240
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 207.098
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 12
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 12
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 240
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 207.098
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 12
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 12
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 120,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 240
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 221.315
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 18
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 18
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 700,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 240
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 221.315
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 18
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 18
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1000,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 240
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 0,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 221.315
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 3,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 30
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 18
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 7.9,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 18
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 420,
+        "activation_remaining_work_j": 900,
+        "budget_ns": 0
+      },
+      {
+        "mass_kg": 180,
+        "strength_permille": 1350,
+        "speed_mps": 8,
+        "activation_remaining_impulse_ns": 90,
+        "activation_remaining_work_j": 250,
+        "budget_ns": 0
+      }
+    ]
+  },
+  "execution": "V8 reference functions executed against fetched pinned specialist data and actual GP006 planner. Node CLI wrapper not executed in this session.",
+  "scope": "Synthetic fixtures and arithmetic only. No native runtime or creative acceptance."
+}
