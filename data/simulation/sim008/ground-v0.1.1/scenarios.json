@@ -353,7 +353,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -373,7 +377,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -393,7 +398,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -413,7 +419,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "land",
@@ -480,7 +487,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         },
         {
           "op": "contact",
@@ -500,7 +511,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -520,7 +532,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "probe",
@@ -530,7 +543,8 @@
           "stage": 1,
           "depth_m": 0.065,
           "actual_proxy": true,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         }
       ],
       "expected": {
@@ -591,7 +605,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -611,7 +629,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 15
+          "recorded_credit_j": 15,
+          "manifold_selected": true
         },
         {
           "op": "probe",
@@ -621,7 +640,8 @@
           "stage": 1,
           "depth_m": 0.065,
           "actual_proxy": true,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         }
       ],
       "expected": {
@@ -681,7 +701,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -701,7 +725,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -721,7 +746,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -743,7 +769,8 @@
           "normal_impulse_ns": 9,
           "recorded_credit_j": 27,
           "separated": false,
-          "separation_ms": 200
+          "separation_ms": 200,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -802,7 +829,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -822,7 +853,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -844,7 +876,8 @@
           "normal_impulse_ns": 9,
           "recorded_credit_j": 27,
           "separated": true,
-          "separation_ms": 120
+          "separation_ms": 120,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -874,7 +907,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "release",
@@ -923,7 +957,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -190
         },
         {
           "op": "contact",
@@ -943,7 +981,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -963,7 +1002,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -983,7 +1023,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1003,7 +1044,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -1062,7 +1104,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -1082,7 +1128,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1102,7 +1149,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1122,7 +1170,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1142,7 +1191,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1162,7 +1212,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -1220,7 +1271,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -1240,7 +1295,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 162
+          "recorded_credit_j": 162,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -1298,7 +1354,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -1318,7 +1378,8 @@
           "closing_mps": -6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1338,7 +1399,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 40,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1358,7 +1420,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 28
+          "recorded_credit_j": 28,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1378,7 +1441,8 @@
           "closing_mps": 6,
           "outgoing_mps": 6,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1398,7 +1462,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -1456,7 +1521,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -1476,7 +1545,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 40
+          "recorded_credit_j": 40,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -1496,7 +1566,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -1554,7 +1625,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -1574,7 +1649,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "release",
@@ -1623,7 +1699,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         }
       ],
       "expected": {
@@ -1682,7 +1762,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "land",
@@ -1749,7 +1833,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 800
         }
       ],
       "expected": {
@@ -1808,7 +1896,11 @@
               "mass_kg": 1.5
             }
           ],
-          "terminal_after": true
+          "terminal_after": true,
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "land",
@@ -1875,7 +1967,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         }
       ],
       "expected": {
@@ -1933,7 +2029,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "release",
@@ -1982,7 +2082,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         },
         {
           "op": "release",
@@ -2031,7 +2135,11 @@
               "id": "l3.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2100
         }
       ],
       "expected": {
@@ -2089,7 +2197,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "release",
@@ -2138,7 +2250,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -180
         },
         {
           "op": "release",
@@ -2187,7 +2303,11 @@
               "id": "l3.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -160
         },
         {
           "op": "release",
@@ -2236,7 +2356,11 @@
               "id": "l4.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -140
         },
         {
           "op": "release",
@@ -2285,7 +2409,11 @@
               "id": "l5.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -120
         },
         {
           "op": "release",
@@ -2334,7 +2462,11 @@
               "id": "l6.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -100
         }
       ],
       "expected": {
@@ -2392,7 +2524,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "land",
@@ -2459,7 +2595,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         }
       ],
       "expected": {
@@ -2517,7 +2657,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -2537,7 +2681,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "release",
@@ -2586,7 +2731,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         },
         {
           "op": "contact",
@@ -2606,7 +2755,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -2665,7 +2815,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -2685,7 +2839,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -2705,7 +2860,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -2725,7 +2881,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "land",
@@ -2792,7 +2949,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
         },
         {
           "op": "contact",
@@ -2812,7 +2973,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -2832,7 +2994,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "probe",
@@ -2842,7 +3005,8 @@
           "stage": 1,
           "depth_m": 0.065,
           "actual_proxy": false,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         },
         {
           "op": "probe",
@@ -2852,7 +3016,8 @@
           "stage": 1,
           "depth_m": 0,
           "actual_proxy": true,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         },
         {
           "op": "probe",
@@ -2862,7 +3027,8 @@
           "stage": 1,
           "depth_m": 0.065,
           "actual_proxy": true,
-          "protected_substrate": false
+          "protected_substrate": false,
+          "engine_stage_confirmed": true
         }
       ],
       "expected": {
@@ -2922,7 +3088,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -2942,7 +3112,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -2962,7 +3133,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -2982,7 +3154,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3002,7 +3175,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3022,7 +3196,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3042,7 +3217,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "release",
@@ -3091,7 +3267,11 @@
               "id": "l2.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2800
         },
         {
           "op": "contact",
@@ -3111,7 +3291,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3131,7 +3312,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3151,7 +3333,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3171,7 +3354,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3191,7 +3375,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3211,7 +3396,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "release",
@@ -3260,7 +3446,11 @@
               "id": "l3.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 5800
         },
         {
           "op": "contact",
@@ -3280,7 +3470,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3300,7 +3491,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3320,7 +3512,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3340,7 +3533,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3360,7 +3554,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3380,7 +3575,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         },
         {
           "op": "probe",
@@ -3390,7 +3586,8 @@
           "stage": 2,
           "depth_m": 0.17,
           "actual_proxy": true,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         }
       ],
       "expected": {
@@ -3451,7 +3648,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -3471,7 +3672,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 24
+          "recorded_credit_j": 24,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3491,7 +3693,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 24
+          "recorded_credit_j": 24,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3511,7 +3714,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 24
+          "recorded_credit_j": 24,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3531,7 +3735,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 24
+          "recorded_credit_j": 24,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3551,7 +3756,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 24
+          "recorded_credit_j": 24,
+          "manifold_selected": true
         },
         {
           "op": "probe",
@@ -3561,7 +3767,8 @@
           "stage": 1,
           "depth_m": 0.065,
           "actual_proxy": true,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         }
       ],
       "expected": {
@@ -3621,7 +3828,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -3641,7 +3852,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 23.999
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3661,7 +3873,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 23.999
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3681,7 +3894,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 23.999
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3701,7 +3915,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 23.999
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
         },
         {
           "op": "contact",
@@ -3721,7 +3936,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 23.999
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
         },
         {
           "op": "probe",
@@ -3731,7 +3947,8 @@
           "stage": 1,
           "depth_m": 0.065,
           "actual_proxy": true,
-          "protected_substrate": true
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
         }
       ],
       "expected": {
@@ -3791,7 +4008,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
         },
         {
           "op": "land",
@@ -3820,7 +4041,8 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
@@ -3878,7 +4100,11 @@
               "id": "l1.b5",
               "mass_kg": 1.5
             }
-          ]
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 0,
+          "grab_ms": -200
         },
         {
           "op": "contact",
@@ -3898,12 +4124,608 @@
           "closing_mps": 6,
           "outgoing_mps": 0,
           "normal_impulse_ns": 9,
-          "recorded_credit_j": 27
+          "recorded_credit_j": 27,
+          "manifold_selected": true
         }
       ],
       "expected": {
         "linked_j": 0,
         "releases": 0
+      }
+    },
+    {
+      "id": "release_authoritative_envelope_required",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": false,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "releases": 0,
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "aggregate_work_or_impulse_rejected",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 901,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "release",
+          "t": 10,
+          "epoch": "e1",
+          "launch": "other",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 80,
+          "activation_transferred_ns": 421,
+          "grab_ms": -200
+        }
+      ],
+      "expected": {
+        "releases": 0
+      }
+    },
+    {
+      "id": "earliest_throw_guard",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -199
+        }
+      ],
+      "expected": {
+        "releases": 0
+      }
+    },
+    {
+      "id": "unselected_manifold_rejected",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": false
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "proxy_not_engine_confirmed",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 2000,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 2400,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": false
+        }
+      ],
+      "expected": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 0
       }
     }
   ]

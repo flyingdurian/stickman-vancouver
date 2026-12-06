@@ -1,8 +1,8 @@
 {
   "result": "PASS",
-  "cases": 36,
-  "expected_fields": 56,
-  "replay_checks": 36,
+  "cases": 41,
+  "expected_fields": 64,
+  "replay_checks": 41,
   "planner_comparisons": 18,
   "detail": [
     {
@@ -1275,6 +1275,187 @@
           }
         ]
       }
+    },
+    {
+      "id": "release_authoritative_envelope_required",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aggregate_work_or_impulse_rejected",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "earliest_throw_guard",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "unselected_manifold_rejected",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "proxy_not_engine_confirmed",
+      "actual": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 0,
+        "releases": 2,
+        "accepted_contacts": 5,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 54,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "recovery_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 108,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "execution": "V8 exact pinned sources and GP final planner executed; no native runtime or CLI execution.",
+  "runtime_gate": "HOLD; CI47626995098 failed; ground slam contact and actual initial proxy demonstrated but ground deformation absent. No other gate modified."
 }
