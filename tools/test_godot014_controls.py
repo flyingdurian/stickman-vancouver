@@ -261,7 +261,8 @@ def freeplay_slam8():
   else:hold(["w"],approach);wait_ticks(15)
   contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
   body_n=len(rows("RY08_SLAM_BODY "));env_n=len(rows("RY08_SLAM_ENVELOPE "));grip_n=len(rows("RY07_GRIP_ACQUIRED "));land_n=len(rows("RY08_TARGET_LAND "));recover_n=len(rows("TOYBOX_RECOVERY "));reject_power_n=len(rows("RY08_POWER_REJECT "))
-  for attempt in range(6 if flank else 4):
+  # Whiffs and interrupted grips do not consume the finite target HP budget.
+  for attempt in range(10 if flank else 8):
    if player_hp_now()<=0:break
    target=actor_row("toybox.brace")
    if not target or target[1]<=0:break
@@ -277,13 +278,24 @@ def freeplay_slam8():
     last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
     if not ground_position8("toybox.brace",stance,last,limit=480):
      print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
-   n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
+   n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "));released=len(rows("RY07_GRIP_RELEASE "))
    tap("g")
    try:
     done=wait_power_end("grapple",end)
     if "targets=1" in done and len(rows("RY07_GRIP_ACQUIRED "))>n:
-     wait_ticks(9);slam_end=len(rows("RY07_POWER_END "));tap("k");wait_power_end("slam",slam_end);wait_ticks(12)
-   except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),rows("RY08_POWER_REJECT ")[reject_power_n:][-4:],flush=True)
+     gid=re.search(r"id=(\S+)",rows("RY07_GRIP_ACQUIRED ")[n])[1]
+     def held_status():
+      if any("id="+gid+" " in l for l in rows("RY07_GRIP_RELEASE ")[released:]):return "released"
+      ready=next((l for l in reversed(rows("RY08_HELD_READY ")) if "id="+gid+" " in l),None)
+      if ready and "ready=true" in ready and tick()-int(re.search(r"tick=(\d+)",ready)[1])<=6:return "ready"
+      return None
+     status=wait_for(held_status,timeout=2)
+     if status=="ready":
+      slam_end=len(rows("RY07_POWER_END "));tap("k")
+      wait_for(lambda:next((l for l in rows("RY07_POWER_END ")[slam_end:] if "kind=slam " in l),None) or next((l for l in rows("RY07_GRIP_RELEASE ")[released:] if "id="+gid+" " in l and "reason=slam " not in l),None),timeout=3)
+      wait_ticks(12)
+     print("RY08_GROUND_GRIP_OUTCOME",trial,attempt,gid,status,[l for l in rows("RY07_GRIP_RELEASE ")[released:] if "id="+gid+" " in l],flush=True)
+   except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),rows("RY08_POWER_REJECT ")[reject_power_n:][-4:],rows("RY07_GRIP_RELEASE ")[released:],flush=True)
    if len(rows("RY08_GROUND_STAGE "))>stage_n:
     ids={re.search(r"id=(\S+)",l)[1] for l in rows("RY08_SLAM ")[slam_n:]}
     linked=[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids and "source=ragdoll" in l]
@@ -356,13 +368,20 @@ def ordinary_chain(sequence):
     shot("combo_"+"".join(sequence));return True
  return False
 def power_trial(kind,button,charged=False):
- for attempt in range(4):
-  engage()
-  if attempt:
-   hold(["w"],4*attempt);wait_ticks(12)
+ for attempt in range(9 if kind=="burst" else 4):
+  if kind=="burst" and attempt>=4:
+   reset();tap("f");wait_ticks(6)
+   hold(["w"],(22,28,34,37,41)[attempt-4]);wait_ticks(15)
+   if attempt==8:
+    hold(["a"],5);wait_ticks(6)
+  else:
+   engage()
+   if attempt:
+    hold(["w"],4*attempt);wait_ticks(12)
   before=len(rows("RY07_POWER_COMMIT "))
   contacts=len(rows("RY07_POWER_CONTACT "))
   ends=len(rows("RY07_POWER_END "))
+  burst_audit=len(rows("RY08_BURST_AUDIT "))
   try:
    if charged:
     key("keydown","Shift_L")
@@ -374,6 +393,7 @@ def power_trial(kind,button,charged=False):
    done=wait_for(lambda:rows("RY07_POWER_END ")[-1] if len(rows("RY07_POWER_END "))>ends else None,timeout=7)
    hit=[l for l in rows("RY07_POWER_CONTACT ")[contacts:] if "action="+kind+" " in l]
    print("RY07_POWER_TRIAL",kind,attempt,commit,done,hit,flush=True)
+   if kind=="burst":print("RY08_BURST_TRIAL_AUDIT",attempt,rows("RY08_BURST_AUDIT ")[burst_audit:],flush=True)
    if any(re.search(r"damage=([1-9][0-9]*)",l) for l in hit):
     shot(kind);return True
   except RuntimeError as e:

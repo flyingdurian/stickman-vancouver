@@ -1120,6 +1120,19 @@ func attack_step(dt:float) -> void:
 			q.collision_mask=1
 			q.exclude=[player.get_rid()]
 			var overlaps:=get_world_3d().direct_space_state.intersect_shape(q,64)
+			if trace_mode and tick%3==0:
+				var candidates:Array=[]
+				for a in actors:
+					if a.is_player:
+						continue
+					var overlapped:=false
+					for h in overlaps:
+						if h.collider==a.body:
+							overlapped=true
+					var chest:int=a.sk.find_bone("chest")
+					var point:Vector3=a.sk.global_transform*a.sk.get_bone_global_pose(chest).origin if chest>=0 else Vector3(a.body.position)+Vector3.UP*.85
+					candidates.append({"actor":a.id,"overlap":overlapped,"range":point.distance_to(q.transform.origin),"clear":clear_strike(actors[0],a,point),"posed":not posed_region(a,point,.30).is_empty(),"down":a.down,"terminal":a.terminal})
+				print("RY08_BURST_AUDIT serial=",attack_count," tick=",tick," pos=",player.position," radius=",sphere.radius," overlaps=",overlaps.size()," candidates=",JSON.stringify(candidates))
 			for hit in overlaps:
 				if power_targets.size()>=cap:
 					break
@@ -2056,6 +2069,8 @@ func step_core(dt: float) -> void:
 					var anchor:=live_focus_anchor(actor)
 					if not anchor.is_empty():
 						print("RY06_LIVE_GROUND tick=",tick," target=",actor.id," pos=",anchor.point," range=",anchor.distance," remaining_s=",actor.down," proxy=",anchor.proxy)
+		if not grip_target.is_empty():
+			print("RY08_HELD_READY id=",grip_id," tick=",tick," remaining=",grip_until-tick," ready=",grip_valid() and can_power() and tick<int(grip_until) and tick-grip_start>=ceili(float(gp5.grapple.throw_earliest_ms)*.06) and tick>=int(power_ready.get("slam",0)) and player_stamina>=float(gp5.powers.slam.cost))
 		print("RY08_PLAYER_GRIP_READY tick=",tick," ready=",can_power() and tick>=int(power_ready.get("grapple",0)) and tick>=int(power_ready.get("slam",0)) and player_stamina>=float(gp5.powers.grapple.cost)+float(gp5.powers.slam.cost)," stamina=",player_stamina," facing=",p.facing," stagger=",p.stagger," cooldown=",cooldown)
 		print("FEEL_WALK tick=",tick," pos=",player.position," hp=",player_hp," brace=",actors[1].body.position," brace_hp=",actors[1].hp," wall=",wall_hp," car=",car_hp," hits=",hit_count)
 	if tick % 180 == 0:
@@ -2729,12 +2744,14 @@ func step_npc(a:Dictionary,dt:float) -> void:
 	var before_move:=b.position
 	b.move_and_slide()
 	pose(a,dt,motor.length())
+	if trace_mode and tick%6==0:
+		var active_now:bool=not str(a.get("npc_clip","")).is_empty()
+		var grip_ready:bool=not a.terminal and a.down<=0 and a.blend<=0 and not active_now and tick>=int(a.get("protected_tick",0)) and not (tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and float(a.get("guard_meter",100))>=25)
+		print("RY08_GRIP_READY actor=",a.id," tick=",tick," ready=",grip_ready," down=",a.down," blend=",a.blend," hp=",a.hp," pos=",b.position)
 	if trace_mode and a.aggressive and tick%6==0:
 		var active:bool=committed or not str(a.get("npc_clip","")).is_empty()
 		var actual_m:=planar(b.position-before_move).length()
 		var locked:float=Vector3(a.facing).dot(Vector3(a.get("commit_heading",a.facing))) if active else 1.0
-		var grip_ready:bool=not a.terminal and a.down<=0 and a.blend<=0 and not active and tick>=int(a.get("protected_tick",0)) and not (tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and float(a.get("guard_meter",100))>=25)
-		print("RY08_GRIP_READY actor=",a.id," tick=",tick," ready=",grip_ready," down=",a.down," blend=",a.blend," hp=",a.hp," pos=",b.position)
 		print("RY06_NPC_PROOF actor=",a.id," tier=",tier," tick=",tick," ack=",a.get("npc_serial",0)," state=",state.split(" ")[0]," committed=",active," range=",dist," mobility=",leg_mobility(a)," motor_mps=",motor.length()," recoil_mps=",planar(Vector3(a.knock)).length()," root_m=",root_delta.length()," actual_m=",actual_m," actual_mps=",actual_m/dt," locked_dot=",locked)
 	a.label.text="%s  %d HP • %s%s" % [cfg.label,a.hp,state,(" • PHASE II" if int(a.get("ry07_phase",1))==2 else "")]
 	if trace_mode and tick%30==0:
