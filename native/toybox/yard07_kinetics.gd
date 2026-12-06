@@ -23,8 +23,11 @@ var chain_fixtures:Dictionary={}
 var fixture_pending:Dictionary={}
 var art8:Dictionary={}
 var sim8:Dictionary={}
-var facade8_origin:=Vector3(-6,0,-12.5)
-var ground8_origin:=Vector3(0,0,-5.35)
+var facade8_origin:=Vector3(-6,0,-10.0)
+var facade8_yaw:=PI*.5
+# A real strikeable patch at the ordinary sparring contact zone, not a
+# distant lab target that requires luring an already attacking NPC.
+var ground8_origin:=Vector3(0,0,.25)
 var ground8_body:StaticBody3D
 var ground8_shape:CollisionShape3D
 var ground8_visual:Node3D
@@ -541,6 +544,7 @@ func configure_structure8(manifest:Dictionary,sim:Dictionary,arena:Node3D) -> vo
 	if scene==null:
 		push_error("RY08 facade asset unavailable")
 		return
+	scene.rotation.y=facade8_yaw
 	# Validate all required child names before removing any mounted geometry.
 	for parent in art8.facade.logical_modules:
 		for row in parent.children:
@@ -654,7 +658,7 @@ func setup_ground8(arena:Node3D) -> void:
 	modules["ground8.socket"]={"family":"ground8","origin":ground8_origin,"energy":0.0,"stage":"intact","cells":{}}
 	arena.remove_child(original)
 	original.queue_free()
-	print("RY08_GROUND_READY socket=1.4m substrate_top=-0.24m epoch=",epoch)
+	print("RY08_GROUND_READY socket=1.4m substrate_top=-0.24m epoch=",epoch," origin=",ground8_origin)
 
 func stage_structure8(id:String,state:String) -> void:
 	var m:Dictionary=modules[id]
@@ -674,6 +678,7 @@ func stage_structure8(id:String,state:String) -> void:
 	var scene:=scene8(str(art8.facade.stages[1].path),facade8_origin)
 	if scene==null:
 		return
+	scene.rotation.y=facade8_yaw
 	for id8 in m.cells:
 		var cell:Dictionary=m.cells[id8]
 		if bool(cell.detached):
