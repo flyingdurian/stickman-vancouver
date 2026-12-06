@@ -914,7 +914,8 @@
       "speed_cap_mps": 8,
       "absolute_impulse_cap_Ns": 420,
       "absolute_energy_cap_J": 900
-    }
+    },
+    "launch_confirm_timeout_ms": 250
   },
   "prototype": {
     "blade": {
@@ -937,7 +938,8 @@
     "landing_recovery_ms": 260,
     "one_action_per_takeoff": true,
     "source_knee": "shin_L/R",
-    "flight_never_forces_position": true
+    "flight_never_forces_position": true,
+    "max_contact_age_ms": 1800
   },
   "swing": {
     "hold_max_ms": 1450,
@@ -950,7 +952,9 @@
     "min_sample_ms": 20,
     "max_sample_ms": 200,
     "min_release_travel_mrad": 600,
-    "require_actual_constraint": true
+    "require_actual_constraint": true,
+    "release_sample_max_age_ms": 200,
+    "max_release_tangent_change_deg": 45
   },
   "evadeProfiles": {
     "bob": {
