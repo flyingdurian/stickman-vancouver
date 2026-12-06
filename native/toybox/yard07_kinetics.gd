@@ -471,6 +471,19 @@ func step(now:int) -> void:
 			stage_module(str(e.module),"fractured",point)
 		elif float(m.energy)>=float(threshold.damaged_j) and m.stage=="intact":
 			stage_module(str(e.module),"damaged",point)
+	# Read-only facade transit evidence. Use actual segment centers, stable
+	# launch identity and physics-space positions; never move the ragdoll.
+	if not art8.is_empty() and bool(host.get("trace_mode")) and tick%3==0:
+		for id in sources.keys():
+			if not is_instance_id_valid(int(id)):
+				continue
+			var segment:=instance_from_id(int(id)) as RigidBody3D
+			if not is_instance_valid(segment) or segment.is_queued_for_deletion() or str(segment.get_meta("ry07_source_kind",""))!="ragdoll":
+				continue
+			var launch:=str(segment.get_meta("ry07_launch_id","none"))
+			var pos:=segment.global_position
+			if launch!="none" and absf(pos.x-facade8_origin.x)<=2.5 and absf(pos.z-facade8_origin.z)<=1.5:
+				print("RY08_FACADE_BODY epoch=",epoch," tick=",tick," launch=",launch," body=",id," pos=",pos)
 	for id in sources.keys():
 		if is_instance_id_valid(int(id)):
 			var body:=instance_from_id(int(id)) as RigidBody3D

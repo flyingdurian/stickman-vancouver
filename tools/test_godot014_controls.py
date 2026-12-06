@@ -672,6 +672,111 @@ def freeplay_slam8():
  shot("freeplay_slam")
  return contact_any,dent_any
 
+def character_facade_audit8(ordered,throws,contacts,credits,releases,bodies):
+ # A vehicle-triggered or earlier unrelated release is not character proof.
+ # Require the synchronous accepted ragdoll credit which crosses 500 J to
+ # be the immediate same-parent fracture trigger, and an actual linked
+ # segment transit through that parent's opening, after physical release.
+ def field(line,name):return re.search(r"(?:^| )"+name+r"=(\S+)",line)[1]
+ ids={field(l,"id") for l in throws}
+ contact=any(field(l,"launch") in ids and field(l,"target") in ("facade_f01","facade_f11") and field(l,"source")=="ragdoll" for l in contacts)
+ credit_set=set(credits);release_set=set(releases);body_set=set(bodies)
+ last={};triggers={};released={};before=set();crossed=False
+ for ordinal,l in enumerate(ordered):
+  if l in credit_set and l.startswith("RY08_STRUCTURE_CREDIT "):
+   parent=field(l,"module")
+   if parent not in ("facade_f01","facade_f11"):continue
+   last[parent]=(ordinal,l)
+  elif l in release_set and l.startswith("RY08_FACADE_RELEASE "):
+   parent=field(l,"parent")
+   if parent not in last:continue
+   _,credit=last[parent]
+   launch=field(credit,"launch")
+   # Credit, stage and release are synchronous; match same tick and parent.
+   if launch not in ids or field(credit,"source")!="ragdoll" or field(credit,"tick")!=field(l,"tick"):continue
+   total=float(field(credit,"total_J"));added=float(field(credit,"credit_J"))
+   if total<500 or total-added>=500:continue
+   key=(parent,launch)
+   released.setdefault(key,set()).add(field(l,"child"))
+   if len(released[key])==2:triggers[key]=ordinal
+  elif l in body_set and l.startswith("RY08_FACADE_BODY "):
+   launch=field(l,"launch")
+   if launch not in ids:continue
+   body=field(l,"body");epoch=field(l,"epoch")
+   if launch.split(":")[0]!=epoch:continue
+   x,y,z=tuple(map(float,re.search(r"pos=\(([^)]+)\)",l)[1].split(",")))
+   for parent,lo,hi in (("facade_f01",.01,.85),("facade_f11",.87,1.71)):
+    identity=(parent,launch,body)
+    if abs(z+16.5)<=.48 and lo<=y<=hi:
+     if x>=-5.80:before.add(identity)
+     if x<=-6.20 and identity in before and (parent,launch) in triggers and ordinal>triggers[(parent,launch)]:
+      crossed=True
+ return contact,bool(triggers),crossed
+
+def character_facade8():
+ # Default freeplay only: ordinary M group sparring, navigation, G grip
+ # and G throw. No fixture, target placement, synthetic energy or force.
+ contact_any=False;release_any=False;cross_any=False
+ for trial in range(4):
+  reset();tap("f");wait_ticks(6);tap("m");wait_ticks(6)
+  cn=len(rows("RY07_KINETIC_CONTACT "));cr=len(rows("RY08_STRUCTURE_CREDIT "))
+  rn=len(rows("RY08_FACADE_RELEASE "));bn=len(rows("RY08_FACADE_BODY "));tn=len(rows("RY07_THROW "))
+  # Walk in stages so opponents can pursue inside their existing leash.
+  side=1 if trial%2==0 else -1
+  for x,z in ((-2.5,-4.0),(-3.5,-8.0),(-4.0,-12.0),(-4.9,-16.5+side*.6)):
+   walk_waypoint8(x,z,limit=210);wait_ticks(24)
+   if player_hp_now()<=0:break
+  start=tick()
+  for attempt in range(8):
+   if player_hp_now()<=0 or tick()-start>780:break
+   # Choose nearest living opponent to the opening; all movement remains
+   # ordinary keys and actual grip acquisition remains authoritative.
+   names=("toybox.brace","toybox.rebound","toybox.rare_showboat")
+   candidates=[(name,actor_row(name)) for name in names]
+   candidates=[(name,a) for name,a in candidates if a and a[1]>0]
+   if not candidates:break
+   actor,a=min(candidates,key=lambda q:math.hypot(q[1][0][0]+5.4,q[1][0][2]+16.5))
+   q=a[0]
+   if abs(q[2]+16.5)>.55 or not -5.75<=q[0]<=-4.2:
+    # Lure toward the exterior face, then circle to the east of the NPC.
+    walk_waypoint8(-5.25,-16.5+side*.20,limit=90);wait_ticks(24)
+    q=actor_row(actor)[0]
+   # Approach from east via a lateral waypoint, not through the capsule.
+   walk_waypoint8(q[0]+.9,q[2]+side*.65,limit=75)
+   walk_waypoint8(q[0]+.60,q[2],limit=45)
+   wait_ticks(6)
+   snap=ground_snapshot8(actor)
+   if not snap:continue
+   p,q,facing,ready,ft=snap
+   dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+   print("RY08_CHARACTER_FACADE_APPROACH",trial,attempt,actor,ft,p,q,facing,ready,flush=True)
+   if not ready or not .45<=gap<=.75 or dx>=-.35 or abs(dz)>.35 or abs(q[2]+16.5)>.55:continue
+   if (dx*facing[0]+dz*facing[2])/gap<.75:
+    hold(["d"],2);wait_ticks(6)
+   n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
+   tap("g")
+   try:
+    done=wait_power_end("grapple",end)
+    if "targets=1" not in done or len(rows("RY07_GRIP_ACQUIRED "))<=n:continue
+    gid=re.search(r"id=(\S+)",rows("RY07_GRIP_ACQUIRED ")[n])[1]
+    wait_ticks(9);tap("g")
+    wait_for(lambda:next((l for l in rows("RY07_THROW ")[tn:] if "id="+gid+" " in l),None),timeout=4)
+    wait_ticks(120)
+   except RuntimeError as exc:
+    print("RY08_CHARACTER_FACADE_GRIP",trial,attempt,str(exc),flush=True)
+    wait_ticks(90)
+   sync_log()
+   result=character_facade_audit8(_log_lines,rows("RY07_THROW ")[tn:],rows("RY07_KINETIC_CONTACT ")[cn:],rows("RY08_STRUCTURE_CREDIT ")[cr:],rows("RY08_FACADE_RELEASE ")[rn:],rows("RY08_FACADE_BODY ")[bn:])
+   if result[2]:break
+  wait_ticks(90)
+  sync_log()
+  result=character_facade_audit8(_log_lines,rows("RY07_THROW ")[tn:],rows("RY07_KINETIC_CONTACT ")[cn:],rows("RY08_STRUCTURE_CREDIT ")[cr:],rows("RY08_FACADE_RELEASE ")[rn:],rows("RY08_FACADE_BODY ")[bn:])
+  contact_any=contact_any or result[0];release_any=release_any or result[1];cross_any=cross_any or result[2]
+  print("RY08_CHARACTER_FACADE_TRIAL",trial,result,"throws",rows("RY07_THROW ")[tn:],"credit",[l for l in rows("RY08_STRUCTURE_CREDIT ")[cr:] if "module=facade_" in l],"release",rows("RY08_FACADE_RELEASE ")[rn:],flush=True)
+  shot("character_facade_"+str(trial))
+  if cross_any:break
+ return contact_any,release_any,cross_any
+
 def engage():
  reset()
  tap("f");wait_ticks(6)
@@ -1202,6 +1307,10 @@ try:
   report("freeplay8_plastic_pass_under","sheet_plastic" in passed_sheets)
   report("freeplay8_slam_ground_contact",contact)
   report("freeplay8_ground_dent_confirmed",dent)
+  char_contact,char_release,char_transit=character_facade8()
+  report("freeplay8_character_facade_contact",char_contact)
+  report("freeplay8_character_facade_release",char_release)
+  report("freeplay8_character_facade_transit",char_transit)
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -1221,5 +1330,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=70 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
+expected=73 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)
