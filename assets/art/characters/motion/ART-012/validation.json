@@ -1,0 +1,1359 @@
+{
+  "request_id": "ART-012",
+  "passed": 154,
+  "total": 154,
+  "failed": [],
+  "total_frames": 722,
+  "interpolation_midpoints": 697,
+  "clips": 25,
+  "max_reference_support_drift_mm": 0.0002172,
+  "max_midpoint_support_drift_mm": 8.250036,
+  "max_ik_target_clamp_mm": 28.8569557,
+  "tests": [
+    {
+      "name": "canonical rig dimensions",
+      "passed": true,
+      "detail": {
+        "joints": 18
+      }
+    },
+    {
+      "name": "high_kick_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 33
+      }
+    },
+    {
+      "name": "high_kick_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "high_kick_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.81
+      }
+    },
+    {
+      "name": "high_kick_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001542,
+        "interpolated_midpoints_mm": 1.4923272,
+        "limit": 35
+      }
+    },
+    {
+      "name": "high_kick_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0,
+        "interpolated_midpoints_mm": 0,
+        "limit": 35
+      }
+    },
+    {
+      "name": "high_kick_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.24,
+        "contact_peak": 0.29,
+        "contact_end": 0.35,
+        "follow_through": 0.35,
+        "recovery_start": 0.43,
+        "chain_open": 0.73,
+        "ready": 0.81
+      }
+    },
+    {
+      "name": "high_kick_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "foot_L",
+        "peak_m": [
+          -0.04,
+          1.14,
+          0.62,
+          0.0446516,
+          1.161823,
+          0.6685578
+        ]
+      }
+    },
+    {
+      "name": "high_kick_L: measured snap and recoil",
+      "passed": true,
+      "detail": {
+        "extension_permille": 992,
+        "extension_ms": 110,
+        "chamber_extension_permille": 448,
+        "retraction_permille": 336,
+        "source": "foot",
+        "retraction_confirmed": true,
+        "authorized": false
+      }
+    },
+    {
+      "name": "jump_punch_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 22
+      }
+    },
+    {
+      "name": "jump_punch_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "jump_punch_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.52
+      }
+    },
+    {
+      "name": "jump_punch_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.1,
+        "contact_peak": 0.17,
+        "contact_end": 0.24,
+        "follow_through": 0.24,
+        "recovery_start": 0.3,
+        "chain_open": 0.44,
+        "ready": 0.52
+      }
+    },
+    {
+      "name": "jump_punch_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_L",
+        "peak_m": [
+          0.0929737,
+          1.2241971,
+          0.4618894,
+          0.0929737,
+          1.2241971,
+          0.5068894
+        ]
+      }
+    },
+    {
+      "name": "jump_punch_L: external airborne root",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "jump_kick_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 24
+      }
+    },
+    {
+      "name": "jump_kick_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "jump_kick_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.62
+      }
+    },
+    {
+      "name": "jump_kick_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.14,
+        "contact_peak": 0.22,
+        "contact_end": 0.3,
+        "follow_through": 0.3,
+        "recovery_start": 0.42,
+        "chain_open": 0.54,
+        "ready": 0.62
+      }
+    },
+    {
+      "name": "jump_kick_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "foot_L",
+        "peak_m": [
+          0.08,
+          1,
+          0.64,
+          0.08,
+          1.0247404,
+          0.7368913
+        ]
+      }
+    },
+    {
+      "name": "jump_kick_L: external airborne root",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "flying_knee_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 29
+      }
+    },
+    {
+      "name": "flying_knee_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "flying_knee_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.7
+      }
+    },
+    {
+      "name": "flying_knee_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.12,
+        "contact_peak": 0.19,
+        "contact_end": 0.26,
+        "follow_through": 0.26,
+        "recovery_start": 0.43,
+        "chain_open": 0.62,
+        "ready": 0.7
+      }
+    },
+    {
+      "name": "flying_knee_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "shin_L",
+        "peak_m": [
+          0.1383433,
+          0.8585435,
+          0.3763034,
+          0.1383433,
+          0.8585435,
+          0.3763034
+        ]
+      }
+    },
+    {
+      "name": "flying_knee_L: external airborne root",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "spin_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 40
+      }
+    },
+    {
+      "name": "spin_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "spin_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 1.05
+      }
+    },
+    {
+      "name": "spin_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001133,
+        "interpolated_midpoints_mm": 2.2486681,
+        "limit": 35
+      }
+    },
+    {
+      "name": "spin_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.3,
+        "contact_peak": 0.46,
+        "contact_end": 0.62,
+        "follow_through": 0.62,
+        "recovery_start": 0.77,
+        "chain_open": 0.97,
+        "ready": 1.05
+      }
+    },
+    {
+      "name": "spin_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "foot_L",
+        "peak_m": [
+          0.5132789,
+          0.95,
+          -0.3568541,
+          0.6010187,
+          0.9649438,
+          -0.4024436
+        ]
+      }
+    },
+    {
+      "name": "burst_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 45
+      }
+    },
+    {
+      "name": "burst_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "burst_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 1.25
+      }
+    },
+    {
+      "name": "burst_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001189,
+        "interpolated_midpoints_mm": 1.0280267,
+        "limit": 35
+      }
+    },
+    {
+      "name": "burst_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001619,
+        "interpolated_midpoints_mm": 1.0575242,
+        "limit": 35
+      }
+    },
+    {
+      "name": "burst_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.45,
+        "contact_peak": 0.51,
+        "contact_end": 0.54,
+        "follow_through": 0.54,
+        "recovery_start": 0.73,
+        "chain_open": 1.17,
+        "ready": 1.25
+      }
+    },
+    {
+      "name": "burst_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_L",
+        "peak_m": [
+          0.3,
+          1.19,
+          0.45,
+          0.3,
+          1.19,
+          0.495
+        ]
+      }
+    },
+    {
+      "name": "throw_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 35
+      }
+    },
+    {
+      "name": "throw_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "throw_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.9
+      }
+    },
+    {
+      "name": "throw_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001454,
+        "interpolated_midpoints_mm": 3.7632021,
+        "limit": 35
+      }
+    },
+    {
+      "name": "throw_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001736,
+        "interpolated_midpoints_mm": 2.9965498,
+        "limit": 35
+      }
+    },
+    {
+      "name": "throw_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.25,
+        "contact_peak": 0.33,
+        "contact_end": 0.42,
+        "follow_through": 0.42,
+        "recovery_start": 0.58,
+        "chain_open": 0.82,
+        "ready": 0.9,
+        "release_intent": 0.33
+      }
+    },
+    {
+      "name": "throw_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_L",
+        "peak_m": [
+          0.1205328,
+          1.2765033,
+          0.4383969,
+          0.1205328,
+          1.2765033,
+          0.4833969
+        ]
+      }
+    },
+    {
+      "name": "slam_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 36
+      }
+    },
+    {
+      "name": "slam_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "slam_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.93
+      }
+    },
+    {
+      "name": "slam_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001357,
+        "interpolated_midpoints_mm": 4.8292655,
+        "limit": 35
+      }
+    },
+    {
+      "name": "slam_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001712,
+        "interpolated_midpoints_mm": 5.1081355,
+        "limit": 35
+      }
+    },
+    {
+      "name": "slam_L: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.28,
+        "contact_peak": 0.36,
+        "contact_end": 0.43,
+        "follow_through": 0.43,
+        "recovery_start": 0.55,
+        "chain_open": 0.85,
+        "ready": 0.93,
+        "release_intent": 0.36
+      }
+    },
+    {
+      "name": "slam_L: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_L",
+        "peak_m": [
+          0.18,
+          0.72,
+          0.43,
+          0.18,
+          0.72,
+          0.475
+        ]
+      }
+    },
+    {
+      "name": "swing_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 41
+      }
+    },
+    {
+      "name": "swing_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "swing_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 1.2
+      }
+    },
+    {
+      "name": "swing_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.000198,
+        "interpolated_midpoints_mm": 3.275944,
+        "limit": 35
+      }
+    },
+    {
+      "name": "swing_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001824,
+        "interpolated_midpoints_mm": 3.315401,
+        "limit": 35
+      }
+    },
+    {
+      "name": "swing_L: seamless phase endpoints",
+      "passed": true,
+      "detail": {
+        "delta": 1.3643833007837003e-7
+      }
+    },
+    {
+      "name": "high_kick_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 33
+      }
+    },
+    {
+      "name": "high_kick_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "high_kick_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.81
+      }
+    },
+    {
+      "name": "high_kick_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001371,
+        "interpolated_midpoints_mm": 0.7771566,
+        "limit": 35
+      }
+    },
+    {
+      "name": "high_kick_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0,
+        "interpolated_midpoints_mm": 0,
+        "limit": 35
+      }
+    },
+    {
+      "name": "high_kick_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.24,
+        "contact_peak": 0.29,
+        "contact_end": 0.35,
+        "follow_through": 0.35,
+        "recovery_start": 0.43,
+        "chain_open": 0.73,
+        "ready": 0.81
+      }
+    },
+    {
+      "name": "high_kick_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "foot_R",
+        "peak_m": [
+          0.04,
+          1.14,
+          0.62,
+          -0.0446516,
+          1.161823,
+          0.6685578
+        ]
+      }
+    },
+    {
+      "name": "high_kick_R: measured snap and recoil",
+      "passed": true,
+      "detail": {
+        "extension_permille": 992,
+        "extension_ms": 110,
+        "chamber_extension_permille": 448,
+        "retraction_permille": 336,
+        "source": "foot",
+        "retraction_confirmed": true,
+        "authorized": false
+      }
+    },
+    {
+      "name": "jump_punch_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 22
+      }
+    },
+    {
+      "name": "jump_punch_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "jump_punch_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.52
+      }
+    },
+    {
+      "name": "jump_punch_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.1,
+        "contact_peak": 0.17,
+        "contact_end": 0.24,
+        "follow_through": 0.24,
+        "recovery_start": 0.3,
+        "chain_open": 0.44,
+        "ready": 0.52
+      }
+    },
+    {
+      "name": "jump_punch_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_R",
+        "peak_m": [
+          -0.0929737,
+          1.2241971,
+          0.4618894,
+          -0.0929737,
+          1.2241971,
+          0.5068894
+        ]
+      }
+    },
+    {
+      "name": "jump_punch_R: external airborne root",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "jump_kick_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 24
+      }
+    },
+    {
+      "name": "jump_kick_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "jump_kick_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.62
+      }
+    },
+    {
+      "name": "jump_kick_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.14,
+        "contact_peak": 0.22,
+        "contact_end": 0.3,
+        "follow_through": 0.3,
+        "recovery_start": 0.42,
+        "chain_open": 0.54,
+        "ready": 0.62
+      }
+    },
+    {
+      "name": "jump_kick_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "foot_R",
+        "peak_m": [
+          -0.08,
+          1,
+          0.64,
+          -0.08,
+          1.0247404,
+          0.7368913
+        ]
+      }
+    },
+    {
+      "name": "jump_kick_R: external airborne root",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "flying_knee_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 29
+      }
+    },
+    {
+      "name": "flying_knee_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "flying_knee_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.7
+      }
+    },
+    {
+      "name": "flying_knee_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.12,
+        "contact_peak": 0.19,
+        "contact_end": 0.26,
+        "follow_through": 0.26,
+        "recovery_start": 0.43,
+        "chain_open": 0.62,
+        "ready": 0.7
+      }
+    },
+    {
+      "name": "flying_knee_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "shin_R",
+        "peak_m": [
+          -0.1383433,
+          0.8585435,
+          0.3763034,
+          -0.1383433,
+          0.8585435,
+          0.3763034
+        ]
+      }
+    },
+    {
+      "name": "flying_knee_R: external airborne root",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "spin_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 40
+      }
+    },
+    {
+      "name": "spin_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "spin_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 1.05
+      }
+    },
+    {
+      "name": "spin_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001324,
+        "interpolated_midpoints_mm": 2.2415453,
+        "limit": 35
+      }
+    },
+    {
+      "name": "spin_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.3,
+        "contact_peak": 0.46,
+        "contact_end": 0.62,
+        "follow_through": 0.62,
+        "recovery_start": 0.77,
+        "chain_open": 0.97,
+        "ready": 1.05
+      }
+    },
+    {
+      "name": "spin_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "foot_R",
+        "peak_m": [
+          -0.5132789,
+          0.95,
+          -0.3568541,
+          -0.6010187,
+          0.9649438,
+          -0.4024436
+        ]
+      }
+    },
+    {
+      "name": "burst_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 45
+      }
+    },
+    {
+      "name": "burst_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "burst_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 1.25
+      }
+    },
+    {
+      "name": "burst_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001189,
+        "interpolated_midpoints_mm": 1.0280267,
+        "limit": 35
+      }
+    },
+    {
+      "name": "burst_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001619,
+        "interpolated_midpoints_mm": 1.0575242,
+        "limit": 35
+      }
+    },
+    {
+      "name": "burst_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.45,
+        "contact_peak": 0.51,
+        "contact_end": 0.54,
+        "follow_through": 0.54,
+        "recovery_start": 0.73,
+        "chain_open": 1.17,
+        "ready": 1.25
+      }
+    },
+    {
+      "name": "burst_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_R",
+        "peak_m": [
+          -0.3,
+          1.19,
+          0.45,
+          -0.3,
+          1.19,
+          0.495
+        ]
+      }
+    },
+    {
+      "name": "throw_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 35
+      }
+    },
+    {
+      "name": "throw_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "throw_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.9
+      }
+    },
+    {
+      "name": "throw_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001752,
+        "interpolated_midpoints_mm": 2.7946465,
+        "limit": 35
+      }
+    },
+    {
+      "name": "throw_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001678,
+        "interpolated_midpoints_mm": 2.7028096,
+        "limit": 35
+      }
+    },
+    {
+      "name": "throw_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.25,
+        "contact_peak": 0.33,
+        "contact_end": 0.42,
+        "follow_through": 0.42,
+        "recovery_start": 0.58,
+        "chain_open": 0.82,
+        "ready": 0.9,
+        "release_intent": 0.33
+      }
+    },
+    {
+      "name": "throw_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_R",
+        "peak_m": [
+          -0.1205328,
+          1.2765033,
+          0.4383969,
+          -0.1205328,
+          1.2765033,
+          0.4833969
+        ]
+      }
+    },
+    {
+      "name": "slam_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 36
+      }
+    },
+    {
+      "name": "slam_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "slam_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.93
+      }
+    },
+    {
+      "name": "slam_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001357,
+        "interpolated_midpoints_mm": 4.8292655,
+        "limit": 35
+      }
+    },
+    {
+      "name": "slam_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001712,
+        "interpolated_midpoints_mm": 5.1081355,
+        "limit": 35
+      }
+    },
+    {
+      "name": "slam_R: ordered contact/recovery markers",
+      "passed": true,
+      "detail": {
+        "anticipation_start": 0,
+        "contact_start": 0.28,
+        "contact_peak": 0.36,
+        "contact_end": 0.43,
+        "follow_through": 0.43,
+        "recovery_start": 0.55,
+        "chain_open": 0.85,
+        "ready": 0.93,
+        "release_intent": 0.36
+      }
+    },
+    {
+      "name": "slam_R: serialized-FK contact source",
+      "passed": true,
+      "detail": {
+        "joint": "hand_R",
+        "peak_m": [
+          -0.18,
+          0.72,
+          0.43,
+          -0.18,
+          0.72,
+          0.475
+        ]
+      }
+    },
+    {
+      "name": "swing_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 41
+      }
+    },
+    {
+      "name": "swing_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "swing_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 1.2
+      }
+    },
+    {
+      "name": "swing_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001927,
+        "interpolated_midpoints_mm": 3.3069061,
+        "limit": 35
+      }
+    },
+    {
+      "name": "swing_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001483,
+        "interpolated_midpoints_mm": 3.2715612,
+        "limit": 35
+      }
+    },
+    {
+      "name": "swing_R: seamless phase endpoints",
+      "passed": true,
+      "detail": {
+        "delta": 1.3643833007837003e-7
+      }
+    },
+    {
+      "name": "weave_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 18
+      }
+    },
+    {
+      "name": "weave_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "weave_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.36
+      }
+    },
+    {
+      "name": "weave_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001232,
+        "interpolated_midpoints_mm": 2.9817206,
+        "limit": 35
+      }
+    },
+    {
+      "name": "weave_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0000899,
+        "interpolated_midpoints_mm": 2.3389224,
+        "limit": 35
+      }
+    },
+    {
+      "name": "weave_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 18
+      }
+    },
+    {
+      "name": "weave_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "weave_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.36
+      }
+    },
+    {
+      "name": "weave_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001533,
+        "interpolated_midpoints_mm": 3.1718404,
+        "limit": 35
+      }
+    },
+    {
+      "name": "weave_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0000887,
+        "interpolated_midpoints_mm": 2.229748,
+        "limit": 35
+      }
+    },
+    {
+      "name": "sidestep_L: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 16
+      }
+    },
+    {
+      "name": "sidestep_L: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sidestep_L: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.36
+      }
+    },
+    {
+      "name": "sidestep_L: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0002172,
+        "interpolated_midpoints_mm": 7.719318,
+        "limit": 35
+      }
+    },
+    {
+      "name": "sidestep_L: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.000135,
+        "interpolated_midpoints_mm": 6.5765616,
+        "limit": 35
+      }
+    },
+    {
+      "name": "sidestep_R: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 16
+      }
+    },
+    {
+      "name": "sidestep_R: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sidestep_R: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.36
+      }
+    },
+    {
+      "name": "sidestep_R: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001633,
+        "interpolated_midpoints_mm": 8.250036,
+        "limit": 35
+      }
+    },
+    {
+      "name": "sidestep_R: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001098,
+        "interpolated_midpoints_mm": 6.2327066,
+        "limit": 35
+      }
+    },
+    {
+      "name": "evade_back: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 17
+      }
+    },
+    {
+      "name": "evade_back: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "evade_back: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.36
+      }
+    },
+    {
+      "name": "evade_back: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001933,
+        "interpolated_midpoints_mm": 4.4263889,
+        "limit": 35
+      }
+    },
+    {
+      "name": "evade_back: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0000812,
+        "interpolated_midpoints_mm": 3.412801,
+        "limit": 35
+      }
+    },
+    {
+      "name": "bob: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 15
+      }
+    },
+    {
+      "name": "bob: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "bob: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.36
+      }
+    },
+    {
+      "name": "bob: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0000987,
+        "interpolated_midpoints_mm": 4.1321996,
+        "limit": 35
+      }
+    },
+    {
+      "name": "bob: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.000091,
+        "interpolated_midpoints_mm": 4.2174457,
+        "limit": 35
+      }
+    },
+    {
+      "name": "air_land_recover: normalized finite joints",
+      "passed": true,
+      "detail": {
+        "frames": 12
+      }
+    },
+    {
+      "name": "air_land_recover: root fixed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "air_land_recover: strictly ordered timestamps",
+      "passed": true,
+      "detail": {
+        "duration": 0.26
+      }
+    },
+    {
+      "name": "air_land_recover: foot_L anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0000945,
+        "interpolated_midpoints_mm": 0.8495518,
+        "limit": 35
+      }
+    },
+    {
+      "name": "air_land_recover: foot_R anchor drift",
+      "passed": true,
+      "detail": {
+        "samples_mm": 0.0001515,
+        "interpolated_midpoints_mm": 0.9979944,
+        "limit": 35
+      }
+    }
+  ],
+  "scope": "offline sampled FK and interpolated midpoints; no full mesh penetration, engine import, gameplay or creative validation"
+}

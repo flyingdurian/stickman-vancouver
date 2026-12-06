@@ -1,0 +1,7208 @@
+{
+  "result": "PASS",
+  "cases": 54,
+  "expected_fields": 87,
+  "metamorphic_checks": 104,
+  "dependencies_verified": {
+    "sim005": true,
+    "gp003": true,
+    "gp004_draft": true
+  },
+  "detail": [
+    {
+      "id": "approach_brake_plant",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "approach",
+          "brake",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "approach",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "outside_preferred_reach"
+          },
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "await_support_and_low_speed"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "reach_no_bonus",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "approach",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "approach",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "outside_preferred_reach"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "outside_preferred_reach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spacing_hysteresis",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "retreat",
+          "hold",
+          "plant"
+        ],
+        "actions": [
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "retreat",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "too_close"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "too_close"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample_gap_resets_plant",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.501",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "support_missing",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "brake",
+          "brake",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "await_support_and_low_speed"
+          },
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "await_support_and_low_speed"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "speed_interrupts_plant",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "brake",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "await_support_and_low_speed"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "turn_before_plant",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "turn",
+          "hold",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "turn",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "free_facing"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "free_facing"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_option_no_attack",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold",
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          }
+        ]
+      }
+    },
+    {
+      "id": "injured_limb_option",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_R"
+        ],
+        "motion": [
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_R",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "moving_target_no_attack",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "approach",
+          "approach"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "approach",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "outside_preferred_reach"
+          },
+          {
+            "intent": "approach",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "outside_preferred_reach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "commitment_no_glide",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "plant"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_windup",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_active",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_recovery",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "minimum_clip_commitment",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 20,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "request_pending_timeout",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "hold",
+          "plant"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "pending_ack"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "denied_request",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "plant"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "late_ack_ignored",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_overrides_commitment",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          null,
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": true,
+            "target": null,
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "terminal"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": true,
+            "target": null,
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "terminal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ragdoll_continuity",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "hold",
+          "hold",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "physical_gate"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "physical_gate"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.601",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "expiry_on_recovery",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold",
+          "disengage"
+        ],
+        "actions": [
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          true
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          null
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "physical_gate"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "physical_gate"
+          },
+          {
+            "intent": "disengage",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": null,
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "grievance_expired"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_target",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          true
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          null
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": null,
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "idle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duelist_circle",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "circle",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "circle",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot",
+            "side": "right"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "high_kick_deliberate",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          "high_kick_R"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "high_kick_R",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "high_kick_bad_timing",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          }
+        ]
+      }
+    },
+    {
+      "id": "high_kick_grounded_rejected",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          true
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grounded_explicit_option",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          "grounded_foot_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "grounded_foot_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "grounded_not_standing",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          true
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          }
+        ]
+      }
+    },
+    {
+      "id": "low_stamina",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          true
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delayed_threat",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "actions": [
+          null,
+          null,
+          "guard_L"
+        ],
+        "motion": [
+          true,
+          true,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          45
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          },
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.281",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "occluded_future_input",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "one_cue_only",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "guard",
+          "hold"
+        ],
+        "actions": [
+          "guard_L",
+          null
+        ],
+        "motion": [
+          false,
+          true
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          45,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed_patterns",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          true
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          1
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 1,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pattern_adaptation",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "guard"
+        ],
+        "actions": [
+          "guard_L"
+        ],
+        "motion": [
+          false
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          3
+        ],
+        "defense_chance": [
+          65
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.601",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 3,
+            "defense_chance": 65,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "protected_counter_plant",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          true
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": true,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "protected_too_slow",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          "high_kick_R"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "high_kick_R",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "normal_recovery_counter",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "pending_ack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visible_counter_opening",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          true
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.501",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": true,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate_step",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "hold",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": true,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "stale"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "target_switch_replant",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "other.fixture",
+          "other.fixture",
+          "other.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "other.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "other.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "other.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "blocked_retreat_and_lost_visibility",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "motion": [
+          true,
+          true
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_local_visibility"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "too_close"
+          }
+        ]
+      }
+    },
+    {
+      "id": "brake_before_band",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "brake",
+          "brake",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "brake_before_band"
+          },
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "brake_before_band"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown_phase_fail_closed",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "physical_or_unknown_phase_gate"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "physical_or_unknown_phase_gate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid_distance",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          false
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          0
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "invalid_snapshot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "high_kick_exposure",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "plant"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          "high_kick_R",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "high_kick_R",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_windup",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_active",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_recovery",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "late_authored_recovery",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "plant"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_windup",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_recovery",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "target_switch_during_commitment",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "hold",
+          "hold"
+        ],
+        "actions": [
+          null,
+          null,
+          "light_L",
+          null,
+          null,
+          null,
+          null
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "other.fixture",
+          "other.fixture",
+          "other.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_windup",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "other.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_active",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "other.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_recovery",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "other.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guard_side_authorized",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "guard"
+        ],
+        "actions": [
+          "guard_R"
+        ],
+        "motion": [
+          false
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 1,
+        "trace": [
+          {
+            "intent": "guard",
+            "action_id": "guard_R",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "evade_side_clearance",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold"
+        ],
+        "actions": [
+          null
+        ],
+        "motion": [
+          true
+        ],
+        "openings": [
+          false
+        ],
+        "terminal": [
+          false
+        ],
+        "targets": [
+          "player.fixture"
+        ],
+        "counter": [
+          false
+        ],
+        "patterns": [
+          0
+        ],
+        "defense_chance": [
+          45
+        ],
+        "defense_tokens_used": [
+          0
+        ],
+        "rejected": [
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "no_attack_slot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense_exposure",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "guard",
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "actions": [
+          "guard_L",
+          null,
+          null,
+          "guard_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          45,
+          0,
+          0,
+          45
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 2,
+        "trace": [
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.1121",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 1,
+            "reason": "defense_commitment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "group_active_lease",
+      "result": "PASS",
+      "actual": {
+        "owners": [
+          "a",
+          "b"
+        ],
+        "grants": [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [],
+          [
+            "b"
+          ]
+        ],
+        "conflicts": 0,
+        "max_concurrent": 1
+      }
+    },
+    {
+      "id": "group_conflict_fail_closed",
+      "result": "PASS",
+      "actual": {
+        "owners": [],
+        "grants": [
+          [],
+          [
+            "a"
+          ],
+          []
+        ],
+        "conflicts": 1,
+        "max_concurrent": 1
+      }
+    },
+    {
+      "id": "rolling_defense_budget",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "guard",
+          "guard",
+          "hold",
+          "hold",
+          "guard"
+        ],
+        "actions": [
+          "guard_L",
+          "guard_L",
+          null,
+          null,
+          "guard_L"
+        ],
+        "motion": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          45,
+          45,
+          45,
+          45,
+          45
+        ],
+        "defense_tokens_used": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 3,
+        "trace": [
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          },
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.1201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 1,
+            "reason": "defense_commitment"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 2,
+            "reason": "no_attack_slot"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 1,
+            "reason": "no_attack_slot"
+          },
+          {
+            "intent": "guard",
+            "action_id": "guard_L",
+            "request_id": "npc.fixture.epoch.fixture.4101",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 45,
+            "defense_tokens_used": 0,
+            "reason": "defense_commitment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "feint_commitment",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "feint",
+          "hold",
+          "hold",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "feint",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "feint_commitment"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.1281",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "root_lateral_and_drift",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "hold",
+          "brake",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          "light_L"
+        ],
+        "motion": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "brake",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "await_support_and_low_speed"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "light_L",
+            "request_id": "npc.fixture.epoch.fixture.401",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "high_frequency_cap",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "plant",
+          "attack",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "hold",
+          "plant",
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          null,
+          "high_kick_R",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "high_kick_R"
+        ],
+        "motion": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "high_kick_R",
+            "request_id": "npc.fixture.epoch.fixture.301",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_windup",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "authored_recovery",
+            "frozen_heading_mdeg": 0
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": true,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "ordinary_exposure"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "hold",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": true,
+            "turn_allowed": true,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "no_authorized_option"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "high_kick_R",
+            "request_id": "npc.fixture.epoch.fixture.6651",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "paddle_authorized_option",
+      "result": "PASS",
+      "actual": {
+        "intents": [
+          "plant",
+          "plant",
+          "attack"
+        ],
+        "actions": [
+          null,
+          null,
+          "heavy_R"
+        ],
+        "motion": [
+          false,
+          false,
+          false
+        ],
+        "openings": [
+          false,
+          false,
+          false
+        ],
+        "terminal": [
+          false,
+          false,
+          false
+        ],
+        "targets": [
+          "player.fixture",
+          "player.fixture",
+          "player.fixture"
+        ],
+        "counter": [
+          false,
+          false,
+          false
+        ],
+        "patterns": [
+          0,
+          0,
+          0
+        ],
+        "defense_chance": [
+          0,
+          0,
+          0
+        ],
+        "defense_tokens_used": [
+          0,
+          0,
+          0
+        ],
+        "rejected": [
+          false,
+          false,
+          false
+        ],
+        "defenses": 0,
+        "trace": [
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "plant",
+            "action_id": null,
+            "request_id": null,
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "support_dwell"
+          },
+          {
+            "intent": "attack",
+            "action_id": "heavy_R",
+            "request_id": "npc.fixture.epoch.fixture.201",
+            "motion_input_allowed": false,
+            "turn_allowed": false,
+            "ordinary_opening": false,
+            "counter": false,
+            "terminal": false,
+            "target": "player.fixture",
+            "rejected": false,
+            "patterns": 0,
+            "defense_chance": 0,
+            "defense_tokens_used": 0,
+            "reason": "planted_attack_request",
+            "frozen_heading_mdeg": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fairness_sweep",
+      "result": "PASS",
+      "actual": {
+        "trials_per_tier": 1000,
+        "all_imperfect": true,
+        "counts": {
+          "brawler": 199,
+          "duelist": 450,
+          "heavy": 199
+        }
+      }
+    }
+  ],
+  "prior_sim005": {
+    "cases": 46,
+    "expected_fields": 73,
+    "metamorphic_checks": 45,
+    "result": "PASS"
+  },
+  "execution": "Reference JS functions actually executed in V8 against authored objects and fetched pinned SIM005, GP003, GP004 draft, GP002 and SIM004. Node CLI not executed here.",
+  "scope": "Synthetic adapter traces only, no engine or authored animation execution; upstream regression rerun tests unchanged SIM005, not equivalence of new policy."
+}

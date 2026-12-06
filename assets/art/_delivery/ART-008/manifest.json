@@ -1,0 +1,272 @@
+{
+  "request_id": "ART-008",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "id_status": "proposed art adapter; lead approval pending",
+  "units": "metres, seconds; Y up, +Z forward",
+  "provenance": "Original project art derived only from earlier verified authored assets. Intended project commercial redistribution; no third-party source assets.",
+  "validation": "assets/art/_delivery/ART-008/validation.json",
+  "limitations": "Offline checks only, runtime integration, physical behavior, performance and creative approval pending.",
+  "files": [
+    {
+      "path": "assets/art/_delivery/ART-008/README.md",
+      "sha256": "a9583afdfb04b732e99514cdb01858e9a0155de3ae0986a6046a2159ea6da93a",
+      "bytes": 1832
+    },
+    {
+      "path": "assets/art/_delivery/ART-008/build.py",
+      "sha256": "c4f21f056dc8ad88705381285c669dd6ed77f04cf2feeb08821d285149926107",
+      "bytes": 12354
+    },
+    {
+      "path": "assets/art/_delivery/ART-008/preview.py",
+      "sha256": "8c3d93010b8b1254771f300c996ee914f8f495158bfdef0f8886977c0536944e",
+      "bytes": 4530
+    },
+    {
+      "path": "assets/art/_delivery/ART-008/validation.json",
+      "sha256": "4952496a5b28bd27a2b2fb8bf35199d0f8f3c0b10f93b1bf71927e11bf924535",
+      "bytes": 70169
+    },
+    {
+      "path": "assets/art/_delivery/ART-008/wreckage_contact.jpg",
+      "sha256": "64f87e98ecc1cf81d6e882881abcfbc5e036a4790fe47a7494e68f72f1167c39",
+      "bytes": 309815
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/rear_window_g0.glb",
+      "sha256": "f90ff74ea0172a0e12b0f4424ffa475fcf5621b0b0a2c8515a8f219ce5da123a",
+      "bytes": 1280
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/rear_window_g1.glb",
+      "sha256": "d9a8dac57ab04a9c0d4116d9eb14d90262d3674a1118868217cc417ec8fce0f8",
+      "bytes": 3760
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/rear_window_g2.glb",
+      "sha256": "df04cf430b16bc0c27fc61cf1307b68480d75ffcbf3259ada53dd08ea51bc1cf",
+      "bytes": 1596
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_front_s3.glb",
+      "sha256": "909e187a06f4f84642731d05dbba6ef1eb6e7c04492e2204ac92533bf96d4a74",
+      "bytes": 114804
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_front_s4.glb",
+      "sha256": "f5128390a6b724193ebad8f44c3bc7ad7d6ddf6961bc57be5b9739c0d040dbbf",
+      "bytes": 114788
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_front_s5.glb",
+      "sha256": "1234ddd21a16245c2c90843703ccdddbebd6b9eec7c518fed156294bc912a1eb",
+      "bytes": 114772
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_rear_s3.glb",
+      "sha256": "218a539f6620bd769bcbf0687d2fd35ccc3db32b11896eb67678883496292903",
+      "bytes": 110256
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_rear_s4.glb",
+      "sha256": "5c63ac2296c368e0e5f2bba9e33e5808e739afaccddef94522473e281b3d7e43",
+      "bytes": 110256
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_rear_s5.glb",
+      "sha256": "e943287d26e2127120fa8259c4fa72dd948626b75fe3d3bf70f25ab916790663",
+      "bytes": 110264
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_roof_s0.glb",
+      "sha256": "d2fcfde416b63c7ed9badc4af2649a8d03545d1e0490e1eddeea668890532ee1",
+      "bytes": 2140
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_roof_s3.glb",
+      "sha256": "290a97d0c31a499e833e235829f853671b1db0d43b51d782f42e337ab9211e6f",
+      "bytes": 18304
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_roof_s4.glb",
+      "sha256": "d8105740492fdb2710db7547bb45c6f37b2369aea4bd6e0e85031bdb320d5cd8",
+      "bytes": 18304
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_roof_s5.glb",
+      "sha256": "dff6a1c2b6b53855686661c0a519fb08a71e87e594928203b4c4d09ea16d6a3e",
+      "bytes": 18304
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_side_L_s3.glb",
+      "sha256": "4b6059699460a1bea0f24d87bcaec5cf7edb5fa5c69e71852ce34cfd52f24e82",
+      "bytes": 48284
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_side_L_s4.glb",
+      "sha256": "c0169eb2b2aa3d7298532127af2c8c506b2335492ed5abb1dd04a45f2b5e5ba4",
+      "bytes": 48280
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_side_L_s5.glb",
+      "sha256": "64154c151a24d622b744d18742ad16c5aa44ce92bc23f7d5b13f54b5e47f34c1",
+      "bytes": 48284
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_side_R_s3.glb",
+      "sha256": "1643b7a7d091c5e0915879d1e086d8cc1d1364f95b22c1641ad9a5bc5bceccf9",
+      "bytes": 48284
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_side_R_s4.glb",
+      "sha256": "92e813d6310b3912e28cb49e879d62a87d0e9400c07a82e0e514a428333bf4ee",
+      "bytes": 48276
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_side_R_s5.glb",
+      "sha256": "d8da14c07dbb180b0f0381b76af3f4ff029ec4d479fb3e7f2683ef94502d53c1",
+      "bytes": 48276
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/sedan_wreckage_map.json",
+      "sha256": "780ecae1f16739e820d2be3fd135327be7f9d5781b977da4a4772c3e5513ffb4",
+      "bytes": 254763
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_front_L_g0.glb",
+      "sha256": "af7cf80a474d314d9db81ff2eb354e3e45f9eb7c053ec3b8c1631b9a81aa99ca",
+      "bytes": 1392
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_front_L_g1.glb",
+      "sha256": "5232a37edf2886350d0690468faad0ab0ac6dd51a44c6943c91154b0d3154cef",
+      "bytes": 3980
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_front_L_g2.glb",
+      "sha256": "368473cf915de81214310f365085cd9700872dc333ebfca8c63d54352181b8b3",
+      "bytes": 1708
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_front_R_g0.glb",
+      "sha256": "19e1d823c77011468f33ba724173ef6ee272bc8db860f32fb71fdd74837ab554",
+      "bytes": 1392
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_front_R_g1.glb",
+      "sha256": "58336ec24f744da6fbb7fc7a6de14ab297dc15789ee27aa19f1c2e8035bd5b6b",
+      "bytes": 3980
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_front_R_g2.glb",
+      "sha256": "6f6d56f4ce77fdccca80df4a0b7d6ada8397bcb3cc11b59111408d4aa8989e7f",
+      "bytes": 1708
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_rear_L_g0.glb",
+      "sha256": "329b51723a4728381e17a895fc339cec6f9c91619511a1a08f1a9e8f13bb9911",
+      "bytes": 1388
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_rear_L_g1.glb",
+      "sha256": "107c91fec15bdeba1ffdd2319d77891f7ba4491d694cbff0ee6289164d2228f2",
+      "bytes": 3988
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_rear_L_g2.glb",
+      "sha256": "7fb39ffbf27878390d40b12acaa9e3fa27ca9ba4ad6329e5e2ce4cc0b7d15be7",
+      "bytes": 1720
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_rear_R_g0.glb",
+      "sha256": "bc5ca44e91f64da94998d0ddbf6240af072214a38600b486abfb257654a74a9b",
+      "bytes": 1388
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_rear_R_g1.glb",
+      "sha256": "6c12a112152cf3c38e878861e19f451fee4e9c698e1586bc014b9c0b47890d60",
+      "bytes": 3992
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/side_window_rear_R_g2.glb",
+      "sha256": "ce877b2e0f66f844cd33b3065545d3c0902c48dc36cc6596c56d636505e61493",
+      "bytes": 1724
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_front_L_w0.glb",
+      "sha256": "51e80d3d4c8ea9e11bdc410a3a3e029173594327da7fe4501ff1baf347a43c81",
+      "bytes": 12520
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_front_L_w1.glb",
+      "sha256": "998c91d7826b2361a16682ce4bf63d4ce5872f0ba27d92bd9848892df6f802c1",
+      "bytes": 12508
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_front_L_w2.glb",
+      "sha256": "814a702c7130e0405b77f25beb3986007eeb03e813b876a7f2faabef55b2b75b",
+      "bytes": 12520
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_front_R_w0.glb",
+      "sha256": "cca316321a19e611a03eca8c90b20a3ad738a8f36161575ca30916a52081264a",
+      "bytes": 12540
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_front_R_w1.glb",
+      "sha256": "7747819ec215fc1f2898f41a29e2ab23b2fd8bb314ccc73d8268aaa311eecb0a",
+      "bytes": 12528
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_front_R_w2.glb",
+      "sha256": "cd63376c75896672aa3bca179a5204489c09897b3caf1703aefd460fd975285a",
+      "bytes": 12540
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_rear_L_w0.glb",
+      "sha256": "d443623a022046dac32d3257712c6dc3e8c98f6f99e1c00372cefc0f1ba6c04e",
+      "bytes": 12512
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_rear_L_w1.glb",
+      "sha256": "083d741fb0a285772beb3646d58327161fd39a54160d63d143416e9b58c559f4",
+      "bytes": 12500
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_rear_L_w2.glb",
+      "sha256": "96e522ab37a07b8e4d90b6ca5562a1fa6b5668e252fc05f360b2352e27bef536",
+      "bytes": 12512
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_rear_R_w0.glb",
+      "sha256": "67317ef4aae9e87b671ba87140fb1daebf8b311a9827a20b051b1e16b55e21e2",
+      "bytes": 12532
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_rear_R_w1.glb",
+      "sha256": "eb5640346348ab84707cdefc23756409331ce87bb8de37769283051647d4fcf9",
+      "bytes": 12520
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/wheel_rear_R_w2.glb",
+      "sha256": "0170adf98ba7c22446ee522e811cbe8ea11338f68128d0308c9498b01a4421a0",
+      "bytes": 12532
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/windshield_g0.glb",
+      "sha256": "f0d8e6b47bab9f7ed2c9364556ef24014e2aab0bf4267e3e564e08e018fef64d",
+      "bytes": 1276
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/windshield_g1.glb",
+      "sha256": "99cbdef5bb2922178330ce6da2d3076350b4e5ed87bd181565076277d0abbd63",
+      "bytes": 3748
+    },
+    {
+      "path": "assets/art/vehicles/damage/ART-008/windshield_g2.glb",
+      "sha256": "dae1af60a5fae49527a9eaab471c178620e4091b28291a4783740164ced8d0bd",
+      "bytes": 1592
+    }
+  ]
+}

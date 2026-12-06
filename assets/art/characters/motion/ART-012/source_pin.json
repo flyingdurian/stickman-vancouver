@@ -1,0 +1,480 @@
+{
+  "source_rig": {
+    "path": "assets/art/characters/stickman_base.glb",
+    "sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+    "source_pr": 4,
+    "units": "metre",
+    "up_axis": "+Y",
+    "forward_axis": "+Z",
+    "joint_names": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "upper_arm_L",
+      "forearm_L",
+      "hand_L",
+      "upper_arm_R",
+      "forearm_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "foot_L",
+      "thigh_R",
+      "shin_R",
+      "foot_R"
+    ],
+    "parents": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      6,
+      7,
+      3,
+      9,
+      10,
+      1,
+      12,
+      13,
+      1,
+      15,
+      16
+    ],
+    "rest_local_translation_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0.87,
+        0
+      ],
+      [
+        0,
+        0.17,
+        0
+      ],
+      [
+        0,
+        0.17,
+        0
+      ],
+      [
+        0,
+        0.11,
+        0
+      ],
+      [
+        0,
+        0.2,
+        0
+      ],
+      [
+        0.145,
+        0.005,
+        0
+      ],
+      [
+        0.165,
+        -0.2,
+        0
+      ],
+      [
+        0.13,
+        -0.2,
+        0
+      ],
+      [
+        -0.145,
+        0.005,
+        0
+      ],
+      [
+        -0.165,
+        -0.2,
+        0
+      ],
+      [
+        -0.13,
+        -0.2,
+        0
+      ],
+      [
+        0.105,
+        -0.01,
+        0
+      ],
+      [
+        0.015,
+        -0.4,
+        0
+      ],
+      [
+        0.005,
+        -0.365,
+        0
+      ],
+      [
+        -0.105,
+        -0.01,
+        0
+      ],
+      [
+        -0.015,
+        -0.4,
+        0
+      ],
+      [
+        -0.005,
+        -0.365,
+        0
+      ]
+    ],
+    "rest_local_rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "rest_local_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "gp_ref": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+  "gp_rules_path": "data/gameplay/combat_v5/rules.json",
+  "actions": {
+    "high_kick": [
+      240,
+      350,
+      730,
+      810
+    ],
+    "jump_punch": [
+      100,
+      240,
+      440,
+      520
+    ],
+    "jump_kick": [
+      140,
+      300,
+      540,
+      620
+    ],
+    "flying_knee": [
+      120,
+      260,
+      620,
+      700
+    ],
+    "spin": [
+      300,
+      620,
+      970,
+      1050
+    ],
+    "burst": [
+      450,
+      540,
+      1170,
+      1250
+    ],
+    "throw": [
+      250,
+      420,
+      820,
+      900
+    ],
+    "slam": [
+      280,
+      430,
+      850,
+      930
+    ]
+  },
+  "evade": {
+    "bob": {
+      "active": [
+        65,
+        220
+      ],
+      "max_offset_mm": 450,
+      "axis": "vertical",
+      "motion_kind": "pose",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          750
+        ],
+        [
+          120,
+          1000
+        ],
+        [
+          220,
+          750
+        ],
+        [
+          360,
+          0
+        ]
+      ]
+    },
+    "weave_L": {
+      "active": [
+        75,
+        260
+      ],
+      "max_offset_mm": 600,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "weave_R": {
+      "active": [
+        75,
+        260
+      ],
+      "max_offset_mm": 600,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "sidestep_L": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "sidestep_R": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "evade_back": {
+      "active": [
+        70,
+        270
+      ],
+      "max_offset_mm": 650,
+      "axis": "back",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "evade_L": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "evade_R": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    }
+  },
+  "landing_ms": 260,
+  "drift_limit_mm": 35,
+  "snap": {
+    "min_extension_permille": 750,
+    "max_extension_ms": 160,
+    "source": "foot_L/R",
+    "requires_retraction": true
+  },
+  "swing": {
+    "hold_max_ms": 1450,
+    "start_ms": 180,
+    "cost": 8,
+    "max_rate_mrad_s": 6500,
+    "max_travel_mrad": 6284,
+    "min_radius_mm": 300,
+    "max_radius_mm": 1100,
+    "min_sample_ms": 20,
+    "max_sample_ms": 200,
+    "min_release_travel_mrad": 600,
+    "require_actual_constraint": true,
+    "release_sample_max_age_ms": 200,
+    "max_release_tangent_change_deg": 45,
+    "sample_direction": "positive travel magnitude; direction fixed at swing_begin; tangent follows actual radial displacement and signed travel"
+  },
+  "prior_motion_ref": "cc5faae16bf40ae6591e68f9887ccf2226f4c521"
+}

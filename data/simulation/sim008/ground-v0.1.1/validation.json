@@ -1,0 +1,1477 @@
+{
+  "result": "PASS",
+  "cases": 41,
+  "expected_fields": 64,
+  "replay_checks": 41,
+  "planner_comparisons": 18,
+  "detail": [
+    {
+      "id": "baseline_9kg",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 46.535853,
+        "work_bound_j": 120.310312,
+        "baseline_downward_impulse_only_j": 36.39387,
+        "proposed_downward_impulse_only_j": 108.580057,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "low_mass",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 43.874423,
+        "work_bound_j": 120.310313,
+        "baseline_downward_impulse_only_j": 36.39387,
+        "proposed_downward_impulse_only_j": 108.580057,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "heavy_mass",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 208.114662,
+        "work_bound_j": 120.310312,
+        "baseline_downward_impulse_only_j": 36.39387,
+        "proposed_downward_impulse_only_j": 108.580057,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "high_speed",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 0.9,
+        "work_bound_j": 7.155,
+        "baseline_downward_impulse_only_j": 0.013612,
+        "proposed_downward_impulse_only_j": 0.040612,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "speed_exhausted",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 0,
+        "work_bound_j": 0,
+        "baseline_downward_impulse_only_j": 0,
+        "proposed_downward_impulse_only_j": 0,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "prior_transfer",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 31.535853,
+        "work_bound_j": 125.766869,
+        "baseline_downward_impulse_only_j": 16.713294,
+        "proposed_downward_impulse_only_j": 49.863628,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "activation_cap",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 15,
+        "work_bound_j": 12.5,
+        "baseline_downward_impulse_only_j": 3.78125,
+        "proposed_downward_impulse_only_j": 11.28125,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "no_work",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 0,
+        "work_bound_j": 0,
+        "baseline_downward_impulse_only_j": 0,
+        "proposed_downward_impulse_only_j": 0,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "no_budget",
+      "actual": {
+        "eligible": true,
+        "budget_ns": 0,
+        "work_bound_j": 0,
+        "baseline_downward_impulse_only_j": 0,
+        "proposed_downward_impulse_only_j": 0,
+        "force_applied": false,
+        "planner_match": true
+      }
+    },
+    {
+      "id": "non_slam",
+      "actual": {
+        "eligible": false,
+        "budget_ns": 0,
+        "force_applied": false
+      }
+    },
+    {
+      "id": "no_release",
+      "actual": {
+        "eligible": false,
+        "budget_ns": 0,
+        "force_applied": false
+      }
+    },
+    {
+      "id": "replay_launch",
+      "actual": {
+        "eligible": false,
+        "budget_ns": 0,
+        "force_applied": false
+      }
+    },
+    {
+      "id": "not_authorized",
+      "actual": {
+        "eligible": false,
+        "budget_ns": 0,
+        "force_applied": false
+      }
+    },
+    {
+      "id": "invalid_mass",
+      "actual": {
+        "eligible": false,
+        "budget_ns": 0,
+        "force_applied": false
+      }
+    },
+    {
+      "id": "two_fresh_same_epoch_slams",
+      "actual": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 1,
+        "releases": 2,
+        "accepted_contacts": 5,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 54,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "recovery_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 108,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "proxy_stage_observed",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "single_weak_slam_no_dent",
+      "actual": {
+        "linked_j": 15,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 1,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 15,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 15,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate_manifold",
+      "actual": {
+        "linked_j": 27,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 1,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "actual_reentry",
+      "actual": {
+        "linked_j": 54,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 2,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 54,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_pregrip_or_vehicle_credit",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong_actor_body_epoch_patch",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "stale"
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "reject_mass_multiplication",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "reject_outgoing_and_overbudget",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "invalid_first_consumed",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "repeat_requires_actual_recovery",
+      "actual": {
+        "linked_j": 27,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 1,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "repeat_cooldown",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "recovery_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "repeat_terminal",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_reused_activation_or_constraint",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_fixture_or_invalid_grip",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "landing_not_timer",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_cross_epoch_accumulation",
+      "actual": {
+        "linked_j": 27,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 1,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "stale"
+          },
+          {
+            "op": "contact",
+            "decision": "stale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "actual_proxy_required",
+      "actual": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 0,
+        "releases": 2,
+        "accepted_contacts": 5,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 54,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "recovery_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 108,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fracture_threshold_420",
+      "actual": {
+        "linked_j": 486,
+        "candidate": 2,
+        "confirmed": 2,
+        "releases": 3,
+        "accepted_contacts": 18,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 54,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 108,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 162,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 162,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 189,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 216,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 243,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 270,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 297,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 324,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 324,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 351,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 378,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 405,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 432,
+            "candidate": 2,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 459,
+            "candidate": 2,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 486,
+            "candidate": 2,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "proxy_stage_observed",
+            "linked_j": 486,
+            "candidate": 2,
+            "confirmed": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "threshold_boundary_120",
+      "actual": {
+        "linked_j": 120,
+        "candidate": 1,
+        "confirmed": 1,
+        "releases": 1,
+        "accepted_contacts": 5,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 24,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 48,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 72,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 96,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 120,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "proxy_stage_observed",
+            "linked_j": 120,
+            "candidate": 1,
+            "confirmed": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "threshold_boundary_below",
+      "actual": {
+        "linked_j": 119.995,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 5,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 23.999,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 47.998,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 71.997,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 95.996,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 119.995,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 119.995,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "contacts_after_landing_not_slam_credit",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact_without_confirmed_launch",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "release_authoritative_envelope_required",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aggregate_work_or_impulse_rejected",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "earliest_throw_guard",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 0,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "unselected_manifold_rejected",
+      "actual": {
+        "linked_j": 0,
+        "candidate": 0,
+        "confirmed": 0,
+        "releases": 1,
+        "accepted_contacts": 0,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "rejected",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "proxy_not_engine_confirmed",
+      "actual": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 0,
+        "releases": 2,
+        "accepted_contacts": 5,
+        "trace": [
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 0,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 27,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 54,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "land",
+            "decision": "landing_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "recover",
+            "decision": "recovery_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "release",
+            "decision": "release_observed",
+            "linked_j": 81,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 108,
+            "candidate": 0,
+            "confirmed": 0
+          },
+          {
+            "op": "contact",
+            "decision": "linked_credit_observed",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          },
+          {
+            "op": "probe",
+            "decision": "rejected",
+            "linked_j": 135,
+            "candidate": 1,
+            "confirmed": 0
+          }
+        ]
+      }
+    }
+  ],
+  "execution": "V8 exact pinned sources and GP final planner executed; no native runtime or CLI execution.",
+  "runtime_gate": "HOLD; CI47626995098 failed; ground slam contact and actual initial proxy demonstrated but ground deformation absent. No other gate modified.",
+  "prior_sim008": {
+    "commit": "dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af",
+    "cases": 77,
+    "expected_fields": 136,
+    "metamorphic_checks": 170,
+    "result": "PASS",
+    "method": "Exact unchanged evaluator and original dependencies retrieved and executed in V8."
+  },
+  "prior_sim007": {
+    "commit": "b0fb1158eb2a31b37f90c02253359c1c2de7d783",
+    "cases": 60,
+    "expected_fields": 123,
+    "metamorphic_checks": 81,
+    "result": "PASS",
+    "method": "Exact unchanged evaluator and original dependencies retrieved and executed in V8."
+  }
+}

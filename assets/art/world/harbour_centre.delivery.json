@@ -1,0 +1,55 @@
+{
+  "request_id": "ART-001D",
+  "version": "0.3",
+  "assigned_role": "art",
+  "path": "assets/art/world/harbour_centre.glb",
+  "units": "metres, Y up, +Z forward",
+  "sha256": "ba195347a653884efafb4a44c0b5d4f9e3d459e173d742965140e2374341a938",
+  "bytes": 59144,
+  "status": {
+    "delivered": true,
+    "tested": true,
+    "integrated": false,
+    "creative_accepted": false
+  },
+  "compatibility": "contracts/interfaces.md v0.3; engine-neutral glTF 2.0",
+  "provenance": {
+    "origin": "Original procedural geometry and authored palette/variant metadata generated specifically for STICKMAN: VANCOUVER for this delivery; no imported models, images, textures, third-party fonts in geometry, logos, recordings or game assets.",
+    "license": "Intended for project use and commercial redistribution subject to the project owner’s applicable rights and terms; no third-party asset-license obligations identified. No external source mesh or texture was used.",
+    "method": "Reproducible Python/NumPy/trimesh primitives and hand-authored geometry, glTF 2.0 serialization. Contact sheets are software-rendered from imported geometry."
+  },
+  "acceptance_evidence": {
+    "path": "assets/art/_delivery/ART-001/validation.json",
+    "request_id": "ART-001D",
+    "passed_checks": 10,
+    "total_checks": 10
+  },
+  "known_limitations": [
+    "Fictionalized dimensions and simplified tower; no observation-deck interior."
+  ],
+  "technical_sidecar": {
+    "path": "assets/art/world/harbour_centre.colliders.json",
+    "sha256": "9bf2883d1b3d5327106c44c74df77084b97aefcbdd03ca2ac524c3b767514ac3"
+  },
+  "bounds_m": [
+    [
+      -21.0,
+      0.0,
+      -18.5
+    ],
+    [
+      21.0,
+      146.179993,
+      18.5
+    ]
+  ],
+  "triangles": 1944,
+  "materials": [
+    "concrete",
+    "glass",
+    "dark_concrete",
+    "steel",
+    "roof",
+    "lamp"
+  ]
+}

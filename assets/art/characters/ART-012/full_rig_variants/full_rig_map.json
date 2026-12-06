@@ -1,0 +1,143 @@
+{
+  "request_id": "ART-012",
+  "version": "0.3",
+  "source_candidate": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "source_base_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "assets": [
+    {
+      "path": "assets/art/characters/ART-012/full_rig_variants/head_swept_full.glb",
+      "sha256": "1dbf361576615ac5c75cf0ea46635eb6632023ea4ea43b8c6c13d1faa23fcdfb",
+      "source_head": "assets/art/characters/ART-012/head_swept.glb",
+      "source_head_sha256": "637f3de951e7bcdc91ddcaa6487f68eba771c5c0da7ff0736e29ff54a2d45f8c",
+      "head_joint": 5,
+      "head_rest_world_m": [
+        0,
+        1.52,
+        0
+      ],
+      "removed_head_triangles": 1920,
+      "preserved_body_triangles": 2624,
+      "new_head_triangles": 3204,
+      "mixed_head_triangles": 0,
+      "head_bounds_world_m": [
+        [
+          -0.23450000149011613,
+          1.307999994635582,
+          -0.20300000238418578
+        ],
+        [
+          0.23450000149011613,
+          1.7750000008940696,
+          0.22050000044703483
+        ]
+      ],
+      "new_material_primitives": 4,
+      "verified": {
+        "skeleton_unchanged": true,
+        "inverse_bind_unchanged": true,
+        "all_old_non_head_triangles_preserved": true,
+        "old_head_triangles_removed": true,
+        "all_new_head_weights_exact": true,
+        "height_within_nominal_scale": true,
+        "material_count": true
+      },
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original project canonical base plus ART012 original head meshes",
+      "status": "verified_structurally_pending_engine_import",
+      "binding": "replace complete visual model, not skeleton authority or gameplay collision; never overlay separate old head onto this full variant"
+    },
+    {
+      "path": "assets/art/characters/ART-012/full_rig_variants/head_curls_full.glb",
+      "sha256": "617f254b051a47998a4dd93a52a76a4bd167d9158fd20d0a29e60b204daca9fd",
+      "source_head": "assets/art/characters/ART-012/head_curls.glb",
+      "source_head_sha256": "c1b64c15a5fd6f073eab043be080401648bf5d2e2a7de3e268d4d60d6973e117",
+      "head_joint": 5,
+      "head_rest_world_m": [
+        0,
+        1.52,
+        0
+      ],
+      "removed_head_triangles": 1920,
+      "preserved_body_triangles": 2624,
+      "new_head_triangles": 4644,
+      "mixed_head_triangles": 0,
+      "head_bounds_world_m": [
+        [
+          -0.23450000149011613,
+          1.307999994635582,
+          -0.1850000023841858
+        ],
+        [
+          0.23450000149011613,
+          1.7777324332864564,
+          0.22050000044703483
+        ]
+      ],
+      "new_material_primitives": 3,
+      "verified": {
+        "skeleton_unchanged": true,
+        "inverse_bind_unchanged": true,
+        "all_old_non_head_triangles_preserved": true,
+        "old_head_triangles_removed": true,
+        "all_new_head_weights_exact": true,
+        "height_within_nominal_scale": true,
+        "material_count": true
+      },
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original project canonical base plus ART012 original head meshes",
+      "status": "verified_structurally_pending_engine_import",
+      "binding": "replace complete visual model, not skeleton authority or gameplay collision; never overlay separate old head onto this full variant"
+    },
+    {
+      "path": "assets/art/characters/ART-012/full_rig_variants/head_crop_full.glb",
+      "sha256": "7e493f34ee9f0f8c2af25b8abb5b53c8059d1a5358face1fb6b207ec577d0574",
+      "source_head": "assets/art/characters/ART-012/head_crop.glb",
+      "source_head_sha256": "add50d98b2a697a07733504d793379c511111c21e874eac53c61274e4ed0b20e",
+      "head_joint": 5,
+      "head_rest_world_m": [
+        0,
+        1.52,
+        0
+      ],
+      "removed_head_triangles": 1920,
+      "preserved_body_triangles": 2624,
+      "new_head_triangles": 2928,
+      "mixed_head_triangles": 0,
+      "head_bounds_world_m": [
+        [
+          -0.23450000149011613,
+          1.307999994635582,
+          -0.19000000715255738
+        ],
+        [
+          0.23450000149011613,
+          1.7639999996125697,
+          0.22050000044703483
+        ]
+      ],
+      "new_material_primitives": 5,
+      "verified": {
+        "skeleton_unchanged": true,
+        "inverse_bind_unchanged": true,
+        "all_old_non_head_triangles_preserved": true,
+        "old_head_triangles_removed": true,
+        "all_new_head_weights_exact": true,
+        "height_within_nominal_scale": true,
+        "material_count": true
+      },
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original project canonical base plus ART012 original head meshes",
+      "status": "verified_structurally_pending_engine_import",
+      "binding": "replace complete visual model, not skeleton authority or gameplay collision; never overlay separate old head onto this full variant"
+    }
+  ],
+  "limitations": [
+    "original body silhouette preserved; hair/cap interference requires inspection",
+    "canonical base source exists on Yard07 lead branch, not main at base e06bb433; variant GLBs are self-contained",
+    "no Godot import, skin deformation, collider or creative acceptance",
+    "new head shape may differ from existing head hit proxy; lead must verify proxy fit without altering contract"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "SIM-001B",
+  "contract_version": "0.3",
+  "asset_version": "0.1.0",
+  "status": "delivered",
+  "files": [
+    {
+      "path": "data/simulation/event_scenarios.json",
+      "sha256": "db09f7ae1117049b1d7e2a00ab12f4b254208ed190ed428d8ca7db21a994434d",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/validate.v0.1.0.cjs",
+      "sha256": "12224302878abc96a67c161135ee16f90d45318d1a4a4029a9d86cb7e8358801",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    },
+    {
+      "path": "data/simulation/validation.v0.1.0.json",
+      "sha256": "64a0e65f238b57e043e8065081d1ff6264f7c73e7be8efc35b8e979cd806d283",
+      "license": "Original project-authored synthetic data/tests; intended for commercial redistribution; repository owner to confirm final license"
+    }
+  ],
+  "units": "metres, simulated seconds, milliseconds, normalized integer scores and percentages as declared in data",
+  "compatibility": "engine-neutral interface contract v0.3; no runtime consumer assumed",
+  "validation": "Reference JavaScript evaluator PASS; see validation.v0.1.0.json; Node wrapper and runtime integration pending",
+  "limitations": [
+    "Reference fixtures only; no live engine, physics, save/load, navigation or creative acceptance",
+    "SIM-002 ID comes from issue #9, not registered in v0.3 asset_requests.json"
+  ]
+}

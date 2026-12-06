@@ -1,0 +1,1717 @@
+{
+  "task_id": "ART-013",
+  "version": "0.4",
+  "scope": "Synthetic offline exact SIM008 reference compatibility, not runtime",
+  "cases": [
+    {
+      "id": "sheet_cardboard_exact_clearance",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.35,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.0345,
+          "clearance_m": 0.0495,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "compression_candidate"
+        ]
+      }
+    },
+    {
+      "id": "sheet_cardboard_insufficient_clearance",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.35,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.0345,
+          "clearance_m": 0.0485,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_cardboard_unverified_proxy",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.35,
+          "compressed_proxy_verified": false,
+          "compressed_height_m": 0.0345,
+          "clearance_m": 0.0495,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_cardboard_unsafe_swap",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_cardboard",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.35,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.0345,
+          "clearance_m": 0.0495,
+          "swap_clear": false,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_plastic_exact_clearance",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_plastic",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.22,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.0245,
+          "clearance_m": 0.0395,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "compression_candidate"
+        ]
+      }
+    },
+    {
+      "id": "sheet_plastic_insufficient_clearance",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_plastic",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.22,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.0245,
+          "clearance_m": 0.0385,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_plastic_unverified_proxy",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_plastic",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.22,
+          "compressed_proxy_verified": false,
+          "compressed_height_m": 0.0245,
+          "clearance_m": 0.0395,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "sheet_plastic_unsafe_swap",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_plastic",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 0.22,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.0245,
+          "clearance_m": 0.0395,
+          "swap_clear": false,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "old_35mm_plastic_rejected",
+      "kind": "material",
+      "steps": [
+        {
+          "id": "1",
+          "epoch": "e1",
+          "source": "sedan",
+          "body": "sheet.1",
+          "logical_target": "sheet.1",
+          "registered": true,
+          "material": "sheet_plastic",
+          "resolved": true,
+          "new_episode": true,
+          "separation_ms": 100,
+          "effective_mass_kg": 10,
+          "closing_mps": 4,
+          "normal_impulse_ns": 40,
+          "dissipated_j": 50,
+          "actual_underbody": true,
+          "body_mass_kg": 1,
+          "compressed_proxy_verified": true,
+          "compressed_height_m": 0.035,
+          "clearance_m": 0.09,
+          "swap_clear": true,
+          "source_kind": "sedan",
+          "separated": true
+        }
+      ],
+      "expected": {
+        "decisions": [
+          "preserve_contact"
+        ]
+      }
+    },
+    {
+      "id": "corrected_four_fragments_admitted",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "confirmed",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "facade_f01_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f01_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 4,
+        "active": 4,
+        "suppressed": 0,
+        "released": [
+          "facade_f01_a",
+          "facade_f01_b",
+          "facade_f11_a",
+          "facade_f11_b"
+        ],
+        "pending": []
+      }
+    },
+    {
+      "id": "old_22kg_cells_rejected",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "confirmed",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "facade_f01",
+              "mass_kg": 22,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11",
+              "mass_kg": 22,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 0,
+        "suppressed": 2,
+        "active": 0,
+        "released": []
+      }
+    },
+    {
+      "id": "unconfirmed_edge_no_release",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "unconfirmed",
+          "confirmed_edge": false,
+          "fragments": [
+            {
+              "id": "facade_f01_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f01_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 0,
+        "released": []
+      }
+    },
+    {
+      "id": "repeat_confirmed_edge_no_duplicate",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "confirmed",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "facade_f01_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f01_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "confirmed",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "facade_f01_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f01_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 4,
+        "active": 4,
+        "released": [
+          "facade_f01_a",
+          "facade_f01_b",
+          "facade_f11_a",
+          "facade_f11_b"
+        ]
+      }
+    },
+    {
+      "id": "noneligible_neighbor_rejected",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "confirmed",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "facade_f00",
+              "mass_kg": 11,
+              "eligible": false,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 0,
+        "suppressed": 1,
+        "released": []
+      }
+    },
+    {
+      "id": "overflow_keeps_three_children_pending",
+      "kind": "debris",
+      "steps": [
+        {
+          "epoch": "e1",
+          "edge": "fill0",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "fill0_0",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill0_1",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill0_2",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill0_3",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill0_4",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill0_5",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "fill1",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "fill1_0",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill1_1",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill1_2",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill1_3",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill1_4",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill1_5",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "fill2",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "fill2_0",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill2_1",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill2_2",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill2_3",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill2_4",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill2_5",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "fill3",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "fill3_0",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill3_1",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill3_2",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill3_3",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            },
+            {
+              "id": "fill3_4",
+              "mass_kg": 1,
+              "eligible": true,
+              "cosmetic": true
+            }
+          ]
+        },
+        {
+          "epoch": "e1",
+          "edge": "release",
+          "confirmed_edge": true,
+          "fragments": [
+            {
+              "id": "facade_f01_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f01_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_a",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            },
+            {
+              "id": "facade_f11_b",
+              "mass_kg": 11,
+              "eligible": true,
+              "cosmetic": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "admitted": 24,
+        "deferred": 3,
+        "active": 24,
+        "pending": [
+          "facade_f01_b",
+          "facade_f11_a",
+          "facade_f11_b"
+        ]
+      }
+    },
+    {
+      "id": "actual_graph_parent_stage_thresholds",
+      "kind": "structure",
+      "graph": [
+        {
+          "id": "support_L",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "support_R",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "lintel",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "facade_f00",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f01",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f02",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f10",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f11",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f12",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f20",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f21",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f22",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "ground_substrate",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "ground_patch",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "ground_substrate"
+          ],
+          "mode": "all"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "facade_f01_a",
+            "logical_target": "facade_f01",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 150,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "facade_f01_b",
+            "logical_target": "facade_f01",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 350,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "facade_f01",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "edge1"
+        }
+      ],
+      "expected": {
+        "valid_graph": true,
+        "candidates": [
+          "facade_f01:damaged",
+          "facade_f01:fractured"
+        ],
+        "confirmed": [
+          "facade_f01:fractured"
+        ],
+        "protected_intact": true,
+        "unsupported": []
+      }
+    },
+    {
+      "id": "no_duplicate_credit_mounted_children",
+      "kind": "structure",
+      "graph": [
+        {
+          "id": "support_L",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "support_R",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "lintel",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "facade_f00",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f01",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f02",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f10",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f11",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f12",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f20",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f21",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f22",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "ground_substrate",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "ground_patch",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "ground_substrate"
+          ],
+          "mode": "all"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "facade_f11_a",
+            "logical_target": "facade_f11",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 300,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "facade_f11_b",
+            "logical_target": "facade_f11",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 300,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "facade_f11",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "edge1"
+        }
+      ],
+      "expected": {
+        "valid_graph": true,
+        "candidates": [
+          "facade_f11:damaged"
+        ],
+        "confirmed": [],
+        "protected_intact": true
+      }
+    },
+    {
+      "id": "ground_stage_preserves_substrate",
+      "kind": "structure",
+      "graph": [
+        {
+          "id": "support_L",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "support_R",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "lintel",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "facade_f00",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f01",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f02",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f10",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f11",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f12",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f20",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f21",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f22",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "ground_substrate",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "ground_patch",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "ground_substrate"
+          ],
+          "mode": "all"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "ground_patch",
+            "logical_target": "ground_patch",
+            "registered": true,
+            "material": "concrete_surface",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 120,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "ground_patch",
+            "logical_target": "ground_patch",
+            "registered": true,
+            "material": "concrete_surface",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 300,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "ground_patch",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "edge1"
+        },
+        {
+          "kind": "confirm",
+          "id": "ground_substrate",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "edge2"
+        }
+      ],
+      "expected": {
+        "valid_graph": true,
+        "candidates": [
+          "ground_patch:damaged",
+          "ground_patch:fractured"
+        ],
+        "confirmed": [
+          "ground_patch:fractured"
+        ],
+        "protected_intact": true
+      }
+    },
+    {
+      "id": "protected_anchor_and_neighbor_no_fracture",
+      "kind": "structure",
+      "graph": [
+        {
+          "id": "support_L",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "support_R",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "lintel",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "facade_f00",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f01",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f02",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f10",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f11",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": false,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": true
+        },
+        {
+          "id": "facade_f12",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f20",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f21",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "facade_f22",
+          "family": "yard08.facade_panel",
+          "material_family": "masonry",
+          "anchor": false,
+          "protected": true,
+          "supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "mode": "all",
+          "eligible_release": false
+        },
+        {
+          "id": "ground_substrate",
+          "anchor": true,
+          "protected": true,
+          "supports": []
+        },
+        {
+          "id": "ground_patch",
+          "family": "yard08.ground_patch",
+          "supports": [
+            "ground_substrate"
+          ],
+          "mode": "all"
+        }
+      ],
+      "steps": [
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "1",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "support_L",
+            "logical_target": "support_L",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 1000,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "impact",
+          "contact": {
+            "id": "2",
+            "epoch": "e1",
+            "source": "npc.launched",
+            "body": "facade_f00",
+            "logical_target": "facade_f00",
+            "registered": true,
+            "material": "masonry",
+            "resolved": true,
+            "new_episode": true,
+            "separation_ms": 100,
+            "effective_mass_kg": 100,
+            "closing_mps": 6,
+            "normal_impulse_ns": 400,
+            "dissipated_j": 1000,
+            "actual_underbody": false,
+            "body_mass_kg": 1,
+            "compressed_proxy_verified": true,
+            "compressed_height_m": 0.02,
+            "clearance_m": 0.09,
+            "swap_clear": true,
+            "source_kind": "character",
+            "separated": true
+          }
+        },
+        {
+          "kind": "confirm",
+          "id": "support_L",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "edge1"
+        },
+        {
+          "kind": "confirm",
+          "id": "facade_f00",
+          "stage": "fractured",
+          "authorized": true,
+          "edge": "edge2"
+        }
+      ],
+      "expected": {
+        "valid_graph": true,
+        "candidates": [],
+        "confirmed": [],
+        "protected_intact": true
+      }
+    }
+  ]
+}

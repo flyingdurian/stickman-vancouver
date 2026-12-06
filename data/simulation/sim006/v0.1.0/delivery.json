@@ -1,0 +1,55 @@
+{
+  "task_id": "SIM-006",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "status": "delivered",
+  "test_status": "reference-tested",
+  "integration_status": "pending",
+  "creative_acceptance": "pending",
+  "units": "ms, m, mm, m/s, milli-points, millidegrees, abstract intentions",
+  "compatibility": "v0.3 local adapter, pinned SIM005/GP003 and GP004 draft; ART009 pending",
+  "files": [
+    {
+      "path": "data/simulation/sim006/v0.1.0/policies.json",
+      "sha256": "dd5b038c017b6234e2a56754922abf5db3d4342c5ed282a98c7eff13e13a1fc7",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim006/v0.1.0/scenarios.json",
+      "sha256": "a4d2ce01cfc8174c38bb46ecc5aa6475e52459841cfb3e58a9030f1565a31f39",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim006/v0.1.0/reference.cjs",
+      "sha256": "55231a2cf8929d6cce555d617a9a27e829df4357cbece6f7282dfc8d25b81ebe",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim006/v0.1.0/validate.cjs",
+      "sha256": "2591d72cb5861690cc55ae596d1158ca8a6d2141c399c172b29b8e775cf7124e",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim006/v0.1.0/validation.json",
+      "sha256": "dbcfb7a4633f08d4ff0d401dc207048435c35254a4ba8fc0f21418df1480d258",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim006/v0.1.0/README.md",
+      "sha256": "7ee81b3a098fc01a64556ed888561768b5d1cee491005695eb09cb434031d84b",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim006/v0.1.0/proposed_adapter.md",
+      "sha256": "4a70033974ff5ec88ce73e369d404e98ad13be05d26a072a24946211acd947be",
+      "license": "Original project-authored synthetic data/reference; intended commercial redistribution; owner confirms final license"
+    }
+  ],
+  "validation": "54 SIM006 cases; 46 upstream SIM005 reference cases rerun; see validation.json",
+  "limitations": [
+    "Offline only",
+    "Exact final GP004/ART009 runtime binding pending",
+    "No gameplay, damage, launch, physics, performance or creative acceptance",
+    "No engine/shared-contract changes"
+  ]
+}

@@ -1,0 +1,2322 @@
+{
+  "request_id": "ART-013",
+  "issue": 108,
+  "version": "0.3",
+  "baseline": "e06bb4330aaf4542fe609586dfe3b9ef8c6c6834",
+  "status": "prototype_pending_runtime",
+  "assets": [
+    {
+      "name": "facade_intact",
+      "material_family": "masonry",
+      "stage": 0,
+      "fragments": [
+        {
+          "id": "facade_f00",
+          "node": "facade_f00",
+          "pivot_m": [
+            -0.97,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f00_mortar0",
+            "facade_f00_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f01",
+          "node": "facade_f01",
+          "pivot_m": [
+            0,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f01_mortar0",
+            "facade_f01_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f02",
+          "node": "facade_f02",
+          "pivot_m": [
+            0.97,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f02_mortar0",
+            "facade_f02_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f10",
+          "node": "facade_f10",
+          "pivot_m": [
+            -0.97,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f10_mortar0",
+            "facade_f10_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f11",
+          "node": "facade_f11",
+          "pivot_m": [
+            0,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f11_mortar0",
+            "facade_f11_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f12",
+          "node": "facade_f12",
+          "pivot_m": [
+            0.97,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f12_mortar0",
+            "facade_f12_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f20",
+          "node": "facade_f20",
+          "pivot_m": [
+            -0.97,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f20_mortar0",
+            "facade_f20_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f21",
+          "node": "facade_f21",
+          "pivot_m": [
+            0,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f21_mortar0",
+            "facade_f21_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f22",
+          "node": "facade_f22",
+          "pivot_m": [
+            0.97,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f22_mortar0",
+            "facade_f22_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        }
+      ],
+      "static_nodes": [
+        "support_L",
+        "support_R",
+        "lintel",
+        "roof",
+        "side_L",
+        "side_R",
+        "shop_sign",
+        "sign_stripe"
+      ],
+      "note": "supports remain static in prototype; missing fragments f01/f11 only after confirmed detach. Non-target neighbors remain.",
+      "path": "assets/art/world/destruction/ART-013/facade_intact.glb",
+      "sha256": "a3537fbd4781eea12cfa0f2774bc42abc4b1fbf3740e3223d17b70ebc3ff6428",
+      "triangles": 456,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "support_L",
+        "support_R",
+        "lintel",
+        "roof",
+        "side_L",
+        "side_R",
+        "shop_sign",
+        "sign_stripe",
+        "facade_f00",
+        "facade_f00_mortar0",
+        "facade_f00_mortar1",
+        "facade_f01",
+        "facade_f01_mortar0",
+        "facade_f01_mortar1",
+        "facade_f02",
+        "facade_f02_mortar0",
+        "facade_f02_mortar1",
+        "facade_f10",
+        "facade_f10_mortar0",
+        "facade_f10_mortar1",
+        "facade_f11",
+        "facade_f11_mortar0",
+        "facade_f11_mortar1",
+        "facade_f12",
+        "facade_f12_mortar0",
+        "facade_f12_mortar1",
+        "facade_f20",
+        "facade_f20_mortar0",
+        "facade_f20_mortar1",
+        "facade_f21",
+        "facade_f21_mortar0",
+        "facade_f21_mortar1",
+        "facade_f22",
+        "facade_f22_mortar0",
+        "facade_f22_mortar1"
+      ]
+    },
+    {
+      "name": "facade_cracked",
+      "material_family": "masonry",
+      "stage": 1,
+      "fragments": [
+        {
+          "id": "facade_f00",
+          "node": "facade_f00",
+          "pivot_m": [
+            -0.97,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f00_mortar0",
+            "facade_f00_mortar1",
+            "facade_f00_crack0",
+            "facade_f00_crack1",
+            "facade_f00_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f01",
+          "node": "facade_f01",
+          "pivot_m": [
+            0,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f01_mortar0",
+            "facade_f01_mortar1",
+            "facade_f01_crack0",
+            "facade_f01_crack1",
+            "facade_f01_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f02",
+          "node": "facade_f02",
+          "pivot_m": [
+            0.97,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f02_mortar0",
+            "facade_f02_mortar1",
+            "facade_f02_crack0",
+            "facade_f02_crack1",
+            "facade_f02_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f10",
+          "node": "facade_f10",
+          "pivot_m": [
+            -0.97,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f10_mortar0",
+            "facade_f10_mortar1",
+            "facade_f10_crack0",
+            "facade_f10_crack1",
+            "facade_f10_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f11",
+          "node": "facade_f11",
+          "pivot_m": [
+            0,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f11_mortar0",
+            "facade_f11_mortar1",
+            "facade_f11_crack0",
+            "facade_f11_crack1",
+            "facade_f11_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f12",
+          "node": "facade_f12",
+          "pivot_m": [
+            0.97,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f12_mortar0",
+            "facade_f12_mortar1",
+            "facade_f12_crack0",
+            "facade_f12_crack1",
+            "facade_f12_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f20",
+          "node": "facade_f20",
+          "pivot_m": [
+            -0.97,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f20_mortar0",
+            "facade_f20_mortar1",
+            "facade_f20_crack0",
+            "facade_f20_crack1",
+            "facade_f20_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f21",
+          "node": "facade_f21",
+          "pivot_m": [
+            0,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f21_mortar0",
+            "facade_f21_mortar1",
+            "facade_f21_crack0",
+            "facade_f21_crack1",
+            "facade_f21_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f22",
+          "node": "facade_f22",
+          "pivot_m": [
+            0.97,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f22_mortar0",
+            "facade_f22_mortar1",
+            "facade_f22_crack0",
+            "facade_f22_crack1",
+            "facade_f22_crack2"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        }
+      ],
+      "static_nodes": [
+        "support_L",
+        "support_R",
+        "lintel",
+        "roof",
+        "side_L",
+        "side_R",
+        "shop_sign",
+        "sign_stripe"
+      ],
+      "note": "supports remain static in prototype; missing fragments f01/f11 only after confirmed detach. Non-target neighbors remain.",
+      "path": "assets/art/world/destruction/ART-013/facade_cracked.glb",
+      "sha256": "68eb9a58df23207d195200c6695808b877627951165deeac9a3a67cae9e4c991",
+      "triangles": 780,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "support_L",
+        "support_R",
+        "lintel",
+        "roof",
+        "side_L",
+        "side_R",
+        "shop_sign",
+        "sign_stripe",
+        "facade_f00",
+        "facade_f00_mortar0",
+        "facade_f00_mortar1",
+        "facade_f00_crack0",
+        "facade_f00_crack1",
+        "facade_f00_crack2",
+        "facade_f01",
+        "facade_f01_mortar0",
+        "facade_f01_mortar1",
+        "facade_f01_crack0",
+        "facade_f01_crack1",
+        "facade_f01_crack2",
+        "facade_f02",
+        "facade_f02_mortar0",
+        "facade_f02_mortar1",
+        "facade_f02_crack0",
+        "facade_f02_crack1",
+        "facade_f02_crack2",
+        "facade_f10",
+        "facade_f10_mortar0",
+        "facade_f10_mortar1",
+        "facade_f10_crack0",
+        "facade_f10_crack1",
+        "facade_f10_crack2",
+        "facade_f11",
+        "facade_f11_mortar0",
+        "facade_f11_mortar1",
+        "facade_f11_crack0",
+        "facade_f11_crack1",
+        "facade_f11_crack2",
+        "facade_f12",
+        "facade_f12_mortar0",
+        "facade_f12_mortar1",
+        "facade_f12_crack0",
+        "facade_f12_crack1",
+        "facade_f12_crack2",
+        "facade_f20",
+        "facade_f20_mortar0",
+        "facade_f20_mortar1",
+        "facade_f20_crack0",
+        "facade_f20_crack1",
+        "facade_f20_crack2",
+        "facade_f21",
+        "facade_f21_mortar0",
+        "facade_f21_mortar1",
+        "facade_f21_crack0",
+        "facade_f21_crack1",
+        "facade_f21_crack2",
+        "facade_f22",
+        "facade_f22_mortar0",
+        "facade_f22_mortar1",
+        "facade_f22_crack0",
+        "facade_f22_crack1",
+        "facade_f22_crack2"
+      ]
+    },
+    {
+      "name": "facade_breached",
+      "material_family": "masonry",
+      "stage": 2,
+      "fragments": [
+        {
+          "id": "facade_f00",
+          "node": "facade_f00",
+          "pivot_m": [
+            -0.97,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f00_mortar0",
+            "facade_f00_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f02",
+          "node": "facade_f02",
+          "pivot_m": [
+            0.97,
+            0.43,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f02_mortar0",
+            "facade_f02_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f10",
+          "node": "facade_f10",
+          "pivot_m": [
+            -0.97,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f10_mortar0",
+            "facade_f10_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f12",
+          "node": "facade_f12",
+          "pivot_m": [
+            0.97,
+            1.29,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f12_mortar0",
+            "facade_f12_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f20",
+          "node": "facade_f20",
+          "pivot_m": [
+            -0.97,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f20_mortar0",
+            "facade_f20_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f21",
+          "node": "facade_f21",
+          "pivot_m": [
+            0,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f21_mortar0",
+            "facade_f21_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        },
+        {
+          "id": "facade_f22",
+          "node": "facade_f22",
+          "pivot_m": [
+            0.97,
+            2.15,
+            0
+          ],
+          "proxy": {
+            "shape": "convex_hull",
+            "points_local_m": [
+              [
+                -0.48,
+                -0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                -0.42,
+                0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                -0.11
+              ],
+              [
+                0.47,
+                -0.42,
+                0.11
+              ],
+              [
+                0.48,
+                0.33,
+                -0.11
+              ],
+              [
+                0.48,
+                0.33,
+                0.11
+              ],
+              [
+                0.26,
+                0.42,
+                -0.11
+              ],
+              [
+                0.26,
+                0.42,
+                0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                -0.11
+              ],
+              [
+                -0.48,
+                0.42,
+                0.11
+              ]
+            ]
+          },
+          "visual_children": [
+            "facade_f22_mortar0",
+            "facade_f22_mortar1"
+          ],
+          "mass_hint_kg": 22,
+          "requires_supports": [
+            "support_L",
+            "support_R",
+            "lintel"
+          ],
+          "detachable": true
+        }
+      ],
+      "static_nodes": [
+        "support_L",
+        "support_R",
+        "lintel",
+        "roof",
+        "side_L",
+        "side_R",
+        "shop_sign",
+        "sign_stripe"
+      ],
+      "note": "supports remain static in prototype; missing fragments f01/f11 only after confirmed detach. Non-target neighbors remain.",
+      "path": "assets/art/world/destruction/ART-013/facade_breached.glb",
+      "sha256": "b85dadbaf5749ad08c300819b927e01f3ab2bd39d920b1002d6672ab5fe15217",
+      "triangles": 376,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "support_L",
+        "support_R",
+        "lintel",
+        "roof",
+        "side_L",
+        "side_R",
+        "shop_sign",
+        "sign_stripe",
+        "facade_f00",
+        "facade_f00_mortar0",
+        "facade_f00_mortar1",
+        "facade_f02",
+        "facade_f02_mortar0",
+        "facade_f02_mortar1",
+        "facade_f10",
+        "facade_f10_mortar0",
+        "facade_f10_mortar1",
+        "facade_f12",
+        "facade_f12_mortar0",
+        "facade_f12_mortar1",
+        "facade_f20",
+        "facade_f20_mortar0",
+        "facade_f20_mortar1",
+        "facade_f21",
+        "facade_f21_mortar0",
+        "facade_f21_mortar1",
+        "facade_f22",
+        "facade_f22_mortar0",
+        "facade_f22_mortar1"
+      ]
+    },
+    {
+      "name": "ground_patch_s0",
+      "material_family": "concrete_surface",
+      "stage": 0,
+      "substrate_static": true,
+      "visual_depth_m": 0,
+      "note": "visual only; do not remove supporting collider. Depth is artistic overlay, not true depression until separate physics approved.",
+      "path": "assets/art/world/destruction/ART-013/ground_patch_s0.glb",
+      "sha256": "b39e5ce0f97cbad9012daa3ab16a56f2fb23e04e951a7bcfd2e5eed494de127e",
+      "triangles": 12,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "surface"
+      ]
+    },
+    {
+      "name": "ground_patch_s1",
+      "material_family": "concrete_surface",
+      "stage": 1,
+      "substrate_static": true,
+      "visual_depth_m": 0.065,
+      "note": "visual only; do not remove supporting collider. Depth is artistic overlay, not true depression until separate physics approved.",
+      "path": "assets/art/world/destruction/ART-013/ground_patch_s1.glb",
+      "sha256": "f7b95c02beba5f2e758f6836562418410e858a1309a8d5f3fe6969eb667f86b2",
+      "triangles": 196,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "dent_surface",
+        "rim_chip_0",
+        "rim_chip_1",
+        "rim_chip_2",
+        "rim_chip_3",
+        "rim_chip_4",
+        "rim_chip_5",
+        "rim_chip_6",
+        "rim_chip_7"
+      ]
+    },
+    {
+      "name": "ground_patch_s2",
+      "material_family": "concrete_surface",
+      "stage": 2,
+      "substrate_static": true,
+      "visual_depth_m": 0.17,
+      "note": "visual only; do not remove supporting collider. Depth is artistic overlay, not true depression until separate physics approved.",
+      "path": "assets/art/world/destruction/ART-013/ground_patch_s2.glb",
+      "sha256": "499fa6d49a283d8885e1736ee14c96dd9b00a3e0b3834c6533af8778d03eff15",
+      "triangles": 196,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "dent_surface",
+        "rim_chip_0",
+        "rim_chip_1",
+        "rim_chip_2",
+        "rim_chip_3",
+        "rim_chip_4",
+        "rim_chip_5",
+        "rim_chip_6",
+        "rim_chip_7"
+      ]
+    },
+    {
+      "name": "sheet_cardboard_s0",
+      "material_family": "sheet_cardboard",
+      "stage": 0,
+      "compressed_proxy": {
+        "shape": "box",
+        "size_m": [
+          0.78,
+          0.035,
+          0.58
+        ],
+        "center_m": [
+          0,
+          0.0175,
+          0
+        ]
+      },
+      "mass_hint_kg": 0.35,
+      "eligible_compression": true,
+      "note": "requires confirmed contact, registered material and verified clearance; no global collision disable",
+      "path": "assets/art/world/destruction/ART-013/sheet_cardboard_s0.glb",
+      "sha256": "4c506d8da305050378b422b8bcf9835a4345ccec005ab3c5dc6bb532ba56581a",
+      "triangles": 24,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "sheet_main",
+        "fold"
+      ]
+    },
+    {
+      "name": "sheet_cardboard_s1",
+      "material_family": "sheet_cardboard",
+      "stage": 1,
+      "compressed_proxy": {
+        "shape": "box",
+        "size_m": [
+          0.78,
+          0.035,
+          0.58
+        ],
+        "center_m": [
+          0,
+          0.0175,
+          0
+        ]
+      },
+      "mass_hint_kg": 0.35,
+      "eligible_compression": true,
+      "note": "requires confirmed contact, registered material and verified clearance; no global collision disable",
+      "path": "assets/art/world/destruction/ART-013/sheet_cardboard_s1.glb",
+      "sha256": "1fe761677f1b53e1c328c5cc6a538be7cc5733d559e0b107cd86f9213484e4ef",
+      "triangles": 24,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "sheet_main",
+        "fold"
+      ]
+    },
+    {
+      "name": "sheet_plastic_s0",
+      "material_family": "sheet_plastic",
+      "stage": 0,
+      "compressed_proxy": {
+        "shape": "box",
+        "size_m": [
+          0.78,
+          0.035,
+          0.58
+        ],
+        "center_m": [
+          0,
+          0.0175,
+          0
+        ]
+      },
+      "mass_hint_kg": 0.22,
+      "eligible_compression": true,
+      "note": "requires confirmed contact, registered material and verified clearance; no global collision disable",
+      "path": "assets/art/world/destruction/ART-013/sheet_plastic_s0.glb",
+      "sha256": "1e238f40f6d5a9c7c891b3d9534b936a2c8a9dbe3c966eb2bc4d8e757449057f",
+      "triangles": 24,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "sheet_main",
+        "fold"
+      ]
+    },
+    {
+      "name": "sheet_plastic_s1",
+      "material_family": "sheet_plastic",
+      "stage": 1,
+      "compressed_proxy": {
+        "shape": "box",
+        "size_m": [
+          0.78,
+          0.035,
+          0.58
+        ],
+        "center_m": [
+          0,
+          0.0175,
+          0
+        ]
+      },
+      "mass_hint_kg": 0.22,
+      "eligible_compression": true,
+      "note": "requires confirmed contact, registered material and verified clearance; no global collision disable",
+      "path": "assets/art/world/destruction/ART-013/sheet_plastic_s1.glb",
+      "sha256": "7dc6b4d198423e11ce171c330f138607e5112271da84f21904a5961db6afb89b",
+      "triangles": 24,
+      "units": "metres, +Y up +Z forward",
+      "version": "0.3",
+      "provenance": "original procedural art",
+      "status": "structurally_checked_runtime_pending",
+      "node_names": [
+        "sheet_main",
+        "fold"
+      ]
+    }
+  ],
+  "validation": {
+    "structural_assertions": 2448,
+    "scope": "GLB structure, finite vertices, nondegenerate triangles, buffer length, unique nodes; no actual Godot import"
+  },
+  "integration": "stable local IDs only; simulation owns contact, material episodes, compression and debris; no arbitrary detach; lead owns collision and support logic",
+  "debris_cap_hint": 6
+}

@@ -1,0 +1,346 @@
+{
+  "request_id": "AUDIO-008",
+  "status": "provisional_local_adapter_not_shared_contract",
+  "source_candidate": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "primary_by_action": {
+    "punch": "clean_punch",
+    "heavy": "heavy_contact",
+    "snap_high_kick": "snap_kick",
+    "airborne_punch": "air_punch",
+    "airborne_kick": "air_kick",
+    "sprint_knee": "flying_knee",
+    "spin": "spin_contact",
+    "push": "push_contact",
+    "charge": "heavy_contact",
+    "area": "heavy_contact",
+    "grounded": "grounded",
+    "low_kick": "kick_power",
+    "paddle": "heavy_contact",
+    "throw": "heavy_contact"
+  },
+  "motion_by_action": {
+    "spin": "spin_motion",
+    "area": "area_release",
+    "charge": "charge_release",
+    "swing_release": "swing_release"
+  },
+  "groups_to_runtime_paths": {
+    "clean_punch": [
+      "assets/audio/runtime/AUDIO-008/v0.3/clean_punch/a008_clean_punch_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/clean_punch/a008_clean_punch_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/clean_punch/a008_clean_punch_03.wav"
+    ],
+    "heavy_contact": [
+      "assets/audio/runtime/AUDIO-008/v0.3/heavy_contact/a008_heavy_contact_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/heavy_contact/a008_heavy_contact_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/heavy_contact/a008_heavy_contact_03.wav"
+    ],
+    "guard_deflect": [
+      "assets/audio/runtime/AUDIO-008/v0.3/guard_deflect/a008_guard_deflect_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/guard_deflect/a008_guard_deflect_02.wav"
+    ],
+    "critical_accent": [
+      "assets/audio/runtime/AUDIO-008/v0.3/critical_accent/a008_critical_accent_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/critical_accent/a008_critical_accent_02.wav"
+    ],
+    "parry_reward": [
+      "assets/audio/runtime/AUDIO-008/v0.3/parry_reward/a008_parry_reward_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/parry_reward/a008_parry_reward_02.wav"
+    ],
+    "attack_whiff": [
+      "assets/audio/runtime/AUDIO-008/v0.3/attack_whiff/a008_attack_whiff_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/attack_whiff/a008_attack_whiff_02.wav"
+    ],
+    "snap_kick": [
+      "assets/audio/runtime/AUDIO-008/v0.3/snap_kick/a008_snap_kick_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/snap_kick/a008_snap_kick_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/snap_kick/a008_snap_kick_03.wav"
+    ],
+    "air_punch": [
+      "assets/audio/runtime/AUDIO-008/v0.3/air_punch/a008_air_punch_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/air_punch/a008_air_punch_02.wav"
+    ],
+    "air_kick": [
+      "assets/audio/runtime/AUDIO-008/v0.3/air_kick/a008_air_kick_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/air_kick/a008_air_kick_02.wav"
+    ],
+    "flying_knee": [
+      "assets/audio/runtime/AUDIO-008/v0.3/flying_knee/a008_flying_knee_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/flying_knee/a008_flying_knee_02.wav"
+    ],
+    "spin_motion": [
+      "assets/audio/runtime/AUDIO-008/v0.3/spin_motion/a008_spin_motion_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/spin_motion/a008_spin_motion_02.wav"
+    ],
+    "spin_contact": [
+      "assets/audio/runtime/AUDIO-008/v0.3/spin_contact/a008_spin_contact_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/spin_contact/a008_spin_contact_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/spin_contact/a008_spin_contact_03.wav"
+    ],
+    "push_contact": [
+      "assets/audio/runtime/AUDIO-008/v0.3/push_contact/a008_push_contact_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/push_contact/a008_push_contact_02.wav"
+    ],
+    "swing_hold": [
+      "assets/audio/runtime/AUDIO-008/v0.3/swing_hold/a008_swing_hold_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/swing_hold/a008_swing_hold_02.wav"
+    ],
+    "swing_release": [
+      "assets/audio/runtime/AUDIO-008/v0.3/swing_release/a008_swing_release_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/swing_release/a008_swing_release_02.wav"
+    ],
+    "heavy_land": [
+      "assets/audio/runtime/AUDIO-008/v0.3/heavy_land/a008_heavy_land_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/heavy_land/a008_heavy_land_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/heavy_land/a008_heavy_land_03.wav"
+    ],
+    "area_release": [
+      "assets/audio/runtime/AUDIO-008/v0.3/area_release/a008_area_release_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/area_release/a008_area_release_02.wav"
+    ],
+    "sheet_crush": [
+      "assets/audio/runtime/AUDIO-008/v0.3/sheet_crush/a008_sheet_crush_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/sheet_crush/a008_sheet_crush_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/sheet_crush/a008_sheet_crush_03.wav"
+    ],
+    "sheet_scuff": [
+      "assets/audio/runtime/AUDIO-008/v0.3/sheet_scuff/a008_sheet_scuff_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/sheet_scuff/a008_sheet_scuff_02.wav"
+    ],
+    "glass_craze": [
+      "assets/audio/runtime/AUDIO-008/v0.3/glass_craze/a008_glass_craze_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/glass_craze/a008_glass_craze_02.wav"
+    ],
+    "glass_break": [
+      "assets/audio/runtime/AUDIO-008/v0.3/glass_break/a008_glass_break_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/glass_break/a008_glass_break_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/glass_break/a008_glass_break_03.wav"
+    ],
+    "metal_panel": [
+      "assets/audio/runtime/AUDIO-008/v0.3/metal_panel/a008_metal_panel_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/metal_panel/a008_metal_panel_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/metal_panel/a008_metal_panel_03.wav"
+    ],
+    "masonry_hit": [
+      "assets/audio/runtime/AUDIO-008/v0.3/masonry_hit/a008_masonry_hit_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/masonry_hit/a008_masonry_hit_02.wav"
+    ],
+    "masonry_fracture": [
+      "assets/audio/runtime/AUDIO-008/v0.3/masonry_fracture/a008_masonry_fracture_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/masonry_fracture/a008_masonry_fracture_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/masonry_fracture/a008_masonry_fracture_03.wav"
+    ],
+    "concrete_slam": [
+      "assets/audio/runtime/AUDIO-008/v0.3/concrete_slam/a008_concrete_slam_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/concrete_slam/a008_concrete_slam_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/concrete_slam/a008_concrete_slam_03.wav"
+    ],
+    "concrete_dent": [
+      "assets/audio/runtime/AUDIO-008/v0.3/concrete_dent/a008_concrete_dent_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/concrete_dent/a008_concrete_dent_02.wav"
+    ],
+    "chassis_light": [
+      "assets/audio/runtime/AUDIO-008/v0.3/chassis_light/a008_chassis_light_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/chassis_light/a008_chassis_light_02.wav"
+    ],
+    "chassis_heavy": [
+      "assets/audio/runtime/AUDIO-008/v0.3/chassis_heavy/a008_chassis_heavy_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/chassis_heavy/a008_chassis_heavy_02.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/chassis_heavy/a008_chassis_heavy_03.wav"
+    ],
+    "engine_detach": [
+      "assets/audio/runtime/AUDIO-008/v0.3/engine_detach/a008_engine_detach_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/engine_detach/a008_engine_detach_02.wav"
+    ],
+    "engine_fail": [
+      "assets/audio/runtime/AUDIO-008/v0.3/engine_fail/a008_engine_fail_01.wav",
+      "assets/audio/runtime/AUDIO-008/v0.3/engine_fail/a008_engine_fail_02.wav"
+    ],
+    "fight_light": [
+      "assets/audio/runtime/AUDIO-007/v0.3/fight_light/fight_light_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/fight_light/fight_light_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/fight_light/fight_light_03.wav"
+    ],
+    "fight_heavy": [
+      "assets/audio/runtime/AUDIO-007/v0.3/fight_heavy/fight_heavy_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/fight_heavy/fight_heavy_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/fight_heavy/fight_heavy_03.wav"
+    ],
+    "kick_power": [
+      "assets/audio/runtime/AUDIO-007/v0.3/kick_power/kick_power_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/kick_power/kick_power_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/kick_power/kick_power_03.wav"
+    ],
+    "guard_clack": [
+      "assets/audio/runtime/AUDIO-007/v0.3/guard_clack/guard_clack_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/guard_clack/guard_clack_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/guard_clack/guard_clack_03.wav"
+    ],
+    "critical_flash": [
+      "assets/audio/runtime/AUDIO-007/v0.3/critical_flash/critical_flash_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/critical_flash/critical_flash_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/critical_flash/critical_flash_03.wav"
+    ],
+    "effective_flash": [
+      "assets/audio/runtime/AUDIO-007/v0.3/effective_flash/effective_flash_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/effective_flash/effective_flash_02.wav"
+    ],
+    "parry_confirm": [
+      "assets/audio/runtime/AUDIO-007/v0.3/parry_confirm/parry_confirm_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/parry_confirm/parry_confirm_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/parry_confirm/parry_confirm_03.wav"
+    ],
+    "charge_ready": [
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_ready/charge_ready_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_ready/charge_ready_02.wav"
+    ],
+    "charge_loop": [
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_loop/charge_loop_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_loop/charge_loop_02.wav"
+    ],
+    "charge_release": [
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_release/charge_release_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_release/charge_release_02.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/charge_release/charge_release_03.wav"
+    ],
+    "launch_rise": [
+      "assets/audio/runtime/AUDIO-007/v0.3/launch_rise/launch_rise_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/launch_rise/launch_rise_02.wav"
+    ],
+    "boss_warning_a": [
+      "assets/audio/runtime/AUDIO-007/v0.3/boss_warning_a/boss_warning_a_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/boss_warning_a/boss_warning_a_02.wav"
+    ],
+    "boss_warning_b": [
+      "assets/audio/runtime/AUDIO-007/v0.3/boss_warning_b/boss_warning_b_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/boss_warning_b/boss_warning_b_02.wav"
+    ],
+    "area_warning": [
+      "assets/audio/runtime/AUDIO-007/v0.3/area_warning/area_warning_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/area_warning/area_warning_02.wav"
+    ],
+    "boost_loop": [
+      "assets/audio/runtime/AUDIO-007/v0.3/boost_loop/boost_loop_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/boost_loop/boost_loop_02.wav"
+    ],
+    "wheel_scrape": [
+      "assets/audio/runtime/AUDIO-007/v0.3/wheel_scrape/wheel_scrape_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/wheel_scrape/wheel_scrape_02.wav"
+    ],
+    "boost_start": [
+      "assets/audio/runtime/AUDIO-007/v0.3/boost_start/boost_start_01.wav",
+      "assets/audio/runtime/AUDIO-007/v0.3/boost_start/boost_start_02.wav"
+    ],
+    "buckle_moderate": [
+      "assets/audio/runtime/AUDIO-006/v0.3/buckle_moderate/buckle_moderate_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/buckle_moderate/buckle_moderate_02.wav"
+    ],
+    "buckle_severe": [
+      "assets/audio/runtime/AUDIO-006/v0.3/buckle_severe/buckle_severe_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/buckle_severe/buckle_severe_02.wav"
+    ],
+    "buckle_terminal": [
+      "assets/audio/runtime/AUDIO-006/v0.3/buckle_terminal/buckle_terminal_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/buckle_terminal/buckle_terminal_02.wav"
+    ],
+    "glass_crack": [
+      "assets/audio/runtime/AUDIO-006/v0.3/glass_crack/glass_crack_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/glass_crack/glass_crack_02.wav"
+    ],
+    "glass_shatter": [
+      "assets/audio/runtime/AUDIO-006/v0.3/glass_shatter/glass_shatter_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/glass_shatter/glass_shatter_02.wav"
+    ],
+    "detach_door": [
+      "assets/audio/runtime/AUDIO-006/v0.3/detach_door/detach_door_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/detach_door/detach_door_02.wav"
+    ],
+    "detach_hood": [
+      "assets/audio/runtime/AUDIO-006/v0.3/detach_hood/detach_hood_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/detach_hood/detach_hood_02.wav"
+    ],
+    "detach_wheel": [
+      "assets/audio/runtime/AUDIO-006/v0.3/detach_wheel/detach_wheel_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/detach_wheel/detach_wheel_02.wav"
+    ],
+    "mechanical_fail": [
+      "assets/audio/runtime/AUDIO-006/v0.3/mechanical_fail/mechanical_fail_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/mechanical_fail/mechanical_fail_02.wav"
+    ],
+    "engine_cutout": [
+      "assets/audio/runtime/AUDIO-006/v0.3/engine_cutout/engine_cutout_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/engine_cutout/engine_cutout_02.wav"
+    ],
+    "scrape_loop": [
+      "assets/audio/runtime/AUDIO-006/v0.3/scrape_loop/scrape_loop_01.wav"
+    ],
+    "drag_loop": [
+      "assets/audio/runtime/AUDIO-006/v0.3/drag_loop/drag_loop_01.wav"
+    ],
+    "rattle_loop": [
+      "assets/audio/runtime/AUDIO-006/v0.3/rattle_loop/rattle_loop_01.wav"
+    ],
+    "sputter_loop": [
+      "assets/audio/runtime/AUDIO-006/v0.3/sputter_loop/sputter_loop_01.wav"
+    ],
+    "plant_step": [
+      "assets/audio/runtime/AUDIO-006/v0.3/plant_step/plant_step_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/plant_step/plant_step_02.wav"
+    ],
+    "weight_shift": [
+      "assets/audio/runtime/AUDIO-006/v0.3/weight_shift/weight_shift_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/weight_shift/weight_shift_02.wav"
+    ],
+    "finisher_jjk": [
+      "assets/audio/runtime/AUDIO-006/v0.3/finisher_jjk/finisher_jjk_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/finisher_jjk/finisher_jjk_02.wav"
+    ],
+    "finisher_jl": [
+      "assets/audio/runtime/AUDIO-006/v0.3/finisher_jl/finisher_jl_01.wav",
+      "assets/audio/runtime/AUDIO-006/v0.3/finisher_jl/finisher_jl_02.wav"
+    ],
+    "pin_tap": [
+      "assets/audio/runtime/v0.3/audio005/pin_tap/pin_tap_01.wav",
+      "assets/audio/runtime/v0.3/audio005/pin_tap/pin_tap_02.wav",
+      "assets/audio/runtime/v0.3/audio005/pin_tap/pin_tap_03.wav"
+    ],
+    "wood_cascade": [
+      "assets/audio/runtime/v0.3/audio005/wood_cascade/wood_cascade_01.wav",
+      "assets/audio/runtime/v0.3/audio005/wood_cascade/wood_cascade_02.wav"
+    ],
+    "grounded": [
+      "assets/audio/runtime/v0.3/audio005/grounded/grounded_01.wav",
+      "assets/audio/runtime/v0.3/audio005/grounded/grounded_02.wav"
+    ],
+    "resisted": [
+      "assets/audio/runtime/v0.3/audio005/resisted/resisted_01.wav",
+      "assets/audio/runtime/v0.3/audio005/resisted/resisted_02.wav",
+      "assets/audio/runtime/v0.3/audio005/resisted/resisted_03.wav"
+    ],
+    "immune": [
+      "assets/audio/runtime/v0.3/audio005/immune/immune_01.wav",
+      "assets/audio/runtime/v0.3/audio005/immune/immune_02.wav"
+    ],
+    "miss": [
+      "assets/audio/runtime/v0.3/audio003/miss/miss_01.wav",
+      "assets/audio/runtime/v0.3/audio003/miss/miss_02.wav"
+    ]
+  },
+  "severity_thresholds_normalized": {
+    "trivial_below": 0.08,
+    "light_below": 0.35,
+    "heavy_at_or_above": 0.7
+  },
+  "material_edge_rules": "adapter_reference.py and mix_guidance.md; lead maps authoritative component IDs, resolved contact and transitions",
+  "voice_budget_proposal": {
+    "one_shots": 10,
+    "reserved_local": 2,
+    "per_group": 2,
+    "nearby_state_loops": 4,
+    "duck_db": [
+      -6,
+      -4
+    ]
+  },
+  "coordination_issue": 104
+}

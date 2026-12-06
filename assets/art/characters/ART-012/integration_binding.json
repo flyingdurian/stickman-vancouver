@@ -1,0 +1,145 @@
+{
+  "request_id": "ART-012",
+  "version": "0.3",
+  "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31",
+  "source_candidate": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "status": "offline_candidates_runtime_pending",
+  "head_variants": [
+    {
+      "id": "head_swept",
+      "path": "assets/art/characters/ART-012/full_rig_variants/head_swept_full.glb",
+      "binding": "full skinned visual replacement; never instantiate head-local preview alongside this. Preserve gameplay skeleton and proxies."
+    },
+    {
+      "id": "head_curls",
+      "path": "assets/art/characters/ART-012/full_rig_variants/head_curls_full.glb",
+      "binding": "full skinned visual replacement; never instantiate head-local preview alongside this. Preserve gameplay skeleton and proxies."
+    },
+    {
+      "id": "head_crop",
+      "path": "assets/art/characters/ART-012/full_rig_variants/head_crop_full.glb",
+      "binding": "full skinned visual replacement; never instantiate head-local preview alongside this. Preserve gameplay skeleton and proxies."
+    }
+  ],
+  "equipment": [
+    {
+      "file": "street_boot.glb",
+      "catalog_id": "gp.boots.grip",
+      "rarity": "uncommon",
+      "visual_ref": "toybox.boots",
+      "joints": [
+        "foot_L",
+        "foot_R"
+      ],
+      "note": "instantiate once per foot; sole y=-.096; old shoe geometry needs masking or replacement; actual fit pending",
+      "path": "assets/art/characters/ART-012/street_boot.glb",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "status": "candidate_pending_runtime_fit"
+    },
+    {
+      "file": "lamellar_vest.glb",
+      "catalog_id": "gp.vest.breakwater",
+      "rarity": "epic",
+      "visual_ref": "toybox.vest",
+      "joints": [
+        "chest"
+      ],
+      "note": "replacement optional equipment overlay; inspect shoulders in attack poses",
+      "path": "assets/art/characters/ART-012/lamellar_vest.glb",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "status": "candidate_pending_runtime_fit"
+    },
+    {
+      "file": "legendary_cloud_bopper.glb",
+      "catalog_id": "gp.tool.spring",
+      "rarity": "legendary",
+      "visual_ref": "toybox.spring",
+      "joints": [
+        "hand_R"
+      ],
+      "note": "preserve original gameplay sweep, stats and inventory; visual extent differs slightly; lead fit/tip check before binding",
+      "path": "assets/art/characters/ART-012/legendary_cloud_bopper.glb",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "status": "candidate_pending_runtime_fit"
+    },
+    {
+      "file": "ribbon_blade.glb",
+      "prototype_id": "blade_arc_R",
+      "joints": [
+        "hand_R"
+      ],
+      "note": "fictional game prop; no gameplay/catalog changes, preserve existing tip source",
+      "path": "assets/art/characters/ART-012/ribbon_blade.glb",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "status": "candidate_pending_runtime_fit"
+    },
+    {
+      "file": "glow_caster.glb",
+      "prototype_id": "pulse_cast_R",
+      "joints": [
+        "hand_R"
+      ],
+      "note": "fictional stylized ranged prop, no new projectile or gameplay logic",
+      "path": "assets/art/characters/ART-012/glow_caster.glb",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "status": "candidate_pending_runtime_fit"
+    }
+  ],
+  "motion": "assets/art/characters/motion/ART-012/ART-012_action_map.json",
+  "effects": "assets/art/effects/ART-012/impact_visual_map.json",
+  "limitations": [
+    "Existing ART009 clothed body variants not replaced; these use exact Yard07 canonical base body.",
+    "Original head preview GLBs are source parts, not direct overlays for the base skinned mesh.",
+    "Cap/hair, boots and vest fit pending real posed mesh and import checks; no claim of higher creative rating."
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "validation_method": "Direct GLB JSON/binary inspection and trimesh scene reimport; numeric articulation; not engine or official Khronos validator",
+  "total": 322,
+  "passed": 322,
+  "failed": [],
+  "global_checks": {
+    "six_distinct_existing_variants": true,
+    "attachment_paths_exist": true,
+    "rig_has_18_joints": true,
+    "source_rig_sha256": "1c7eab52f96091421fd71601140d24c6e5b97405a5f5ac02c473e6f2b8005b31"
+  },
+  "assets": {
+    "assets/art/vehicles/sedan.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "four_wheel_pivots": true,
+        "four_door_pivots": true,
+        "wheel_ground_contact": true,
+        "wheelbase": true,
+        "wheel_children": true,
+        "doors_have_skin_and_window_children": true,
+        "seat_and_entries": true,
+        "entry_sockets_outside_body": true,
+        "distinct_glazing_roof_deck": true,
+        "door_outward_rotation_numeric": true,
+        "wheel_spin_axis_and_front_steer_declared": true,
+        "police_lightbar_if_applicable": true
+      },
+      "triangles": 3592,
+      "bounds_m": [
+        [
+          -1.0599999988079072,
+          -1.3113021835042815e-08,
+          -2.3875000001862645
+        ],
+        [
+          1.0599999988079072,
+          1.440000057220459,
+          2.3875000001862645
+        ]
+      ]
+    },
+    "assets/art/vehicles/hatchback.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "four_wheel_pivots": true,
+        "four_door_pivots": true,
+        "wheel_ground_contact": true,
+        "wheelbase": true,
+        "wheel_children": true,
+        "doors_have_skin_and_window_children": true,
+        "seat_and_entries": true,
+        "entry_sockets_outside_body": true,
+        "distinct_glazing_roof_deck": true,
+        "door_outward_rotation_numeric": true,
+        "wheel_spin_axis_and_front_steer_declared": true,
+        "police_lightbar_if_applicable": true
+      },
+      "triangles": 3592,
+      "bounds_m": [
+        [
+          -1.0199999988079071,
+          -1.1920928966180355e-08,
+          -2.0375000001862644
+        ],
+        [
+          1.0199999988079071,
+          1.5499999523162842,
+          2.0375000001862644
+        ]
+      ]
+    },
+    "assets/art/vehicles/police_cruiser.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "four_wheel_pivots": true,
+        "four_door_pivots": true,
+        "wheel_ground_contact": true,
+        "wheelbase": true,
+        "wheel_children": true,
+        "doors_have_skin_and_window_children": true,
+        "seat_and_entries": true,
+        "entry_sockets_outside_body": true,
+        "distinct_glazing_roof_deck": true,
+        "door_outward_rotation_numeric": true,
+        "wheel_spin_axis_and_front_steer_declared": true,
+        "police_lightbar_if_applicable": true
+      },
+      "triangles": 3628,
+      "bounds_m": [
+        [
+          -1.099999998807907,
+          -1.3113021835042815e-08,
+          -2.4875000001862646
+        ],
+        [
+          1.099999998807907,
+          1.6449999997019769,
+          2.4875000001862646
+        ]
+      ]
+    },
+    "assets/art/characters/accessories/backpack.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "existing_rig_joint_variant": true,
+        "no_new_skin_or_skeleton": true
+      },
+      "triangles": 60,
+      "bounds_m": [
+        [
+          -0.11500000208616257,
+          -0.2749999964237213,
+          -0.24250000089406967
+        ],
+        [
+          0.11500000208616257,
+          0.06750000089406967,
+          0.0925000000745058
+        ]
+      ]
+    },
+    "assets/art/characters/accessories/beanie.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "existing_rig_joint_variant": true,
+        "no_new_skin_or_skeleton": true
+      },
+      "triangles": 240,
+      "bounds_m": [
+        [
+          -0.20499999821186066,
+          0.03200000327825547,
+          -0.20499999821186066
+        ],
+        [
+          0.20499999821186066,
+          0.29300000008940696,
+          0.20499999821186066
+        ]
+      ]
+    },
+    "assets/art/characters/accessories/cap.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "existing_rig_joint_variant": true,
+        "no_new_skin_or_skeleton": true
+      },
+      "triangles": 160,
+      "bounds_m": [
+        [
+          -0.20499999821186066,
+          0.04999999642372133,
+          -0.20499999821186066
+        ],
+        [
+          0.20499999821186066,
+          0.2300000035762787,
+          0.3449999958276749
+        ]
+      ]
+    },
+    "assets/art/characters/accessories/scarf.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "existing_rig_joint_variant": true,
+        "no_new_skin_or_skeleton": true
+      },
+      "triangles": 104,
+      "bounds_m": [
+        [
+          -0.09200000017881393,
+          -0.1975000000745058,
+          -0.09200000017881393
+        ],
+        [
+          0.09200000017881393,
+          0.06899999839067458,
+          0.10100000075995923
+        ]
+      ]
+    },
+    "assets/art/characters/accessories/crossbody_bag.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "existing_rig_joint_variant": true,
+        "no_new_skin_or_skeleton": true
+      },
+      "triangles": 36,
+      "bounds_m": [
+        [
+          0.06999999701976775,
+          -0.029999998807907102,
+          0.008000001341104512
+        ],
+        [
+          0.22000000298023223,
+          0.15999999932944775,
+          0.13600000005215407
+        ]
+      ]
+    },
+    "assets/art/characters/accessories/earmuffs.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "existing_rig_joint_variant": true,
+        "no_new_skin_or_skeleton": true
+      },
+      "triangles": 880,
+      "bounds_m": [
+        [
+          -0.27099999970197675,
+          -0.06499999672174453,
+          -0.09000000357627869
+        ],
+        [
+          0.27099999970197675,
+          0.292000001847744,
+          0.09000000357627869
+        ]
+      ]
+    },
+    "assets/art/world/gastown_storefront_v2.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "door_and_threshold": true,
+        "door_leaf_parent": true
+      },
+      "triangles": 1404,
+      "bounds_m": [
+        [
+          -2.799999986886978,
+          -4.768371586472142e-08,
+          -0.1899999976158142
+        ],
+        [
+          2.799999986886978,
+          3.720000000298023,
+          0.30000000074505806
+        ]
+      ]
+    },
+    "assets/art/world/curb_v2.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true
+      },
+      "triangles": 24,
+      "bounds_m": [
+        [
+          -1.0,
+          -7.450580430390374e-11,
+          -0.14000000059604645
+        ],
+        [
+          1.0,
+          0.15999999821186067,
+          0.355
+        ]
+      ]
+    },
+    "assets/art/world/waterfront_bench.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true
+      },
+      "triangles": 132,
+      "bounds_m": [
+        [
+          -0.824999988079071,
+          1.1920928966180355e-09,
+          -0.23500000014901162
+        ],
+        [
+          0.824999988079071,
+          0.9399999904632569,
+          0.21500000074505807
+        ]
+      ]
+    },
+    "assets/art/world/waterfront_railing.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true
+      },
+      "triangles": 264,
+      "bounds_m": [
+        [
+          -1.0700000002980232,
+          -3.725290284584126e-10,
+          -0.07000000029802322
+        ],
+        [
+          1.0700000002980232,
+          1.0725000008940697,
+          0.07000000029802322
+        ]
+      ]
+    },
+    "assets/art/world/street_sign_v2.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "actual_geometry_lettering": true
+      },
+      "triangles": 892,
+      "bounds_m": [
+        [
+          -0.46000000834465027,
+          2.3841857821338408e-08,
+          -0.04500000178813934
+        ],
+        [
+          0.46000000834465027,
+          2.799999976158142,
+          0.05900000035762787
+        ]
+      ]
+    },
+    "assets/art/world/cordova_sign.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "actual_geometry_lettering": true
+      },
+      "triangles": 1180,
+      "bounds_m": [
+        [
+          -0.46000000834465027,
+          2.3841857821338408e-08,
+          -0.04500000178813934
+        ],
+        [
+          0.46000000834465027,
+          2.799999976158142,
+          0.05900000035762787
+        ]
+      ]
+    },
+    "assets/art/world/granville_sign.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true,
+        "actual_geometry_lettering": true
+      },
+      "triangles": 1132,
+      "bounds_m": [
+        [
+          -0.46000000834465027,
+          2.3841857821338408e-08,
+          -0.04500000178813934
+        ],
+        [
+          0.46000000834465027,
+          2.799999976158142,
+          0.05900000035762787
+        ]
+      ]
+    },
+    "assets/art/world/mountain_silhouette.glb": {
+      "checks": {
+        "glb_header_version_length": true,
+        "embedded_data_only": true,
+        "unique_named_nodes": true,
+        "reimport_nonempty": true,
+        "bounds_match": true,
+        "finite_nonempty_bounds": true,
+        "geometry_materials": true,
+        "sha256": true,
+        "triangles": true,
+        "valid_faces_normals": true,
+        "normal_attributes": true,
+        "root_identity": true,
+        "colliders_reference_nodes": true,
+        "socket_directions_unit": true,
+        "declared_pivots_local_transforms": true,
+        "ground_origin": true
+      },
+      "triangles": 64,
+      "bounds_m": [
+        [
+          -600.0,
+          0.0,
+          -235.0
+        ],
+        [
+          600.0,
+          520.0,
+          55.0
+        ]
+      ]
+    }
+  },
+  "unverified": [
+    "Engine import, steering/door animation and physics, seat reach and animation, posed accessory clipping, runtime performance, creative signoff"
+  ]
+}

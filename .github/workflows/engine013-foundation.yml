@@ -1,0 +1,90 @@
+name: ENGINE-013 foundation (not a release)
+on:
+  workflow_dispatch:
+    inputs:
+      approved_source:
+        description: 'Exact HEAD SHA to export after all gates pass (blank = validation only)'
+        required: false
+        type: string
+  push:
+    branches: [work/engine-013-rainline-06]
+    paths:
+      - 'native/toybox/yard06*'
+      - 'native/toybox/test_yard06*'
+      - 'tools/test_godot013_foundation.sh'
+      - 'tools/test_godot013_internal.py'
+      - 'tools/test_godot013_regression.py'
+      - 'tools/check_engine013_candidate.py'
+      - 'tools/package_engine013_windows.py'
+      - 'tools/transfer_pub_013_internal.pem'
+      - '.github/workflows/engine013-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install internal graphical test dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
+      - name: Import and validate actual Godot source, fixtures and keyboard controls
+        id: validation
+        env:
+          DISPATCH_SOURCE: ${{ inputs.approved_source || '' }}
+          EXPLICIT_PUSH_EXPORT: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[engine013-candidate]') }}
+        run: |
+          export ENGINE013_GRAPHICAL=1
+          export ENGINE013_EXPORT=0
+          if [ -n "$DISPATCH_SOURCE" ]; then
+            test "$DISPATCH_SOURCE" = "$GITHUB_SHA"
+            export ENGINE013_EXPORT=1 ENGINE013_APPROVED_SOURCE="$DISPATCH_SOURCE"
+          elif [ "$EXPLICIT_PUSH_EXPORT" = true ]; then
+            export ENGINE013_EXPORT=1 ENGINE013_APPROVED_SOURCE="$GITHUB_SHA"
+          fi
+          bash tools/test_godot013_foundation.sh
+      - name: Encrypt private engineering evidence
+        if: always()
+        run: |
+          if [ ! -d builds/engine013-foundation ]; then exit 0; fi
+          mkdir -p builds/private013
+          (cd builds/engine013-foundation && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          tar -czf builds/evidence013.tar.gz -C builds engine013-foundation
+          sha256sum builds/evidence013.tar.gz > builds/private013/plaintext.sha256
+          openssl rand -hex 32 > builds/password013
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in builds/evidence013.tar.gz -out builds/private013/evidence013.enc -pass file:builds/password013
+          openssl pkeyutl -encrypt -pubin -inkey tools/transfer_pub_013_internal.pem -in builds/password013 -out builds/private013/key.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          rm -f builds/password013 builds/evidence013.tar.gz
+          sha256sum builds/private013/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: private-engine013-internal-evidence
+          path: builds/private013/*
+          retention-days: 1
+          if-no-files-found: ignore
+      - name: Encrypt exact Windows candidate separately
+        if: steps.validation.outcome == 'success'
+        id: candidate
+        run: |
+          if [ ! -f builds/engine013-foundation/CANDIDATE_SOURCE ]; then exit 0; fi
+          test "$(cat builds/engine013-foundation/CANDIDATE_SOURCE)" = "$GITHUB_SHA"
+          shopt -s nullglob
+          packages=(builds/engine013-candidate/*_Windows.zip)
+          test "${#packages[@]}" -eq 1
+          mkdir -p builds/private013candidate
+          password=$(mktemp)
+          trap 'rm -f "$password"' EXIT
+          openssl rand -hex 32 > "$password"
+          sha256sum "${packages[0]}" > builds/private013candidate/plaintext.sha256
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "${packages[0]}" -out builds/private013candidate/candidate.zip.enc -pass file:"$password"
+          openssl pkeyutl -encrypt -pubin -inkey tools/transfer_pub_013_internal.pem -in "$password" -out builds/private013candidate/key.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          sha256sum builds/private013candidate/*
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.candidate.outputs.ready == 'true'
+        with:
+          name: private-engine013-windows-candidate
+          path: builds/private013candidate/*
+          retention-days: 1
+          if-no-files-found: error

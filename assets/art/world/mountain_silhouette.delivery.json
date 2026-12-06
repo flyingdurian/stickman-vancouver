@@ -1,0 +1,38 @@
+{
+  "request_id": "ART-002F-mountain_silhouette",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/mountain_silhouette.glb",
+  "sha256": "800f3507121b3ec74b6cecb83f05217bed29600120e80e6c892b6471e3e1fe6c",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -600.0,
+      0.0,
+      -235.0
+    ],
+    [
+      600.0,
+      520.0,
+      55.0
+    ]
+  ],
+  "triangles": 64,
+  "materials": [
+    "mountain_far",
+    "mountain_near"
+  ],
+  "node_transforms": {},
+  "sockets": [],
+  "colliders": [],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Backdrop only; intentionally no collider or terrain/navigation geometry."
+  ]
+}

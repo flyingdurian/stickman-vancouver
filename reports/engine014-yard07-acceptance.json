@@ -1,0 +1,174 @@
+{
+  "id": "ENGINE-014",
+  "version": "0.1",
+  "status": "proposed acceptance plan; no Yard07 runtime evidence yet",
+  "issue": 90,
+  "baseline": {
+    "revision": "b9c9ae400b0029499c223314cc0135ed5abfbcb3",
+    "ci_run": 47494223455,
+    "source_condition": 26,
+    "source_main": 23,
+    "source_regression": 36,
+    "export_main": 23,
+    "export_regression": 36,
+    "qa_pr": 89,
+    "windows_zip_sha256": "477f15b3548d4e8eacc55fc3d001f7d576f6b73df327d820565e7365992052a4",
+    "director_scores": {
+      "destruction": 6,
+      "chain": 6,
+      "combat": 7.5,
+      "identity": 5,
+      "audio": 3.5,
+      "npc": 3.5,
+      "fluidity": 4
+    }
+  },
+  "work_orders": {
+    "art_equipment_motion": 91,
+    "art_destruction": 92,
+    "gameplay": 93,
+    "simulation": 94,
+    "audio": 95
+  },
+  "priority_order": [
+    "controls_camera_movement",
+    "combat_feedback_audio",
+    "boss_group_intelligence",
+    "equipment_identity",
+    "kinetic_environment_vehicle"
+  ],
+  "gates": [
+    {
+      "id": "RY07_CONTROL",
+      "owner": "lead",
+      "checks": [
+        "normal keyboard input exposes high kick/evade/guard/charge/area bindings and acknowledgment",
+        "actual sprint cycle has differentiated stride/cadence and no speed-walk",
+        "document input-to-action latency and commitment/recovery",
+        "stable chase and X camera transition with actual visible bounds and disclosed fallback",
+        "no hidden world geometry, camera penetration or spurious reset"
+      ],
+      "evidence": [
+        "continuous freeplay",
+        "input timeline",
+        "camera pose and frame-time traces",
+        "before/after matched capture"
+      ]
+    },
+    {
+      "id": "RY07_COMBAT",
+      "owner": "lead + GAMEPLAY-005 + ART-010",
+      "checks": [
+        "ordinary combos and all four grounded variants retained",
+        "actual sidestep/evade, spinning or charged attack, launch and grapple/throw contact",
+        "area attack at least three eligible opponents, each at most once per activation",
+        "per-target guard/whiff/cost/recovery retained",
+        "parry reward distinguishable from ordinary guard, critical cue on actual crit only",
+        "bounded optional stylized damage, severity/setting gates"
+      ],
+      "evidence": [
+        "resolved contact log",
+        "normal-control gameplay",
+        "per-activation unique targets",
+        "paired positive/negative tests"
+      ]
+    },
+    {
+      "id": "RY07_BOSSES",
+      "owner": "lead + SIM-007 + GAMEPLAY-005",
+      "checks": [
+        "at least two distinct boss abilities/telegraphs and a meaningful response window",
+        "multiple enemies with bounded attack concurrency and fair spacing",
+        "no perfect defense or input-reading",
+        "unique roles/stats and retained earned progression"
+      ],
+      "evidence": [
+        "actual exchanges",
+        "decision and attack token traces",
+        "repeat-pattern and boundary negatives"
+      ]
+    },
+    {
+      "id": "RY07_IDENTITY",
+      "owner": "lead + ART-010",
+      "checks": [
+        "actual recognizable equipment meshes replace placeholder primitives on supported items",
+        "rarity changes silhouette/detail not color alone",
+        "faces and silhouette differentiable without HUD",
+        "existing rig and sockets retained"
+      ],
+      "evidence": [
+        "actual in-game close and gameplay views",
+        "asset manifests",
+        "animation/skeleton import proof"
+      ]
+    },
+    {
+      "id": "RY07_KINETIC",
+      "owner": "lead + ART-011 + SIM-007",
+      "checks": [
+        "actual character or debris contact damages modular wall and vehicle",
+        "floor impact produces bounded local damage and debris",
+        "same impact episode not counted twice",
+        "actual repeated damage and bilateral severe detach",
+        "boost limited to nonterminal powertrain",
+        "three/two-wheel handling and bottom scrape without invisible forced motion",
+        "zero propulsion after genuine terminal latch; post-failure contact/coast/exit/reset retained"
+      ],
+      "evidence": [
+        "force and impact logs",
+        "region/HP/debris state transitions",
+        "actual freeplay footage",
+        "debounce and cleanup negatives"
+      ]
+    },
+    {
+      "id": "RY07_AUDIO",
+      "owner": "lead + AUDIO-007",
+      "checks": [
+        "distinct audible light/heavy/guard/critical/parry/ability impacts",
+        "charge/boss warning and launch/landing intelligible in mixed scene",
+        "vehicle boost/crumple/scrape coherent with state",
+        "cue priority/ducking and headroom verified",
+        "actual headphones/speaker listening before creative acceptance"
+      ],
+      "evidence": [
+        "original audition reel",
+        "mix event traces",
+        "waveform and peak audit",
+        "human listening notes"
+      ]
+    },
+    {
+      "id": "RY07_PACKAGE",
+      "owner": "lead + QA-004",
+      "checks": [
+        "exact prior baseline preserved",
+        "all applicable old gates rerun with explicit mapping if replaced",
+        "new targeted gates pass actual controls",
+        "standalone Linux export and Windows structural validation",
+        "private verified transfer and readback",
+        "independent native Windows test, hardware and 20 minute soak, creative Director review"
+      ],
+      "evidence": [
+        "exact source and CI IDs",
+        "manifest and checksums",
+        "private artifacts",
+        "independent QA report"
+      ]
+    }
+  ],
+  "deferred": [
+    "universal citywide fracture",
+    "complete firearm/blade catalogue",
+    "large-scale city streaming integration",
+    "detailed violence expansion until local prototype and content settings reviewed"
+  ],
+  "rules": [
+    "No status promotion based on test definition alone",
+    "Do not treat capture fps as render fps",
+    "No public plaintext builds or self-merge",
+    "No micro-candidate until major integrated result",
+    "No global shared-contract edits by specialists"
+  ]
+}
