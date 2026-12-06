@@ -65,7 +65,11 @@
     "guard_burst_ticks": 6,
     "defense_stamina_min": 8,
     "evade_stamina": 22,
-    "parry_open_ticks": 60
+    "parry_open_ticks": 60,
+    "stance_distance_m": 0.6,
+    "lure_standoff_m": 0.9,
+    "max_candidate_count": 8,
+    "replan_min_ticks": 24
   },
   "geometry": {
     "runtime_center_xz_m": [
@@ -110,7 +114,32 @@
       "same-epoch linked subtotal at confirmed stage tick",
       "prior gate outcomes"
     ],
-    "no_posthoc_angle_selection": true
+    "no_posthoc_angle_selection": true,
+    "match_tolerances": {
+      "position_m": 0.08,
+      "body_velocity_mps": 0.35,
+      "heading_deg": 10,
+      "grip_age_ticks": 3,
+      "prior_impulse_ns": 3,
+      "prior_work_j": 10,
+      "attack_rate_index": 0,
+      "strength_index": 0,
+      "mass_kg": 0.001
+    },
+    "trial_protocol": {
+      "paired_seeds_min": 6,
+      "predeclare_seed_order": true,
+      "alternate_arm_order": true,
+      "retain_unmatched": true,
+      "retain_failures": true,
+      "stage_credit_at_confirmation": true,
+      "do_not_reset_within_trial": true
+    }
   },
-  "authority": "advisory only; no hit, force, damage, movement, target transform, readiness override or acceptance output"
+  "authority": "advisory only; no hit, force, damage, movement, target transform, readiness override or acceptance output",
+  "notes": [
+    "Stance and matching tolerances are proposed trial preferences, not gameplay or acceptance thresholds.",
+    "Actual CI two unlinked contacts occurred after grip acquisition but before first release; not qualifying slam credit.",
+    "Corrected second release count: 3 of 6 body centers outside actual footprint, not 2 (SIM coordination comment7461586936 initial count incomplete)."
+  ]
 }

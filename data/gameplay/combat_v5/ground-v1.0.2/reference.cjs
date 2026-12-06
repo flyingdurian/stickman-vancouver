@@ -17,7 +17,7 @@ function advise(p,q){
   const h=q.held;if(!h.id||h.target!==q.target_id||h.epoch!==q.epoch||h.valid!==true||!Number.isInteger(h.grip_tick)||h.grip_tick>q.tick||!Number.isInteger(h.until_tick)||h.until_tick<=q.tick)return answer("WAIT","constraint_missing_or_expired");
   if(h.throw_committed===true)return answer("WAIT","observe_actual_release");
   if(h.swinging===true)return answer("WAIT","not_matched_unswung_trial");
-  if(!Number.isInteger(h.sample_tick)||h.sample_tick>q.tick||q.tick-h.sample_tick>o.max_age_ticks)return answer("OBSERVE","stale_held_ready");
+  if(!Number.isInteger(h.sample_tick)||!Number.isInteger(q.player_tick)||h.sample_tick>q.tick||q.player_tick>q.tick||q.tick-Math.min(h.sample_tick,q.player_tick)>o.max_age_ticks||h.sample_tick!==q.player_tick)return answer("OBSERVE","stale_held_ready");
   if(q.tick-h.grip_tick<Math.ceil(u.earliest_ms*o.tick_hz/1000)||h.ready!==true||q.player_ready!==true||q.guard_pressed!==false||q.moving!==false||!finite(q.stamina)||q.stamina<u.stamina)return answer("WAIT","legal_held_ready_required");
   if(!finite(q.attack_rate)||q.attack_rate<75||q.attack_rate>125||q.planted!==true)return answer("OBSERVE","actual_plant_and_rate_required");
   const releaseTicks=Math.ceil(u.release_ms*o.tick_hz/(10*q.attack_rate)),slack=h.until_tick-q.tick;
@@ -51,4 +51,30 @@ function matchedAngle(p,base,core,release,strength=105){
  const plan=lift=>core.planKinetic(base,{launch_intent:{identity:["diagnostic","A","act","B"],flight_id:"diagnostic",strength,intensity_permille:p.unchanged.intensity,lift_permille:lift}},q);
  const a=plan(p.ab.control_lift),b=plan(p.ab.candidate_lift);if(!a||!b)return {eligible:false,force_applied:false};return {eligible:true,scalar_equal:near(a.budget_Ns,b.budget_Ns),work_equal:near(a.max_added_energy_J,b.max_added_energy_J),budget_ns:b.budget_Ns,work_bound_j:b.max_added_energy_J,baseline_downward_impulse_only_j:a.budget_Ns**2/(2*q.mass_kg)*.55**2,candidate_downward_impulse_only_j:b.budget_Ns**2/(2*q.mass_kg)*.95**2,force_applied:false};
 }
-module.exports={validate,advise,audit,matchedAngle};
+// Read-only ordinary pre-grip navigation suggestions, never a movement/aim command.
+// Candidate paths are engine-observed/probed, not assumed from geometry.
+function chooseApproach(p,q){
+ const o=p.observation,out=(hint,reason,extra={})=>({hint,reason,...extra,authority:"advisory_only",force_applied:false,damage_granted:false});
+ if(!q||!Number.isInteger(q.tick)||q.epoch!==q.trial_epoch||q.held||q.player_alive!==true||q.target_alive!==true)return out("STOP","no_pregrip_route");
+ if(!Number.isInteger(q.sample_tick)||q.sample_tick>q.tick||q.tick-q.sample_tick>o.max_age_ticks||!vec(q.player_xz,2)||!vec(q.target_xz,2)||!vec(q.socket_center_xz,2)||!vec(q.socket_size_m,2))return out("OBSERVE","fresh_geometry_required");
+ if(Number.isInteger(q.last_replan_tick)&&q.tick-q.last_replan_tick<o.replan_min_ticks)return out("WAIT","replan_cadence");
+ if(!Array.isArray(q.candidates)||q.candidates.length>o.max_candidate_count)return out("OBSERVE","bounded_measured_candidates_required");
+ const inPatch=inside(q.target_xz,q.socket_center_xz,q.socket_size_m,o.preferred_target_inset_m),rx=q.target_xz[0]-q.socket_center_xz[0],rz=q.target_xz[1]-q.socket_center_xz[1],rn=Math.hypot(rx,rz);
+ const lure=rn>0?[q.socket_center_xz[0]-rx/rn*o.lure_standoff_m,q.socket_center_xz[1]-rz/rn*o.lure_standoff_m]:null;
+ const legal=q.candidates.filter(c=>c&&vec(c.xz,2)&&c.path_clear===true&&c.capsule_clear===true&&c.stance_clear===true&&c.observed_tick===q.sample_tick&& (inPatch?gap(c.xz,q.target_xz)>=o.preferred_gap_m[0]&&gap(c.xz,q.target_xz)<=o.preferred_gap_m[1]:lure&&gap(c.xz,lure)<=.25));
+ if(!legal.length)return out("OBSERVE","no_verified_ordinary_route");
+ legal.sort((a,b)=>gap(q.player_xz,a.xz)-gap(q.player_xz,b.xz)||a.xz[0]-b.xz[0]||a.xz[1]-b.xz[1]);
+ return out(inPatch?"APPROACH_STANCE":"LURE_OPPOSITE_EDGE","walk_with_ordinary_input_then_reobserve",{waypoint_xz:cp(legal[0].xz),max_walk_ticks:o.walk_burst_ticks});
+}
+function compareReleaseMatch(p,a,b){
+ const t=p.ab.match_tolerances,why=[],diff=(x,y)=>Math.abs(x-y),vDiff=(x,y)=>vec(x,3)&&vec(y,3)?Math.hypot(...x.map((n,i)=>n-y[i])):Infinity;
+ for(const k of ["seed","target","side","loadout","socket_stage","initial_snapshot","route_id"])if(a[k]===undefined||a[k]!==b[k])why.push(k);
+ if(!vec(a.socket_center_xz,2)||!vec(b.socket_center_xz,2)||gap(a.socket_center_xz,b.socket_center_xz)>.001)why.push("socket_transform");
+ if(a.lift!==p.ab.control_lift||b.lift!==p.ab.candidate_lift)why.push("angle_assignment");
+ for(const [key,limit] of [["strength",t.strength_index],["attack_rate",t.attack_rate_index],["mass_kg",t.mass_kg],["grip_age_ticks",t.grip_age_ticks],["prior_impulse_ns",t.prior_impulse_ns],["prior_work_j",t.prior_work_j],["activation_remaining_impulse_ns",t.prior_impulse_ns],["activation_remaining_work_j",t.prior_work_j]])if(!finite(a[key])||!finite(b[key])||diff(a[key],b[key])>limit)why.push(key);
+ if(!vec(a.heading_xz,2)||!vec(b.heading_xz,2)||Math.hypot(...a.heading_xz)<.01||Math.hypot(...b.heading_xz)<.01||((a.heading_xz[0]*b.heading_xz[0]+a.heading_xz[1]*b.heading_xz[1])/(Math.hypot(...a.heading_xz)*Math.hypot(...b.heading_xz)))<Math.cos(t.heading_deg*Math.PI/180))why.push("heading");
+ if(!Array.isArray(a.bodies)||!Array.isArray(b.bodies)||a.bodies.length!==p.unchanged.bodies||b.bodies.length!==p.unchanged.bodies||new Set(a.bodies.map(x=>x.segment)).size!==p.unchanged.bodies||new Set(b.bodies.map(x=>x.segment)).size!==p.unchanged.bodies)why.push("body_identity");
+ else for(const x of a.bodies){const y=b.bodies.find(z=>z.segment===x.segment);if(!x.segment||!y||!finite(x.mass_kg)||!finite(y.mass_kg)||diff(x.mass_kg,y.mass_kg)>t.mass_kg||vDiff(x.pos_m,y.pos_m)>t.position_m||vDiff(x.velocity_mps,y.velocity_mps)>t.body_velocity_mps)why.push("body:"+x.segment)}
+ return {matched:why.length===0,reason:why,retain_trial:true,authority:"comparison_only_not_acceptance"};
+}
+module.exports={validate,advise,audit,matchedAngle,chooseApproach,compareReleaseMatch};
