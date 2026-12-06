@@ -196,6 +196,35 @@ func evade8_root(phase:float) -> Vector3:
 	var last:Array=samples.back()
 	return (Vector3(evade8_heading.z,0,-evade8_heading.x)*float(last[1])+evade8_heading*float(last[3]))*evade8_scale
 
+# Yard08-only visual opening for the actual 1.4m concrete socket.
+# Earlier yard source and all optional regression layouts retain their mat.
+func ground8_visible_layout() -> bool:
+	return not sim8.is_empty() and not handling_bay and not kinetic_lane and not kinetic_floor_bay and not chain_bay
+
+func matte_box(p:Vector3,size:Vector3,color:String) -> MeshInstance3D:
+	if ground8_visible_layout() and p.is_equal_approx(Vector3(0,.009,-.7)) and size.is_equal_approx(Vector3(6.5,.018,7.4)):
+		# Four noncolliding mat strips around the actual socket at z=.25.
+		super.matte_box(Vector3(-1.975,p.y,p.z),Vector3(2.55,size.y,7.4),color)
+		super.matte_box(Vector3(1.975,p.y,p.z),Vector3(2.55,size.y,7.4),color)
+		super.matte_box(Vector3(0,p.y,-2.425),Vector3(1.4,size.y,3.95),color)
+		return super.matte_box(Vector3(0,p.y,1.975),Vector3(1.4,size.y,2.05),color)
+	return super.matte_box(p,size,color)
+
+func cylinder(parent:Node3D,p:Vector3,rad:float,height:float,color:Color,sides:int=16) -> MeshInstance3D:
+	if ground8_visible_layout() and absf(p.x)<.001 and absf(p.z+.6)<.001 and (is_equal_approx(rad,3.15) or is_equal_approx(rad,2.96) or is_equal_approx(rad,1.05)):
+		# Outline the sparring zone without painting over the damageable patch.
+		var outline:=super.cylinder(parent,p,rad,height,color,sides)
+		outline.hide()
+		if rad>2.0:
+			var ring:=TorusMesh.new()
+			ring.inner_radius=rad-.045
+			ring.outer_radius=rad
+			outline.mesh=ring
+			outline.position.y=.035
+			outline.show()
+		return outline
+	return super.cylinder(parent,p,rad,height,color,sides)
+
 func reset_arena() -> void:
 	launch8_activations.clear()
 	fx8_seen.clear()
@@ -1437,7 +1466,7 @@ func commit_throw(tip:Vector3) -> void:
 	if action=="throw":
 		print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
 	else:
-		print("RY08_SLAM id=",id," target=",target," damage=",actual," impulse_Ns=",budget," tick=",tick)
+		print("RY08_SLAM id=",id," target=",target," damage=",actual," impulse_Ns=",budget," tick=",tick," player_pos=",player.global_position," contact_tip=",tip," direction=",vector)
 	print("RY07_POWER_CONTACT action=",action," serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
 
 func launch8_grip(a:Dictionary,direction:Vector3,intensity:float,id:String) -> float:
