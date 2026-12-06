@@ -1,0 +1,4732 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.1-ground",
+  "scope": "synthetic audit cases; not physical runtime",
+  "cases": [
+    {
+      "id": "baseline_9kg",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "low_mass",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 8,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "heavy_mass",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 180,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "high_speed",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        -7.9,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "speed_exhausted",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        -8,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "prior_transfer",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        1,
+        -2,
+        0
+      ],
+      "prior_impulse_ns": 15,
+      "prior_work_j": 30,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "activation_cap",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 5,
+      "prior_work_j": 20,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 20,
+      "activation_remaining_j": 50
+    },
+    {
+      "id": "no_work",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 10,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 10
+    },
+    {
+      "id": "no_budget",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 5,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 5,
+      "activation_remaining_j": 900
+    },
+    {
+      "id": "non_slam",
+      "kind": "plan",
+      "action": "throw_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900,
+      "expected_reject": true
+    },
+    {
+      "id": "no_release",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": false,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900,
+      "expected_reject": true
+    },
+    {
+      "id": "replay_launch",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": true,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900,
+      "expected_reject": true
+    },
+    {
+      "id": "not_authorized",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": false,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 9,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900,
+      "expected_reject": true
+    },
+    {
+      "id": "invalid_mass",
+      "kind": "plan",
+      "action": "slam_R",
+      "authorized": true,
+      "paired_release": true,
+      "already_applied": false,
+      "mass_kg": 7,
+      "strength": 105,
+      "velocity_mps": [
+        0,
+        0,
+        0
+      ],
+      "prior_impulse_ns": 0,
+      "prior_work_j": 0,
+      "cap_ns": 420,
+      "energy_cap_j": 900,
+      "activation_remaining_ns": 420,
+      "activation_remaining_j": 900,
+      "expected_reject": true
+    },
+    {
+      "id": "two_fresh_same_epoch_slams",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 2000,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 2400,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        }
+      ],
+      "expected": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 1,
+        "releases": 2
+      }
+    },
+    {
+      "id": "single_weak_slam_no_dent",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 15,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 200,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        }
+      ],
+      "expected": {
+        "linked_j": 15,
+        "candidate": 0,
+        "confirmed": 0
+      }
+    },
+    {
+      "id": "duplicate_manifold",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 120,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 2,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "separated": false,
+          "separation_ms": 200,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 27,
+        "accepted_contacts": 1
+      }
+    },
+    {
+      "id": "actual_reentry",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 220,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 2,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "separated": true,
+          "separation_ms": 120,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 54,
+        "accepted_contacts": 2
+      }
+    },
+    {
+      "id": "no_pregrip_or_vehicle_credit",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "contact",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "release",
+          "t": 10,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 10,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -190
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "sedan",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 110,
+          "epoch": "e1",
+          "launch": "none",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 120,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": false,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 130,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": false,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0,
+        "accepted_contacts": 0
+      }
+    },
+    {
+      "id": "wrong_actor_body_epoch_patch",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "other",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "unregistered",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e2",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b3",
+          "module": "other",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b4",
+          "module": "ground8.socket",
+          "material": "metal",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "reject_mass_multiplication",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 9,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 162,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "reject_outgoing_and_overbudget",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": -6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 40,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 28,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 6,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b4",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": false,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "invalid_first_consumed",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 40,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 101,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "repeat_requires_actual_recovery",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        }
+      ],
+      "expected": {
+        "linked_j": 27,
+        "releases": 1
+      }
+    },
+    {
+      "id": "repeat_cooldown",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "land",
+          "t": 500,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 700,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 1000,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 800
+        }
+      ],
+      "expected": {
+        "releases": 1
+      }
+    },
+    {
+      "id": "repeat_terminal",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "terminal_after": true,
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 2000,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        }
+      ],
+      "expected": {
+        "releases": 1
+      }
+    },
+    {
+      "id": "no_reused_activation_or_constraint",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a1",
+          "constraint": "g2",
+          "target": "npc2",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        },
+        {
+          "op": "release",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l3",
+          "activation": "a3",
+          "constraint": "g1",
+          "target": "npc3",
+          "action": "slam_R",
+          "action_start_ms": 2300,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l3.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2100
+        }
+      ],
+      "expected": {
+        "releases": 1
+      }
+    },
+    {
+      "id": "no_fixture_or_invalid_grip",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": false,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "release",
+          "t": 20,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc2",
+          "action": "slam_R",
+          "action_start_ms": 20,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": false,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -180
+        },
+        {
+          "op": "release",
+          "t": 40,
+          "epoch": "e1",
+          "launch": "l3",
+          "activation": "a3",
+          "constraint": "g3",
+          "target": "npc3",
+          "action": "slam_R",
+          "action_start_ms": 40,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": false,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l3.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -160
+        },
+        {
+          "op": "release",
+          "t": 60,
+          "epoch": "e1",
+          "launch": "l4",
+          "activation": "a4",
+          "constraint": "g4",
+          "target": "npc4",
+          "action": "slam_R",
+          "action_start_ms": 60,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": false,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l4.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l4.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l4.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l4.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l4.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l4.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -140
+        },
+        {
+          "op": "release",
+          "t": 80,
+          "epoch": "e1",
+          "launch": "l5",
+          "activation": "a5",
+          "constraint": "g5",
+          "target": "npc5",
+          "action": "slam_R",
+          "action_start_ms": 80,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": false,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l5.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l5.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l5.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l5.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l5.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l5.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -120
+        },
+        {
+          "op": "release",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l6",
+          "activation": "a6",
+          "constraint": "g6",
+          "target": "npc6",
+          "action": "slam_R",
+          "action_start_ms": 100,
+          "actual_grip": true,
+          "actual_release": false,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l6.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l6.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l6.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l6.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l6.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l6.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -100
+        }
+      ],
+      "expected": {
+        "releases": 0
+      }
+    },
+    {
+      "id": "landing_not_timer",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": false,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 2000,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        }
+      ],
+      "expected": {
+        "releases": 1
+      }
+    },
+    {
+      "id": "no_cross_epoch_accumulation",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e2",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc2",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e2",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 27,
+        "releases": 1
+      }
+    },
+    {
+      "id": "actual_proxy_required",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 2000,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 2400,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": false,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        },
+        {
+          "op": "probe",
+          "t": 2500,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        },
+        {
+          "op": "probe",
+          "t": 2600,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": false,
+          "engine_stage_confirmed": true
+        }
+      ],
+      "expected": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 0
+      }
+    },
+    {
+      "id": "fracture_threshold_420",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b4",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b5",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "release",
+          "t": 3000,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc2",
+          "action": "slam_R",
+          "action_start_ms": 3000,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2800
+        },
+        {
+          "op": "contact",
+          "t": 3100,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 3100,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 3100,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 3100,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 3100,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b4",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 3100,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc2",
+          "source_kind": "ragdoll",
+          "body": "l2.b5",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "release",
+          "t": 6000,
+          "epoch": "e1",
+          "launch": "l3",
+          "activation": "a3",
+          "constraint": "g3",
+          "target": "npc3",
+          "action": "slam_R",
+          "action_start_ms": 6000,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l3.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l3.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 5800
+        },
+        {
+          "op": "contact",
+          "t": 6100,
+          "epoch": "e1",
+          "launch": "l3",
+          "target": "npc3",
+          "source_kind": "ragdoll",
+          "body": "l3.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 6100,
+          "epoch": "e1",
+          "launch": "l3",
+          "target": "npc3",
+          "source_kind": "ragdoll",
+          "body": "l3.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 6100,
+          "epoch": "e1",
+          "launch": "l3",
+          "target": "npc3",
+          "source_kind": "ragdoll",
+          "body": "l3.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 6100,
+          "epoch": "e1",
+          "launch": "l3",
+          "target": "npc3",
+          "source_kind": "ragdoll",
+          "body": "l3.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 6100,
+          "epoch": "e1",
+          "launch": "l3",
+          "target": "npc3",
+          "source_kind": "ragdoll",
+          "body": "l3.b4",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 6100,
+          "epoch": "e1",
+          "launch": "l3",
+          "target": "npc3",
+          "source_kind": "ragdoll",
+          "body": "l3.b5",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 7000,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 2,
+          "depth_m": 0.17,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        }
+      ],
+      "expected": {
+        "linked_j": 486,
+        "candidate": 2,
+        "confirmed": 2,
+        "releases": 3
+      }
+    },
+    {
+      "id": "threshold_boundary_120",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 24,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 24,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 24,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 24,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b4",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 24,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 200,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        }
+      ],
+      "expected": {
+        "linked_j": 120,
+        "candidate": 1,
+        "confirmed": 1
+      }
+    },
+    {
+      "id": "threshold_boundary_below",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b3",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b4",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 23.999,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 200,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": true
+        }
+      ],
+      "expected": {
+        "linked_j": 119.995,
+        "candidate": 0,
+        "confirmed": 0
+      }
+    },
+    {
+      "id": "contacts_after_landing_not_slam_credit",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "contact",
+          "t": 1100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "contact_without_confirmed_launch",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 0,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 0,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "linked_j": 0,
+        "releases": 0
+      }
+    },
+    {
+      "id": "release_authoritative_envelope_required",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": false,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        }
+      ],
+      "expected": {
+        "releases": 0,
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "aggregate_work_or_impulse_rejected",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 901,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "release",
+          "t": 10,
+          "epoch": "e1",
+          "launch": "other",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 80,
+          "activation_transferred_ns": 421,
+          "grab_ms": -200
+        }
+      ],
+      "expected": {
+        "releases": 0
+      }
+    },
+    {
+      "id": "earliest_throw_guard",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -199
+        }
+      ],
+      "expected": {
+        "releases": 0
+      }
+    },
+    {
+      "id": "unselected_manifold_rejected",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": false
+        }
+      ],
+      "expected": {
+        "linked_j": 0
+      }
+    },
+    {
+      "id": "proxy_not_engine_confirmed",
+      "kind": "route",
+      "steps": [
+        {
+          "op": "release",
+          "t": 0,
+          "epoch": "e1",
+          "launch": "l1",
+          "activation": "a1",
+          "constraint": "g1",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 0,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l1.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l1.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": -200
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 100,
+          "epoch": "e1",
+          "launch": "l1",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l1.b2",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "land",
+          "t": 1000,
+          "epoch": "e1",
+          "launch": "l1",
+          "support": true,
+          "stable_ms": 120,
+          "max_body_speed_mps": 0.9
+        },
+        {
+          "op": "recover",
+          "t": 2000,
+          "epoch": "e1",
+          "launch": "l1",
+          "recovered": true,
+          "blend_done": true,
+          "alive": true
+        },
+        {
+          "op": "release",
+          "t": 2200,
+          "epoch": "e1",
+          "launch": "l2",
+          "activation": "a2",
+          "constraint": "g2",
+          "target": "npc1",
+          "action": "slam_R",
+          "action_start_ms": 2200,
+          "actual_grip": true,
+          "actual_release": true,
+          "authorized": true,
+          "ready": true,
+          "alive_at_grab": true,
+          "clear": true,
+          "in_reach": true,
+          "unprotected": true,
+          "stamina_ok": true,
+          "cooldown_ok": true,
+          "ordinary": true,
+          "budget_ns": 40,
+          "bodies": [
+            {
+              "id": "l2.b0",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b1",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b2",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b3",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b4",
+              "mass_kg": 1.5
+            },
+            {
+              "id": "l2.b5",
+              "mass_kg": 1.5
+            }
+          ],
+          "launch_envelope_verified": true,
+          "actual_work_j": 90,
+          "activation_transferred_ns": 40,
+          "grab_ms": 2000
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b0",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "contact",
+          "t": 2300,
+          "epoch": "e1",
+          "launch": "l2",
+          "target": "npc1",
+          "source_kind": "ragdoll",
+          "body": "l2.b1",
+          "module": "ground8.socket",
+          "material": "concrete_surface",
+          "episode_seq": 1,
+          "actual_resolved": true,
+          "actual_proxy": true,
+          "ordinary": true,
+          "mass_kg": 1.5,
+          "closing_mps": 6,
+          "outgoing_mps": 0,
+          "normal_impulse_ns": 9,
+          "recorded_credit_j": 27,
+          "manifold_selected": true
+        },
+        {
+          "op": "probe",
+          "t": 2400,
+          "epoch": "e1",
+          "module": "ground8.socket",
+          "stage": 1,
+          "depth_m": 0.065,
+          "actual_proxy": true,
+          "protected_substrate": true,
+          "engine_stage_confirmed": false
+        }
+      ],
+      "expected": {
+        "linked_j": 135,
+        "candidate": 1,
+        "confirmed": 0
+      }
+    }
+  ]
+}

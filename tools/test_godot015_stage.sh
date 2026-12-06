@@ -17,6 +17,7 @@ for checks in \
  sha256sum -c "$checks"
 done
 (cd data/simulation/sim008/v0.1.0 && sha256sum -c SHA256SUMS)
+(cd data/simulation/sim008/ground-v0.1.1 && sha256sum -c SHA256SUMS)
 python3 - "$root" "$work" <<'PY'
 import hashlib,json,sys,shutil
 from pathlib import Path
@@ -25,6 +26,10 @@ src=w/'source'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 manifest=json.loads((root/'data/gameplay/combat_v5/manifest.json').read_text())
 for a in manifest['files']:
+ p=root/a['path']
+ assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
+ground=json.loads((root/'data/gameplay/combat_v5/ground-v1.0.1/manifest.json').read_text())
+for a in ground['files']:
  p=root/a['path']
  assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
 binding=json.loads((root/'assets/art/characters/ART-012/integration_binding.json').read_text())
@@ -46,6 +51,7 @@ for rel in paths:
 assert count==51,count
 shutil.copyfile(root/'data/simulation/sim008/v0.1.0/policies.json',dest/'sim008_policies.json')
 shutil.copyfile(root/'data/gameplay/combat_v5/rules.json',dest/'gp006_rules.json')
+shutil.copyfile(root/'data/gameplay/combat_v5/ground-v1.0.1/policy.json',dest/'gp006_ground_policy.json')
 shutil.copyfile(root/'assets/audio/_delivery/AUDIO-008/runtime_manifest.json',dest/'audio008_manifest.json')
 print('ENGINE015_ART_STAGED',count)
 PY
@@ -64,6 +70,15 @@ assert gp['passed']==43,gp['passed']
 assert sim['cases']==77 and sim['expected_fields']==136 and sim['metamorphic_checks']==170,sim.keys()
 assert sim['prior_sim007']['cases']==60 and sim['gp006_direct']==120
 print('ENGINE015_REFERENCE_GATE_PASS')
+PY
+node "$root/data/gameplay/combat_v5/ground-v1.0.1/tests.cjs" | tee "$out/gp006_ground.json"
+node "$root/data/simulation/sim008/ground-v0.1.1/validate.cjs" "$root/data/gameplay/combat_v5/rules.json" "$root/data/gameplay/combat_v5/reference.cjs" "$root/data/simulation/sim008/v0.1.0/policies.json" "$root/assets/art/world/destruction/ART-013/v0.4/environment_map.json" | tee "$out/sim008_ground.json"
+python3 - "$out" <<'PY'
+import json,sys
+from pathlib import Path
+out=Path(sys.argv[1]); gp=json.loads((out/'gp006_ground.json').read_text()); sim=json.loads((out/'sim008_ground.json').read_text())
+assert gp['passed']==51 and sim['cases']==41 and sim['expected_fields']==64 and sim['replay_checks']==41 and sim['planner_comparisons']==18
+print('ENGINE015_GROUND_REFERENCE_GATE_PASS')
 PY
 # Reproduce only new PCM24/16 pairs using the exact delivered source and the
 # inherited pinned numerical environment; the prior runtime bank stays intact.

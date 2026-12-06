@@ -1,0 +1,180 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.1-ground",
+  "contract_version": "0.3",
+  "status": "gameplay_action_owner_approved_controlled_runtime_trial",
+  "scope": "slam_L/R direction only",
+  "dependencies": {
+    "gameplay": {
+      "commit": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+      "path": "data/gameplay/combat_v5/rules.json",
+      "reference": "data/gameplay/combat_v5/reference.cjs"
+    },
+    "simulation": {
+      "commit": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+      "path": "data/simulation/sim008/ground-v0.1.1/policies.json",
+      "acceptance": "data/simulation/sim008/ground-v0.1.1/integration_acceptance.json"
+    },
+    "art": {
+      "commit": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+      "path": "assets/art/characters/motion/ART-012/ART-012_action_map.json"
+    },
+    "runtime": {
+      "commit": "80d0e740a05f18206c50011386e81ae24ee52468",
+      "ci": 47626995098
+    },
+    "lead_comment": 7456518934
+  },
+  "change": {
+    "action_ids": [
+      "slam_L",
+      "slam_R"
+    ],
+    "path": "powers.slam.lift",
+    "from": -550,
+    "to": -950,
+    "unit": "per mille"
+  },
+  "baseline": {
+    "id": "GAMEPLAY-006",
+    "version": "1.0.0",
+    "slam": {
+      "cost": 25,
+      "reach": 1000,
+      "wear": 0,
+      "fixture": [
+        280,
+        430,
+        850,
+        930
+      ],
+      "hp": 28,
+      "poise": 88,
+      "injury": 32,
+      "critical_bp": 800,
+      "cooldown": 1800,
+      "cap": 1,
+      "affinity": "heavy",
+      "launch": 1500,
+      "lift": -550,
+      "paired": true
+    },
+    "action": {
+      "cost": 25,
+      "reach": 1000,
+      "wear": 0,
+      "fixture": [
+        280,
+        430,
+        850,
+        930
+      ]
+    },
+    "grapple": {
+      "hold_ms": 900,
+      "escape_after_ms": 240,
+      "escape_cost": 12,
+      "requires_constraint": true,
+      "throw_window_extension_ms": 550,
+      "throw_earliest_ms": 200,
+      "constraint_ids_unique_per_epoch": true
+    },
+    "swing": {
+      "hold_max_ms": 1450,
+      "start_ms": 180,
+      "cost": 8,
+      "max_rate_mrad_s": 6500,
+      "max_travel_mrad": 6284,
+      "min_radius_mm": 300,
+      "max_radius_mm": 1100,
+      "min_sample_ms": 20,
+      "max_sample_ms": 200,
+      "min_release_travel_mrad": 600,
+      "require_actual_constraint": true,
+      "release_sample_max_age_ms": 200,
+      "max_release_tangent_change_deg": 45,
+      "sample_direction": "positive travel magnitude; direction fixed at swing_begin; tangent follows actual radial displacement and signed travel"
+    },
+    "air": {
+      "min_height_mm": 80,
+      "max_takeoff_age_ms": 650,
+      "min_sprint_mmps": 4200,
+      "landing_recovery_ms": 260,
+      "one_action_per_takeoff": true,
+      "source_knee": "shin_L/R",
+      "flight_never_forces_position": true,
+      "max_contact_age_ms": 1800,
+      "down_recovery": "if GP002 grounded phase and confirmed flight, hold grounded phase until actual floor contact; after landing run existing grounded+recovery timers, preserve bleed and terminal"
+    },
+    "kinetic": {
+      "terminal_launch": true,
+      "env_episodes": "confirmed separated solver episode only; no direct environment damage from combat",
+      "max_episode_ledger": 4096,
+      "allowed_families": [
+        "yard07.wall_panel",
+        "yard07.floor_tile",
+        "sedan_existing_component"
+      ],
+      "mass_strength": {
+        "reference_kg": 50,
+        "min_mass_kg": 8,
+        "max_mass_kg": 180,
+        "strength_min": 70,
+        "strength_max": 135,
+        "speed_cap_mps": 8,
+        "absolute_impulse_cap_Ns": 420,
+        "absolute_energy_cap_J": 900,
+        "aggregate": "engine supplies residual activation-wide impulse/work cap after prior targets; do not reset budget per target",
+        "max_activation_impulse_Ns": 420,
+        "max_activation_work_J": 900,
+        "velocity_semantics": "actual target COM after existing solver transfer, before supplemental impulse; upper bound assumes aligned vector"
+      },
+      "launch_confirm_timeout_ms": 250
+    }
+  },
+  "art_binding": {
+    "markers_ms": [
+      280,
+      430,
+      850,
+      930
+    ],
+    "release_intent_ms": 360,
+    "recovery_start_ms": 550,
+    "contacts": {
+      "slam_L": "hand_L",
+      "slam_R": "hand_R"
+    },
+    "markers_runtime_authorized": false,
+    "actual_constraint": true,
+    "zero_root": true
+  },
+  "invariants": {
+    "ground_threshold_j": [
+      120,
+      420
+    ],
+    "ground_depths_m": [
+      0,
+      0.065,
+      0.17
+    ],
+    "protected_substrate": true,
+    "landing_stable_ms": 120,
+    "settled_speed_mps": 1,
+    "actual_blend_complete": true,
+    "actual_contact_and_constraint_release": true,
+    "unchanged_committed_heading": true,
+    "no_homing_or_transform": true,
+    "same_epoch_linked_solver_credit_only": true,
+    "no_duplicate_impulse_or_credit": true,
+    "no_other_rule_change": true
+  },
+  "runtime_status": "NOT_RUN_RUNTIME",
+  "notes": [
+    "Approve controlled trial only, no actual ground acceptance.",
+    "Same existing GP006 scalar planner and lifecycle; use measured committed grip heading, not socket direction. No new tangent override for slam.",
+    "Ground audit requires ordinary placement/footprint and clear path; no special-case force per socket; keep legitimate ordinary collisions outside linked audit.",
+    "Lead must verify original acceptance gates and actual stable landing/recovery/regrip."
+  ]
+}

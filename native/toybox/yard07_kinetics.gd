@@ -456,7 +456,7 @@ func step(now:int) -> void:
 			point=other.global_position
 		print("RY07_ENV_EPISODE epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," fragment=",other.get_meta("ry07_fragment")," source=",source.get_meta("ry07_source_kind")," mass_kg=",mass," normal_speed=",incoming," normal_impulse=",normal_j," credit_J=",credit," total_J=",m.energy)
 		if str(m.family) in ["facade8","ground8"]:
-			print("RY08_STRUCTURE_CREDIT module=",e.module," credit_J=",credit," total_J=",m.energy," launch=",source.get_meta("ry07_launch_id","none")," closing_mps=",incoming," outgoing_mps=",outgoing," tick=",tick)
+			print("RY08_STRUCTURE_CREDIT module=",e.module," credit_J=",credit," total_J=",m.energy," launch=",source.get_meta("ry07_launch_id","none")," closing_mps=",incoming," outgoing_mps=",outgoing," tick=",tick," epoch=",epoch," pair=",key," seq=",pair.seq," mass_kg=",mass," normal_impulse=",normal_j," source=",source.get_meta("ry07_source_kind"))
 			structure8_credits+=1
 			var threshold8:Dictionary=sim8.structure.families["yard08.facade_panel" if m.family=="facade8" else "yard08.ground_patch"]
 			if float(m.energy)>=float(threshold8.fractured_j) and m.stage!="fractured":
@@ -760,7 +760,7 @@ func confirm_ground8() -> void:
 		ground8_visual=p.visual
 		ground8_visual.show()
 		modules[p.id].stage=p.state
-		print("RY08_GROUND_STAGE stage=",p.stage," depth_m=",art8.ground[int(p.stage)].depth_m," energy_J=",modules[p.id].energy," tick=",tick," proxy_confirmed=true")
+		print("RY08_GROUND_STAGE stage=",p.stage," depth_m=",art8.ground[int(p.stage)].depth_m," energy_J=",modules[p.id].energy," tick=",tick," proxy_confirmed=true epoch=",epoch)
 		host.call("play_kinetic","floor_crater" if int(p.stage)==2 else "floor_hit")
 		ground8_pending={}
 		if int(p.stage)==1 and float(modules[p.id].energy)>=float(sim8.structure.families["yard08.ground_patch"].fractured_j):

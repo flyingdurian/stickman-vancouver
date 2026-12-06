@@ -156,7 +156,15 @@ func install_combat8() -> void:
 		push_error("RY08 motion joint order mismatch")
 		return
 	var ids:Array=["high_kick_L","high_kick_R","bob","weave_L","weave_R","sidestep_L","sidestep_R","evade_back","air_land_recover","throw_L","throw_R","slam_L","slam_R","swing_L","swing_R"]
-	gp5.powers["slam"]=gp6.powers.slam
+	# GP006 #119: exact one-leaf overlay; preserve the admitted base row.
+	gp5.powers["slam"]=gp6.powers.slam.duplicate(true)
+	var ground_policy:=read_json("res://assets/ry08/gp006_ground_policy.json")
+	var change:Dictionary=ground_policy.get("change",{})
+	if str(change.get("path",""))!="powers.slam.lift" or int(change.get("from",0))!=int(gp6.powers.slam.lift) or int(change.get("to",0))!=-950:
+		push_error("RY08 ground slam policy mismatch")
+	else:
+		gp5.powers["slam"].lift=int(change.to)
+		print("RY08_GROUND_SLAM_POLICY lift=",gp5.powers.slam.lift," baseline=",gp6.powers.slam.lift)
 	gp3.actions["slam"]=gp6.actions.slam
 	for action in AIR8_ACTIONS:
 		ids.append(action+"_L")
@@ -1520,9 +1528,13 @@ func launch8_budget(a:Dictionary,direction:Vector3,intensity:float,id:String,act
 	for b in a.dolls:
 		if is_instance_valid(b):
 			b.set_meta("ry07_launch_id",id)
+			if trace_mode and power_active=="slam" and not base_transferred:
+				print("RY08_SLAM_BODY id=",id," epoch=",combat_epoch," body=",b.get_instance_id()," mass_kg=",b.mass," pos=",b.global_position," velocity=",b.linear_velocity," impulse_Ns=",budget*float(b.mass)/mass," tick=",tick)
 			if budget>0:
 				b.apply_central_impulse(direction.normalized()*budget*float(b.mass)/mass)
 	var added_work:=speed*budget+budget*budget/(2.0*mass)
+	if trace_mode and power_active=="slam" and not base_transferred:
+		print("RY08_SLAM_ENVELOPE id=",id," epoch=",combat_epoch," activation=",activation," mass_kg=",mass," com_velocity=",velocity," prior_Ns=",used," prior_work_J=",used_work," impulse_Ns=",budget," work_J=",added_work," direction=",direction.normalized()," tick=",tick)
 	debit.impulse=float(debit.impulse)+used+budget
 	debit.work=float(debit.work)+used_work+added_work
 	launch8_activations[activation]=debit
@@ -2720,6 +2732,8 @@ func step_npc(a:Dictionary,dt:float) -> void:
 		var active:bool=committed or not str(a.get("npc_clip","")).is_empty()
 		var actual_m:=planar(b.position-before_move).length()
 		var locked:float=Vector3(a.facing).dot(Vector3(a.get("commit_heading",a.facing))) if active else 1.0
+		var grip_ready:bool=not a.terminal and a.down<=0 and a.blend<=0 and not active and tick>=int(a.get("protected_tick",0)) and not (tick<int(a.get("guard_until",0)) and tick>=int(a.get("guard_open_until",0)) and float(a.get("guard_meter",100))>=25)
+		print("RY08_GRIP_READY actor=",a.id," tick=",tick," ready=",grip_ready," down=",a.down," blend=",a.blend," hp=",a.hp)
 		print("RY06_NPC_PROOF actor=",a.id," tier=",tier," tick=",tick," ack=",a.get("npc_serial",0)," state=",state.split(" ")[0]," committed=",active," range=",dist," mobility=",leg_mobility(a)," motor_mps=",motor.length()," recoil_mps=",planar(Vector3(a.knock)).length()," root_m=",root_delta.length()," actual_m=",actual_m," actual_mps=",actual_m/dt," locked_dot=",locked)
 	a.label.text="%s  %d HP • %s%s" % [cfg.label,a.hp,state,(" • PHASE II" if int(a.get("ry07_phase",1))==2 else "")]
 	if trace_mode and tick%30==0:

@@ -196,7 +196,7 @@ def freeplay_slam8():
  # grapple trial. Never grant damage, move actors, or reset between slams
  # within one accumulation attempt.
  contact_any=False;dent_any=False
- for trial,approach in enumerate((41,35,47,29,44)):
+ for trial,approach in enumerate((41,35,47,29,44,50,53,56)):
   reset();tap("f");wait_ticks(6);hold(["w"],approach);wait_ticks(15)
   contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
   for attempt in range(4):
@@ -209,17 +209,22 @@ def freeplay_slam8():
     # state, then face it with a short normal step.
     start=tick()
     ready=False
-    while tick()-start<360 and player_hp_now()>0:
+    while tick()-start<480 and player_hp_now()>0:
      pos=walk_row();target=actor_row("toybox.brace")
      if not target or target[1]<=0:break
-     dx,dz=-pos[0],-1.2-pos[2]
+     # Ordinary repositioning nearer the actual patch footprint.
+     stance=(-1.2,-.95,-.75,-.6)[trial%4]
+     dx,dz=-pos[0],stance-pos[2]
      if math.hypot(dx,dz)>.35:
       hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],6)
       wait_ticks(6);continue
      q=target[0];gap=dist(pos,q)
      if q[2]>pos[2] and abs(q[0])<.65 and .55<=gap<=.85:
-      proof=[l for l in rows("RY06_NPC_PROOF ") if "actor=toybox.brace " in l]
-      if proof and "committed=false" in proof[-1]:
+      proof=[l for l in rows("RY08_GRIP_READY ") if "actor=toybox.brace " in l]
+      previous=rows("RY08_SLAM ")[slam_n:]
+      last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
+      landed=[l for l in rows("RY08_TARGET_LAND ") if "target=toybox.brace " in l and int(re.search(r"tick=(\d+)",l)[1])>last]
+      if proof and "ready=true" in proof[-1] and int(re.search(r"tick=(\d+)",proof[-1])[1])>=last and (not previous or landed):
        hold(["w"],2);wait_ticks(6);ready=True;break
      wait_ticks(6)
     if not ready:break
@@ -230,13 +235,30 @@ def freeplay_slam8():
     if "targets=1" in done and len(rows("RY07_GRIP_ACQUIRED "))>n:
      wait_ticks(9);tap("k");wait_ticks(145)
    except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),flush=True)
-   if len(rows("RY08_GROUND_STAGE "))>stage_n:break
+   if len(rows("RY08_GROUND_STAGE "))>stage_n:
+    ids={re.search(r"id=(\S+)",l)[1] for l in rows("RY08_SLAM ")[slam_n:]}
+    linked=[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids and "source=ragdoll" in l]
+    if sum(float(re.search(r"credit_J=([\d.eE+\-]+)",l)[1]) for l in linked)>=120:break
    wait_ticks(45)
   slams=rows("RY08_SLAM ")[slam_n:];ids={re.search(r"id=(\S+)",l)[1] for l in slams}
   contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
   stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]
   contact_any=contact_any or bool(contact)
-  dent_any=dent_any or bool(contact and stages)
+  # Evidence-only subtotal: authoritative accepted body/module episodes.
+  subtotals={};seen=set()
+  for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:]:
+   if "module=ground8.socket " not in l or "source=ragdoll" not in l:continue
+   launch=re.search(r"launch=(\S+)",l)[1]
+   if launch not in ids:continue
+   epoch=re.search(r"epoch=(\d+)",l)[1]
+   if launch.split(":")[0]!=epoch:continue
+   identity=(epoch,re.search(r"pair=(\S+)",l)[1],re.search(r"seq=(\d+)",l)[1])
+   if identity in seen:continue
+   seen.add(identity)
+   subtotals[epoch]=subtotals.get(epoch,0.0)+float(re.search(r"credit_J=([\d.eE+\-]+)",l)[1])
+  confirmed=any(subtotals.get(re.search(r"epoch=(\d+)",l)[1],0)>=120 for l in stages if re.search(r"epoch=(\d+)",l))
+  dent_any=dent_any or bool(contact and stages and confirmed)
+  print("RY08_GROUND_LINKED_SUBTOTAL",trial,subtotals,"unique_episodes",len(seen),"confirmed",confirmed,flush=True)
   print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
   print("RY08_GROUND_ENERGY",trial,[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=ground8.socket " in l][-20:],flush=True)
   if dent_any:break
