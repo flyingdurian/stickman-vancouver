@@ -190,20 +190,86 @@ def freeplay_sheet8():
   if passed=={"sheet_cardboard","sheet_plastic"}:break
  return passed
 
+def walk_waypoint8(x,z,limit=100):
+ # Bounded ordinary steering; no state writes, position injection, or camera aiming.
+ start=tick()
+ while tick()-start<limit and player_hp_now()>0:
+  p=walk_row();dx=x-p[0];dz=z-p[2]
+  if math.hypot(dx,dz)<.20:return True
+  keys=[]
+  if abs(dx)>.15:keys.append("a" if dx>0 else "d")
+  if abs(dz)>.15:keys.append("w" if dz>0 else "s")
+  if not keys:return True
+  hold(keys,6);wait_ticks(3)
+ return False
+
+def ground_ready8(actor,after=0):
+ target=[l for l in rows("RY08_GRIP_READY ") if "actor="+actor+" " in l]
+ player=rows("RY08_PLAYER_GRIP_READY ")
+ if not target or not player:return None
+ a,b=target[-1],player[-1]
+ at=int(re.search(r"tick=(\d+)",a)[1]);bt=int(re.search(r"tick=(\d+)",b)[1])
+ if min(at,bt)<max(after,tick()-18) or "ready=true" not in a or "ready=true" not in b:return None
+ q=tuple(map(float,re.search(r"pos=\(([^)]+)\)",a)[1].split(",")))
+ facing=tuple(map(float,re.search(r"facing=\(([^)]+)\)",b)[1].split(",")))
+ return q,facing
+
+def ground_position8(actor,stance,after=0,limit=420):
+ # Lure the existing opponent across the patch using only ordinary movement.
+ # A sideways approach avoids getting stuck behind its standing capsule.
+ start=tick()
+ while tick()-start<limit and player_hp_now()>0:
+  target=actor_row(actor)
+  if not target or target[1]<=0:return False
+  p=walk_row()
+  if dist(p,stance)>.24:
+   walk_waypoint8(stance[0],stance[2],limit=30)
+   continue
+  proof=ground_ready8(actor,after)
+  if proof:
+   q,facing=proof
+   dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+   if .48<=gap<=.94 and abs(q[0])<=.70 and -.45<=q[2]<=.95:
+    if (dx*facing[0]+dz*facing[2])/gap>=.75:return True
+    keys=[]
+    if abs(dx)>.25*gap:keys.append("a" if dx>0 else "d")
+    if abs(dz)>.25*gap:keys.append("w" if dz>0 else "s")
+    if keys:hold(keys,2);wait_ticks(6)
+    proof=ground_ready8(actor,after)
+    if proof:
+     q,facing=proof;p=walk_row();gap=dist(p,q)
+     if .45<=gap<=.94 and abs(q[0])<=.70 and -.45<=q[2]<=.95 and ((q[0]-p[0])*facing[0]+(q[2]-p[2])*facing[2])/gap>=.75:return True
+  wait_ticks(6)
+ return False
+
 def freeplay_slam8():
  # The actual damageable socket is in the standard sparring contact zone.
  # Use the same ordinary input acquisition as the independently passed
  # grapple trial. Never grant damage, move actors, or reset between slams
  # within one accumulation attempt.
  contact_any=False;dent_any=False
- for trial,approach in enumerate((41,35,47,29,44,50,53,56)):
-  reset();tap("f");wait_ticks(6);hold(["w"],approach);wait_ticks(15)
+ # Keep the original southern controls as a comparison and add flanking routes.
+ for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0)):
+  reset();tap("f");wait_ticks(6)
+  flank=trial>=8
+  stance=((-1.05,0,.25),(1.05,0,.25),(0,0,1.20),(0,0,1.20))[(trial-8)%4] if flank else (0,0,(-1.2,-.95,-.75,-.6)[trial%4])
+  if flank:
+   side=1.45 if trial%2==0 else -1.45
+   walk_waypoint8(side,-3.0);walk_waypoint8(side,1.35 if trial>=10 else .25)
+   walk_waypoint8(stance[0],stance[2]);wait_ticks(15)
+  else:hold(["w"],approach);wait_ticks(15)
   contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
-  for attempt in range(4):
+  body_n=len(rows("RY08_SLAM_BODY "));env_n=len(rows("RY08_SLAM_ENVELOPE "));grip_n=len(rows("RY07_GRIP_ACQUIRED "));land_n=len(rows("RY08_TARGET_LAND "));recover_n=len(rows("TOYBOX_RECOVERY "));reject_power_n=len(rows("RY08_POWER_REJECT "))
+  for attempt in range(6 if flank else 4):
    if player_hp_now()<=0:break
    target=actor_row("toybox.brace")
    if not target or target[1]<=0:break
-   if attempt:
+   if flank:
+    previous=rows("RY08_SLAM ")[slam_n:]
+    last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
+    if not ground_position8("toybox.brace",stance,last):
+     print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
+   elif attempt:
     # Recover the same southern approach to the socket, rather than chase
     # the launched NPC away from it. Wait for its actual approach/standing
     # state, then face it with a short normal step.
@@ -234,7 +300,7 @@ def freeplay_slam8():
     done=wait_power_end("grapple",end)
     if "targets=1" in done and len(rows("RY07_GRIP_ACQUIRED "))>n:
      wait_ticks(9);tap("k");wait_ticks(145)
-   except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),flush=True)
+   except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),rows("RY08_POWER_REJECT ")[reject_power_n:][-4:],flush=True)
    if len(rows("RY08_GROUND_STAGE "))>stage_n:
     ids={re.search(r"id=(\S+)",l)[1] for l in rows("RY08_SLAM ")[slam_n:]}
     linked=[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids and "source=ragdoll" in l]
@@ -260,6 +326,7 @@ def freeplay_slam8():
   dent_any=dent_any or bool(contact and stages and confirmed)
   print("RY08_GROUND_LINKED_SUBTOTAL",trial,subtotals,"unique_episodes",len(seen),"confirmed",confirmed,flush=True)
   print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
+  print("RY08_GROUND_RELEASE_AUDIT",trial,rows("RY08_SLAM_ENVELOPE ")[env_n:],rows("RY08_SLAM_BODY ")[body_n:],rows("RY07_GRIP_ACQUIRED ")[grip_n:],rows("RY08_TARGET_LAND ")[land_n:],rows("TOYBOX_RECOVERY ")[recover_n:],rows("RY08_POWER_REJECT ")[reject_power_n:],flush=True)
   print("RY08_GROUND_ENERGY",trial,[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=ground8.socket " in l][-20:],flush=True)
   if dent_any:break
  shot("freeplay_slam")
