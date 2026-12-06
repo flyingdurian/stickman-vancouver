@@ -1,0 +1,85 @@
+{
+  "id": "QA-004",
+  "version": "1.0",
+  "candidate": "Rainline Yard 07",
+  "revision": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "ci_run": 47545002380,
+  "lead_checks": "266/266",
+  "status": "delivered; targeted Linux gameplay substantially demonstrated; full acceptance HOLD",
+  "report": "reports/qa004-rainline-07-b19d4329-review.md",
+  "evidence": {
+    "library_path": "/STICKMAN VANCOUVER Engineering Evidence/QA004_Rainline_Yard_07_b19d4329_evidence.zip",
+    "bytes": 13367033,
+    "entries": 148,
+    "sha256": "19955895e85f00b6c5c12064baf54eab297128f849c5cc54621dda34c3c2cf99",
+    "crc_pass": true,
+    "runner_hashes": {
+      "evidence/qa07.py": "8b0731fc545d848b0a180134e026cc3dbbfc788b73ab1e73e80db058a6774201",
+      "evidence/qa07_followup.py": "c5ce17e068fb058ef126c308183313d2ac1e093288e0fe657baaf58e29e948d1",
+      "evidence/qa07_final.py": "6d7cff5796c544e3b10abb665d15c70568afe145006a060b118053b9fcefad6b"
+    }
+  },
+  "input_packages": {
+    "windows_sha256": "288af406c3ce065f566e520bf3892be025c6262e2c188720d58ba88558194af4",
+    "engineering_sha256": "bbd391c7528f8861d2a77300e55d77cd5e6a302b8724ef1137190ad4d8691067",
+    "manifest_entries_verified": 169,
+    "result_json_matches": 10
+  },
+  "independent": {
+    "graphical_sessions": 17,
+    "normal_exits": 17,
+    "strict_error_free_sessions": 13,
+    "initial_gles_errors": 8,
+    "headless": "5/5",
+    "screenshots": 76,
+    "ordinary_contact_pairs": 61,
+    "npc_hits": 45,
+    "parries": 5,
+    "power_contacts": 16,
+    "hit_producing_power_activations": 13,
+    "duplicate_power_targets": 0,
+    "sampled_simultaneous_npc_commits": 0,
+    "grounded_contacts": 8,
+    "front_max_stage": 5,
+    "rear_max_stage": 5,
+    "right_max_stage": 5,
+    "terminal_late_contact_hp": [
+      16,
+      8
+    ],
+    "two_wheel_speed_mps": [
+      0.1874041557312,
+      0.94211792945862
+    ],
+    "two_wheel_boost": false,
+    "mobility_mps": [
+      4,
+      2.56
+    ],
+    "audio_peak_dbfs": -5.14075517654419,
+    "render_samples": 974,
+    "median_fps": 7
+  },
+  "limitations": [
+    "Windows native execution, audible quality, hardware frame pacing and continuous20min soak unavailable",
+    "Initial shared-cache GLES errors did not recur with isolated caches; cause not proven",
+    "Fixture-specific destruction and damaged handling are not freeform city behavior",
+    "Full defensive/crowd/escape matrix and human discovery not independently established",
+    "QA004-RY04-V01 requested-face residual; elevated alternatives labeled"
+  ],
+  "provenance": "Original independent QA XTEST scripts, logs, screenshots; authenticated lead metadata and sampled video identified separately",
+  "license": "Repository project terms; no separate license grant",
+  "units": [
+    "m",
+    "m/s",
+    "N",
+    "N s",
+    "J",
+    "HP",
+    "ticks",
+    "ms",
+    "dBFS",
+    "FPS"
+  ],
+  "compatibility": "Exact standalone Linux ELF, X11/XTEST, Mesa llvmpipe, Dummy audio; Windows PE verification only"
+}
