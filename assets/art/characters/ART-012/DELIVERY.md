@@ -1,0 +1,3 @@
+# ART-012 final specialist checkpoint
+
+Issue #107, ENGINE-015 #104; GP006 #113 pinned 31a781ad99f01db9d3561d9d3f046679708cb1d4. Original 8 mesh components, three full skinned variants, 5 impact effects, 25 authored clips. Earlier manifest status reflects first incremental commit; this delivery/binding supersedes its incomplete-motion note. All are additive. See exact checksums in each delivery subdirectory. Use full rig variants rather than head overlays on the canonical skinned base. Runtime marker authorization, actual Godot imports, skin/contact fit, weapon tip, effect presentation, gameplay and creative acceptance remain pending. Do not self merge.
