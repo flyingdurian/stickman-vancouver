@@ -210,6 +210,34 @@ def grip_trial(do_throw):
    print("RY07_GRIP_TRIAL",do_throw,attempt,str(exc),flush=True)
  return False
 
+def grip8_trial(mode):
+ for attempt in range(4):
+  engage()
+  if attempt:hold(["w"],4+attempt*2);wait_ticks(12)
+  n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
+  tap("g")
+  try:
+   done=wait_power_end("grapple",end)
+   if "targets=1" not in done or len(rows("RY07_GRIP_ACQUIRED "))<=n:continue
+   gid=re.search(r"id=(\S+)",rows("RY07_GRIP_ACQUIRED ")[n])[1]
+   if mode=="swing":
+    key("keydown","a")
+    try:
+     wait_for(lambda:any("id="+gid+" " in l and float(re.search(r"travel_rad=([\d.eE+-]+)",l)[1])>=.65 for l in rows("RY08_SWING_SAMPLE ")),timeout=3)
+    finally:key("keyup","a")
+    tap("g")
+    hit=wait_for(lambda:next((l for l in rows("RY07_THROW ") if "id="+gid+" " in l),None),timeout=8)
+    evidence=[l for l in rows("RY08_SWING_RELEASE ") if "id="+gid+" " in l]
+    shot("swing8_release")
+    return bool(hit and len(evidence)==1 and int(re.search(r"sample_age_ticks=(\d+)",evidence[0])[1])<=12)
+   wait_ticks(9);tap("k")
+   hit=wait_for(lambda:next((l for l in rows("RY08_SLAM ") if "id="+gid+" " in l),None),timeout=8)
+   shot("slam8_release")
+   return bool(hit and any("id="+gid+" " in l and "reason=slam " in l for l in rows("RY07_GRIP_RELEASE ")))
+  except RuntimeError as exc:
+   print("RY08_GRIP_TRIAL",mode,attempt,str(exc),flush=True)
+ return False
+
 def actor_row(actor):
  lines=[l for l in rows("RY04_ACTOR ") if "actor="+actor+" " in l]
  if not lines:return None
@@ -493,6 +521,13 @@ try:
   finally:key("keyup","a")
   wait_ticks(30);ev=rows("RY08_EVADE_STEP ")[n:]
   report("evade8_physical_root",bool(ev) and sum(float(re.search(r"actual_m=([\d.eE+-]+)",l)[1]) for l in ev)>.15 and sum(float(re.search(r"requested_m=([\d.eE+-]+)",l)[1]) for l in ev)<=.61)
+  report("grip8_swing_release",grip8_trial("swing"))
+  report("grip8_slam_release",grip8_trial("slam"))
+  budgets=rows("RY08_LAUNCH_BUDGET ")
+  report("grip8_measured_mass_budget",bool(budgets) and all(8<=float(re.search(r"mass_kg=([\d.eE+-]+)",l)[1])<=180 and 0<=float(re.search(r"impulse_Ns=([\d.eE+-]+)",l)[1])<=float(re.search(r"cap_Ns=([\d.eE+-]+)",l)[1])<=420 for l in budgets))
+  report("structure8_runtime_assembly",any("parents=2 mounted_children=4 " in l for l in rows("RY08_FACADE_READY ")) and bool(rows("RY08_GROUND_READY ")))
+  report("chassis8_runtime_assembly",any("wheel_proxies=4 " in l for l in rows("RY08_CHASSIS_READY ")))
+  report("sheet8_runtime_assembly",all(any("family="+family+" " in l for l in rows("RY08_SHEET_READY ")) for family in ["sheet_cardboard","sheet_plastic"]))
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -512,5 +547,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=54 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
+expected=60 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)

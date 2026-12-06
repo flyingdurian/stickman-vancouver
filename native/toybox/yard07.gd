@@ -1301,6 +1301,7 @@ func commit_throw(tip:Vector3) -> void:
 			release_grip("unconfirmed_swing_release")
 			return
 		direction=swing8_tangent
+		print("RY08_SWING_RELEASE id=",id," tangent=",direction," travel_rad=",swing8_travel," sample_age_ticks=",tick-swing8_sample_valid_tick)
 	var profile:Dictionary=combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
 	var affinity:=int(profile.affinity.get("heavy",1000))
 	var crit:bool=critical_roll(a.id)<int(rule.critical_bp) and not ("heavy" in profile.immune)
@@ -1351,7 +1352,12 @@ func launch8_grip(a:Dictionary,direction:Vector3,intensity:float,id:String) -> f
 	var policy:Dictionary=sim8.launch
 	var velocity:=momentum/mass
 	var strength:=clampf(float(stats.strength)*10.0,float(policy.strength_min_permille),float(policy.strength_max_permille))/1000.0
-	var nominal:=Vector2(4.5,2.0).length()*float(a.dolls.size())*intensity
+	var legacy_mass:=9.0 # six original 1.5kg solver segments
+	var legacy_heavy:=Vector2(4.5,2.0).length()*6.0
+	# Convert the previously authorized actual 9kg impulse to the policy's
+	# fixed reference-mass basis exactly once; then scale by actual target mass.
+	# This preserves the legacy launch at reference strength, not a new cap.
+	var nominal:=legacy_heavy*sqrt(float(policy.nominal_mass_kg)/legacy_mass)*intensity
 	var cap:=minf(float(policy.absolute_impulse_cap_ns),nominal*strength*sqrt(clampf(mass,float(policy.mass_min_kg),float(policy.mass_max_kg))/float(policy.nominal_mass_kg)))
 	var used:=momentum.length()
 	var work_left:=maxf(0.0,float(policy.absolute_work_cap_j)-.5*mass*velocity.length_squared())
