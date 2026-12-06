@@ -90,6 +90,9 @@ var chassis8_ready:=false
 var wheel8_shapes:Dictionary={}
 var chassis8_clearance:=0.0
 var launch8_activations:Dictionary={}
+var fx8_map:Dictionary={}
+var fx8_seen:Dictionary={}
+var fx8_counts:Dictionary={}
 var sheets8:Dictionary={}
 var sheet8_queue:Array=[]
 
@@ -103,6 +106,7 @@ func _ready() -> void:
 	visual7=read_json("res://assets/ry07/ART-010_visual_map.json")
 	if FileAccess.file_exists("res://assets/ry08/characters/ART-012/integration_binding.json"):
 		visual8=read_json("res://assets/ry08/characters/ART-012/integration_binding.json")
+		fx8_map=read_json("res://assets/ry08/effects/ART-012/impact_visual_map.json")
 		vehicle8=read_json("res://assets/ry08/vehicles/damage/ART-013/vehicle_visual_map.json")
 	action7=read_json("res://assets/ry07/ART-010_action_map.json")
 	environment7=read_json("res://assets/ry07/environment_map.json")
@@ -194,6 +198,8 @@ func evade8_root(phase:float) -> Vector3:
 
 func reset_arena() -> void:
 	launch8_activations.clear()
+	fx8_seen.clear()
+	fx8_counts.clear()
 	release_grip("reset")
 	rear_test_sled=null
 	rear_sled_spent=false
@@ -305,14 +311,61 @@ func doll_part(pose_world:Transform3D,size:Vector3,offset:Vector3) -> RigidBody3
 		kinetic_field.call("register_source",b,"ragdoll")
 	return b
 
+# Admit a replacement only for the exact existing catalog/prototype socket.
+# Bounds are measured from actual imported mesh instances. Gameplay tip,
+# inventory and rarity remain owned by their original rules.
+func gear_bounds8(v:Node3D) -> AABB:
+	var found:=false
+	var bounds:=AABB()
+	var nodes:Array[Node]=v.find_children("*","MeshInstance3D",true,false)
+	if v is MeshInstance3D:
+		nodes.append(v)
+	for node in nodes:
+		var mesh:=node as MeshInstance3D
+		if mesh.mesh==null:
+			continue
+		var b: AABB=(v.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
+		bounds=bounds.merge(b) if found else b
+		found=true
+	return bounds
+
 func gear_mesh(a:Dictionary,row:Dictionary) -> Node3D:
 	var scene:=load("res://assets/ry07/"+str(row.path).get_file()) as PackedScene
 	if scene==null:
 		push_error("RY07 missing gear "+str(row.path))
 		return null
-	var v:=attach(a.sk,str(row.joint),scene)
+	var joint_name:=str(row.joint)
+	for candidate in visual8.get("equipment",[]):
+		var catalog_match:bool=not str(row.get("catalog_id","")).is_empty() and row.get("catalog_id","")==candidate.get("catalog_id","")
+		var prototype_match:bool=not str(row.get("prototype_id","")).is_empty() and row.get("prototype_id","")==candidate.get("prototype_id","")
+		if not (catalog_match or prototype_match) or not joint_name in candidate.joints or not row.has("bounds_m"):
+			continue
+		var replacement:=load("res://assets/ry08/characters/ART-012/"+str(candidate.file)) as PackedScene
+		if replacement==null:
+			break
+		var v8:=attach(a.sk,joint_name,replacement)
+		if v8==null:
+			break
+		v8.position=v_from(candidate.translation_m)
+		v8.quaternion=q_from(candidate.rotation_xyzw)
+		var bound:=gear_bounds8(v8)
+		var prior_min:=v_from(row.bounds_m[0])
+		var prior_max:=v_from(row.bounds_m[1])
+		var difference:Vector3=(bound.position-prior_min).abs().max((bound.end-prior_max).abs())
+		if bound.size.length()>.01 and difference.x<=.13 and difference.y<=.15 and difference.z<=.13:
+			print("RY08_GEAR_BIND actor=",a.id," joint=",joint_name," asset=",candidate.file," bounds=",bound," unchanged_tip=true")
+			# Preserve inherited RY07_GEAR evidence and item lookup.
+			print("RY07_GEAR actor=",a.id," item=",row.get("catalog_id",row.get("expression_id","prototype"))," asset=",replacement.resource_path)
+			return v8
+		var holder:=v8.get_parent()
+		holder.hide()
+		holder.get_parent().remove_child(holder)
+		holder.queue_free()
+		print("RY08_GEAR_FALLBACK actor=",a.id," joint=",joint_name," asset=",candidate.file," difference=",difference)
+		break
+	var v:=attach(a.sk,joint_name,scene)
 	if v==null:
-		push_error("RY07 gear bone "+str(row.joint))
+		push_error("RY07 gear bone "+joint_name)
 		return null
 	v.position=v_from(row.translation_m)
 	v.quaternion=q_from(row.rotation_xyzw)
@@ -1373,6 +1426,7 @@ func commit_throw(tip:Vector3) -> void:
 	play_kinetic("launch_rise")
 	combat_audio("critical" if crit else "hit",false,false,false,crit,affinity,actual)
 	damage_fx(tip,actual,"critical" if crit else "hit")
+	contact_fx8(tip,direction,"power",str(combat_epoch)+":"+str(attack_count),target)
 	last_hit_target=target
 	last_hit_positive=true
 	hit_count+=1
@@ -2103,6 +2157,8 @@ func resolve_contact(tip:Vector3) -> bool:
 		elif crit and affinity>1000:
 			schedule_layer("effective",-10,3,2)
 	damage_fx(tip,actual,outcome)
+	if actual>0:
+		contact_fx8(tip,dir,"guard" if guard else ("critical" if crit else ("power" if not power_active.is_empty() or high_active else "clean")),str(combat_epoch)+":"+str(attack_count),str(a.id))
 	if crit and affinity!=1000:
 		preset_fx(tip+Vector3.UP*.13,"effective" if affinity>1000 else "resisted")
 	if protected and actual>0:
@@ -2729,6 +2785,8 @@ func npc_damage(a:Dictionary,region:String,point:Vector3,heavy:bool) -> void:
 	elif amount>0:
 		play_impact8("guard_deflect" if guard else ("heavy_contact" if boss_power or heavy else "clean_punch"),"npc_contact")
 	damage_fx(point,amount,"resisted" if guard else "hit")
+	if amount>0:
+		contact_fx8(point,dir,"guard" if guard else ("power" if boss_power else "clean"),str(combat_epoch)+":"+str(a.id)+":"+str(a.npc_serial),"player")
 	print("TOYBOX_CONTACT ",a.id,"->player hp=",player_hp)
 	if boss_power:
 		print("RY07_BOSS_HIT actor=",a.id," skill=",kind," damage=",amount," guard=",guard," tick=",tick)
@@ -2919,3 +2977,34 @@ func process_sheets8() -> void:
 				row.pass_reported=true
 				print("RY08_SHEET_PASS family=",row.family," seq=",row.sequence," speed=",planar(car.linear_velocity).length()," tick=",tick)
 		row.pre=body.linear_velocity
+
+# Presentation only: confirmed positive or guard contact, never a whiff.
+# Actual world hit point and source direction, bounded per-target and
+# per-activation; no collision shape, damage, hit-stop or impulse authority.
+func contact_fx8(point:Vector3,direction:Vector3,outcome:String,activation:String,target:String) -> void:
+	if fx8_map.is_empty() or not fx8_map.events.has(outcome):
+		return
+	var key:=activation+":"+target
+	if fx8_seen.has(key) or fx8_seen.size()>=4096 or int(fx8_counts.get(activation,0))>=int(fx8_map.caps.max_contact_visuals_per_activation):
+		return
+	var name_id:String=str(fx8_map.events[outcome].get("asset",""))
+	for row in fx8_map.assets:
+		if row.name!=name_id or not str(row.kind).begins_with("confirmed_"):
+			continue
+		var packed:=load("res://assets/ry08/effects/ART-012/"+str(row.path).get_file()) as PackedScene
+		if packed==null:
+			return
+		var visual:=packed.instantiate() as Node3D
+		arena.add_child(visual)
+		visual.global_position=point
+		var facing:=direction.normalized()
+		if facing.length()>.1 and absf(facing.dot(Vector3.UP))<.97:
+			visual.look_at(point+facing,Vector3.UP,true)
+		var lifetime:=minf(float(row.lifetime_s),float(fx8_map.caps.max_visible_lifetime_s))
+		var tween:=visual.create_tween()
+		tween.tween_interval(lifetime)
+		tween.tween_callback(visual.queue_free)
+		fx8_seen[key]=true
+		fx8_counts[activation]=int(fx8_counts.get(activation,0))+1
+		print("RY08_CONTACT_FX activation=",activation," target=",target," outcome=",outcome," asset=",name_id," count=",fx8_counts[activation]," point=",point," tick=",tick)
+		return
