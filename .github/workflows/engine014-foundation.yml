@@ -15,6 +15,9 @@ on:
     paths:
       - 'native/toybox/yard07*'
       - 'tools/test_godot014*'
+      - 'tools/test_godot015*'
+      - 'data/gameplay/combat_v5/ground-v1.0.1/**'
+      - 'data/simulation/sim008/ground-v0.1.1/**'
       - 'tools/check_engine014_candidate.py'
       - 'tools/package_engine014_windows.py'
       - 'tools/export_engine014_candidate.sh'
