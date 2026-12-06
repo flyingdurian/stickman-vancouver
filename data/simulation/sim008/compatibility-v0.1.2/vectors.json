@@ -1,0 +1,433 @@
+[
+  {
+    "id": "actual_stage_hold",
+    "kind": "ground",
+    "expected": {
+      "pass": false,
+      "linked": 116.431542,
+      "errors": 0,
+      "accepted": 12,
+      "ambiguous": false
+    }
+  },
+  {
+    "id": "exact_duplicate",
+    "kind": "ground",
+    "mutation": "duplicate",
+    "expected": {
+      "pass": false,
+      "accepted": 12,
+      "errors": 0
+    }
+  },
+  {
+    "id": "conflicting_duplicate",
+    "kind": "ground",
+    "mutation": "conflict",
+    "expected": {
+      "pass": false,
+      "accepted": 12,
+      "errors": 1
+    }
+  },
+  {
+    "id": "late_credit_not_retroactive",
+    "kind": "ground",
+    "mutation": "late",
+    "expected": {
+      "pass": false,
+      "linked": 116.431542
+    }
+  },
+  {
+    "id": "same_tick_without_order",
+    "kind": "ground",
+    "mutation": "same_tick",
+    "expected": {
+      "pass": false,
+      "ambiguous": true
+    }
+  },
+  {
+    "id": "wrong_body_excluded",
+    "kind": "ground",
+    "mutation": "wrong_body",
+    "expected": {
+      "pass": false,
+      "linked": 104.916883
+    }
+  },
+  {
+    "id": "wrong_epoch_excluded",
+    "kind": "ground",
+    "mutation": "wrong_epoch",
+    "expected": {
+      "pass": false,
+      "accepted": 11
+    }
+  },
+  {
+    "id": "proxy_required",
+    "kind": "ground",
+    "mutation": "bad_proxy",
+    "expected": {
+      "pass": false
+    }
+  },
+  {
+    "id": "credit_bound",
+    "kind": "ground",
+    "mutation": "invalid_credit",
+    "expected": {
+      "pass": false,
+      "errors": 1
+    }
+  },
+  {
+    "id": "aggregate_mass_preserved",
+    "kind": "ground",
+    "mutation": "wrong_release",
+    "expected": {
+      "pass": false,
+      "errors": 1
+    }
+  },
+  {
+    "id": "legitimate_world_only",
+    "kind": "ground",
+    "mutation": "world_only",
+    "expected": {
+      "pass": false,
+      "linked": 0,
+      "accepted": 12
+    }
+  },
+  {
+    "id": "stage2_threshold_preserved",
+    "kind": "ground",
+    "mutation": "stage2",
+    "expected": {
+      "pass": false
+    }
+  },
+  {
+    "id": "positive_synthetic_stage",
+    "kind": "positive_ground",
+    "expected": true
+  },
+  {
+    "id": "plastic_exact_boundary",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "qualified"
+  },
+  {
+    "id": "plastic_below_threshold",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 3.89755076661004,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "below_energy"
+  },
+  {
+    "id": "no_cardboard_contact",
+    "kind": "material",
+    "input": {
+      "family": "sheet_cardboard",
+      "contact": false,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "no_contact"
+  },
+  {
+    "id": "cardboard_boundary",
+    "kind": "material",
+    "input": {
+      "family": "sheet_cardboard",
+      "contact": true,
+      "underbody": true,
+      "credit": 5,
+      "height": 0.0345,
+      "clearance": 0.0495,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "qualified"
+  },
+  {
+    "id": "cardboard_below",
+    "kind": "material",
+    "input": {
+      "family": "sheet_cardboard",
+      "contact": true,
+      "underbody": true,
+      "credit": 4.99,
+      "height": 0.0345,
+      "clearance": 0.0495,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "below_energy"
+  },
+  {
+    "id": "plastic_too_tall",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0251,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "proxy_invalid"
+  },
+  {
+    "id": "plastic_clearance_short",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0394,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "clearance_insufficient"
+  },
+  {
+    "id": "swap_pending",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": false,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "swap_unconfirmed"
+  },
+  {
+    "id": "no_actual_pass",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": false,
+      "separated": true
+    },
+    "expected": "pass_unconfirmed"
+  },
+  {
+    "id": "no_separation",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": false
+    },
+    "expected": "pass_unconfirmed"
+  },
+  {
+    "id": "not_underbody",
+    "kind": "material",
+    "input": {
+      "family": "sheet_plastic",
+      "contact": true,
+      "underbody": false,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "not_underbody"
+  },
+  {
+    "id": "rigid_crate",
+    "kind": "material",
+    "input": {
+      "family": "rigid_crate",
+      "contact": true,
+      "underbody": true,
+      "credit": 4,
+      "height": 0.0245,
+      "clearance": 0.0395,
+      "swap": true,
+      "pass": true,
+      "separated": true
+    },
+    "expected": "rigid_unchanged"
+  },
+  {
+    "id": "right_valid",
+    "kind": "vehicle",
+    "input": {
+      "terminal": false,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 0.8
+    },
+    "expected": "right_qualified"
+  },
+  {
+    "id": "right_no_contact",
+    "kind": "vehicle",
+    "input": {
+      "terminal": false,
+      "contact_R": false,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 0.8
+    },
+    "expected": "route_miss"
+  },
+  {
+    "id": "right_other_epoch",
+    "kind": "vehicle",
+    "input": {
+      "terminal": false,
+      "contact_R": true,
+      "same_epoch": false,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 0.8
+    },
+    "expected": "steering_unproven"
+  },
+  {
+    "id": "right_other_car",
+    "kind": "vehicle",
+    "input": {
+      "terminal": false,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": false,
+      "throttle": -1,
+      "steering": 0.8
+    },
+    "expected": "steering_unproven"
+  },
+  {
+    "id": "right_wrong_throttle",
+    "kind": "vehicle",
+    "input": {
+      "terminal": false,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": 1,
+      "steering": 0.8
+    },
+    "expected": "steering_unproven"
+  },
+  {
+    "id": "right_no_steering_loss",
+    "kind": "vehicle",
+    "input": {
+      "terminal": false,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 1
+    },
+    "expected": "steering_unproven"
+  },
+  {
+    "id": "terminal_zero",
+    "kind": "vehicle",
+    "input": {
+      "terminal": true,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 0.8,
+      "forward": 0,
+      "reverse": 0
+    },
+    "expected": "terminal_zero"
+  },
+  {
+    "id": "terminal_reverse_violation",
+    "kind": "vehicle",
+    "input": {
+      "terminal": true,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 0.8,
+      "forward": 0,
+      "reverse": -1
+    },
+    "expected": "terminal_violation"
+  },
+  {
+    "id": "terminal_forward_violation",
+    "kind": "vehicle",
+    "input": {
+      "terminal": true,
+      "contact_R": true,
+      "same_epoch": true,
+      "same_vehicle": true,
+      "throttle": -1,
+      "steering": 0.8,
+      "forward": 1,
+      "reverse": 0
+    },
+    "expected": "terminal_violation"
+  }
+]

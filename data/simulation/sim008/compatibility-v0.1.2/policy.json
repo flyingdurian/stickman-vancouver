@@ -1,0 +1,101 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.2",
+  "status": "proposed_reference_only",
+  "scope": "Evidence-only audit and ordinary-route compatibility; no runtime writes or policy replacement.",
+  "dependencies": {
+    "sim008": "dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af",
+    "sim008_ground": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+    "gp006_ground": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "art013": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed"
+  },
+  "preserved": {
+    "ground_threshold_j": [
+      120,
+      420
+    ],
+    "depth_m": [
+      0.065,
+      0.17
+    ],
+    "substrate_top_m": -0.24,
+    "body_count": 6,
+    "body_mass_kg": 1.5,
+    "slam_cap": 1,
+    "intensity_permille": 1500,
+    "base_damage": 28,
+    "cost": 25,
+    "cooldown_ms": 1800,
+    "impulse_cap_ns": 420,
+    "work_cap_j": 900,
+    "speed_cap_mps": 8,
+    "normal_speed_min": 0.5,
+    "normal_impulse_min": 0.05,
+    "normal_impulse_tolerance": 1,
+    "credit_min_exclusive": 0.05,
+    "credit_cap_j": 100000,
+    "episode_cap": 2048,
+    "material": {
+      "sheet_cardboard": {
+        "min_j": 5,
+        "max_height_m": 0.035,
+        "margin_m": 0.015
+      },
+      "sheet_plastic": {
+        "min_j": 4,
+        "max_height_m": 0.025,
+        "margin_m": 0.015
+      }
+    },
+    "terminal_zero_thrust": true,
+    "all_existing_acceptance_gates": true
+  },
+  "ground": {
+    "identity": [
+      "epoch",
+      "pair",
+      "seq"
+    ],
+    "cutoff": "Use authoritative event ordinal within same tick, otherwise strictly earlier tick. Never final subtotal against prior stage.",
+    "world": "All legitimate accepted world damage stays in authoritative ledger, including unrelated pre-release or vehicle contacts; never write or subtract world energy from this audit.",
+    "linked": "Actual ordinary slam release, matching epoch/target/body ID, distinct activation, confirmed actual constraints/solver and accepted source row after release; no duplicate credit. Source row must be from exact socket and body of that release. No extra impulse or stage request.",
+    "stage": "A real confirmed stage/proxy AND same-epoch linked credit >= stage threshold by transition. If total crosses earlier on legitimate mixed credit, retain physical dent; strict slam-only gate remains HOLD. Later credit cannot backdate proof; a separate ordinary clean epoch can demonstrate strict gate. No need to suppress legitimate world damage.",
+    "route": "Use ordinary walking/guard/regrip, live pose/heading/footprint and bounded reposition. Aim to keep all release body centers inside socket with clearance for measured body extents and predicted horizontal displacement; center-only classification is diagnostic, not actual contact prediction. If out of bounds reposition BEFORE grip, no homing, state injection or forced hold. Stable actual landing >=120ms at <=1m/s and complete GP recovery, fresh legal grip/activation and cooldown, no terminal regrip. Do not require third slam if first/second can satisfy strict gate; if fewer qualifying contacts record HOLD."
+  },
+  "ab": {
+    "arms": [
+      -550,
+      -950
+    ],
+    "only_changed": "slam_L/R lift; existing #119 controlled-trial approval",
+    "matched": [
+      "candidate source except angle",
+      "same ordinary input policy and fresh baseline epoch per arm",
+      "same seed, actor, starting HP/resources, socket, collision assets, and initial positions",
+      "release pose, heading, each body position/mass/velocity, COM velocity, prior solver transfer, shared budgets",
+      "all attempted grips, interruption, cooldown, stable landing/recovery, separate physical episodes, stage/proxy order"
+    ],
+    "report": [
+      "intent-to-treat all attempted epochs, no dropping whiffs/timeouts",
+      "actual release count, linked accepted sum at stage and end, world sum at stage, mixed/unlinked subtotal",
+      "per-body admitted/rejected counts and normal impulse/loss, release footprint coverage, actual contact distribution",
+      "median/range and failure count by arm; pair matched seed routes, do not claim angle-only effect if release states differ"
+    ],
+    "stop": "Finite predeclared attempts, no synthetic damage or weakened gate."
+  },
+  "sheet": {
+    "diagnostic_order": [
+      "no family contact -> route/geometry coverage",
+      "actual underbody and measured normal solver threshold",
+      "approved proxy dimensions and measured clearance",
+      "confirmed nonpenetrating swap",
+      "actual continued pass with separation"
+    ],
+    "recommendation": "Use independent reset ordinary routes for each family at registered positions x=3.8/5.3,z=-9.4. Approach lane based on actual car pose, yaw, sheet current position and local chassis contact, not fixed x endpoint beyond the sheet. Stop steering before crossing, measure normal relative closing speed and impulse, preserve first-episode consumption; if threshold misses, ordinary exit/reapproach with genuine separation, do not retry same episode or increase artificial force. Capture candidate/swap/pass ordered evidence per family; no global collision disable. Current six routes all plastic, none reach clearance. Prior same runtime achieved both."
+  },
+  "vehicle": {
+    "recommendation": "Separate ordinary left/right resets and same-state mirrored approach using actual heading/position and wall contact; preserve current fixed route as historical comparator. Bounded closed-loop ordinary steering route, log all misses. Require same-vehicle right region crush first, then actual reverse throttle=-1.0 steering<.99 in same epoch; no inference from severe later route or left contact. Report actual region, alignment, wheel attachment/support, HP, engine, signed motor request, steering/force and terminal flags before/after. If contact passes but steering fails, inspect actual right alignment projection and command sampling; if both fail first diagnose route contact. No change to damage/motor coefficients, support, boost, terminal failure/coasting.",
+    "terminal": "Both signs zero thrust after latch; no velocity overwrite, late actual contacts preserved; reject stale or synthetic evidence."
+  },
+  "required_runtime": "All unchanged primary, inherited, source/export, material and ground gates must rerun on exact candidate; independent QA and release outside this task."
+}

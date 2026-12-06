@@ -1,0 +1,352 @@
+{
+  "status": "PASS_REFERENCE_ONLY",
+  "cases": 34,
+  "actual": {
+    "accepted": 12,
+    "linked_episodes": 10,
+    "endWorld": 123.274161,
+    "endLinked": 117.156503,
+    "stages": [
+      {
+        "stage": 1,
+        "world": 122.5492,
+        "linked": 116.431542,
+        "unlinked": 6.117658,
+        "shortfall": 3.568458,
+        "ambiguous": false,
+        "pass": false
+      }
+    ],
+    "footprint": [
+      {
+        "id": "58:75:toybox.brace",
+        "inside": 6,
+        "outside": 0
+      },
+      {
+        "id": "58:78:toybox.brace",
+        "inside": 3,
+        "outside": 3
+      }
+    ],
+    "errors": []
+  },
+  "diagnosis": {
+    "sheet": [
+      {
+        "x": 3.8,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "reasons": [
+          "material_threshold"
+        ],
+        "credits": [
+          2.955368
+        ],
+        "passes": []
+      },
+      {
+        "x": 5.3,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "reasons": [
+          "material_threshold"
+        ],
+        "credits": [
+          3.897551
+        ],
+        "passes": []
+      },
+      {
+        "x": 4.5,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "reasons": [
+          "material_threshold"
+        ],
+        "credits": [
+          0.314821
+        ],
+        "passes": []
+      },
+      {
+        "x": 3.55,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "reasons": [
+          "material_threshold"
+        ],
+        "credits": [
+          2.847334
+        ],
+        "passes": []
+      },
+      {
+        "x": 5.55,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "reasons": [
+          "material_threshold"
+        ],
+        "credits": [
+          3.85062
+        ],
+        "passes": []
+      },
+      {
+        "x": 4.05,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "reasons": [
+          "material_threshold"
+        ],
+        "credits": [
+          2.740666
+        ],
+        "passes": []
+      }
+    ],
+    "best": {
+      "credit": 3.897551,
+      "shortfall": 0.102449,
+      "impulse_bound": 3.897551,
+      "minimum_impulse_at_same_speed": 0.906268
+    },
+    "prior_passes": [
+      "sheet_cardboard",
+      "sheet_plastic"
+    ],
+    "vehicle": {
+      "current": {
+        "contact_side_L": true,
+        "steering_side_L": true,
+        "contact_side_R": false,
+        "steering_side_R": false
+      },
+      "prior": {
+        "contact_side_L": true,
+        "steering_side_L": true,
+        "contact_side_R": true,
+        "steering_side_R": true
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "actual_stage_hold",
+      "actual": {
+        "pass": false,
+        "linked": 116.431542,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "exact_duplicate",
+      "actual": {
+        "pass": false,
+        "linked": 116.431542,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "conflicting_duplicate",
+      "actual": {
+        "pass": false,
+        "linked": 116.431542,
+        "errors": 1,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "late_credit_not_retroactive",
+      "actual": {
+        "pass": false,
+        "linked": 116.431542,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "same_tick_without_order",
+      "actual": {
+        "pass": false,
+        "linked": 81.812246,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": true
+      }
+    },
+    {
+      "id": "wrong_body_excluded",
+      "actual": {
+        "pass": false,
+        "linked": 104.916883,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "wrong_epoch_excluded",
+      "actual": {
+        "pass": false,
+        "linked": 104.916883,
+        "errors": 0,
+        "accepted": 11,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "proxy_required",
+      "actual": {
+        "pass": false,
+        "linked": 116.431542,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "credit_bound",
+      "actual": {
+        "pass": false,
+        "linked": 104.916883,
+        "errors": 1,
+        "accepted": 11,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "aggregate_mass_preserved",
+      "actual": {
+        "pass": false,
+        "linked": 43.818898,
+        "errors": 1,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "legitimate_world_only",
+      "actual": {
+        "pass": false,
+        "linked": 0,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "stage2_threshold_preserved",
+      "actual": {
+        "pass": false,
+        "linked": 116.431542,
+        "errors": 0,
+        "accepted": 12,
+        "ambiguous": false
+      }
+    },
+    {
+      "id": "positive_synthetic_stage",
+      "actual": true
+    },
+    {
+      "id": "plastic_exact_boundary",
+      "actual": "qualified"
+    },
+    {
+      "id": "plastic_below_threshold",
+      "actual": "below_energy"
+    },
+    {
+      "id": "no_cardboard_contact",
+      "actual": "no_contact"
+    },
+    {
+      "id": "cardboard_boundary",
+      "actual": "qualified"
+    },
+    {
+      "id": "cardboard_below",
+      "actual": "below_energy"
+    },
+    {
+      "id": "plastic_too_tall",
+      "actual": "proxy_invalid"
+    },
+    {
+      "id": "plastic_clearance_short",
+      "actual": "clearance_insufficient"
+    },
+    {
+      "id": "swap_pending",
+      "actual": "swap_unconfirmed"
+    },
+    {
+      "id": "no_actual_pass",
+      "actual": "pass_unconfirmed"
+    },
+    {
+      "id": "no_separation",
+      "actual": "pass_unconfirmed"
+    },
+    {
+      "id": "not_underbody",
+      "actual": "not_underbody"
+    },
+    {
+      "id": "rigid_crate",
+      "actual": "rigid_unchanged"
+    },
+    {
+      "id": "right_valid",
+      "actual": "right_qualified"
+    },
+    {
+      "id": "right_no_contact",
+      "actual": "route_miss"
+    },
+    {
+      "id": "right_other_epoch",
+      "actual": "steering_unproven"
+    },
+    {
+      "id": "right_other_car",
+      "actual": "steering_unproven"
+    },
+    {
+      "id": "right_wrong_throttle",
+      "actual": "steering_unproven"
+    },
+    {
+      "id": "right_no_steering_loss",
+      "actual": "steering_unproven"
+    },
+    {
+      "id": "terminal_zero",
+      "actual": "terminal_zero"
+    },
+    {
+      "id": "terminal_reverse_violation",
+      "actual": "terminal_violation"
+    },
+    {
+      "id": "terminal_forward_violation",
+      "actual": "terminal_violation"
+    }
+  ],
+  "replay": "exact deterministic replay",
+  "execution": "V8 reference evaluated against exact CI logs and synthetic vectors; runtime not run"
+}
