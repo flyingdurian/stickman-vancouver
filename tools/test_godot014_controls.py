@@ -448,10 +448,38 @@ try:
  for attempt in range(6):
   reset(); tap("m"); tap("f")
   n=len(rows("RY07_POWER_CONTACT ")); proof_n=len(rows("RY06_NPC_PROOF ")); boss_n=len(rows("RY07_BOSS_COMMIT "))
-  # Let the opponents close before triggering the area attack. Vary approach.
-  hold(["w"],16+attempt*6); wait_ticks(75+attempt*12)
-  for button in ("o","j","u","j","o"):
-   tap(button);wait_ticks(95)
+  # Use observed crowd geometry and actual burst acknowledgements rather than
+  # fixed sleeps and unrelated attacks, which can consume stamina or down targets.
+  hold(["w"],16+attempt*6)
+  actors_group=("toybox.brace","toybox.rebound","toybox.rare_showboat")
+  start=tick();last_try=-1000;commits=[];crowd_samples=[]
+  while tick()-start<650 and player_hp_now()>0:
+   p=walk_row();observed=[actor_row(actor) for actor in actors_group]
+   if not all(observed):wait_ticks(6);continue
+   if any(q[1]<=0 for q in observed):break
+   ranges=[dist(p,q[0]) for q in observed]
+   if len(crowd_samples)<24 and (not crowd_samples or tick()-crowd_samples[-1][0]>=24):
+    crowd_samples.append((tick(),player_hp_now(),[round(d,2) for d in ranges]))
+   # Close toward the most distant live opponent if the crowd has spread.
+   # Only ordinary keys; never relocate actors or alter damage/contact gates.
+   if max(ranges)>2.0 and tick()-last_try>=85:
+    q=observed[ranges.index(max(ranges))][0]
+    dx,dz=q[0]-p[0],q[2]-p[2]
+    hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],6)
+    wait_ticks(6)
+    continue
+   if tick()-last_try>=85:
+    last_try=tick();before=len(rows("RY07_POWER_COMMIT "));end=len(rows("RY07_POWER_END "))
+    tap("o");wait_ticks(12)
+    acknowledged=[l for l in rows("RY07_POWER_COMMIT ")[before:] if "kind=burst " in l]
+    if acknowledged:
+     commits.extend(acknowledged)
+     try:wait_power_end("burst",end)
+     except RuntimeError:pass
+    # Never count an attempted button press as a contact.
+    if any(len({re.search(r"target=(\S+)",l)[1] for l in rows("RY07_POWER_CONTACT ")[n:] if "action=burst serial="+serial+" " in l and re.search(r"damage=[1-9]\d*",l)})>=3 for serial in {re.search(r"serial=(\d+)",l)[1] for l in rows("RY07_POWER_CONTACT ")[n:] if "action=burst " in l}):break
+   else:wait_ticks(6)
+  print("RY08_GROUP_DIAGNOSTIC",attempt,"commits",commits,"crowd_samples",crowd_samples,flush=True)
   contacts=rows("RY07_POWER_CONTACT ")[n:]
   grouped={}
   for l in contacts:
