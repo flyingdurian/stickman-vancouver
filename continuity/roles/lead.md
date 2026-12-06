@@ -1,5 +1,5 @@
 # Lead Developer — live checkpoint (2026-12-05 PST)
-**Active:** ENGINE-015 #104 / draft #110, work/engine-015-rainline-08 HEAD faff817bc1f339f613290ee6c742ae547f995c8b. No Yard08 release.
+**Active:** ENGINE-015 #104 / draft #110, work/engine-015-rainline-08 HEAD 96d7dae13d5fd01d75152b4b4a93b1774848c9fd. No Yard08 release.
 
 **Staged:** Five original exact deliveries in add-only 28347ed923498d72a2f766698469efed31123d81; worker PRs open. ART012 #111 @86dd3d1ef95ffd6bae566336cff0eba606f84de0, ART013 #114 @c525fd3bbdc2654d0b0bdd12cb5d1eede3722276, GP006 #113 @31a781ad99f01db9d3561d9d3f046679708cb1d4, SIM008 #115 @dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af, AUDIO008 #112 @b44966b24afd36b180b97c52411dcd59be9b6350. AUDIO008 private ZIP CRC+246 hashes verified, 71 PCM24/16 exact pairs. No local Godot/direct Git DNS; Actions/connector available.
 
@@ -7,6 +7,8 @@
 
 **New:** ART013 v0.4 #117 @c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed delivered (issue #108 comment7451969210): four 11kg fragments, .0245m plastic proxy, exact ground dent static collision geometry, protected substrate; 103 geometry checks, 25 checksums, SIM reference validation. Staged exact 26-file directory tree c4c170812a2f796e4a8a694f78a20dfa6f39a5a4 in e65918a5d0d3657a4a11cd7e150ae45208f69300, preserving prior assets. faff817b limits NPC high-kick playback rate to >=.30s telegraph without changing player snap, adds v0.4 checksums and requires 51 GLB imports. Full source run #47612307951 IN PROGRESS; no runtime validation claim. #117 remains open.
 
-**Next:** Inspect run47612307951; preserve all gates. Continue real swing/slam, mass/energy launches/landing, gear/FX fit, sedan wheel/chassis clearance (current ground-length box prevents pass-under), split facade release with retained deferred children, sheet compression and isolated dent socket + lower protected substrate. Do not substitute visuals for solver contact. Verify ordinary controls, independent QA then private Windows candidate; no micro-playtest.
+**Current:** 96d7dae1 adds A/D solver-constrained swing, measured radial travel and tangent release, K authored slam, actual mass/COM speed/work-limited grip launches, ground-contact stable landing gate, F1 hints. Full CI #47612830089 in progress; prior #47612307951 also in progress. New grip path NOT yet tested. No changes to baseline gates.
+
+**Next:** Inspect both runs; preserve all gates. Complete ordinary-input swing/slam and launch validation, gear/FX fit, sedan wheel/chassis clearance (current ground-length box prevents pass-under), split facade release with retained deferred children, sheet compression and isolated dent socket + lower protected substrate. Do not substitute visuals for solver contact. Verify ordinary controls, independent QA then private Windows candidate; no micro-playtest.
 
 **Preserved:** Yard07 b19d432916409f23f5293bce039c48ab8bbea126 #90/#96 CI47545002380 266/266, ZIP libfile_e2077e39ff488191a288366e95099751, evidence libfile_2feed1b0295c81919f0c5bb74573e9aa; QA #103 full HOLD, targeted Linux PASS; native Windows/audio/hardware/soak/creative gates unresolved.
