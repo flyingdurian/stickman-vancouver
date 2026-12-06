@@ -454,17 +454,17 @@ try:
   actors_group=("toybox.brace","toybox.rebound","toybox.rare_showboat")
   start=tick();last_try=-1000;commits=[];crowd_samples=[]
   while tick()-start<650 and player_hp_now()>0:
-   p=walk_row();observed=[actor_row(actor) for actor in actors_group]
+   player_pos=walk_row();observed=[actor_row(actor) for actor in actors_group]
    if not all(observed):wait_ticks(6);continue
    if any(q[1]<=0 for q in observed):break
-   ranges=[dist(p,q[0]) for q in observed]
+   ranges=[dist(player_pos,q[0]) for q in observed]
    if len(crowd_samples)<24 and (not crowd_samples or tick()-crowd_samples[-1][0]>=24):
     crowd_samples.append((tick(),player_hp_now(),[round(d,2) for d in ranges]))
    # Close toward the most distant live opponent if the crowd has spread.
    # Only ordinary keys; never relocate actors or alter damage/contact gates.
    if max(ranges)>2.0 and tick()-last_try>=85:
     q=observed[ranges.index(max(ranges))][0]
-    dx,dz=q[0]-p[0],q[2]-p[2]
+    dx,dz=q[0]-player_pos[0],q[2]-player_pos[2]
     hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],6)
     wait_ticks(6)
     continue
