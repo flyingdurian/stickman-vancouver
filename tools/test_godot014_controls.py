@@ -246,6 +246,58 @@ def ground_position8(actor,stance,after=0,limit=420):
   hold(["b"],6);wait_ticks(3)
  return False
 
+def ground_lure8(actor,after,limit=600,side=1):
+ # Keep the opponent on the same physical patch, without moving it directly.
+ # When it recovers beyond an edge, retreat to the opposite edge so its
+ # ordinary pursuit crosses the socket. Circumvent its capsule rather than
+ # walking through it. No group toggle, damage, actor writes or reset.
+ start=tick()
+ center=(-.25,-.65)
+ destination=None
+ last_choice=-999
+ while tick()-start<limit and player_hp_now()>0:
+  target=actor_row(actor)
+  if not target or target[1]<=0:return False
+  p=walk_row()
+  q=target[0]
+  proof=ground_ready8(actor,after)
+  if proof:
+   q,facing=proof
+   dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+   if .48<=gap<=.88 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05:
+    if (dx*facing[0]+dz*facing[2])/gap>=.75:
+     print("RY08_GROUND_LURE_READY",actor,p,q,flush=True);return True
+  # Replan only at bounded intervals, so the destination does not oscillate
+  # with every observed NPC movement or contact.
+  if destination is None or tick()-last_choice>=72:
+   rx,rz=q[0]-center[0],q[2]-center[1]
+   radius=math.hypot(rx,rz)
+   if radius>.35:
+    ux,uz=rx/radius,rz/radius
+    destination=(center[0]-.90*ux,center[1]-.90*uz)
+   else:
+    destination=(center[0]+.83*side,center[1])
+   last_choice=tick()
+  dx,dz=destination[0]-p[0],destination[1]-p[2]
+  distance=math.hypot(dx,dz)
+  if distance>.22:
+   ux,uz=dx/distance,dz/distance
+   ax,az=q[0]-p[0],q[2]-p[2]
+   along=ax*ux+az*uz
+   cross=ax*uz-az*ux
+   # A short side step around the NPC capsule before resuming the retreat.
+   if 0<along<1.35 and abs(cross)<.72:
+    turn=side if abs(cross)<.12 else (1 if cross>0 else -1)
+    ux,uz=uz*turn,-ux*turn
+   keys=[]
+   if abs(ux)>.30:keys.append("a" if ux>0 else "d")
+   if abs(uz)>.30:keys.append("w" if uz>0 else "s")
+   if keys:hold(keys,8)
+   wait_ticks(3)
+  else:
+   hold(["b"],6);wait_ticks(3)
+ return False
+
 def freeplay_slam8():
  # The actual damageable socket is in the standard sparring contact zone.
  # Use the same ordinary input acquisition as the independently passed
@@ -253,11 +305,17 @@ def freeplay_slam8():
  # within one accumulation attempt.
  contact_any=False;dent_any=False
  # Keep the original southern controls as a comparison and add flanking routes.
- for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0)):
+ for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0,0,0,0,0)):
   reset();tap("f");wait_ticks(6)
   flank=trial>=8
+  adaptive=trial>=12
   stance=((-1.05,0,-.65),(.65,0,-.65),(-.25,0,.25),(-.25,0,.25))[(trial-8)%4] if flank else (0,0,(-1.35,-1.25,-1.45,-1.35)[trial%4])
-  if flank:
+  if adaptive:
+   # Repeat the verified eastern route and small mirrored/offset variants.
+   stance=((.65,0,-.65),(.75,0,-.82),(.60,0,-.48),(.85,0,-.65))[trial-12]
+   walk_waypoint8(-1.45,-3.0);walk_waypoint8(-1.45,-.65)
+   walk_waypoint8(stance[0],stance[2]);wait_ticks(15)
+  elif flank:
    side=1.45 if trial%2==0 else -1.45
    walk_waypoint8(side,-3.0);walk_waypoint8(side,.45 if trial>=10 else -.65)
    walk_waypoint8(stance[0],stance[2]);wait_ticks(15)
@@ -272,14 +330,23 @@ def freeplay_slam8():
    if flank:
     previous=rows("RY08_SLAM ")[slam_n:]
     last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
-    if not ground_position8("toybox.brace",stance,last):
+    if adaptive and previous:
+     ready=ground_lure8("toybox.brace",last,side=1 if trial%2 else -1)
+    else:
+     ready=ground_position8("toybox.brace",stance,last)
+    if not ready and previous and player_hp_now()>0:
+     ready=ground_lure8("toybox.brace",last,side=1 if trial%2 else -1)
+    if not ready:
      print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
    elif attempt:
     # Same epoch, real recovery and legal fresh grip. The NPC's first grip
     # made it hostile; guard while waiting rather than eat a stagger.
     previous=rows("RY08_SLAM ")[slam_n:]
     last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
-    if not ground_position8("toybox.brace",stance,last,limit=480):
+    ready=ground_position8("toybox.brace",stance,last,limit=480)
+    if not ready and previous and player_hp_now()>0:
+     ready=ground_lure8("toybox.brace",last,side=1 if trial%2 else -1)
+    if not ready:
      print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
    n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "));released=len(rows("RY07_GRIP_RELEASE "))
    tap("g")
