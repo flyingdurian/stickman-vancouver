@@ -71,7 +71,10 @@ assert sim['cases']==77 and sim['expected_fields']==136 and sim['metamorphic_che
 assert sim['prior_sim007']['cases']==60 and sim['gp006_direct']==120
 print('ENGINE015_REFERENCE_GATE_PASS')
 PY
-node "$root/data/gameplay/combat_v5/ground-v1.0.1/tests.cjs" | tee "$out/gp006_ground.json"
+# The inherited gameplay dependencies are staged from their exact pins, not present on the engine branch.
+mkdir -p "$work/source/assets/art/characters/motion/ART-012"
+cp "$root/assets/art/characters/motion/ART-012/ART-012_action_map.json" "$work/source/assets/art/characters/motion/ART-012/ART-012_action_map.json"
+node "$work/source/data/gameplay/combat_v5/ground-v1.0.1/tests.cjs" | tee "$out/gp006_ground.json"
 node "$root/data/simulation/sim008/ground-v0.1.1/validate.cjs" "$root/data/gameplay/combat_v5/rules.json" "$root/data/gameplay/combat_v5/reference.cjs" "$root/data/simulation/sim008/v0.1.0/policies.json" "$root/assets/art/world/destruction/ART-013/v0.4/environment_map.json" | tee "$out/sim008_ground.json"
 python3 - "$out" <<'PY'
 import json,sys
