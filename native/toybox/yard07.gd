@@ -86,6 +86,9 @@ var controls_help_title:Label
 var prototype_visual:Node3D
 var last_underbody_tick:=-999
 var underbody_logged_tick:=-999
+var chassis8_ready:=false
+var wheel8_shapes:Dictionary={}
+var chassis8_clearance:=0.0
 
 func _ready() -> void:
 	gp5=read_json("res://assets/ry07/gp005_rules.json")
@@ -190,6 +193,9 @@ func reset_arena() -> void:
 	release_grip("reset")
 	rear_test_sled=null
 	rear_sled_spent=false
+	chassis8_ready=false
+	wheel8_shapes.clear()
+	chassis8_clearance=0.0
 	kinetic_field=null
 	support_nodes7.clear()
 	wreck8_nodes.clear()
@@ -254,6 +260,8 @@ func reset_arena() -> void:
 	elif chain_bay:
 		car.position=Vector3(7,.57,6.2)
 		car.linear_velocity=Vector3.ZERO
+	if not sim8.is_empty():
+		install_chassis8()
 	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car,kinetic_lane,kinetic_floor_bay,chain_bay)
 	if not sim8.is_empty() and not handling_bay and not kinetic_lane and not kinetic_floor_bay and not chain_bay:
 		var map8:=read_json("res://assets/ry08/world/destruction/ART-013/v0.4/environment_map.json")
@@ -1520,6 +1528,7 @@ func region_deform(point:Vector3,dv:float,hard:bool) -> void:
 				old.node.hide()
 		print("RY07_WRECK_VISUAL key=",key," tick=",tick," detached=",detached_components.has(key))
 	update_wreck8(point)
+	update_chassis8()
 
 # Staged severe accordion and glass visuals follow the existing authoritative
 # damage stages; no new damage, collision shape, or detachment authority.
@@ -1566,6 +1575,78 @@ func hide_wreck8_sources(row:Dictionary,key:String) -> void:
 	if is_instance_valid(support_nodes7.get(key)):
 		support_nodes7[key].hide()
 
+func install_chassis8() -> void:
+	if not is_instance_valid(vehicle_body_shape) or art8.is_empty():
+		return
+	var layout:Dictionary={}
+	var floor_distance:=0.0
+	# Exact approved W0 tire proxy and live pivots. Fail closed before edits.
+	for id in wreck.WHEEL_IDS:
+		var pivot:=source_node(id+"_pivot") as Node3D
+		if not is_instance_valid(pivot) or not art8.wheels.has(id):
+			return
+		var tire:Dictionary={}
+		for row in art8.wheels[id].stages["0"].nodes:
+			if str(row.node).ends_with("_tire"):
+				tire=row.detached_proxy
+				break
+		if tire.is_empty():
+			return
+		var dims:=v_from(tire.size_m)
+		var radius:=maxf(dims.y,dims.z)*.5
+		var local:=car.to_local(pivot.to_global(v_from(tire.center_m)))
+		if radius<.2 or radius>.5 or dims.x<.1 or dims.x>.5:
+			return
+		layout[id]={"position":local,"radius":radius,"width":dims.x}
+		floor_distance=maxf(floor_distance,radius-local.y)
+	if layout.size()!=4 or floor_distance<.45 or floor_distance>.85:
+		print("RY08_CHASSIS_BLOCKED invalid_tire_layout")
+		return
+	for id in layout:
+		var row:Dictionary=layout[id]
+		var wheel:=CollisionShape3D.new()
+		var cylinder:=CylinderShape3D.new()
+		cylinder.radius=float(row.radius)
+		cylinder.height=float(row.width)
+		wheel.shape=cylinder
+		wheel.name="AttachedProxy_"+str(id)
+		car.add_child(wheel)
+		wheel.position=row.position
+		wheel.rotation.z=PI*.5
+		wheel8_shapes[id]=wheel
+	chassis8_ready=true
+	# Attached tires support the intact sedan; leave an actual underbody void.
+	chassis8_clearance=.15
+	car.position.y=floor_distance+.015
+	update_chassis8()
+	print("RY08_CHASSIS_READY wheel_proxies=4 clearance_m=",chassis8_clearance," rest_center_y=",car.position.y," tick=",tick)
+
+func update_chassis8() -> void:
+	if not chassis8_ready or not is_instance_valid(vehicle_body_shape):
+		return
+	var shape:=vehicle_body_shape.shape as BoxShape3D
+	var front_loss:=minf(.85,maxf(0,float(wreck.crush.front)-.82)*.34)
+	var rear_loss:=minf(.80,maxf(0,float(wreck.crush.rear)-.82)*.32)
+	var left_loss:=minf(.30,maxf(0,float(wreck.crush.side_L)-.82)*.12)
+	var right_loss:=minf(.30,maxf(0,float(wreck.crush.side_R)-.82)*.12)
+	var floor_distance:=0.0
+	for wheel in wheel8_shapes.values():
+		if is_instance_valid(wheel):
+			floor_distance=maxf(floor_distance,float(wheel.shape.radius)-wheel.position.y)
+	var bottom:=-floor_distance+chassis8_clearance
+	var top:=.55
+	shape.set_deferred("size",Vector3(1.9-left_loss-right_loss,top-bottom,4.4-front_loss-rear_loss))
+	vehicle_body_shape.set_deferred("position",Vector3((right_loss-left_loss)*.5,(top+bottom)*.5,(rear_loss-front_loss)*.5))
+	for id in wheel8_shapes:
+		var wheel:CollisionShape3D=wheel8_shapes[id]
+		if is_instance_valid(wheel) and wreck.missing_wheels.has(id) and not wheel.disabled:
+			wheel.set_deferred("disabled",true)
+			print("RY08_WHEEL_PROXY_RELEASE id=",id," tick=",tick)
+	if not wreck.missing_wheels.is_empty():
+		# Gravity and remaining physical contacts determine tilt and scrape.
+		car.axis_lock_angular_x=false
+		car.axis_lock_angular_z=false
+
 func supported_wheels() -> int:
 	var count:=0
 	for id in wreck.WHEEL_IDS:
@@ -1575,7 +1656,14 @@ func supported_wheels() -> int:
 		if not is_instance_valid(pivot):
 			continue
 		var p:=pivot.global_position
-		var q:=PhysicsRayQueryParameters3D.create(p,p+Vector3.DOWN*.48,1,[car.get_rid(),player.get_rid()])
+		var reach:=.48
+		if chassis8_ready and wheel8_shapes.has(id):
+			var wheel:CollisionShape3D=wheel8_shapes[id]
+			if wheel.disabled:
+				continue
+			p=wheel.global_position
+			reach=float(wheel.shape.radius)+.045
+		var q:=PhysicsRayQueryParameters3D.create(p,p+Vector3.DOWN*reach,1,[car.get_rid(),player.get_rid()])
 		var hit:=get_world_3d().direct_space_state.intersect_ray(q)
 		if not hit.is_empty() and Vector3(hit.normal).y>.45:
 			count+=1
