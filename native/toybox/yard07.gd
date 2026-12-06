@@ -255,6 +255,9 @@ func reset_arena() -> void:
 		car.position=Vector3(7,.57,6.2)
 		car.linear_velocity=Vector3.ZERO
 	kinetic_field.call("configure",self,environment7,sim7,combat_epoch,car,kinetic_lane,kinetic_floor_bay,chain_bay)
+	if not sim8.is_empty() and not handling_bay and not kinetic_lane and not kinetic_floor_bay and not chain_bay:
+		var map8:=read_json("res://assets/ry08/world/destruction/ART-013/v0.4/environment_map.json")
+		kinetic_field.call("configure_structure8",map8,sim8,arena)
 	if chain_bay:
 		sign_at(Vector3(-1,2.4,6),"07 / DEBRIS TRANSFER • Z RELEASE",30,Color("#ffdb9b"),true)
 		print("RY07_CHAIN_BAY enabled=true tick=",tick)
@@ -1738,6 +1741,8 @@ func step_core(dt: float) -> void:
 		if a.down > 0:
 			sync_doll(a)
 			a.down = maxf(0,float(a.down)-dt)
+			if not grip_target.is_empty() and a.id==grip_target.id:
+				a.down=maxf(float(a.down),.10)
 			if not a.terminal and not landed8(a):
 				a.down=maxf(float(a.down),.05)
 			if a.down <= 0 and not a.terminal:

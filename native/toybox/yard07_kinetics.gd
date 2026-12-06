@@ -21,6 +21,14 @@ var car_group_members:Dictionary={}
 var car_group_touches:Dictionary={}
 var chain_fixtures:Dictionary={}
 var fixture_pending:Dictionary={}
+var art8:Dictionary={}
+var sim8:Dictionary={}
+var facade8_origin:=Vector3(-6,0,-12.5)
+var ground8_origin:=Vector3(-6,0,-10.6)
+var ground8_body:StaticBody3D
+var ground8_shape:CollisionShape3D
+var ground8_visual:Node3D
+var structure8_credits:=0
 
 func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
 	host=owner_node
@@ -404,18 +412,23 @@ func step(now:int) -> void:
 		# must never earn optional energy credit; already-observed pairs may earn it once.
 		if not bool(pair.observed) or bool(pair.consumed):
 			continue
+		var is_structure8:bool=str(modules[e.module].family) in ["facade8","ground8"]
+		if is_structure8 and structure8_credits>=int(sim8.limits.epoch_episodes):
+			continue
 		# A manifold's strongest resolved normal contact is counted once for
 		# the source/module episode; simultaneous cells cannot multiply its energy.
 		var n:=Vector3(e.normal).normalized()
 		var incoming:=absf(Vector3(previous.get(int(e.source),Vector3.ZERO)).dot(n))
 		var outgoing:=absf(source.linear_velocity.dot(n))
-		var mass:=minf(source.mass,float(policy.kinetic.max_effective_mass_kg))
+		var mass:=minf(source.mass,float(sim8.limits.max_mass_kg if is_structure8 else policy.kinetic.max_effective_mass_kg))
 		var normal_j:=absf(Vector3(e.impulse).dot(n))
-		incoming=minf(incoming,float(policy.kinetic.max_normal_speed_mps))
-		if incoming<.5 or normal_j<.05 or normal_j>minf(2.0*mass*incoming,float(policy.kinetic.max_normal_impulse_ns))+float(policy.kinetic.impulse_tolerance_ns):
+		incoming=minf(incoming,float(sim8.limits.max_closing_mps if is_structure8 else policy.kinetic.max_normal_speed_mps))
+		if is_structure8:
+			pair.consumed=true # immutable first observed contact identity
+		if incoming<.5 or normal_j<.05 or normal_j>minf(2.0*mass*incoming,float(sim8.limits.max_impulse_ns if is_structure8 else policy.kinetic.max_normal_impulse_ns))+float(sim8.limits.contact_impulse_tolerance_ns if is_structure8 else policy.kinetic.impulse_tolerance_ns):
 			continue
 		var loss:=maxf(0.0,.5*mass*(incoming*incoming-outgoing*outgoing))
-		var credit:=minf(minf(loss,.5*normal_j*incoming),float(policy.kinetic.max_energy_j))
+		var credit:=minf(minf(loss,.5*normal_j*incoming),float(sim8.limits.max_credit_j if is_structure8 else policy.kinetic.max_energy_j))
 		if credit<=.05:
 			continue
 		pair.consumed=true
@@ -426,6 +439,14 @@ func step(now:int) -> void:
 		if point.distance_to(other.global_position)>2.5:
 			point=other.global_position
 		print("RY07_ENV_EPISODE epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," fragment=",other.get_meta("ry07_fragment")," source=",source.get_meta("ry07_source_kind")," mass_kg=",mass," normal_speed=",incoming," normal_impulse=",normal_j," credit_J=",credit," total_J=",m.energy)
+		if str(m.family) in ["facade8","ground8"]:
+			structure8_credits+=1
+			var threshold8:Dictionary=sim8.structure.families["yard08.facade_panel" if m.family=="facade8" else "yard08.ground_patch"]
+			if float(m.energy)>=float(threshold8.fractured_j) and m.stage!="fractured":
+				stage_structure8(str(e.module),"fractured")
+			elif float(m.energy)>=float(threshold8.damaged_j) and m.stage=="intact":
+				stage_structure8(str(e.module),"damaged")
+			continue
 		var threshold:Dictionary=policy.kinetic.environment[maps[m.family].family_id]
 		if float(m.energy)>=float(threshold.fractured_j) and m.stage!="fractured":
 			stage_module(str(e.module),"fractured",point)
@@ -491,3 +512,196 @@ func stage_module(id:String,state:String,point:Vector3) -> void:
 			print("RY07_ENV_DETACH epoch=",epoch," module=",id," fragment=",b.get_meta("ry07_fragment")," dynamic=",dynamic_count," tick=",tick)
 	print("RY07_ENV_STAGE epoch=",epoch," module=",id," state=",state," energy_J=",m.energy," released=",released," tick=",tick)
 	host.call("play_kinetic",("wall_fracture" if state=="fractured" else "wall_hit") if m.family=="wall_panel" else ("floor_crater" if state=="fractured" else "floor_hit"))
+
+# ART-013 v0.4: two logical facade parents with actual split convex
+# children and a prepartitioned local concrete socket. No global fracture.
+func scene8(path:String,origin:Vector3) -> Node3D:
+	var packed:=load("res://assets/ry08/world/destruction/ART-013/v0.4/"+path.get_file()) as PackedScene
+	if packed==null:
+		return null
+	var node:=packed.instantiate() as Node3D
+	add_child(node)
+	node.position=origin
+	return node
+
+func configure_structure8(manifest:Dictionary,sim:Dictionary,arena:Node3D) -> void:
+	art8=manifest
+	sim8=sim
+	var scene:=scene8(str(art8.facade.stages[0].path),facade8_origin)
+	if scene==null:
+		push_error("RY08 facade asset unavailable")
+		return
+	# Validate all required child names before removing any mounted geometry.
+	for parent in art8.facade.logical_modules:
+		for row in parent.children:
+			if scene.find_child(str(row.node),true,false)==null or float(row.mass_kg)>float(sim8.structure.max_fragment_kg):
+				push_error("RY08 facade child missing or over mass")
+				scene.queue_free()
+				return
+	for parent in art8.facade.logical_modules:
+		var id:String=str(parent.id)
+		var cells:Dictionary={}
+		for row in parent.children:
+			var visual:=scene.find_child(str(row.node),true,false) as Node3D
+			var body:RigidBody3D=SENSOR.new()
+			add_child(body)
+			body.global_transform=visual.global_transform.orthonormalized()
+			body.mass=float(row.mass_kg)
+			body.freeze=true
+			body.collision_layer=1
+			body.collision_mask=3
+			body.continuous_cd=true
+			body.set("min_impulse",.05)
+			body.set_meta("ry07_module",id)
+			body.set_meta("ry07_fragment",str(row.id))
+			body.set_meta("ry07_mounted",true)
+			visual.reparent(body,true)
+			var shape:=CollisionShape3D.new()
+			shape.shape=shape_for(row)
+			body.add_child(shape)
+			shape.transform=visual.transform
+			cells[str(row.id)]={"body":body,"visual":visual,"shape":shape,"eligible":true,"detached":false}
+		modules[id]={"family":"facade8","origin":facade8_origin,"energy":0.0,"stage":"intact","cells":cells}
+		var token:=Node3D.new()
+		add_child(token)
+		token.name="Facade8_"+id
+		car_group_tokens[id]=token
+		car_group_touches[id]={}
+	# Remaining protected cells/anchors retain exact mesh collision. Decorations
+	# nested under already reparented children are not duplicated.
+	var protected:=StaticBody3D.new()
+	add_child(protected)
+	protected.name="Facade8Protected"
+	for mesh in scene.find_children("*","MeshInstance3D",true,false):
+		var visual:=mesh as MeshInstance3D
+		if visual.mesh==null:
+			continue
+		var collider:=CollisionShape3D.new()
+		collider.shape=visual.mesh.create_trimesh_shape()
+		protected.add_child(collider)
+		collider.global_transform=visual.global_transform
+	print("RY08_FACADE_READY parents=2 mounted_children=4 protected_shapes=",protected.get_child_count()," epoch=",epoch)
+	setup_ground8(arena)
+
+func ground_shape8(row:Dictionary) -> ConcavePolygonShape3D:
+	var vertices:Array=row.vertices_m
+	var faces:=PackedVector3Array()
+	for tri in row.triangle_indices:
+		for i in tri:
+			faces.append(v3(vertices[int(i)]))
+	var shape:=ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	return shape
+
+func setup_ground8(arena:Node3D) -> void:
+	# Only replace the one known flat ground box. If geometry differs, leave
+	# the current floor intact. All four surrounding rectangles plus the lower
+	# continuous substrate are retained throughout every stage.
+	var original:StaticBody3D
+	var matches:=0
+	for node in arena.get_children():
+		if not node is StaticBody3D or not node.has_meta("ground"):
+			continue
+		for child in node.get_children():
+			if child is CollisionShape3D and child.shape is BoxShape3D and child.shape.size.is_equal_approx(Vector3(30,.5,44)) and node.position.is_equal_approx(Vector3(0,-.25,0)):
+				original=node
+				matches+=1
+	if matches!=1 or not is_instance_valid(original):
+		print("RY08_GROUND_BLOCKED original_socket_not_isolated")
+		return
+	var row:Dictionary=art8.ground[0]
+	var visual:=scene8(str(row.visual_path),ground8_origin)
+	if visual==null:
+		return
+	var patch_shape:=ground_shape8(row)
+	var x0:=ground8_origin.x-.7
+	var x1:=ground8_origin.x+.7
+	var z0:=ground8_origin.z-.7
+	var z1:=ground8_origin.z+.7
+	var rectangles:Array=[[-15.0,x0,-22.0,22.0],[x1,15.0,-22.0,22.0],[x0,x1,-22.0,z0],[x0,x1,z1,22.0]]
+	for rect in rectangles:
+		var center:=Vector3((float(rect[0])+float(rect[1]))*.5,-.25,(float(rect[2])+float(rect[3]))*.5)
+		var size:=Vector3(float(rect[1])-float(rect[0]),.5,float(rect[3])-float(rect[2]))
+		var b:StaticBody3D=host.call("static_box",center,size,Color("#394d54"))
+		b.set_meta("ground",true)
+	var substrate:StaticBody3D=host.call("static_box",ground8_origin+Vector3(0,-.37,0),Vector3(1.4,.26,1.4),Color("#394d54"))
+	substrate.set_meta("ground",true)
+	substrate.set_meta("ry08_protected",true)
+	ground8_body=StaticBody3D.new()
+	add_child(ground8_body)
+	ground8_body.position=ground8_origin
+	ground8_body.set_meta("ground",true)
+	ground8_body.set_meta("ry07_module","ground8.socket")
+	ground8_body.set_meta("ry07_fragment","ground8.surface")
+	ground8_body.set_meta("ry07_mounted",true)
+	ground8_shape=CollisionShape3D.new()
+	ground8_shape.shape=patch_shape
+	ground8_body.add_child(ground8_shape)
+	ground8_visual=visual
+	modules["ground8.socket"]={"family":"ground8","origin":ground8_origin,"energy":0.0,"stage":"intact","cells":{}}
+	arena.remove_child(original)
+	original.queue_free()
+	print("RY08_GROUND_READY socket=1.4m substrate_top=-0.24m epoch=",epoch)
+
+func stage_structure8(id:String,state:String) -> void:
+	var m:Dictionary=modules[id]
+	if m.family=="ground8":
+		var stage:=2 if state=="fractured" else 1
+		var row:Dictionary=art8.ground[stage]
+		var visual:=scene8(str(row.visual_path),ground8_origin)
+		if visual==null or not is_instance_valid(ground8_shape):
+			return
+		# Identical perimeter; depth only increases, so no raised collision can
+		# penetrate an occupant. Keep substrate and surrounding ground unchanged.
+		ground8_shape.set_deferred("shape",ground_shape8(row))
+		ground8_visual.hide()
+		ground8_visual.queue_free()
+		ground8_visual=visual
+		m.stage=state
+		print("RY08_GROUND_STAGE stage=",stage," depth_m=",row.depth_m," energy_J=",m.energy," tick=",tick)
+		host.call("play_kinetic","floor_crater" if stage==2 else "floor_hit")
+		return
+	var scene:=scene8(str(art8.facade.stages[1].path),facade8_origin)
+	if scene==null:
+		return
+	for id8 in m.cells:
+		var cell:Dictionary=m.cells[id8]
+		if bool(cell.detached):
+			continue
+		var visual:=scene.find_child(str(id8),true,false) as Node3D
+		if visual==null:
+			continue
+		var body:RigidBody3D=cell.body
+		var old:Node3D=cell.visual
+		body.remove_child(old)
+		old.queue_free()
+		visual.reparent(body,true)
+		cell.visual=visual
+	scene.queue_free()
+	m.stage="damaged"
+	if state=="fractured":
+		var remaining:=mini(int(sim8.structure.max_per_fracture),int(sim8.structure.max_dynamic_cosmetic)-dynamic_count)
+		for id8 in m.cells:
+			var cell:Dictionary=m.cells[id8]
+			if bool(cell.detached) or remaining<=0:
+				continue
+			var body:RigidBody3D=cell.body
+			if not is_instance_valid(body) or body.mass>float(sim8.structure.max_fragment_kg):
+				continue
+			cell.detached=true
+			body.set_meta("ry07_mounted",false)
+			body.freeze=false
+			body.sleeping=false
+			register_source(body,"facade_debris")
+			dynamic_count+=1
+			remaining-=1
+			print("RY08_FACADE_RELEASE parent=",id," child=",id8," mass_kg=",body.mass," tick=",tick)
+		var complete:=true
+		for cell in m.cells.values():
+			complete=complete and bool(cell.detached)
+		if complete:
+			m.stage="fractured"
+	# Reparented children are now physically absent from the original opening;
+	# do not hide protected cells or still-mounted deferred children.
+	print("RY08_FACADE_STAGE parent=",id," state=",m.stage," energy_J=",m.energy," tick=",tick)
+	host.call("play_kinetic","wall_fracture" if m.stage=="fractured" else "wall_hit")
