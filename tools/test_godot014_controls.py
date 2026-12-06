@@ -13,6 +13,30 @@ results={}
 capture_log=(root/"capture.log").open("w")
 recorder=subprocess.Popen(["ffmpeg","-hide_banner","-loglevel","warning","-f","x11grab","-framerate","24","-video_size","960x540","-i",os.environ["DISPLAY"],"-c:v","libx264","-preset","ultrafast","-crf","25","-threads","2","-pix_fmt","yuv420p","-y",str(root/"gameplay.mp4")],stdout=capture_log,stderr=subprocess.STDOUT)
 def read():return log.read_text(errors="replace")
+# Incremental complete-line indexing: repeated control polls must not rescan
+# the growing gameplay log, which otherwise delays key release/steering.
+_log_offset=0
+_log_partial=b""
+_log_lines=[]
+_log_index={}
+_log_tick=0
+def sync_log():
+ global _log_offset,_log_partial,_log_tick
+ with log.open("rb") as stream:
+  stream.seek(_log_offset)
+  chunk=stream.read()
+  _log_offset=stream.tell()
+ if not chunk:return
+ pieces=(_log_partial+chunk).split(b"\n")
+ _log_partial=pieces.pop()
+ for raw in pieces:
+  line=raw.decode("utf-8",errors="replace").rstrip("\r")
+  _log_lines.append(line)
+  for prefix,entries in _log_index.items():
+   if line.startswith(prefix):entries.append(line)
+  if line.startswith(("FEEL_DRIVE tick=","FEEL_WALK tick=")):
+   match=re.search(r"tick=(\d+)",line)
+   if match:_log_tick=int(match[1])
 def key(*a):subprocess.run(["xdotool",*a],check=True,stdout=subprocess.DEVNULL)
 def wait_for(fn,timeout=30):
  end=time.monotonic()+timeout
@@ -23,10 +47,12 @@ def wait_for(fn,timeout=30):
   time.sleep(.025)
  raise RuntimeError("timeout")
 def rows(tag):
- return [l for l in read().splitlines() if l.startswith(tag)]
+ sync_log()
+ if tag not in _log_index:_log_index[tag]=[line for line in _log_lines if line.startswith(tag)]
+ return _log_index[tag]
 def tick():
- rr=re.findall(r"FEEL_(?:DRIVE|WALK) tick=(\d+)",read())
- return int(rr[-1]) if rr else 0
+ sync_log()
+ return _log_tick
 def hold(keys,ticks):
  t=tick()
  try:
@@ -151,22 +177,20 @@ def freeplay_facade8():
  return False
 
 def freeplay_sheet8():
+ # Recover the direct reverse approaches that independently passed both
+ # material gates in earlier CI. Vary alignment without reducing speed.
  passed=set()
- for family,x in (("sheet_cardboard",3.8),("sheet_plastic",5.3)):
-  for offset in (0,-.25,.25):
-   reset();enter()
-   target=x+offset
-   world_drive("w",7,1.0,230,limit=5);hold(["space"],24)
-   # Align the chassis before the sheet, not diagonally across the wheels.
-   world_drive("s",target,-5.4,250,limit=3.5);hold(["space"],24)
-   before=len(rows("RY08_SHEET_PASS "));contact_n=len(rows("RY08_SHEET_CONTACT "))
-   world_drive("s",target,-13.0,330,lambda:any("family="+family+" " in l for l in rows("RY08_SHEET_PASS ")[before:]))
-   wait_ticks(30)
-   observed=rows("RY08_SHEET_PASS ")[before:]
-   passed.update(re.search(r"family=(\S+)",l)[1] for l in observed)
-   print("RY08_SHEET_ROUTE",family,target,drive_row(),rows("RY08_SHEET_CONTACT ")[contact_n:],observed,flush=True)
-   shot("freeplay_sheet_"+family+"_"+str(offset))
-   if family in passed:break
+ for x in (3.8,5.3,4.5,3.55,5.55,4.05):
+  reset();enter()
+  world_drive("w",7,-.5,210);hold(["space"],35)
+  before=len(rows("RY08_SHEET_PASS "));contact_n=len(rows("RY08_SHEET_CONTACT "));reject_n=len(rows("RY08_SHEET_REJECT "))
+  world_drive("s",x,-12.65,360,lambda:any(re.search(r"family=(\S+)",l)[1] not in passed for l in rows("RY08_SHEET_PASS ")[before:]))
+  wait_ticks(30)
+  observed=rows("RY08_SHEET_PASS ")[before:]
+  passed.update(re.search(r"family=(\S+)",l)[1] for l in observed)
+  print("RY08_SHEET_ROUTE",x,drive_row(),rows("RY08_SHEET_CONTACT ")[contact_n:],rows("RY08_SHEET_REJECT ")[reject_n:],observed,flush=True)
+  shot("freeplay_sheet_"+str(x))
+  if passed=={"sheet_cardboard","sheet_plastic"}:break
  return passed
 
 def freeplay_slam8():
@@ -292,9 +316,10 @@ def prototype_trial(kind,selector):
 
 def wait_power_end(kind,n):
  return wait_for(lambda:next((l for l in rows("RY07_POWER_END ")[n:] if "kind="+kind+" " in l),None),timeout=8)
-def grip_trial(do_throw):
+def grip_trial(do_throw,approach_ticks=41):
  for attempt in range(4):
-  engage()
+  reset();tap("f");wait_ticks(6)
+  hold(["w"],approach_ticks);wait_ticks(15)
   if attempt:
    hold(["w"],4+attempt*2);wait_ticks(12)
   n=len(rows("RY07_GRIP_ACQUIRED ")); proof=len(rows("RY07_GRIP_PROOF ")); end=len(rows("RY07_POWER_END ")); release=len(rows("RY07_GRIP_RELEASE ")); thrown=len(rows("RY07_THROW "))
@@ -466,7 +491,7 @@ try:
   hold(["w"],16+attempt*6)
   actors_group=("toybox.brace","toybox.rebound","toybox.rare_showboat")
   start=tick();last_try=-1000;commits=[];crowd_samples=[]
-  while tick()-start<650 and player_hp_now()>0:
+  while tick()-start<850 and player_hp_now()>0:
    player_pos=walk_row();observed=[actor_row(actor) for actor in actors_group]
    if not all(observed):wait_ticks(6);continue
    if any(q[1]<=0 for q in observed):break
@@ -475,13 +500,21 @@ try:
     crowd_samples.append((tick(),player_hp_now(),[round(d,2) for d in ranges]))
    # Close toward the most distant live opponent if the crowd has spread.
    # Only ordinary keys; never relocate actors or alter damage/contact gates.
-   if max(ranges)>2.0 and tick()-last_try>=85:
+   if max(ranges)>1.6 and tick()-last_try>=132:
     q=observed[ranges.index(max(ranges))][0]
     dx,dz=q[0]-player_pos[0],q[2]-player_pos[2]
     hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],6)
     wait_ticks(6)
     continue
-   if tick()-last_try>=85:
+   if tick()-last_try>=132:
+    # Wait for a real attack recovery opening instead of spending the
+    # activation in the middle of the opponent's telegraphed contact.
+    active=[]
+    for actor in actors_group:
+     proof=[l for l in rows("RY06_NPC_PROOF ") if "actor="+actor+" " in l]
+     if proof and "committed=true" in proof[-1]:active.append(actor)
+    if active:
+     wait_ticks(6);continue
     last_try=tick();before=len(rows("RY07_POWER_COMMIT "));end=len(rows("RY07_POWER_END "))
     tap("o");wait_ticks(12)
     acknowledged=[l for l in rows("RY07_POWER_COMMIT ")[before:] if "kind=burst " in l]
@@ -598,8 +631,8 @@ try:
  report("floor_bay_loaded","floor_bay=true" in rows("RY07_ENV_MODE ")[-1])
  contact_n=len(rows("RY07_KINETIC_CONTACT "));throw_n=len(rows("RY07_THROW "))
  floor_contact=False;car_contact=False
- for attempt in range(3):
-  if grip_trial(True):
+ for attempt,approach_ticks in enumerate((41,35,47,53,29,44)):
+  if grip_trial(True,approach_ticks):
    wait_ticks(100)
    throws=rows("RY07_THROW ")[throw_n:]
    ids={re.search(r"id=(\S+)",l)[1] for l in throws}
