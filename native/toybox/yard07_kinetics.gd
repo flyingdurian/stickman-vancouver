@@ -37,6 +37,114 @@ var structure8_credits:=0
 var structure8_seen:=0
 var ground8_pending:Dictionary={}
 var ground8_initial_probed:=false
+# Local, session-scoped sector cache. Off-tree nodes are absent from the
+# rendering/physics world, but retain their exact identities and shapes.
+# No disk save or city-wide streaming is claimed.
+var sector8_nodes:Dictionary={}
+var sector8_cache:Dictionary={}
+var sector8_confirm:Dictionary={}
+
+func _exit_tree() -> void:
+	for sector in sector8_cache.values():
+		for node in sector.nodes:
+			if is_instance_valid(node) and node.get_parent()==null:
+				node.free()
+
+func sector8_snapshot(key:String) -> Dictionary:
+	var result:Dictionary={"modules":{},"episodes":{}}
+	var ids:Array=["ground8.socket"] if key=="ground" else ["facade_f01","facade_f11"]
+	for id in ids:
+		var m:Dictionary=modules[id]
+		var detached:Array=[]
+		for child in m.cells:
+			if bool(m.cells[child].detached):
+				detached.append(child)
+		detached.sort()
+		result.modules[id]={"stage":m.stage,"energy":m.energy,"detached":detached}
+	for pair in episodes:
+		for id in ids:
+			if str(pair).ends_with(":"+str(id)):
+				var row:Dictionary=episodes[pair]
+				result.episodes[pair]={"seq":row.seq,"consumed":row.consumed,"observed":row.observed,"left":row.left}
+	return result
+
+func sector8_clear(key:String,origin:Vector3,radius:float) -> bool:
+	# Do not stream beneath a character, vehicle or active foreign ragdoll.
+	var nodes:Array=sector8_nodes[key]
+	for body in host.arena.find_children("*","PhysicsBody3D",true,false):
+		if body in nodes or not (body is CharacterBody3D or body is RigidBody3D):
+			continue
+		var delta:Vector3=body.global_position-origin
+		delta.y=0
+		if delta.length()<radius:
+			return false
+	return true
+
+func sector8_can_unload(key:String) -> bool:
+	if key=="ground" and not ground8_pending.is_empty():
+		return false
+	var ids:Array=["ground8.socket"] if key=="ground" else ["facade_f01","facade_f11"]
+	var changed:=false
+	for id in ids:
+		changed=changed or str(modules[id].stage)!="intact"
+		if not car_group_touches.get(id,{}).is_empty():
+			return false
+	if not changed:
+		return false
+	for pair in episodes:
+		for id in ids:
+			if str(pair).ends_with(":"+str(id)) and (not episodes[pair].touching.is_empty() or tick-int(episodes[pair].left)<5):
+				return false
+	for node in sector8_nodes[key]:
+		if node is RigidBody3D and not node.freeze:
+			if not node.sleeping or node.linear_velocity.length()>.05 or node.angular_velocity.length()>.05:
+				return false
+	return true
+
+func sector8_step() -> void:
+	if sector8_nodes.is_empty() or tick%15!=0:
+		return
+	for key in sector8_nodes:
+		var origin:Vector3=ground8_origin if key=="ground" else facade8_origin
+		var focus:Vector3=host.car.global_position if host.seated else host.player.global_position
+		var delta:=focus-origin
+		delta.y=0
+		if sector8_confirm.has(key):
+			var saved:Dictionary=sector8_confirm[key]
+			var ok:bool=sector8_snapshot(key)==saved
+			for node in sector8_nodes[key]:
+				ok=ok and is_instance_valid(node) and node.is_inside_tree()
+			if key=="ground":
+				var state:String=str(modules["ground8.socket"].stage)
+				var stage:=2 if state=="fractured" else (1 if state=="damaged" else 0)
+				ok=ok and ground_probe8(stage)
+			if ok:
+				print("RY08_SECTOR_RELOAD key=",key," epoch=",epoch," tick=",tick," preserved=true snapshot=",JSON.stringify(saved))
+				sector8_confirm.erase(key)
+			continue
+		if sector8_cache.has(key):
+			if delta.length()>7.0 and sector8_clear(key,origin,6.0):
+				continue
+			var saved:Dictionary=sector8_cache[key]
+			if sector8_snapshot(key)!=saved.snapshot:
+				push_error("RY08 sector ledger changed while unloaded")
+				continue
+			for node in saved.nodes:
+				add_child(node)
+				if node is RigidBody3D and not node.freeze:
+					node.sleeping=true
+			sector8_confirm[key]=saved.snapshot
+			sector8_cache.erase(key)
+			continue
+		if delta.length()<10.0 or not sector8_clear(key,origin,7.0) or not sector8_can_unload(key):
+			continue
+		var snapshot:=sector8_snapshot(key)
+		var nodes:Array=sector8_nodes[key].duplicate()
+		for node in nodes:
+			remove_child(node)
+		sector8_cache[key]={"nodes":nodes,"snapshot":snapshot}
+		print("RY08_SECTOR_UNLOAD key=",key," epoch=",epoch," tick=",tick," nodes=",nodes.size()," snapshot=",JSON.stringify(snapshot))
+
 
 func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
 	host=owner_node
@@ -398,7 +506,7 @@ func step(now:int) -> void:
 			continue
 		var source:=instance_from_id(int(e.source)) as RigidBody3D
 		var other:=instance_from_id(int(e.other)) as Node3D
-		if not is_instance_valid(source) or not is_instance_valid(other):
+		if not is_instance_valid(source) or not is_instance_valid(other) or not source.is_inside_tree() or not other.is_inside_tree():
 			continue
 		var is_vehicle:bool=str(e.module).is_empty()
 		if not is_vehicle and (not bool(other.get_meta("ry07_mounted",false)) or not modules.has(e.module)):
@@ -478,7 +586,7 @@ func step(now:int) -> void:
 			if not is_instance_id_valid(int(id)):
 				continue
 			var segment:=instance_from_id(int(id)) as RigidBody3D
-			if not is_instance_valid(segment) or segment.is_queued_for_deletion() or str(segment.get_meta("ry07_source_kind",""))!="ragdoll":
+			if not is_instance_valid(segment) or not segment.is_inside_tree() or segment.is_queued_for_deletion() or str(segment.get_meta("ry07_source_kind",""))!="ragdoll":
 				continue
 			var launch:=str(segment.get_meta("ry07_launch_id","none"))
 			var pos:=segment.global_position
@@ -488,10 +596,12 @@ func step(now:int) -> void:
 		if is_instance_id_valid(int(id)):
 			var body:=instance_from_id(int(id)) as RigidBody3D
 			if is_instance_valid(body) and not body.is_queued_for_deletion():
-				previous[id]=body.linear_velocity
+				if body.is_inside_tree():
+					previous[id]=body.linear_velocity
 				continue
 		sources.erase(id)
 		previous.erase(id)
+	sector8_step()
 
 func stage_module(id:String,state:String,point:Vector3) -> void:
 	var m:Dictionary=modules[id]
@@ -613,6 +723,10 @@ func configure_structure8(manifest:Dictionary,sim:Dictionary,arena:Node3D) -> vo
 		collider.shape=visual.mesh.create_trimesh_shape()
 		protected.add_child(collider)
 		collider.global_transform=visual.global_transform
+	sector8_nodes["facade"]=[scene,protected]
+	for id in ["facade_f01","facade_f11"]:
+		for cell in modules[id].cells.values():
+			sector8_nodes["facade"].append(cell.body)
 	print("RY08_FACADE_READY parents=2 mounted_children=4 protected_shapes=",protected.get_child_count()," epoch=",epoch)
 	setup_ground8(arena)
 
@@ -674,6 +788,7 @@ func setup_ground8(arena:Node3D) -> void:
 	ground8_shape.shape=patch_shape
 	ground8_body.add_child(ground8_shape)
 	ground8_visual=visual
+	sector8_nodes["ground"]=[ground8_body,ground8_visual]
 	modules["ground8.socket"]={"family":"ground8","origin":ground8_origin,"energy":0.0,"stage":"intact","cells":{}}
 	arena.remove_child(original)
 	original.queue_free()
@@ -759,7 +874,7 @@ func ground_probe8(stage:int) -> bool:
 	return true
 
 func confirm_ground8() -> void:
-	if not is_instance_valid(ground8_body):
+	if not is_instance_valid(ground8_body) or not ground8_body.is_inside_tree():
 		return
 	if not ground8_initial_probed and ground8_pending.is_empty() and str(modules["ground8.socket"].stage)=="intact" and ground_probe8(0):
 		ground8_initial_probed=true
@@ -773,6 +888,7 @@ func confirm_ground8() -> void:
 		ground8_visual.hide()
 		ground8_visual.queue_free()
 		ground8_visual=p.visual
+		sector8_nodes["ground"]=[ground8_body,ground8_visual]
 		ground8_visual.show()
 		modules[p.id].stage=p.state
 		print("RY08_GROUND_STAGE stage=",p.stage," depth_m=",art8.ground[int(p.stage)].depth_m," energy_J=",modules[p.id].energy," tick=",tick," proxy_confirmed=true epoch=",epoch)

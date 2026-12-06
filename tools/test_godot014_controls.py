@@ -713,38 +713,103 @@ def character_facade_audit8(ordered,throws,contacts,credits,releases,bodies):
       crossed=True
  return contact,bool(triggers),crossed
 
+def facade_lure8(actor,side,limit=1800):
+ # One opponent, live ordinary movement. Lead toward the facade in short
+ # stages, stop to let pursuit catch up, then approach from the east.
+ start=tick();last_log=-999
+ def move(dx,dz,n=6):
+  gap=math.hypot(dx,dz)
+  if gap<.03:return
+  keys=[]
+  if abs(dx)>.30*gap:keys.append("a" if dx>0 else "d")
+  if abs(dz)>.30*gap:keys.append("w" if dz>0 else "s")
+  if keys:hold(keys,n)
+  wait_ticks(4)
+ while tick()-start<limit and player_hp_now()>0:
+  a=actor_row(actor)
+  if not a or a[1]<=0:return False
+  snap=ground_snapshot8(actor)
+  if not snap:
+   wait_ticks(6);continue
+  p,q,facing,ready,ft=snap
+  dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+  dot=(dx*facing[0]+dz*facing[2])/max(gap,.001)
+  if ft-last_log>=90:
+   print("RY08_FACADE_LURE",actor,ft,p,q,"ready",ready,"gap",gap,flush=True);last_log=ft
+  if ready and .45<=gap<=.70 and dx<-.35 and abs(dz)<.28 and -5.75<=q[0]<=-4.2 and abs(q[2]+16.5)<.42 and dot>=.75:return True
+  cue=next((l for l in reversed(rows("RY03_AI ")) if "actor="+actor+" " in l and "contact_at=" in l),None)
+  if cue:
+   hit=int(re.search(r"contact_at=(\d+)",cue)[1])
+   if ft<=hit<=ft+10:
+    hold(["b"],12);wait_ticks(6);continue
+  if q[2]>-15.95:
+   # Do not run outside pursuit range or spend the entire route in a
+   # fixed waypoint loop. Move south with a 2m lead; wait if separated.
+   if gap>3.0:wait_ticks(12);continue
+   dest=(-4.5,min(-16.75,q[2]-2.0))
+   # Approach through open central lane before turning west.
+   if p[2]>-10:dest=(-2.0,min(-10.0,q[2]-2.0))
+   move(dest[0]-p[0],dest[1]-p[2],8);continue
+  if q[2]<-17.05 or q[0]>-4.2:
+   move(-5.35-p[0],-16.5-p[2],6);continue
+  # Move around the capsule to the east. Only approach the last gap
+  # directly once on the correct side of the target.
+  if p[0]<q[0]+.35:
+   if abs(p[2]-q[2])<.65:move(0,side,6)
+   else:move(q[0]+.85-p[0],0,6)
+  elif abs(dz)>.22:move(0,dz,6)
+  elif gap>.70 or dot<.75:move(dx,dz,2 if gap<.70 else 6)
+  elif gap<.45:move(-dx,-dz,4)
+  else:wait_ticks(6)
+ return False
+
 def character_facade8():
  # Default freeplay only: ordinary M group sparring, navigation, G grip
  # and G throw. No fixture, target placement, synthetic energy or force.
  contact_any=False;release_any=False;cross_any=False
- for trial in range(4):
-  reset();tap("f");wait_ticks(6);tap("m");wait_ticks(6)
+ for trial in range(8):
+  reset();tap("f");wait_ticks(6)
+  single=trial>=4
+  if single:
+   # A real initial grip/release provokes the existing brace without
+   # consuming HP or setting aggression directly.
+   hold(["w"],(41,47,53,56)[trial-4]);wait_ticks(15)
+   n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
+   tap("g")
+   try:
+    done=wait_power_end("grapple",end)
+    if "targets=1" not in done or len(rows("RY07_GRIP_ACQUIRED "))<=n:continue
+    tap("q");wait_ticks(100)
+   except RuntimeError:continue
+  else:tap("m");wait_ticks(6)
   cn=len(rows("RY07_KINETIC_CONTACT "));cr=len(rows("RY08_STRUCTURE_CREDIT "))
   rn=len(rows("RY08_FACADE_RELEASE "));bn=len(rows("RY08_FACADE_BODY "));tn=len(rows("RY07_THROW "))
   # Walk in stages so opponents can pursue inside their existing leash.
   side=1 if trial%2==0 else -1
-  for x,z in ((-2.5,-4.0),(-3.5,-8.0),(-4.0,-12.0),(-4.9,-16.5+side*.6)):
+  for x,z in (() if single else ((-2.5,-4.0),(-3.5,-8.0),(-4.0,-12.0),(-4.9,-16.5+side*.6))):
    walk_waypoint8(x,z,limit=210);wait_ticks(24)
    if player_hp_now()<=0:break
   start=tick()
   for attempt in range(8):
-   if player_hp_now()<=0 or tick()-start>780:break
+   if player_hp_now()<=0 or tick()-start>(2600 if single else 1500):break
    # Choose nearest living opponent to the opening; all movement remains
    # ordinary keys and actual grip acquisition remains authoritative.
-   names=("toybox.brace","toybox.rebound","toybox.rare_showboat")
+   names=("toybox.brace",) if single else ("toybox.brace","toybox.rebound","toybox.rare_showboat")
    candidates=[(name,actor_row(name)) for name in names]
    candidates=[(name,a) for name,a in candidates if a and a[1]>0]
    if not candidates:break
    actor,a=min(candidates,key=lambda q:math.hypot(q[1][0][0]+5.4,q[1][0][2]+16.5))
    q=a[0]
-   if abs(q[2]+16.5)>.55 or not -5.75<=q[0]<=-4.2:
+   if single and not facade_lure8(actor,side):break
+   if not single and (abs(q[2]+16.5)>.55 or not -5.75<=q[0]<=-4.2):
     # Lure toward the exterior face, then circle to the east of the NPC.
     walk_waypoint8(-5.25,-16.5+side*.20,limit=90);wait_ticks(24)
     q=actor_row(actor)[0]
    # Approach from east via a lateral waypoint, not through the capsule.
-   walk_waypoint8(q[0]+.9,q[2]+side*.65,limit=75)
-   walk_waypoint8(q[0]+.60,q[2],limit=45)
-   wait_ticks(6)
+   if not single:
+    walk_waypoint8(q[0]+.9,q[2]+side*.65,limit=75)
+    walk_waypoint8(q[0]+.60,q[2],limit=45)
+    wait_ticks(6)
    snap=ground_snapshot8(actor)
    if not snap:continue
    p,q,facing,ready,ft=snap
