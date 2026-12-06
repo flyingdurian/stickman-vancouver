@@ -842,6 +842,41 @@ def character_facade8():
   if cross_any:break
  return contact_any,release_any,cross_any
 
+def sector_roundtrip_proof8(key,un,rel):
+ # Same session epoch and exact sparse ledger, actual off-tree physics
+ # absence followed by confirmed physics-space reload. No reset shortcut.
+ for u in rows("RY08_SECTOR_UNLOAD ")[un:]:
+  if "key="+key+" " not in u or "absent=true " not in u:continue
+  epoch=re.search(r"epoch=(\d+)",u)[1]
+  snapshot=u.split(" snapshot=",1)[1]
+  for r in rows("RY08_SECTOR_RELOAD ")[rel:]:
+   if "key="+key+" " in r and "epoch="+epoch+" " in r and "preserved=true " in r and r.split(" snapshot=",1)[1]==snapshot and int(re.search(r"tick=(\d+)",r)[1])>int(re.search(r"tick=(\d+)",u)[1]):
+    return True
+ return False
+
+def ground_sector_roundtrip8():
+ # Existing successful dent must survive ordinary travel away and back.
+ # No state mutation, reset, synthetic damage or reload-only fixture.
+ un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));stage=len(rows("RY08_GROUND_STAGE "))
+ for x,z in ((-2,3),(-2,8),(-2,12)):
+  walk_waypoint8(x,z,limit=200)
+ wait_ticks(150)
+ for x,z in ((-2,8),(-2,3),(-2,-.65)):
+  walk_waypoint8(x,z,limit=200)
+ wait_ticks(90)
+ return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
+
+def facade_sector_roundtrip8():
+ # Separate ordinary vehicle fracture trial; it cannot replace character
+ # facade proof. Require preservation of already-released pieces.
+ if not freeplay_facade8():return False
+ un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));release=len(rows("RY08_FACADE_RELEASE "))
+ world_drive("w",5,-7,360)
+ hold(["space"],30);wait_ticks(240)
+ world_drive("s",-3,-15,360)
+ hold(["space"],30);wait_ticks(90)
+ return sector_roundtrip_proof8("facade",un,rel) and len(rows("RY08_FACADE_RELEASE "))==release
+
 def engage():
  reset()
  tap("f");wait_ticks(6)
@@ -1364,6 +1399,7 @@ try:
   report("freeplay8_facade_real_release",freeplay_facade8())
   passed_sheets=freeplay_sheet8()
   contact,dent=freeplay_slam8()
+  ground_persist=dent and ground_sector_roundtrip8()
   # Additional material trials follow the original ground route, so they
   # cannot disturb that trial's preceding input and reset sequence.
   if passed_sheets!={"sheet_cardboard","sheet_plastic"}:
@@ -1376,6 +1412,8 @@ try:
   report("freeplay8_character_facade_contact",char_contact)
   report("freeplay8_character_facade_release",char_release)
   report("freeplay8_character_facade_transit",char_transit)
+  report("freeplay8_ground_sector_roundtrip",ground_persist)
+  report("freeplay8_facade_sector_roundtrip",facade_sector_roundtrip8())
  tap("Escape")
  p.wait(timeout=15)
  report("clean_exit",p.returncode==0)
@@ -1395,5 +1433,5 @@ finally:
  f.close();capture_log.close()
  (root/"controls-results.json").write_text(json.dumps(results,indent=2)+"\n")
  print("RY07_INITIAL_RESULT",json.dumps(results),flush=True)
-expected=73 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
+expected=75 if (project/"assets/ry08/gp006_rules.json").exists() else (51 if (project/"assets/ry08/audio008_manifest.json").exists() else 47)
 sys.exit(0 if len(results)==expected and all(results.values()) else 1)

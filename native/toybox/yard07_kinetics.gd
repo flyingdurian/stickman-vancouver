@@ -65,7 +65,7 @@ func sector8_snapshot(key:String) -> Dictionary:
 		for id in ids:
 			if str(pair).ends_with(":"+str(id)):
 				var row:Dictionary=episodes[pair]
-				result.episodes[pair]={"seq":row.seq,"consumed":row.consumed,"observed":row.observed,"left":row.left}
+				result.episodes[pair]={"seq":row.seq,"consumed":row.consumed,"observed":row.observed,"left":row.left,"touching":row.touching.keys()}
 	return result
 
 func sector8_clear(key:String,origin:Vector3,radius:float) -> bool:
@@ -93,7 +93,7 @@ func sector8_can_unload(key:String) -> bool:
 		return false
 	for pair in episodes:
 		for id in ids:
-			if str(pair).ends_with(":"+str(id)) and (not episodes[pair].touching.is_empty() or tick-int(episodes[pair].left)<5):
+			if str(pair).ends_with(":"+str(id)) and is_instance_id_valid(int(str(pair).get_slice(":",0))) and (not episodes[pair].touching.is_empty() or tick-int(episodes[pair].left)<5):
 				return false
 	for node in sector8_nodes[key]:
 		if node is RigidBody3D and not node.freeze:
@@ -114,6 +114,8 @@ func sector8_step() -> void:
 			var ok:bool=sector8_snapshot(key)==saved
 			for node in sector8_nodes[key]:
 				ok=ok and is_instance_valid(node) and node.is_inside_tree()
+				if node is PhysicsBody3D:
+					ok=ok and PhysicsServer3D.body_get_space(node.get_rid())==get_world_3d().space
 			if key=="ground":
 				var state:String=str(modules["ground8.socket"].stage)
 				var stage:=2 if state=="fractured" else (1 if state=="damaged" else 0)
@@ -123,7 +125,7 @@ func sector8_step() -> void:
 				sector8_confirm.erase(key)
 			continue
 		if sector8_cache.has(key):
-			if delta.length()>7.0 and sector8_clear(key,origin,6.0):
+			if delta.length()>7.0 and sector8_clear(key,origin,3.5 if key=="ground" else 6.0):
 				continue
 			var saved:Dictionary=sector8_cache[key]
 			if sector8_snapshot(key)!=saved.snapshot:
@@ -136,14 +138,19 @@ func sector8_step() -> void:
 			sector8_confirm[key]=saved.snapshot
 			sector8_cache.erase(key)
 			continue
-		if delta.length()<10.0 or not sector8_clear(key,origin,7.0) or not sector8_can_unload(key):
+		if delta.length()<10.0 or not sector8_can_unload(key) or not sector8_clear(key,origin,2.5 if key=="ground" else 5.0):
 			continue
 		var snapshot:=sector8_snapshot(key)
 		var nodes:Array=sector8_nodes[key].duplicate()
 		for node in nodes:
 			remove_child(node)
 		sector8_cache[key]={"nodes":nodes,"snapshot":snapshot}
-		print("RY08_SECTOR_UNLOAD key=",key," epoch=",epoch," tick=",tick," nodes=",nodes.size()," snapshot=",JSON.stringify(snapshot))
+		var absent:=true
+		for node in nodes:
+			absent=absent and not node.is_inside_tree()
+			if node is PhysicsBody3D:
+				absent=absent and not PhysicsServer3D.body_get_space(node.get_rid()).is_valid()
+		print("RY08_SECTOR_UNLOAD key=",key," epoch=",epoch," tick=",tick," nodes=",nodes.size()," absent=",absent," snapshot=",JSON.stringify(snapshot))
 
 
 func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
