@@ -229,7 +229,7 @@ def ground_position8(actor,stance,after=0,limit=420):
   if proof:
    q,facing=proof
    dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
-   if .48<=gap<=.94 and abs(q[0])<=.70 and -.45<=q[2]<=.95:
+   if .48<=gap<=.94 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05:
     if (dx*facing[0]+dz*facing[2])/gap>=.75:return True
     keys=[]
     if abs(dx)>.25*gap:keys.append("a" if dx>0 else "d")
@@ -238,8 +238,9 @@ def ground_position8(actor,stance,after=0,limit=420):
     proof=ground_ready8(actor,after)
     if proof:
      q,facing=proof;p=walk_row();gap=dist(p,q)
-     if .45<=gap<=.94 and abs(q[0])<=.70 and -.45<=q[2]<=.95 and ((q[0]-p[0])*facing[0]+(q[2]-p[2])*facing[2])/gap>=.75:return True
-  wait_ticks(6)
+     if .45<=gap<=.94 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05 and ((q[0]-p[0])*facing[0]+(q[2]-p[2])*facing[2])/gap>=.75:return True
+  # Defend during actual hostile recovery; release guard before any grip.
+  hold(["b"],6);wait_ticks(3)
  return False
 
 def freeplay_slam8():
@@ -252,10 +253,10 @@ def freeplay_slam8():
  for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0)):
   reset();tap("f");wait_ticks(6)
   flank=trial>=8
-  stance=((-1.05,0,.25),(1.05,0,.25),(0,0,1.20),(0,0,1.20))[(trial-8)%4] if flank else (0,0,(-1.2,-.95,-.75,-.6)[trial%4])
+  stance=((-1.05,0,-.65),(.65,0,-.65),(-.25,0,.25),(-.25,0,.25))[(trial-8)%4] if flank else (0,0,(-1.35,-1.25,-1.45,-1.35)[trial%4])
   if flank:
    side=1.45 if trial%2==0 else -1.45
-   walk_waypoint8(side,-3.0);walk_waypoint8(side,1.35 if trial>=10 else .25)
+   walk_waypoint8(side,-3.0);walk_waypoint8(side,.45 if trial>=10 else -.65)
    walk_waypoint8(stance[0],stance[2]);wait_ticks(15)
   else:hold(["w"],approach);wait_ticks(15)
   contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
@@ -270,42 +271,27 @@ def freeplay_slam8():
     if not ground_position8("toybox.brace",stance,last):
      print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
    elif attempt:
-    # Recover the same southern approach to the socket, rather than chase
-    # the launched NPC away from it. Wait for its actual approach/standing
-    # state, then face it with a short normal step.
-    start=tick()
-    ready=False
-    while tick()-start<480 and player_hp_now()>0:
-     pos=walk_row();target=actor_row("toybox.brace")
-     if not target or target[1]<=0:break
-     # Ordinary repositioning nearer the actual patch footprint.
-     stance=(-1.2,-.95,-.75,-.6)[trial%4]
-     dx,dz=-pos[0],stance-pos[2]
-     if math.hypot(dx,dz)>.35:
-      hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],6)
-      wait_ticks(6);continue
-     q=target[0];gap=dist(pos,q)
-     if q[2]>pos[2] and abs(q[0])<.65 and .55<=gap<=.85:
-      proof=[l for l in rows("RY08_GRIP_READY ") if "actor=toybox.brace " in l]
-      previous=rows("RY08_SLAM ")[slam_n:]
-      last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
-      landed=[l for l in rows("RY08_TARGET_LAND ") if "target=toybox.brace " in l and int(re.search(r"tick=(\d+)",l)[1])>last]
-      if proof and "ready=true" in proof[-1] and int(re.search(r"tick=(\d+)",proof[-1])[1])>=last and (not previous or landed):
-       hold(["w"],2);wait_ticks(6);ready=True;break
-     wait_ticks(6)
-    if not ready:break
+    # Same epoch, real recovery and legal fresh grip. The NPC's first grip
+    # made it hostile; guard while waiting rather than eat a stagger.
+    previous=rows("RY08_SLAM ")[slam_n:]
+    last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
+    if not ground_position8("toybox.brace",stance,last,limit=480):
+     print("RY08_GROUND_POSITION_TIMEOUT",trial,attempt,walk_row(),actor_row("toybox.brace"),rows("RY08_PLAYER_GRIP_READY ")[-1:],flush=True);break
    n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
    tap("g")
    try:
     done=wait_power_end("grapple",end)
     if "targets=1" in done and len(rows("RY07_GRIP_ACQUIRED "))>n:
-     wait_ticks(9);tap("k");wait_ticks(145)
+     wait_ticks(9);slam_end=len(rows("RY07_POWER_END "));tap("k");wait_power_end("slam",slam_end);wait_ticks(12)
    except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),rows("RY08_POWER_REJECT ")[reject_power_n:][-4:],flush=True)
    if len(rows("RY08_GROUND_STAGE "))>stage_n:
     ids={re.search(r"id=(\S+)",l)[1] for l in rows("RY08_SLAM ")[slam_n:]}
     linked=[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids and "source=ragdoll" in l]
     if sum(float(re.search(r"credit_J=([\d.eE+\-]+)",l)[1]) for l in linked)>=120:break
-   wait_ticks(45)
+   # Allow real landing/recovery, using legal guard input if attacked.
+   hold(["b"],36);wait_ticks(6)
+  # Final settle/proxy confirmation is still driven by the live solver.
+  wait_ticks(90)
   slams=rows("RY08_SLAM ")[slam_n:];ids={re.search(r"id=(\S+)",l)[1] for l in slams}
   contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
   stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]

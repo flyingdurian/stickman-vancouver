@@ -25,9 +25,11 @@ var art8:Dictionary={}
 var sim8:Dictionary={}
 var facade8_origin:=Vector3(-6,0,-16.5)
 var facade8_yaw:=PI*.5
-# A real strikeable patch at the ordinary sparring contact zone, not a
-# distant lab target that requires luring an already attacking NPC.
-var ground8_origin:=Vector3(0,0,.25)
+# Lead layout correction: CI47650651027 measured ordinary slam segment
+# release positions around x=-.35, z=-.75, outside the old southern edge.
+# This fixed world-space socket is placed at that actual sparring zone.
+# Same 1.4m authored proxy, thresholds, substrate and contact authority.
+var ground8_origin:=Vector3(-.25,0,-.65)
 var ground8_body:StaticBody3D
 var ground8_shape:CollisionShape3D
 var ground8_visual:Node3D
