@@ -1,0 +1,311 @@
+{
+  "status": "offline_passed_runtime_not_run",
+  "runner": "V8 serialized CommonJS, exact pinned upstream; Node CLI not independently executed",
+  "dependencies": {
+    "gameplay": {
+      "commit": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+      "path": "data/gameplay/combat_v5/rules.json",
+      "reference": "data/gameplay/combat_v5/reference.cjs"
+    },
+    "simulation": {
+      "commit": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+      "path": "data/simulation/sim008/ground-v0.1.1/policies.json",
+      "acceptance": "data/simulation/sim008/ground-v0.1.1/integration_acceptance.json"
+    },
+    "art": {
+      "commit": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+      "path": "assets/art/characters/motion/ART-012/ART-012_action_map.json"
+    },
+    "runtime": {
+      "commit": "80d0e740a05f18206c50011386e81ae24ee52468",
+      "ci": 47626995098
+    },
+    "lead_comment": 7456518934
+  },
+  "new_suite": {
+    "passed": 51,
+    "tests": [
+      "exactly one rule leaf differs; base immutable",
+      "reject stale baseline and unrelated changes to slam",
+      "reject different policy path, intensity, threshold, or cap",
+      "reject mismatched art contact or fabricated marker authorization",
+      "paired L release changes lift only",
+      "paired R release changes lift only",
+      "ordinary throw unchanged byte for byte",
+      "no direct slam, no early release, no stale constraint",
+      "invalid posed contact, wrong target, missing constraint and duplicate release denied",
+      "escape or constraint loss denies slam",
+      "guarded/protected target cannot acquire",
+      "actual landing and recovery then distinct regrip same epoch",
+      "terminal target cannot regrip after confirmed landing",
+      "matched scalar/work/speed 8/70/0",
+      "matched scalar/work/speed 8/70/2",
+      "matched scalar/work/speed 8/70/7.9",
+      "matched scalar/work/speed 8/105/0",
+      "matched scalar/work/speed 8/105/2",
+      "matched scalar/work/speed 8/105/7.9",
+      "matched scalar/work/speed 8/135/0",
+      "matched scalar/work/speed 8/135/2",
+      "matched scalar/work/speed 8/135/7.9",
+      "matched scalar/work/speed 9/70/0",
+      "matched scalar/work/speed 9/70/2",
+      "matched scalar/work/speed 9/70/7.9",
+      "matched scalar/work/speed 9/105/0",
+      "matched scalar/work/speed 9/105/2",
+      "matched scalar/work/speed 9/105/7.9",
+      "matched scalar/work/speed 9/135/0",
+      "matched scalar/work/speed 9/135/2",
+      "matched scalar/work/speed 9/135/7.9",
+      "matched scalar/work/speed 50/70/0",
+      "matched scalar/work/speed 50/70/2",
+      "matched scalar/work/speed 50/70/7.9",
+      "matched scalar/work/speed 50/105/0",
+      "matched scalar/work/speed 50/105/2",
+      "matched scalar/work/speed 50/105/7.9",
+      "matched scalar/work/speed 50/135/0",
+      "matched scalar/work/speed 50/135/2",
+      "matched scalar/work/speed 50/135/7.9",
+      "matched scalar/work/speed 180/70/0",
+      "matched scalar/work/speed 180/70/2",
+      "matched scalar/work/speed 180/70/7.9",
+      "matched scalar/work/speed 180/105/0",
+      "matched scalar/work/speed 180/105/2",
+      "matched scalar/work/speed 180/105/7.9",
+      "matched scalar/work/speed 180/135/0",
+      "matched scalar/work/speed 180/135/2",
+      "matched scalar/work/speed 180/135/7.9",
+      "malformed contact and exhausted activation budgets remain denied",
+      "unchanged ordinary environmental handoff, no damage authority"
+    ],
+    "evidence": {
+      "repeat": {
+        "epoch": "e1",
+        "first_damage": 29,
+        "second_damage": 29,
+        "first_flight": "[\"e1\",\"A\",\"release_grip1\",\"B\"]",
+        "second_flight": "[\"e1\",\"A\",\"release_grip2\",\"B\"]",
+        "first_landing_ms": 3000,
+        "second_grip_ms": 6720
+      },
+      "planner_comparisons": 36,
+      "direction": {
+        "baseline_vertical_fraction": 0.30250000000000005,
+        "candidate_vertical_fraction": 0.9025,
+        "ratio": 2.983471074380165,
+        "observed_impulse_only_downward_j": [
+          {
+            "impulse_ns": 34.0496865272522,
+            "baseline": 19.484044370152912,
+            "candidate": 58.130082790290906
+          },
+          {
+            "impulse_ns": 37.89,
+            "baseline": 24.126931125000002,
+            "candidate": 71.982001125
+          }
+        ],
+        "not_actual_contact_credit": true
+      }
+    }
+  },
+  "gp006_baseline": {
+    "commit": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "passed": 43,
+    "tests": [
+      "pinned compatibility",
+      "actual Yard07 keys not stale I mapping",
+      "prototype selection ordinary J/K and reset stow without inventory loss",
+      "mode cannot select during commitment but explicit stow works",
+      "context input acknowledgements and no repeat",
+      "ordinary combos and grounded priority unaffected",
+      "airborne intent routes contextual J/L/knee",
+      "air action cannot use ground start or fake takeoff",
+      "aerial punch/kick/knee require actual source and airborne contact",
+      "knee requires sprint provenance and speed",
+      "air root translation rejected",
+      "landing before contact prevents hit, then recovery and one takeoff",
+      "actual landing latch prevents timer-only recovery",
+      "high kick requires snap metadata and actual foot contact",
+      "evade actual missed overlap within window only",
+      "confirmed hit during evade still damages",
+      "swing actual constraint and angular rate required",
+      "swing one fee, no repeated start or teleport",
+      "circular throw measured release tangent, one hit",
+      "escape during swing prevents release damage",
+      "hold timeout and physical loss clear both",
+      "slam only paired and downward impulse request",
+      "mass and strength scaling plus energy cap",
+      "launch confirmation requires exact pending identity and actual physics",
+      "spin and burst stronger, bounded feedback per activation",
+      "whiff guard immune and reduced motion distinguished",
+      "normal Paddle and economy preserved",
+      "parry and four grounded variants remain valid",
+      "solver event dedupe and no scripted damage",
+      "evade curve collision clipping and no accumulated debt",
+      "bob moves authored pose only and returns upright",
+      "swing rejects radial fake tangent and wrong direction",
+      "kinetic budget activation cap does not reset per target",
+      "stale launch intent cannot latch a later flight",
+      "charge hold and real release preserved",
+      "ordinary J-L no parry preserved",
+      "ordinary boss and multi-target skills retain profile gate",
+      "launched downed body cannot recover before actual landing",
+      "terminal landing stays terminal and never re-enables action",
+      "spin three distinct target contacts and fourth denied",
+      "swing third party confirmed hit releases constraint",
+      "airborne contact with wrong source denied and no reward",
+      "optional injury visuals unchanged by feedback"
+    ],
+    "evidence": {
+      "aerial": [
+        {
+          "action": "jump_punch_R",
+          "damage": 18,
+          "source": "hand_R"
+        },
+        {
+          "action": "jump_kick_L",
+          "damage": 24,
+          "source": "foot_L"
+        },
+        {
+          "action": "flying_knee_R",
+          "damage": 29,
+          "source": "shin_R"
+        }
+      ],
+      "swing": {
+        "travel_mrad": 1600,
+        "damage": 23,
+        "impulse": [
+          149.3919676555604,
+          65.2,
+          0
+        ]
+      },
+      "kinetic": {
+        "mass50_Ns": 147.25,
+        "mass90_Ns": 199.2648097446058,
+        "lowStrength_Ns": 96.5,
+        "cap_energy_J": 10
+      },
+      "feedback": {
+        "pause": 90,
+        "camera": 500,
+        "voices": 3
+      },
+      "evade_motion": {
+        "free_mm": 850,
+        "clipped_mm": 598
+      }
+    }
+  },
+  "gp006_effective": {
+    "passed": 43,
+    "tests": [
+      "pinned compatibility",
+      "actual Yard07 keys not stale I mapping",
+      "prototype selection ordinary J/K and reset stow without inventory loss",
+      "mode cannot select during commitment but explicit stow works",
+      "context input acknowledgements and no repeat",
+      "ordinary combos and grounded priority unaffected",
+      "airborne intent routes contextual J/L/knee",
+      "air action cannot use ground start or fake takeoff",
+      "aerial punch/kick/knee require actual source and airborne contact",
+      "knee requires sprint provenance and speed",
+      "air root translation rejected",
+      "landing before contact prevents hit, then recovery and one takeoff",
+      "actual landing latch prevents timer-only recovery",
+      "high kick requires snap metadata and actual foot contact",
+      "evade actual missed overlap within window only",
+      "confirmed hit during evade still damages",
+      "swing actual constraint and angular rate required",
+      "swing one fee, no repeated start or teleport",
+      "circular throw measured release tangent, one hit",
+      "escape during swing prevents release damage",
+      "hold timeout and physical loss clear both",
+      "slam only paired and downward impulse request",
+      "mass and strength scaling plus energy cap",
+      "launch confirmation requires exact pending identity and actual physics",
+      "spin and burst stronger, bounded feedback per activation",
+      "whiff guard immune and reduced motion distinguished",
+      "normal Paddle and economy preserved",
+      "parry and four grounded variants remain valid",
+      "solver event dedupe and no scripted damage",
+      "evade curve collision clipping and no accumulated debt",
+      "bob moves authored pose only and returns upright",
+      "swing rejects radial fake tangent and wrong direction",
+      "kinetic budget activation cap does not reset per target",
+      "stale launch intent cannot latch a later flight",
+      "charge hold and real release preserved",
+      "ordinary J-L no parry preserved",
+      "ordinary boss and multi-target skills retain profile gate",
+      "launched downed body cannot recover before actual landing",
+      "terminal landing stays terminal and never re-enables action",
+      "spin three distinct target contacts and fourth denied",
+      "swing third party confirmed hit releases constraint",
+      "airborne contact with wrong source denied and no reward",
+      "optional injury visuals unchanged by feedback"
+    ],
+    "evidence": {
+      "aerial": [
+        {
+          "action": "jump_punch_R",
+          "damage": 18,
+          "source": "hand_R"
+        },
+        {
+          "action": "jump_kick_L",
+          "damage": 24,
+          "source": "foot_L"
+        },
+        {
+          "action": "flying_knee_R",
+          "damage": 29,
+          "source": "shin_R"
+        }
+      ],
+      "swing": {
+        "travel_mrad": 1600,
+        "damage": 23,
+        "impulse": [
+          149.3919676555604,
+          65.2,
+          0
+        ]
+      },
+      "kinetic": {
+        "mass50_Ns": 147.25,
+        "mass90_Ns": 199.2648097446058,
+        "lowStrength_Ns": 96.5,
+        "cap_energy_J": 10
+      },
+      "feedback": {
+        "pause": 90,
+        "camera": 500,
+        "voices": 3
+      },
+      "evade_motion": {
+        "free_mm": 850,
+        "clipped_mm": 598
+      }
+    },
+    "complete_output_identical": true
+  },
+  "sim118_reference_rerun": {
+    "commit": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+    "result": "PASS",
+    "cases": 41,
+    "expected_fields": 64,
+    "replay_checks": 41,
+    "planner_comparisons": 18,
+    "committed_detail_match": true,
+    "wrapper_metadata_not_compared": true
+  },
+  "prior_gp001_005": {
+    "status": "inherited_not_rerun_this_turn",
+    "passed": 232,
+    "source": "GP006 #113 validation.json"
+  },
+  "runtime": "NOT_RUN_RUNTIME"
+}

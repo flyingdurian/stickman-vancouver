@@ -12,3 +12,19 @@ Actual landing stable >=120ms with support and max body speed <=1m/s; actual com
 
 ## Reproduce
 Node18+: install exact pinned GP001/002, GP006, SIM118 and ART012 files at original paths; run node data/gameplay/combat_v5/ground-v1.0.1/tests.cjs. Also run original GP006 tests.cjs with original and effective rules through test adapter (see validation.json). V8 serialized CommonJS run, standalone Node CLI and Godot not executed. No creative or independent QA acceptance; lead trial required. No self merge.
+
+## Executed validation and cross-check
+51/51 new cases (including 36 matched scalar/work/speed comparisons), actual GP006 43/43 baseline and 43/43 effective rules, identical complete output. SIM118 actual pinned reference rerun: 41/41, 64 expected fields, 41 replay checks, 18 GP planner comparisons; all detail rows match committed trace (validation wrapper metadata excluded). Earlier GP001–005 232/232 evidence is inherited from PR113, not rerun in this narrow correction. No Godot or standalone Node CLI execution. To reproduce the two original GP006 suite runs in separate Node processes from repository root, first `node data/gameplay/combat_v5/tests.cjs`, then:
+
+```js
+// node -e '<this script>' from repository root, exact pinned files installed
+const root='./data/gameplay/combat_v5/';
+const key=require.resolve(root+'rules.json');
+const base=require(key);
+const policy=require(root+'ground-v1.0.1/policy.json');
+const overlay=require(root+'ground-v1.0.1/reference.cjs');
+const sim=require('./data/simulation/sim008/ground-v0.1.1/policies.json');
+const art=require('./assets/art/characters/motion/ART-012/ART-012_action_map.json');
+require.cache[key].exports=overlay.applyPolicy(policy,base,sim,art);
+require(root+'tests.cjs'); // process-local substitution; no disk write
+```
