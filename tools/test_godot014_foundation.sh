@@ -208,7 +208,7 @@ if [ -d "$work/project/assets/ry08" ]; then
 import re,sys
 from pathlib import Path
 p=Path(sys.argv[1]);assets=list((p/'assets/ry08').rglob('*.glb'))
-assert len(assets)==34
+assert len(assets)==51
 for asset in assets:
  remap=asset.with_suffix('.glb.import')
  assert remap.is_file(),remap

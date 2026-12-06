@@ -2264,6 +2264,9 @@ func step_npc(a:Dictionary,dt:float) -> void:
 						a.npc_kind=option.kind
 						a.npc_clip=option.clip
 						a.ry07_skill_rate=float(option.get("rate",1.0))
+						# Player snap-kick timing must not shorten NPC high-kick warnings.
+						if option.kind=="high_kick":
+							a.ry07_skill_rate=minf(float(a.ry07_skill_rate),float(clips[a.npc_clip].markers_s.contact_start)/.30)
 						a.ry07_skill_recovery=float(option.get("extra_recovery",0.0))
 						if option.has("boss"):
 							a.ry07_skill_ready=tick+ceili(float(option.cooldown_ms)*.06)

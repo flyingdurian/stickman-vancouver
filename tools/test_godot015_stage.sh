@@ -12,7 +12,8 @@ for checks in \
  assets/art/characters/motion/ART-012/SHA256SUMS \
  assets/art/effects/ART-012/SHA256SUMS \
  assets/art/vehicles/damage/ART-013/VEHICLE_SHA256SUMS \
- assets/art/world/destruction/ART-013/ENV_SHA256SUMS; do
+ assets/art/world/destruction/ART-013/ENV_SHA256SUMS \
+ assets/art/world/destruction/ART-013/v0.4/SHA256SUMS; do
  sha256sum -c "$checks"
 done
 (cd data/simulation/sim008/v0.1.0 && sha256sum -c SHA256SUMS)
@@ -42,7 +43,7 @@ for rel in paths:
    assert not target.exists(),target
    shutil.copyfile(p,target)
    count+=p.suffix=='.glb'
-assert count==34,count
+assert count==51,count
 shutil.copyfile(root/'data/simulation/sim008/v0.1.0/policies.json',dest/'sim008_policies.json')
 shutil.copyfile(root/'data/gameplay/combat_v5/rules.json',dest/'gp006_rules.json')
 shutil.copyfile(root/'assets/audio/_delivery/AUDIO-008/runtime_manifest.json',dest/'audio008_manifest.json')
