@@ -512,6 +512,28 @@ try:
   print("RY07_GROUP_TRIAL",attempt,"burst_targets",grouped,"actors",sorted(group_seen),"skills",sorted(group_skills),flush=True)
   shot("group_"+str(attempt))
   if group_hits and len(group_seen)>=3 and len(group_skills)>=2:break
+ # Distinct boss behavior needs its own ordinary-control exercise. The
+ # geometry-driven burst trial intentionally avoids unrelated attacks.
+ # Retain the same boss warning and one-slot concurrency requirements.
+ if len(group_skills)<2:
+  for attempt in range(6):
+   reset();tap("m");tap("f")
+   proof_n=len(rows("RY06_NPC_PROOF "));boss_n=len(rows("RY07_BOSS_COMMIT "))
+   hold(["w"],16+attempt*6);wait_ticks(75+attempt*12)
+   for button in ("o","j","u","j","o"):
+    tap(button);wait_ticks(95)
+   slots={}
+   for line in rows("RY06_NPC_PROOF ")[proof_n:]:
+    m=re.search(r"actor=(\S+).*?tick=(\d+).*?committed=(true|false)",line)
+    if m:
+     group_seen.add(m[1])
+     if m[3]=="true":slots.setdefault(m[2],set()).add(m[1])
+   group_slots=group_slots and all(len(v)<=1 for v in slots.values())
+   for line in rows("RY07_BOSS_COMMIT ")[boss_n:]:
+    m=re.search(r"skill=(\S+).*?warning_ms=(\d+)",line)
+    if m and int(m[2])>0:group_skills.add(m[1])
+   print("RY08_GROUP_SKILLS",attempt,sorted(group_skills),flush=True)
+   if len(group_skills)>=2:break
  report("group_three_observed",len(group_seen)>=3)
  report("group_slot_exclusive",len(group_seen)>=3 and group_slots)
  report("burst_three_targets",group_hits)
