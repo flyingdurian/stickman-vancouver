@@ -287,16 +287,42 @@ def ground_lure8(actor,after,limit=600,side=1):
    cross=ax*uz-az*ux
    # A short side step around the NPC capsule before resuming the retreat.
    if 0<along<1.35 and abs(cross)<.72:
-    turn=side if abs(cross)<.12 else (1 if cross>0 else -1)
+    # cross is the projection ONTO (uz,-ux). Move away from it.
+    turn=side if abs(cross)<.12 else (-1 if cross>0 else 1)
     ux,uz=uz*turn,-ux*turn
    keys=[]
    if abs(ux)>.30:keys.append("a" if ux>0 else "d")
    if abs(uz)>.30:keys.append("w" if uz>0 else "s")
-   if keys:hold(keys,8)
+   if keys:
+    # Use the existing sprint only for escape/reposition, then plant before
+    # checking normal grip eligibility. No speed or movement overrides.
+    if distance>1.2:keys.insert(0,"Shift_L")
+    hold(keys,8)
    wait_ticks(3)
   else:
    hold(["b"],6);wait_ticks(3)
  return False
+
+def ground_crowd8(after,limit=600):
+ # Ordinary optional group sparring (M). Fresh eligible actors may be
+ # grappled on the same socket; no extra HP, reset, or damage credit.
+ start=tick()
+ while tick()-start<limit and player_hp_now()>0:
+  p=walk_row()
+  for actor in ("toybox.brace","toybox.rebound","toybox.rare_showboat"):
+   proof=ground_ready8(actor,after)
+   if not proof:continue
+   q,facing=proof
+   dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
+   if .48<=gap<=.88 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05 and (dx*facing[0]+dz*facing[2])/gap>=.75:
+    print("RY08_GROUND_CROWD_READY",actor,p,q,flush=True);return actor
+  # Orbit between two fixed stand points on either edge; enemies pursue
+  # under the original slot, guard, stamina and recovery rules.
+  x,z=((.62,-.65) if (tick()-start)//120%2==0 else (-1.12,-.65))
+  if math.hypot(p[0]-x,p[2]-z)>.25:
+   walk_waypoint8(x,z,limit=24)
+  else:hold(["b"],6);wait_ticks(3)
+ return None
 
 def freeplay_slam8():
  # The actual damageable socket is in the standard sparring contact zone.
@@ -305,10 +331,11 @@ def freeplay_slam8():
  # within one accumulation attempt.
  contact_any=False;dent_any=False
  # Keep the original southern controls as a comparison and add flanking routes.
- for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0,0,0,0,0)):
+ for trial,approach in enumerate((41,35,47,29,44,50,53,56,0,0,0,0,0,0,0,0,41,47,56,44)):
   reset();tap("f");wait_ticks(6)
-  flank=trial>=8
-  adaptive=trial>=12
+  crowd=trial>=16
+  flank=8<=trial<16
+  adaptive=12<=trial<16
   stance=((-1.05,0,-.65),(.65,0,-.65),(-.25,0,.25),(-.25,0,.25))[(trial-8)%4] if flank else (0,0,(-1.35,-1.25,-1.45,-1.35)[trial%4])
   if adaptive:
    # Repeat the verified eastern route and small mirrored/offset variants.
@@ -323,11 +350,23 @@ def freeplay_slam8():
   contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
   body_n=len(rows("RY08_SLAM_BODY "));env_n=len(rows("RY08_SLAM_ENVELOPE "));grip_n=len(rows("RY07_GRIP_ACQUIRED "));land_n=len(rows("RY08_TARGET_LAND "));recover_n=len(rows("TOYBOX_RECOVERY "));reject_power_n=len(rows("RY08_POWER_REJECT "))
   # Whiffs and interrupted grips do not consume the finite target HP budget.
-  for attempt in range(10 if flank else 8):
+  crowd_on=False
+  for attempt in range(12 if crowd else (10 if flank else 8)):
    if player_hp_now()<=0:break
-   target=actor_row("toybox.brace")
-   if not target or target[1]<=0:break
-   if flank:
+   previous=rows("RY08_SLAM ")[slam_n:]
+   last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
+   if crowd and len(previous)>=1:
+    if not crowd_on:
+     tap("m");wait_ticks(6);crowd_on=True
+    candidate=ground_crowd8(last)
+    if not candidate:
+     print("RY08_GROUND_CROWD_TIMEOUT",trial,attempt,flush=True);break
+   else:
+    target=actor_row("toybox.brace")
+    if not target or target[1]<=0:break
+   if crowd_on:
+    pass # Already positioned through live, ordinary group movement.
+   elif flank:
     previous=rows("RY08_SLAM ")[slam_n:]
     last=int(re.search(r"tick=(\d+)",previous[-1])[1]) if previous else 0
     if adaptive and previous:
@@ -397,6 +436,7 @@ def freeplay_slam8():
   print("RY08_GROUND_LINKED_SUBTOTAL",trial,subtotals,"unique_episodes",len(seen),"confirmed",confirmed,flush=True)
   print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
   print("RY08_GROUND_CONSTRAINT_BREAKS",trial,[l for l in rows("RY08_GRIP_BREAK ") if any("id="+gid+" " in l for gid in {re.search(r"id=(\S+)",v)[1] for v in rows("RY07_GRIP_ACQUIRED ")[grip_n:]})],flush=True)
+  print("RY08_GROUND_FIRST_STEPS",trial,[l for l in rows("RY08_GRIP_INITIAL ")+rows("RY08_GRIP_FIRST_STEP ") if any("id="+gid+" " in l for gid in {re.search(r"id=(\S+)",v)[1] for v in rows("RY07_GRIP_ACQUIRED ")[grip_n:]})],flush=True)
   print("RY08_GROUND_RELEASE_AUDIT",trial,rows("RY08_SLAM_ENVELOPE ")[env_n:],rows("RY08_SLAM_BODY ")[body_n:],rows("RY07_GRIP_ACQUIRED ")[grip_n:],rows("RY08_TARGET_LAND ")[land_n:],rows("TOYBOX_RECOVERY ")[recover_n:],rows("RY08_POWER_REJECT ")[reject_power_n:],flush=True)
   print("RY08_GROUND_ENERGY",trial,[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=ground8.socket " in l][-20:],flush=True)
   if dent_any:break
