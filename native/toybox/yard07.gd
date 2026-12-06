@@ -328,7 +328,7 @@ func build_controls_help() -> void:
 		heading.add_theme_font_size_override("font_size",15)
 		block.add_child(heading)
 		for item in section[1]:
-			var split:Array=item.split("|",true,1)
+			var split:PackedStringArray=str(item).split("|",true,1)
 			var row:=HBoxContainer.new()
 			row.add_theme_constant_override("separation",8)
 			block.add_child(row)
