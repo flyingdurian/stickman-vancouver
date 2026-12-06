@@ -796,6 +796,8 @@ func queue_power(kind:String) -> void:
 	if (kind in ["throw","slam"] and grip_target.is_empty()) or (not kind in ["throw","slam"] and not grip_target.is_empty()):
 		return
 	if not can_power() or tick<int(power_ready.get(kind,0)) or player_stamina<float(gp5.powers[kind].cost):
+		if trace_mode and kind in ["burst","grapple","slam"]:
+			print("RY08_POWER_REJECT kind=",kind," tick=",tick," hp=",player_hp," down=",actors[0].down," stagger=",actors[0].stagger," stamina=",player_stamina," elapsed=",attack_elapsed," buffer=",attack_buffer," cooldown=",cooldown," ready_tick=",power_ready.get(kind,0)," dodge_until=",dodge_until," guarding=",Input.is_physical_key_pressed(KEY_B))
 		notify("Power unavailable • recover first")
 		return
 	var limb:="leg_" if kind in ["jump_kick","flying_knee"] else "arm_"
@@ -1835,11 +1837,15 @@ func _physics_process(dt:float) -> void:
 	if not power_active.is_empty() and (attack_elapsed<0 or active_clip.is_empty()):
 		finish_power(true)
 	var old_parry:=parry_count
+	# Sheet samples were emitted by the preceding physics integration. Keep
+	# the previous car sample aligned with each sheet's previous velocity;
+	# step_core overwrites car_pre_velocity with the current solver result.
+	var sheet_car_pre:=car_pre_velocity
 	super._physics_process(dt)
 	if not presentation_ready or quitting or actors.is_empty():
 		return
 	update_grip(dt)
-	process_sheets8()
+	process_sheets8(sheet_car_pre)
 	if is_instance_valid(kinetic_field):
 		kinetic_field.call("step",tick)
 	if parry_count>old_parry and impact8_bank.is_empty():
@@ -2900,7 +2906,7 @@ func clearance8(row:Dictionary,new_box:BoxShape3D,center:Vector3,contact_point:V
 			return 0.0
 	return min_clearance
 
-func process_sheets8() -> void:
+func process_sheets8(car_before:Vector3) -> void:
 	if sheets8.is_empty():
 		return
 	var grouped:Dictionary={}
@@ -2922,15 +2928,19 @@ func process_sheets8() -> void:
 		var local:=car.to_local(Vector3(e.point))
 		var chassis_box:=vehicle_body_shape.shape as BoxShape3D
 		if trace_mode:
-			print("RY08_SHEET_CONTACT family=",row.family," seq=",row.sequence," underbody=",e.underbody," local=",local," speed=",car_pre_velocity.length()," tick=",tick)
+			print("RY08_SHEET_CONTACT family=",row.family," seq=",row.sequence," underbody=",e.underbody," local=",local," speed=",car_before.length()," tick=",tick)
 		if not bool(e.underbody) or local.y>vehicle_body_shape.position.y-chassis_box.size.y*.5+.10 or body.mass>float(material.max_mass_kg):
 			continue
 		var n:=Vector3(e.normal).normalized()
-		var incoming:=absf((car_pre_velocity-Vector3(row.pre)).dot(n))
+		# Normal points away from the collider (the sedan), toward this sheet.
+		# Only closing motion can earn solver loss; separating motion cannot.
+		var incoming:float=(car_before-Vector3(row.pre)).dot(n)
 		var outgoing:=absf((car.linear_velocity-body.linear_velocity).dot(n))
 		var mass:=1.0/(1.0/car.mass+1.0/body.mass)
 		var j:=absf(Vector3(e.impulse).dot(n))
 		if incoming<=0 or incoming>float(sim8.limits.max_closing_mps) or j<=0 or j>minf(2.0*mass*incoming,float(sim8.limits.max_impulse_ns))+float(sim8.limits.contact_impulse_tolerance_ns):
+			if trace_mode:
+				print("RY08_SHEET_REJECT family=",row.family," seq=",row.sequence," reason=solver_envelope closing_mps=",incoming," outgoing_mps=",outgoing," impulse_Ns=",j," tick=",tick)
 			continue
 		var loss:=maxf(0,.5*mass*(incoming*incoming-outgoing*outgoing))
 		var credit:=minf(minf(loss,.5*j*incoming),float(sim8.limits.max_credit_j))
@@ -2939,6 +2949,8 @@ func process_sheets8() -> void:
 		box.size=v_from(next.compressed_proxy.size_m)
 		var center:=v_from(next.compressed_proxy.center_m)
 		if credit<float(material.min_crush_j) or box.size.y>float(material.max_compressed_height_m):
+			if trace_mode:
+				print("RY08_SHEET_REJECT family=",row.family," seq=",row.sequence," reason=material_threshold credit_J=",credit," required_J=",material.min_crush_j," closing_mps=",incoming," outgoing_mps=",outgoing," impulse_Ns=",j," tick=",tick)
 			continue
 		var clearance:=clearance8(row,box,center,Vector3(e.point))
 		if trace_mode:
