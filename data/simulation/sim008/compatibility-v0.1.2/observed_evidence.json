@@ -1,0 +1,687 @@
+{
+  "runtime": {
+    "head": "82b4f6476282fce56c04af1a2736ac25974d12cb",
+    "run": 47674198444,
+    "job": 146160059579,
+    "primary": "67/70",
+    "full": "FAIL"
+  },
+  "comparison": {
+    "head": "6434f526620f48d0ee22d57d3cb1030e986b7d2e",
+    "run": 47671886896,
+    "job": 146152677700,
+    "full": "FAIL",
+    "changed_paths": [
+      "tools/test_godot014_controls.py"
+    ],
+    "runtime_unchanged": true
+  },
+  "ground": {
+    "epoch": 58,
+    "releases": [
+      {
+        "id": "58:75:toybox.brace",
+        "epoch": 58,
+        "activation": "58:76",
+        "mass": 9,
+        "tick": 28888,
+        "impulse": 39.822825050354,
+        "work": 117.806717139875,
+        "prior_impulse": 6.71302843093872,
+        "prior_work": 8.41048599779606,
+        "com": [
+          -0.049861,
+          -0.092169,
+          -0.738494
+        ],
+        "direction": [
+          0,
+          -0.95,
+          0.31225
+        ],
+        "bodies": [
+          {
+            "id": "5061719628013",
+            "mass": 1.5,
+            "position": [
+              -0.582145,
+              0.827338,
+              -1.044822
+            ],
+            "velocity": [
+              -0.442843,
+              -0.731641,
+              -0.264043
+            ],
+            "impulse": 6.63713750839234
+          },
+          {
+            "id": "5061769958878",
+            "mass": 1.5,
+            "position": [
+              0.102916,
+              1.055212,
+              -0.958928
+            ],
+            "velocity": [
+              -0.433176,
+              -0.495257,
+              -0.831858
+            ],
+            "impulse": 6.63713750839234
+          },
+          {
+            "id": "5061837065815",
+            "mass": 1.5,
+            "position": [
+              -0.148558,
+              0.785372,
+              -0.995114
+            ],
+            "velocity": [
+              0.547642,
+              0.233777,
+              -1.701387
+            ],
+            "impulse": 6.63713750839234
+          },
+          {
+            "id": "5061904173385",
+            "mass": 1.5,
+            "position": [
+              -0.275151,
+              1.09012,
+              -0.970946
+            ],
+            "velocity": [
+              -0.033885,
+              -1.542132,
+              0.060834
+            ],
+            "impulse": 6.63713750839234
+          },
+          {
+            "id": "5061971285374",
+            "mass": 1.5,
+            "position": [
+              -0.565742,
+              0.709792,
+              -1.069568
+            ],
+            "velocity": [
+              -0.238912,
+              1.108432,
+              -0.647857
+            ],
+            "impulse": 6.63713750839234
+          },
+          {
+            "id": "5062038394556",
+            "mass": 1.5,
+            "position": [
+              -0.627518,
+              0.933502,
+              -1.022755
+            ],
+            "velocity": [
+              0.302009,
+              0.873803,
+              -1.046655
+            ],
+            "impulse": 6.63713750839234
+          }
+        ]
+      },
+      {
+        "id": "58:78:toybox.brace",
+        "epoch": 58,
+        "activation": "58:79",
+        "mass": 9,
+        "tick": 29242,
+        "impulse": 28.2528124809265,
+        "work": 101.739777232185,
+        "prior_impulse": 18.2830410003662,
+        "prior_work": 23.3963845968246,
+        "com": [
+          -0.284581,
+          -1.966774,
+          -0.421423
+        ],
+        "direction": [
+          -0.174348,
+          -0.95,
+          0.259042
+        ],
+        "bodies": [
+          {
+            "id": "5087925637057",
+            "mass": 1.5,
+            "position": [
+              -0.447765,
+              1.178731,
+              -1.310078
+            ],
+            "velocity": [
+              0.050316,
+              -2.095092,
+              0.096905
+            ],
+            "impulse": 4.70880208015442
+          },
+          {
+            "id": "5087975968718",
+            "mass": 1.5,
+            "position": [
+              0.215127,
+              0.949266,
+              -1.51672
+            ],
+            "velocity": [
+              -0.38841,
+              -2.971305,
+              -0.468551
+            ],
+            "impulse": 4.70880208015442
+          },
+          {
+            "id": "5088043077570",
+            "mass": 1.5,
+            "position": [
+              -0.087398,
+              1.18234,
+              -1.516765
+            ],
+            "velocity": [
+              -0.463534,
+              -2.171079,
+              -0.390426
+            ],
+            "impulse": 4.70880208015442
+          },
+          {
+            "id": "5088110188624",
+            "mass": 1.5,
+            "position": [
+              -0.087243,
+              0.944157,
+              -1.311723
+            ],
+            "velocity": [
+              -1.686609,
+              -1.863356,
+              -1.130108
+            ],
+            "impulse": 4.70880208015442
+          },
+          {
+            "id": "5088177293282",
+            "mass": 1.5,
+            "position": [
+              -0.459913,
+              1.248124,
+              -1.40311
+            ],
+            "velocity": [
+              0.305356,
+              -1.198464,
+              -0.913128
+            ],
+            "impulse": 4.70880208015442
+          },
+          {
+            "id": "5088244402834",
+            "mass": 1.5,
+            "position": [
+              -0.455291,
+              1.111753,
+              -1.211942
+            ],
+            "velocity": [
+              0.475398,
+              -1.50135,
+              0.276772
+            ],
+            "impulse": 4.70880208015442
+          }
+        ]
+      }
+    ],
+    "credits": [
+      {
+        "epoch": 58,
+        "tick": 28842,
+        "pair": "5061971285374:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "none",
+        "mass": 1.5,
+        "incoming": 2.22927689552307,
+        "outgoing": 0.90784788131714,
+        "impulse": 2.89247846603394,
+        "credit": 3.10911577597572,
+        "total": 3.10911577597572,
+        "order": 0
+      },
+      {
+        "epoch": 58,
+        "tick": 28842,
+        "pair": "5062038394556:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "none",
+        "mass": 1.5,
+        "incoming": 2.05274295806885,
+        "outgoing": 0.03494324162602,
+        "impulse": 2.93124103546143,
+        "credit": 3.00854219697294,
+        "total": 6.11765797294866,
+        "order": 1
+      },
+      {
+        "epoch": 58,
+        "tick": 28897,
+        "pair": "5061971285374:ground8.socket",
+        "seq": 2,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:75:toybox.brace",
+        "mass": 1.5,
+        "incoming": 3.96898007392883,
+        "outgoing": 0.63239508867264,
+        "impulse": 6.00676012039185,
+        "credit": 11.5146594593001,
+        "total": 17.6323174322488,
+        "order": 2
+      },
+      {
+        "epoch": 58,
+        "tick": 28897,
+        "pair": "5061719628013:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:75:toybox.brace",
+        "mass": 1.5,
+        "incoming": 4.90181446075439,
+        "outgoing": 2.09104061126709,
+        "impulse": 4.88421964645386,
+        "credit": 11.9707692462441,
+        "total": 29.6030866784929,
+        "order": 3
+      },
+      {
+        "epoch": 58,
+        "tick": 28899,
+        "pair": "5061837065815:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:75:toybox.brace",
+        "mass": 1.5,
+        "incoming": 3.12119007110596,
+        "outgoing": 0.00397416949272,
+        "impulse": 2.62213945388794,
+        "credit": 4.09209781426512,
+        "total": 33.695184492758,
+        "order": 4
+      },
+      {
+        "epoch": 58,
+        "tick": 28899,
+        "pair": "5061904173385:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:75:toybox.brace",
+        "mass": 1.5,
+        "incoming": 4.74655723571777,
+        "outgoing": 0.22140710055828,
+        "impulse": 5.11484098434448,
+        "credit": 12.1389427418931,
+        "total": 45.8341272346511,
+        "order": 5
+      },
+      {
+        "epoch": 58,
+        "tick": 28899,
+        "pair": "5061769958878:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:75:toybox.brace",
+        "mass": 1.5,
+        "incoming": 6.66981554031372,
+        "outgoing": 0.46102771162987,
+        "impulse": 8.8286600112915,
+        "credit": 29.4427668717292,
+        "total": 75.2768941063803,
+        "order": 6
+      },
+      {
+        "epoch": 58,
+        "tick": 28908,
+        "pair": "5062038394556:ground8.socket",
+        "seq": 2,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:75:toybox.brace",
+        "mass": 1.5,
+        "incoming": 2.55347776412964,
+        "outgoing": 0.20183685421944,
+        "impulse": 2.70486640930176,
+        "credit": 3.45340811554661,
+        "total": 78.7303022219269,
+        "order": 7
+      },
+      {
+        "epoch": 58,
+        "tick": 29251,
+        "pair": "5088244402834:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:78:toybox.brace",
+        "mass": 1.5,
+        "incoming": 5.25580930709839,
+        "outgoing": 1.51160800457001,
+        "impulse": 3.50073647499084,
+        "credit": 9.19960167347784,
+        "total": 87.9299038954047,
+        "order": 8
+      },
+      {
+        "epoch": 58,
+        "tick": 29252,
+        "pair": "5088110188624:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:78:toybox.brace",
+        "mass": 1.5,
+        "incoming": 6.39446115493774,
+        "outgoing": 0.12132389843464,
+        "impulse": 5.94561290740967,
+        "credit": 19.0094953893638,
+        "total": 106.939399284769,
+        "order": 9
+      },
+      {
+        "epoch": 58,
+        "tick": 29252,
+        "pair": "5087975968718:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:78:toybox.brace",
+        "mass": 1.5,
+        "incoming": 5.82668447494507,
+        "outgoing": 0.1261619925499,
+        "impulse": 5.35803890228271,
+        "credit": 15.6098010440412,
+        "total": 122.54920032881,
+        "order": 10
+      },
+      {
+        "epoch": 58,
+        "tick": 29257,
+        "pair": "5087925637057:ground8.socket",
+        "seq": 1,
+        "module": "ground8.socket",
+        "source": "ragdoll",
+        "launch": "58:78:toybox.brace",
+        "mass": 1.5,
+        "incoming": 1.0264595746994,
+        "outgoing": 0.23029300570488,
+        "impulse": 1.41254508495331,
+        "credit": 0.72496021357245,
+        "total": 123.274160542382,
+        "order": 11
+      }
+    ],
+    "stages": [
+      {
+        "epoch": 58,
+        "tick": 29254,
+        "stage": 1,
+        "depth": 0.065,
+        "energy": 122.54920032881,
+        "proxy": true
+      }
+    ],
+    "stable_land_ticks": [
+      28925,
+      29267
+    ],
+    "hp": [
+      110,
+      81,
+      59
+    ],
+    "socket": {
+      "center": [
+        -0.25,
+        0,
+        -0.65
+      ],
+      "size": 1.4
+    }
+  },
+  "sheets": {
+    "current": [
+      {
+        "route_x": 3.8,
+        "contacts": [
+          {
+            "family": "sheet_plastic",
+            "local": [
+              0.060067,
+              -0.428699,
+              -2.027591
+            ],
+            "speed": 9.15877056121826,
+            "underbody": true
+          }
+        ],
+        "rejects": [
+          {
+            "family": "sheet_plastic",
+            "reason": "material_threshold",
+            "credit": 2.9553678668295,
+            "required": 4,
+            "incoming": 9.1423921585083,
+            "outgoing": 3.40314483642578,
+            "impulse": 0.64651960134506
+          }
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 5.3,
+        "contacts": [
+          {
+            "family": "sheet_plastic",
+            "local": [
+              0.084609,
+              -0.5,
+              -2.178522
+            ],
+            "speed": 8.82770729064941,
+            "underbody": true
+          }
+        ],
+        "rejects": [
+          {
+            "family": "sheet_plastic",
+            "reason": "material_threshold",
+            "credit": 3.89755076661004,
+            "required": 4,
+            "incoming": 8.82741546630859,
+            "outgoing": 5.25507020950317,
+            "impulse": 0.88305592536926
+          }
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 4.5,
+        "contacts": [
+          {
+            "family": "sheet_plastic",
+            "local": [
+              -0.944995,
+              -0.428699,
+              -2.056443
+            ],
+            "speed": 9.3212423324585,
+            "underbody": true
+          }
+        ],
+        "rejects": [
+          {
+            "family": "sheet_plastic",
+            "reason": "material_threshold",
+            "credit": 0.31482072653061,
+            "required": 4,
+            "incoming": 2.08600640296936,
+            "outgoing": 1.21869540214539,
+            "impulse": 0.37259262800217
+          }
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 3.55,
+        "contacts": [
+          {
+            "family": "sheet_plastic",
+            "local": [
+              -0.071162,
+              -0.428699,
+              -2.044983
+            ],
+            "speed": 9.11325168609619,
+            "underbody": true
+          }
+        ],
+        "rejects": [
+          {
+            "family": "sheet_plastic",
+            "reason": "material_threshold",
+            "credit": 2.84733436060537,
+            "required": 4,
+            "incoming": 9.09836959838867,
+            "outgoing": 3.57011127471924,
+            "impulse": 0.62589991092682
+          }
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 5.55,
+        "contacts": [
+          {
+            "family": "sheet_plastic",
+            "local": [
+              -0.100963,
+              -0.5,
+              -2.178809
+            ],
+            "speed": 9.00562572479248,
+            "underbody": true
+          }
+        ],
+        "rejects": [
+          {
+            "family": "sheet_plastic",
+            "reason": "material_threshold",
+            "credit": 3.85062026617726,
+            "required": 4,
+            "incoming": 9.00536632537842,
+            "outgoing": 5.52927494049072,
+            "impulse": 0.8551834821701
+          }
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 4.05,
+        "contacts": [
+          {
+            "family": "sheet_plastic",
+            "local": [
+              0.140014,
+              -0.428699,
+              -2.030765
+            ],
+            "speed": 8.84489059448242,
+            "underbody": true
+          }
+        ],
+        "rejects": [
+          {
+            "family": "sheet_plastic",
+            "reason": "material_threshold",
+            "credit": 2.74066617762185,
+            "required": 4,
+            "incoming": 8.8319263458252,
+            "outgoing": 3.33161473274231,
+            "impulse": 0.62062704563141
+          }
+        ],
+        "passes": []
+      }
+    ],
+    "prior": [
+      {
+        "route_x": 3.8,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "passes": [
+          "sheet_plastic"
+        ]
+      },
+      {
+        "route_x": 5.3,
+        "contacts": [
+          "sheet_plastic"
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 4.5,
+        "contacts": [
+          "sheet_plastic",
+          "sheet_cardboard"
+        ],
+        "passes": []
+      },
+      {
+        "route_x": 3.55,
+        "contacts": [
+          "sheet_plastic",
+          "sheet_cardboard"
+        ],
+        "passes": [
+          "sheet_cardboard"
+        ]
+      }
+    ]
+  },
+  "vehicle": {
+    "current": {
+      "contact_side_L": true,
+      "steering_side_L": true,
+      "contact_side_R": false,
+      "steering_side_R": false
+    },
+    "prior": {
+      "contact_side_L": true,
+      "steering_side_L": true,
+      "contact_side_R": true,
+      "steering_side_R": true
+    }
+  }
+}

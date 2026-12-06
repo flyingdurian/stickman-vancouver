@@ -18,6 +18,7 @@ for checks in \
 done
 (cd data/simulation/sim008/v0.1.0 && sha256sum -c SHA256SUMS)
 (cd data/simulation/sim008/ground-v0.1.1 && sha256sum -c SHA256SUMS)
+(cd data/simulation/sim008/compatibility-v0.1.2 && sha256sum -c SHA256SUMS)
 python3 - "$root" "$work" <<'PY'
 import hashlib,json,sys,shutil
 from pathlib import Path
@@ -30,6 +31,10 @@ for a in manifest['files']:
  assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
 ground=json.loads((root/'data/gameplay/combat_v5/ground-v1.0.1/manifest.json').read_text())
 for a in ground['files']:
+ p=root/a['path']
+ assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
+targeted=json.loads((root/'data/gameplay/combat_v5/ground-v1.0.2/manifest.json').read_text())
+for a in targeted['files']:
  p=root/a['path']
  assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
 binding=json.loads((root/'assets/art/characters/ART-012/integration_binding.json').read_text())
@@ -82,6 +87,17 @@ from pathlib import Path
 out=Path(sys.argv[1]); gp=json.loads((out/'gp006_ground.json').read_text()); sim=json.loads((out/'sim008_ground.json').read_text())
 assert gp['passed']==51 and sim['cases']==41 and sim['expected_fields']==64 and sim['replay_checks']==41 and sim['planner_comparisons']==18
 print('ENGINE015_GROUND_REFERENCE_GATE_PASS')
+PY
+node "$work/source/data/gameplay/combat_v5/ground-v1.0.2/tests.cjs" | tee "$out/gp006_targeted.json"
+node "$root/data/simulation/sim008/compatibility-v0.1.2/validate.cjs" | tee "$out/sim008_targeted.json"
+python3 - "$out" <<'PY'
+import json,sys
+from pathlib import Path
+out=Path(sys.argv[1])
+gp=json.loads((out/'gp006_targeted.json').read_text())
+sim=json.loads((out/'sim008_targeted.json').read_text())
+assert gp['passed']==62 and sim['cases']==34
+print('ENGINE015_TARGETED_REFERENCE_GATE_PASS')
 PY
 # Reproduce only new PCM24/16 pairs using the exact delivered source and the
 # inherited pinned numerical environment; the prior runtime bank stays intact.

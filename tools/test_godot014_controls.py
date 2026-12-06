@@ -212,7 +212,7 @@ def ground_ready8(actor,after=0):
  if not target or not player:return None
  a,b=target[-1],player[-1]
  at=int(re.search(r"tick=(\d+)",a)[1]);bt=int(re.search(r"tick=(\d+)",b)[1])
- if min(at,bt)<max(after,tick()-18) or "ready=true" not in a or "ready=true" not in b:return None
+ if at!=bt or at<max(after,tick()-6) or "ready=true" not in a or "ready=true" not in b:return None
  q=tuple(map(float,re.search(r"pos=\(([^)]+)\)",a)[1].split(",")))
  facing=tuple(map(float,re.search(r"facing=\(([^)]+)\)",b)[1].split(",")))
  return q,facing
@@ -232,7 +232,7 @@ def ground_position8(actor,stance,after=0,limit=420):
   if proof:
    q,facing=proof
    dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
-   if .48<=gap<=.94 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05:
+   if .48<=gap<=.70 and -.83<=q[0]<=.33 and -1.23<=q[2]<=-.07:
     if (dx*facing[0]+dz*facing[2])/gap>=.75:return True
     keys=[]
     if abs(dx)>.25*gap:keys.append("a" if dx>0 else "d")
@@ -241,7 +241,7 @@ def ground_position8(actor,stance,after=0,limit=420):
     proof=ground_ready8(actor,after)
     if proof:
      q,facing=proof;p=walk_row();gap=dist(p,q)
-     if .45<=gap<=.94 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05 and ((q[0]-p[0])*facing[0]+(q[2]-p[2])*facing[2])/gap>=.75:return True
+     if .45<=gap<=.70 and -.83<=q[0]<=.33 and -1.23<=q[2]<=-.07 and ((q[0]-p[0])*facing[0]+(q[2]-p[2])*facing[2])/gap>=.75:return True
   # Defend during actual hostile recovery; release guard before any grip.
   hold(["b"],6);wait_ticks(3)
  return False
@@ -264,15 +264,19 @@ def ground_lure8(actor,after,limit=600,side=1):
   if proof:
    q,facing=proof
    dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
-   if .48<=gap<=.88 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05:
+   if .48<=gap<=.70 and -.83<=q[0]<=.33 and -1.23<=q[2]<=-.07:
     if (dx*facing[0]+dz*facing[2])/gap>=.75:
      print("RY08_GROUND_LURE_READY",actor,p,q,flush=True);return True
   # Replan only at bounded intervals, so the destination does not oscillate
   # with every observed NPC movement or contact.
-  if destination is None or tick()-last_choice>=72:
+  if destination is None or tick()-last_choice>=24:
    rx,rz=q[0]-center[0],q[2]-center[1]
    radius=math.hypot(rx,rz)
-   if radius>.35:
+   if radius<=.58 and abs(rx)<=.58 and abs(rz)<=.58 and dist(p,q)>.70:
+    # Ordinary approach preference; actual G sweep still authorizes contact.
+    dx,dz=p[0]-q[0],p[2]-q[2];gap=math.hypot(dx,dz)
+    destination=(q[0]+.60*dx/gap,q[2]+.60*dz/gap)
+   elif radius>.35:
     ux,uz=rx/radius,rz/radius
     destination=(center[0]-.90*ux,center[1]-.90*uz)
    else:
@@ -297,8 +301,8 @@ def ground_lure8(actor,after,limit=600,side=1):
     # Use the existing sprint only for escape/reposition, then plant before
     # checking normal grip eligibility. No speed or movement overrides.
     if distance>1.2:keys.insert(0,"Shift_L")
-    hold(keys,8)
-   wait_ticks(3)
+    hold(keys,6)
+   wait_ticks(4)
   else:
    hold(["b"],6);wait_ticks(3)
  return False
@@ -314,7 +318,7 @@ def ground_crowd8(after,limit=600):
    if not proof:continue
    q,facing=proof
    dx,dz=q[0]-p[0],q[2]-p[2];gap=math.hypot(dx,dz)
-   if .48<=gap<=.88 and -.95<=q[0]<=.45 and -1.35<=q[2]<=.05 and (dx*facing[0]+dz*facing[2])/gap>=.75:
+   if .48<=gap<=.70 and -.83<=q[0]<=.33 and -1.23<=q[2]<=-.07 and (dx*facing[0]+dz*facing[2])/gap>=.75:
     print("RY08_GROUND_CROWD_READY",actor,p,q,flush=True);return actor
   # Orbit between two fixed stand points on either edge; enemies pursue
   # under the original slot, guard, stamina and recovery rules.
@@ -323,6 +327,28 @@ def ground_crowd8(after,limit=600):
    walk_waypoint8(x,z,limit=24)
   else:hold(["b"],6);wait_ticks(3)
  return None
+
+def ground_stage_audit8(ordered,credits,stages,ids):
+ # Single-process synchronous solver trace supplies event ordinal: complete
+ # lines in emission order, not retrospective per-epoch credit totals.
+ def field(line,name):
+  return re.search(r"(?:^| )"+name+r"=(\S+)",line)[1]
+ credit_set=set(credits);stage_set=set(stages)
+ sums={};seen={};snapshots=[];conflict=False
+ for ordinal,line in enumerate(ordered):
+  if line in credit_set and "module=ground8.socket " in line and "source=ragdoll" in line:
+   launch=field(line,"launch");epoch=field(line,"epoch")
+   if launch not in ids or launch.split(":")[0]!=epoch:continue
+   ident=(epoch,field(line,"pair"),field(line,"seq"))
+   if ident in seen:
+    if seen[ident]!=line:conflict=True
+    continue
+   seen[ident]=line
+   sums[epoch]=sums.get(epoch,0.0)+float(field(line,"credit_J"))
+  elif line in stage_set and "proxy_confirmed=true" in line and "stage=1 " in line:
+   epoch=field(line,"epoch")
+   snapshots.append((epoch,int(field(line,"tick")),ordinal,sums.get(epoch,0.0)))
+ return not conflict and any(s[3]>=120 for s in snapshots),snapshots,sums,len(seen)
 
 def freeplay_slam8():
  # The actual damageable socket is in the standard sparring contact zone.
@@ -398,8 +424,8 @@ def freeplay_slam8():
       ready=next((l for l in reversed(rows("RY08_HELD_READY ")) if "id="+gid+" " in l),None)
       if ready and "ready=true" in ready and tick()-int(re.search(r"tick=(\d+)",ready)[1])<=6:return "ready"
       return None
-     # Retain the earlier verified release delay in half the trials.
-     if trial%2:wait_ticks(9)
+     # Keep original first-route delay comparator; later trials use earliest held-ready.
+     if trial<8 and trial%2:wait_ticks(9)
      status=wait_for(held_status,timeout=2)
      if status=="ready":
       slam_end=len(rows("RY07_POWER_END "));tap("k")
@@ -409,8 +435,10 @@ def freeplay_slam8():
    except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),rows("RY08_POWER_REJECT ")[reject_power_n:][-4:],rows("RY07_GRIP_RELEASE ")[released:],flush=True)
    if len(rows("RY08_GROUND_STAGE "))>stage_n:
     ids={re.search(r"id=(\S+)",l)[1] for l in rows("RY08_SLAM ")[slam_n:]}
-    linked=[l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids and "source=ragdoll" in l]
-    if sum(float(re.search(r"credit_J=([\d.eE+\-]+)",l)[1]) for l in linked)>=120:break
+    credits=rows("RY08_STRUCTURE_CREDIT ")[credit_n:]
+    stages=rows("RY08_GROUND_STAGE ")[stage_n:]
+    sync_log()
+    if ground_stage_audit8(_log_lines,credits,stages,ids)[0]:break
    # Allow real landing/recovery, using legal guard input if attacked.
    hold(["b"],36);wait_ticks(6)
   # Final settle/proxy confirmation is still driven by the live solver.
@@ -419,21 +447,11 @@ def freeplay_slam8():
   contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
   stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]
   contact_any=contact_any or bool(contact)
-  # Evidence-only subtotal: authoritative accepted body/module episodes.
-  subtotals={};seen=set()
-  for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:]:
-   if "module=ground8.socket " not in l or "source=ragdoll" not in l:continue
-   launch=re.search(r"launch=(\S+)",l)[1]
-   if launch not in ids:continue
-   epoch=re.search(r"epoch=(\d+)",l)[1]
-   if launch.split(":")[0]!=epoch:continue
-   identity=(epoch,re.search(r"pair=(\S+)",l)[1],re.search(r"seq=(\d+)",l)[1])
-   if identity in seen:continue
-   seen.add(identity)
-   subtotals[epoch]=subtotals.get(epoch,0.0)+float(re.search(r"credit_J=([\d.eE+\-]+)",l)[1])
-  confirmed=any(subtotals.get(re.search(r"epoch=(\d+)",l)[1],0)>=120 for l in stages if re.search(r"epoch=(\d+)",l))
+  credits=rows("RY08_STRUCTURE_CREDIT ")[credit_n:]
+  sync_log()
+  confirmed,snapshots,subtotals,unique=ground_stage_audit8(_log_lines,credits,stages,ids)
   dent_any=dent_any or bool(contact and stages and confirmed)
-  print("RY08_GROUND_LINKED_SUBTOTAL",trial,subtotals,"unique_episodes",len(seen),"confirmed",confirmed,flush=True)
+  print("RY08_GROUND_LINKED_SUBTOTAL",trial,subtotals,"unique_episodes",unique,"stage_snapshots",snapshots,"confirmed",confirmed,flush=True)
   print("RY08_GROUND_ROUTE",trial,slams,contact,stages,flush=True)
   print("RY08_GROUND_CONSTRAINT_BREAKS",trial,[l for l in rows("RY08_GRIP_BREAK ") if any("id="+gid+" " in l for gid in {re.search(r"id=(\S+)",v)[1] for v in rows("RY07_GRIP_ACQUIRED ")[grip_n:]})],flush=True)
   print("RY08_GROUND_FIRST_STEPS",trial,[l for l in rows("RY08_GRIP_INITIAL ")+rows("RY08_GRIP_FIRST_STEP ") if any("id="+gid+" " in l for gid in {re.search(r"id=(\S+)",v)[1] for v in rows("RY07_GRIP_ACQUIRED ")[grip_n:]})],flush=True)

@@ -1,0 +1,49 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.2",
+  "contract_version": "0.3",
+  "status": "reference-tested",
+  "integration": "pending",
+  "creative_acceptance": "pending",
+  "units": "J, N s, kg, m, m/s, tick, epoch, episode",
+  "provenance": "Internal CI evidence from exact run/job IDs in observed_evidence.json; original project-authored reference",
+  "license": "Intended project commercial redistribution, owner confirms final license",
+  "compatibility": {
+    "sim008": "dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af",
+    "sim008_ground": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+    "gp006_ground": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "art013": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed"
+  },
+  "files": [
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/policy.json",
+      "sha256": "e0f12cdacbc8a4730b66541e239c36f14e614965228305d1251f866e25bf44f6"
+    },
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/observed_evidence.json",
+      "sha256": "daae473c906683cf9e6df8216acbe877f94ee22d2d12ff273c6dbd15b8c44756"
+    },
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/vectors.json",
+      "sha256": "3e5bc6c618fa5c7016338c028a372387b23fb3791c0cc2fd900718111cc98480"
+    },
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/reference.cjs",
+      "sha256": "e99ec32c9973b53e27dc1023b6f02a114b21ad1d8894bde18f8d17b305767a54"
+    },
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/validation.json",
+      "sha256": "cd8272cac7564ff12dca645e9815db1a9e00d6e73ed88512b6061118a1a89925"
+    },
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/validate.cjs",
+      "sha256": "e31a3e501c4bf0445b96dfc99cd32a96a9c639e9c668eb40551aa88cd22145a7"
+    },
+    {
+      "path": "data/simulation/sim008/compatibility-v0.1.2/README.md",
+      "sha256": "a5f15115ffc85202899f69cc45c6492ac7a80acdc18dd444cc69853b2a9d293e"
+    }
+  ],
+  "validation": "34 reference vectors and exact replay; actual runtime HOLD",
+  "limitations": "No runtime or independent QA rerun, no prior thresholds changed."
+}
