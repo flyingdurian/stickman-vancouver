@@ -23,7 +23,7 @@ var chain_fixtures:Dictionary={}
 var fixture_pending:Dictionary={}
 var art8:Dictionary={}
 var sim8:Dictionary={}
-var facade8_origin:=Vector3(-6,0,-10.0)
+var facade8_origin:=Vector3(-6,0,-16.5)
 var facade8_yaw:=PI*.5
 # A real strikeable patch at the ordinary sparring contact zone, not a
 # distant lab target that requires luring an already attacking NPC.
@@ -435,10 +435,13 @@ func step(now:int) -> void:
 		var normal_j:=absf(Vector3(e.impulse).dot(n))
 		if is_structure8:
 			if source.mass<=0 or source.mass>float(sim8.limits.max_mass_kg) or incoming<=0 or incoming>float(sim8.limits.max_closing_mps):
+				print("RY08_STRUCTURE_REJECT module=",e.module," reason=closing_or_mass mass_kg=",mass," closing_mps=",incoming," outgoing_mps=",outgoing," impulse_Ns=",normal_j," launch=",source.get_meta("ry07_launch_id","none")," tick=",tick)
 				continue
 		else:
 			incoming=minf(incoming,float(policy.kinetic.max_normal_speed_mps))
 		if incoming<.5 or normal_j<.05 or normal_j>minf(2.0*mass*incoming,float(sim8.limits.max_impulse_ns if is_structure8 else policy.kinetic.max_normal_impulse_ns))+float(sim8.limits.contact_impulse_tolerance_ns if is_structure8 else policy.kinetic.impulse_tolerance_ns):
+			if is_structure8:
+				print("RY08_STRUCTURE_REJECT module=",e.module," reason=solver_envelope mass_kg=",mass," closing_mps=",incoming," outgoing_mps=",outgoing," impulse_Ns=",normal_j," launch=",source.get_meta("ry07_launch_id","none")," tick=",tick)
 			continue
 		var loss:=maxf(0.0,.5*mass*(incoming*incoming-outgoing*outgoing))
 		var credit:=minf(minf(loss,.5*normal_j*incoming),float(sim8.limits.max_credit_j if is_structure8 else policy.kinetic.max_energy_j))
@@ -453,6 +456,7 @@ func step(now:int) -> void:
 			point=other.global_position
 		print("RY07_ENV_EPISODE epoch=",epoch," tick=",tick," pair=",key," seq=",pair.seq," fragment=",other.get_meta("ry07_fragment")," source=",source.get_meta("ry07_source_kind")," mass_kg=",mass," normal_speed=",incoming," normal_impulse=",normal_j," credit_J=",credit," total_J=",m.energy)
 		if str(m.family) in ["facade8","ground8"]:
+			print("RY08_STRUCTURE_CREDIT module=",e.module," credit_J=",credit," total_J=",m.energy," launch=",source.get_meta("ry07_launch_id","none")," closing_mps=",incoming," outgoing_mps=",outgoing," tick=",tick)
 			structure8_credits+=1
 			var threshold8:Dictionary=sim8.structure.families["yard08.facade_panel" if m.family=="facade8" else "yard08.ground_patch"]
 			if float(m.energy)>=float(threshold8.fractured_j) and m.stage!="fractured":
