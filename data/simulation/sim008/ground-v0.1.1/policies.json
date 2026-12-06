@@ -1,0 +1,108 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.1-ground",
+  "contract_version": "0.3",
+  "scope": "ground-only additive compatibility proposal; lead/GP approval required",
+  "dependencies": {
+    "runtime": "80d0e740a05f18206c50011386e81ae24ee52468",
+    "ci": 47626995098,
+    "job": 146010608059,
+    "lead_comment": 7454506751,
+    "sim008": {
+      "commit": "dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af",
+      "path": "data/simulation/sim008/v0.1.0/policies.json"
+    },
+    "gp006": {
+      "commit": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+      "path": "data/gameplay/combat_v5/rules.json",
+      "reference": "data/gameplay/combat_v5/reference.cjs"
+    },
+    "art013": {
+      "commit": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed",
+      "path": "assets/art/world/destruction/ART-013/v0.4/environment_map.json"
+    }
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "mass": "kg",
+    "impulse": "N s",
+    "work": "J",
+    "length": "m",
+    "velocity": "m/s",
+    "lift": "per mille"
+  },
+  "ground": {
+    "socket": "ground8.socket",
+    "family": "yard08.ground_patch",
+    "material": "concrete_surface",
+    "center_xz_m": [
+      0,
+      0.25
+    ],
+    "footprint_m": [
+      1.4,
+      1.4
+    ],
+    "depths_m": [
+      0,
+      0.065,
+      0.17
+    ],
+    "proxy_tolerance_m": 0.015,
+    "damaged_j": 120,
+    "fractured_j": 420,
+    "protected_substrate": true
+  },
+  "rig": {
+    "observed_mass_kg": 9,
+    "observed_bodies": 6,
+    "observed_body_mass_kg": 1.5,
+    "source": "toybox.gd start_doll six specs; yard07.gd doll_part mass=1.5; CI throw budgets independently log mass_kg=9.0; actual ground release per-body masses not logged, verify each release"
+  },
+  "launch": {
+    "action_ids": [
+      "slam_L",
+      "slam_R"
+    ],
+    "baseline_lift_permille": -550,
+    "proposed_lift_permille": -950,
+    "intensity_permille": 1500,
+    "cooldown_ms": 1800,
+    "damage_base": 28,
+    "stamina_cost": 25,
+    "target_cap": 1,
+    "grip_earliest_ms": 200,
+    "landing_stable_ms": 120,
+    "settled_speed_mps": 1,
+    "legacy_heavy_impulse_ns": 29.546573405388312,
+    "legacy_reference_kg": 9,
+    "limits": {
+      "reference_kg": 50,
+      "min_mass_kg": 8,
+      "max_mass_kg": 180,
+      "strength_min": 70,
+      "strength_max": 135,
+      "speed_cap_mps": 8,
+      "absolute_impulse_cap_Ns": 420,
+      "absolute_energy_cap_J": 900,
+      "aggregate": "engine supplies residual activation-wide impulse/work cap after prior targets; do not reset budget per target",
+      "max_activation_impulse_Ns": 420,
+      "max_activation_work_J": 900,
+      "velocity_semantics": "actual target COM after existing solver transfer, before supplemental impulse; upper bound assumes aligned vector"
+    },
+    "policy": "Only change candidate authored slam direction, not target selection, damage, timing, nominal intensity, physical mass, supplemental scalar or activation budget. World heading remains committed; no socket homing. Require actual paired release and ordinary positioning over reachable footprint; verify clear path and actual contact. The proposal returns diagnostic scalar/energy partition only, no force vector to apply. Lead/Gameplay owns approval and one actual impulse. Do not apply to throw or other powers. Use measured actual rig masses and COM, prior transfers and segment kinetic energy; conservative work debit remains."
+  },
+  "contact": {
+    "min_closing_mps": 0.5,
+    "min_normal_impulse_ns": 0.05,
+    "min_credit_j": 0.05,
+    "max_mass_kg": 5000,
+    "max_closing_mps": 80,
+    "max_impulse_ns": 20000,
+    "max_credit_j": 100000,
+    "impulse_tolerance_ns": 1,
+    "min_separation_ms": 84,
+    "ledger_cap": 2048,
+    "policy": "Audit only, not a second resolver. One credit per actual body/socket contact episode; choose strongest manifold sample as existing solver path. Validate actual per-body mass, signed closing speed, post-contact normal speed, normal impulse and recorded credit. Never substitute 9kg aggregate for 1.5kg segment. Record launch-linked accepted credits separately from unrelated normal freeplay damage. Gate requires >=120J of same-epoch qualifying slam credit plus actual proxy-confirmed stage; no pre-grip, car, unrelated, fixture or synthetic credit. Retain unrelated legitimate damage behavior outside this audit. 420J unchanged. Multiple slams require fresh ordinary action/constraint/activation IDs, actual landing/recovery, reach, clearance, stamina, guard/protection and cooldown. Terminal never regrips; no reset between accumulating slams."
+  }
+}
