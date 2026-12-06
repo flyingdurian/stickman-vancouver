@@ -1,0 +1,148 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.2-ground-repeat",
+  "status": "proposed_advisory_trial_not_runtime",
+  "scope": "repeat-slam execution and observation only; no gameplay rule mutation",
+  "dependencies": {
+    "gp006": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "ground119": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "sim118": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+    "art012": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+    "runtime": "82b4f6476282fce56c04af1a2736ac25974d12cb",
+    "ci": 47674198444,
+    "job": 146160059579,
+    "lead_comment": 7461420815,
+    "sim120": "8de764a708a7eb479b68bd87774bc2d633648832"
+  },
+  "unchanged": {
+    "lift": -950,
+    "intensity": 1500,
+    "hp": 28,
+    "stamina": 25,
+    "target_cap": 1,
+    "cooldown_ms": 1800,
+    "grapple_cost": 18,
+    "grapple_reach_m": 0.75,
+    "grip_dot_min": 0.35,
+    "hold_ms": 900,
+    "earliest_ms": 200,
+    "escape_ms": 240,
+    "extension_ms": 550,
+    "release_ms": 360,
+    "ready_ms": 930,
+    "plant_dwell_ms": 60,
+    "impulse_ns": 420,
+    "work_j": 900,
+    "speed_mps": 8,
+    "thresholds_j": [
+      120,
+      420
+    ],
+    "depths_m": [
+      0.065,
+      0.17
+    ],
+    "mass_kg": 9,
+    "body_mass_kg": 1.5,
+    "bodies": 6,
+    "landing_stable_ms": 120,
+    "settled_speed_mps": 1
+  },
+  "observation": {
+    "tick_hz": 60,
+    "max_age_ticks": 6,
+    "max_pair_skew_ticks": 0,
+    "preferred_gap_m": [
+      0.48,
+      0.7
+    ],
+    "preferred_facing_dot": 0.75,
+    "preferred_target_inset_m": 0.12,
+    "preferred_held_start_slack_ticks": 6,
+    "route_timeout_ticks": 600,
+    "max_grip_attempts_per_target": 8,
+    "walk_burst_ticks": 6,
+    "settle_min_ticks": 4,
+    "guard_burst_ticks": 6,
+    "defense_stamina_min": 8,
+    "evade_stamina": 22,
+    "parry_open_ticks": 60,
+    "stance_distance_m": 0.6,
+    "lure_standoff_m": 0.9,
+    "max_candidate_count": 8,
+    "replan_min_ticks": 24
+  },
+  "geometry": {
+    "runtime_center_xz_m": [
+      -0.25,
+      -0.65
+    ],
+    "size_m": [
+      1.4,
+      1.4
+    ],
+    "use_actual_socket_transform": true,
+    "no_socket_homing": true
+  },
+  "sequence": [
+    "same epoch; actual recovery/landing/guard gates",
+    "move with ordinary controls around capsule, choose reachable stance that leaves target over actual patch; reobserve instead of fixed stance",
+    "release B and movement, settle, verify fresh same-frame player/target readiness, live reach/facing/LOS/posed candidate",
+    "one G press; actual acquisition, no key repeat; wait for actual grapple recovery and same confirmed constraint",
+    "earliest legal K after fresh held-ready and adequate remaining hold/actual authorized rate; no fixed extra delay, no A/D while held",
+    "observe actual release, stable landing, completed blend, original cooldowns; no reset; repeat if target alive and legal",
+    "if target hostile, legal B guard or confirmed timed parry, Q only outside hold with clearance and full recovery; no damage or crit farming; if target escapes/interrupted/whiffs, wait and retry within bounded route",
+    "stop if terminal/player KO/stale epoch/time or attempt cap; do not force third slam"
+  ],
+  "ab": {
+    "control_lift": -550,
+    "candidate_lift": -950,
+    "production_lift": -950,
+    "scope": "separate controlled ordinary-play trials; no runtime toggle delivered",
+    "match": [
+      "initial snapshot and seed",
+      "target/side/gear/strength/attack rate",
+      "actual socket stage/transform",
+      "approach and grip pose",
+      "actual release body masses, positions, velocities, constraint age, heading, prior impulse/work and residual caps",
+      "actual stable segment identities and observed collision proxy extents; body center is diagnostic only"
+    ],
+    "metrics": [
+      "all trials incl whiffs and timeouts",
+      "grip success and age",
+      "release COM and each body center/proxy",
+      "actual per-body contact and accepted separated credit",
+      "landing/recovery/regrip times",
+      "same-epoch linked subtotal at confirmed stage tick",
+      "prior gate outcomes"
+    ],
+    "no_posthoc_angle_selection": true,
+    "match_tolerances": {
+      "position_m": 0.08,
+      "body_velocity_mps": 0.35,
+      "heading_deg": 10,
+      "grip_age_ticks": 3,
+      "prior_impulse_ns": 3,
+      "prior_work_j": 10,
+      "attack_rate_index": 0,
+      "strength_index": 0,
+      "mass_kg": 0.001
+    },
+    "trial_protocol": {
+      "paired_seeds_min": 6,
+      "predeclare_seed_order": true,
+      "alternate_arm_order": true,
+      "retain_unmatched": true,
+      "retain_failures": true,
+      "stage_credit_at_confirmation": true,
+      "do_not_reset_within_trial": true
+    },
+    "stage_cutoff": "strictly earlier tick or authoritative event ordinal before stage within same tick; unknown same-tick order excluded and flagged"
+  },
+  "authority": "advisory only; no hit, force, damage, movement, target transform, readiness override or acceptance output",
+  "notes": [
+    "Stance and matching tolerances are proposed trial preferences, not gameplay or acceptance thresholds.",
+    "Actual CI two unlinked contacts occurred after grip acquisition but before first release; not qualifying slam credit.",
+    "Corrected second release count: 3 of 6 body centers outside actual footprint, not 2 (SIM coordination comment7461586936 initial count incomplete)."
+  ]
+}
