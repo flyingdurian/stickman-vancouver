@@ -62,6 +62,12 @@ var grip_start:=0
 var grip_until:=0
 var grip_id:=""
 var grip_escape_checked:=false
+var swing8_dir:=0.0
+var swing8_travel:=0.0
+var swing8_radial:=Vector3.ZERO
+var swing8_tangent:=Vector3.ZERO
+var swing8_sample_tick:=-999
+var swing8_sample_valid_tick:=-999
 var kinetic_field:Node3D
 var kinetic_lane:=false
 var kinetic_floor_bay:=false
@@ -139,7 +145,9 @@ func install_combat8() -> void:
 	if pack.source_rig.joint_names!=motion_names:
 		push_error("RY08 motion joint order mismatch")
 		return
-	var ids:Array=["high_kick_L","high_kick_R","bob","weave_L","weave_R","sidestep_L","sidestep_R","evade_back","air_land_recover"]
+	var ids:Array=["high_kick_L","high_kick_R","bob","weave_L","weave_R","sidestep_L","sidestep_R","evade_back","air_land_recover","throw_L","throw_R","slam_L","slam_R","swing_L","swing_R"]
+	gp5.powers["slam"]=gp6.powers.slam
+	gp3.actions["slam"]=gp6.actions.slam
 	for action in AIR8_ACTIONS:
 		ids.append(action+"_L")
 		ids.append(action+"_R")
@@ -444,7 +452,7 @@ func build_controls_help() -> void:
 	scroll.add_child(groups)
 	for section in [
 		["MOVE / FIGHT",["W A S D|Move / steer","Shift + move|Sprint","Space|Jump / vehicle brake","J / K / L|Light / heavy / low kick","Shift + L|High kick","Airborne J/K/L|Punch / kick / sprint knee","B|Guard / timed parry","Q / direction + Q|Evade / bob / sidestep","F / R|Combat focus / aim"]],
-		["POWERS / GEAR",["Shift + K (hold)|Charge, release K","U / O|Spin / area burst","G / G / Q|Grab / throw / release","1 / 2 / 3|Standard / blade / pulse","5|Use selected prototype","J / K|Stow and punch","4 / H|Optional / all injury marks","I|Shop"]],
+		["POWERS / GEAR",["Shift + K (hold)|Charge, release K","U / O|Spin / area burst","G / G / Q|Grab / throw / release","Held: A/D / K|Swing / slam","1 / 2 / 3|Standard / blade / pulse","5|Use selected prototype","J / K|Stow and punch","4 / H|Optional / all injury marks","I|Shop"]],
 		["DRIVE / EXPLORE",["E|Interact / enter / exit","W / S / A / D|Accelerate / reverse / steer","Shift / Space|Boost / brake","X|Cycle inspection views","T|Reset arena and prototype","Y|Character look","M|Group sparring","Esc|Quit (guide closed)"]],
 		["OPTIONAL TEST BAYS",["C|Switch crash target / reset","N|Modular wall bay","P / Z|Floor bay / gravity release","6 / 8|Handling bay / rear sled","7 / Z|Debris transfer bay / release","V|Reinforced impact sled","F1|Open / close this guide"]]
 	]:
@@ -688,7 +696,10 @@ func pose(a:Dictionary,dt:float,speed:float) -> void:
 	if not grip_target.is_empty() and attack_elapsed<0:
 		a.facing=grip_heading
 		a.rig.rotation.y=atan2(grip_heading.x,grip_heading.z)
-		sample_clip(a,"grapple_"+grip_side,.27,1.0)
+		if swing8_dir!=0 and clips.has("swing_"+grip_side):
+			sample_clip(a,"swing_"+grip_side,fmod(swing8_travel/TAU,1.0)*1.2,1.0)
+		else:
+			sample_clip(a,"grapple_"+grip_side,.27,1.0)
 		return
 	if charge_tick>=0 and attack_elapsed<0:
 		sample_clip(a,"charge_prepare_R",minf(.35,float(tick-charge_tick)/60.0),1.0)
@@ -707,7 +718,7 @@ func can_power() -> bool:
 func queue_power(kind:String) -> void:
 	if kind in ["blade_arc","pulse_cast"] and (prototype_mode!=kind or limb_level(actors[0],"arm_R")>=3 or not is_instance_valid(prototype_visual)):
 		return
-	if (kind=="throw" and grip_target.is_empty()) or (kind!="throw" and not grip_target.is_empty()):
+	if (kind in ["throw","slam"] and grip_target.is_empty()) or (not kind in ["throw","slam"] and not grip_target.is_empty()):
 		return
 	if not can_power() or tick<int(power_ready.get(kind,0)) or player_stamina<float(gp5.powers[kind].cost):
 		notify("Power unavailable • recover first")
@@ -811,7 +822,10 @@ func _unhandled_key_input(e:InputEvent) -> void:
 		if e.keycode==KEY_G:
 			if not grip_target.is_empty():
 				if tick-grip_start>=ceili(float(gp5.grapple.throw_earliest_ms)*.06):
-					queue_power("throw")
+					if swing8_dir!=0 and not swing8_release_ready():
+						notify("Keep swinging • measured release not ready")
+					else:
+						queue_power("throw")
 				else:
 					notify("Hold briefly before throwing")
 			else:
@@ -820,6 +834,10 @@ func _unhandled_key_input(e:InputEvent) -> void:
 		if not grip_target.is_empty():
 			if e.keycode==KEY_Q:
 				release_grip("player_release")
+				return
+			if e.keycode==KEY_K and gp5.powers.has("slam"):
+				if tick-grip_start>=ceili(float(gp5.grapple.throw_earliest_ms)*.06):
+					queue_power("slam")
 				return
 			if e.keycode in [KEY_E,KEY_I,KEY_J,KEY_K,KEY_L,KEY_U,KEY_O,KEY_B]:
 				return
@@ -901,12 +919,12 @@ func attack_step(dt:float) -> void:
 		var rule:Dictionary=gp5.powers[kind]
 		if player_stamina<float(rule.cost):
 			return
-		if kind=="throw" and grip_target.is_empty():
+		if kind in ["throw","slam"] and grip_target.is_empty():
 			return
 		var limb:="leg_" if kind in ["jump_kick","flying_knee"] else "arm_"
 		if kind in AIR8_ACTIONS and (not air8_valid() or takeoff8_spent):
 			return
-		active_side="R" if kind in ["blade_arc","pulse_cast"] else (grip_side if kind=="throw" else ("R" if limb_level(actors[0],limb+"R")<3 else "L"))
+		active_side="R" if kind in ["blade_arc","pulse_cast"] else (grip_side if kind in ["throw","slam"] else ("R" if limb_level(actors[0],limb+"R")<3 else "L"))
 		if limb_level(actors[0],limb+active_side)>=3:
 			return
 		active_clip=kind+"_"+active_side
@@ -914,7 +932,7 @@ func attack_step(dt:float) -> void:
 			push_error("RY07 missing power clip "+active_clip)
 			return
 		player_stamina-=float(rule.cost)
-		if kind=="throw":
+		if kind in ["throw","slam"]:
 			grip_until+=ceili(float(gp5.grapple.throw_window_extension_ms)*.06)
 		power_active=kind
 		power_targets.clear()
@@ -928,7 +946,7 @@ func attack_step(dt:float) -> void:
 			print("RY08_AIR_COMMIT kind=",kind," takeoff=",takeoff8_tick," tick=",tick," height=",player.global_position.y-takeoff8_height," speed=",takeoff8_speed," sprint=",takeoff8_sprint)
 		grounded_action=false
 		high_active=false
-		commit_heading=grip_heading if kind=="throw" else planar(Vector3(actors[0].facing)).normalized()
+		commit_heading=grip_heading if kind in ["throw","slam"] else planar(Vector3(actors[0].facing)).normalized()
 		root_applied=Vector3.ZERO
 		support_anchors.clear()
 		combo_hits.clear()
@@ -959,8 +977,8 @@ func attack_step(dt:float) -> void:
 			for n in range(7):
 				if acquire_grip(previous_tip.lerp(tip,float(n)/6.0)):
 					break
-		elif power_active=="throw":
-			if phase>=float(clip.markers_s.get("throw_release",.34)) and not grip_target.is_empty():
+		elif power_active in ["throw","slam"]:
+			if phase>=float(clip.markers_s.get("release_intent",clip.markers_s.get("throw_release",.34))) and not grip_target.is_empty():
 				commit_throw(tip)
 		elif power_active=="blade_arc":
 			var sk:Skeleton3D=actors[0].sk
@@ -1054,7 +1072,7 @@ func cast_prototype_pulse(origin:Vector3) -> void:
 	print("RY07_PULSE_CAST tick=",tick," serial=",attack_count," distance=",origin.distance_to(point)," hits=",power_targets.size())
 
 func finish_power(interrupted:bool) -> void:
-	if interrupted or power_active=="throw":
+	if interrupted or power_active in ["throw","slam"]:
 		release_grip("interrupted" if interrupted else "throw_end")
 	print("RY07_POWER_END kind=",power_active," targets=",power_targets.size()," interrupted=",interrupted," tick=",tick)
 	power_active=""
@@ -1137,12 +1155,18 @@ func acquire_grip(tip:Vector3) -> bool:
 		grip_until=tick+ceili(float(gp5.grapple.hold_ms)*.06)
 		grip_id=str(combat_epoch)+":"+str(attack_count)+":"+str(a.id)
 		grip_escape_checked=false
+		swing8_dir=0.0
+		swing8_travel=0.0
+		swing8_radial=Vector3.ZERO
+		swing8_tangent=Vector3.ZERO
+		swing8_sample_tick=-999
+		swing8_sample_valid_tick=-999
 		a.down=2.0
 		a.aggressive=true
 		a.expiry=float(archetypes[a.id].retaliation_ms)/1000
 		release_npc_slot(a)
 		power_targets[a.id]=true
-		notify("GRAB • G throw / Q release")
+		notify("GRAB • A/D swing / G throw / K slam / Q release")
 		print("RY07_GRIP_ACQUIRED id=",grip_id," target=",a.id," hp=",a.hp," tick=",tick," joint=",grip_joint.get_instance_id()," body=",grip_body.get_instance_id()," distance=",delta.length())
 		return true
 	return false
@@ -1168,6 +1192,54 @@ func release_grip(reason:String) -> void:
 	grip_anchor=null
 	grip_body=null
 	grip_id=""
+	swing8_dir=0.0
+	swing8_travel=0.0
+	swing8_sample_valid_tick=-999
+
+func swing8_release_ready() -> bool:
+	return swing8_travel>=float(gp6.swing.min_release_travel_mrad)/1000.0 and tick-swing8_sample_valid_tick<=ceili(float(gp6.swing.release_sample_max_age_ms)*.06) and swing8_tangent.length()>.9
+
+func update_swing8(dt:float) -> bool:
+	if gp6.is_empty():
+		return false
+	var rule:Dictionary=gp6.swing
+	var input_dir:=float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D))
+	var radial:=planar(grip_body.to_global(grip_local)-player.global_position)
+	var radius:=radial.length()
+	if swing8_dir==0 and power_active.is_empty() and absf(input_dir)>.5 and tick-grip_start>=ceili(float(rule.start_ms)*.06) and player_stamina>=float(rule.cost) and radius>=float(rule.min_radius_mm)/1000.0 and radius<=float(rule.max_radius_mm)/1000.0:
+		swing8_dir=input_dir
+		swing8_radial=radial.normalized()
+		swing8_sample_tick=tick
+		grip_until=grip_start+ceili(float(rule.hold_max_ms)*.06)
+		player_stamina-=float(rule.cost)
+		print("RY08_SWING_BEGIN id=",grip_id," direction=",swing8_dir," tick=",tick)
+	if swing8_dir==0:
+		return false
+	# Observe actual constrained body travel, not commanded anchor travel.
+	if tick-swing8_sample_tick>=2:
+		var elapsed:=float(tick-swing8_sample_tick)/60.0
+		if radius>=float(rule.min_radius_mm)/1000.0 and radius<=float(rule.max_radius_mm)/1000.0:
+			var current:=radial.normalized()
+			var angle:=atan2(swing8_radial.cross(current).y,swing8_radial.dot(current))*swing8_dir
+			var tangent:=Vector3.UP.cross(current)*swing8_dir
+			if angle>0 and angle/elapsed<=float(rule.max_rate_mrad_s)/1000.0 and swing8_travel+angle<=float(rule.max_travel_mrad)/1000.0 and (swing8_tangent.is_zero_approx() or swing8_tangent.dot(tangent)>=cos(deg_to_rad(float(rule.max_release_tangent_change_deg)))):
+				swing8_travel+=angle
+				swing8_tangent=tangent
+				swing8_sample_valid_tick=tick
+				print("RY08_SWING_SAMPLE id=",grip_id," tick=",tick," travel_rad=",swing8_travel," radius_m=",radius," rate=",angle/elapsed)
+			swing8_radial=current
+		else:
+			swing8_sample_valid_tick=-999
+		swing8_sample_tick=tick
+	if power_active=="slam":
+		return false
+	if (input_dir==swing8_dir or power_active=="throw") and swing8_travel<float(rule.max_travel_mrad)/1000.0:
+		var offset:=grip_anchor.global_position-player.global_position
+		var next:=player.global_position+offset.rotated(Vector3.UP,swing8_dir*3.0*dt)
+		var ray:=PhysicsRayQueryParameters3D.create(grip_anchor.global_position,next,1,[player.get_rid()])
+		if get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+			grip_anchor.global_position=next
+	return true
 
 func update_grip(dt:float) -> void:
 	if grip_target.is_empty():
@@ -1186,7 +1258,8 @@ func update_grip(dt:float) -> void:
 			grip_target.npc_stamina-=float(gp5.grapple.escape_cost)
 			release_grip("npc_escape")
 			return
-	if power_active=="throw":
+	var swinging:=update_swing8(dt)
+	if power_active in ["throw","slam"] and not swinging:
 		var desired:=authored_contact_tip(actors[0],active_clip)
 		var next:=grip_anchor.global_position.move_toward(desired,dt*2.0)
 		if clear_strike(actors[0],grip_target,next):
@@ -1200,13 +1273,20 @@ func commit_throw(tip:Vector3) -> void:
 	var a:Dictionary=grip_target
 	var id:=grip_id
 	var target:String=a.id
-	var rule:Dictionary=gp5.powers.throw
+	var action:=power_active
+	var rule:Dictionary=gp5.powers[action]
+	var direction:=grip_heading
+	if action=="throw" and swing8_dir!=0:
+		if not swing8_release_ready():
+			release_grip("unconfirmed_swing_release")
+			return
+		direction=swing8_tangent
 	var profile:Dictionary=combat_rules.profiles.get(a.id,combat_rules.profiles.neutral)
 	var affinity:=int(profile.affinity.get("heavy",1000))
 	var crit:bool=critical_roll(a.id)<int(rule.critical_bp) and not ("heavy" in profile.immune)
 	var raw:=float(rule.hp)*float(stats.strength)/100*limb_power(actors[0],"arm_"+active_side)*float(affinity)/1000*(1.5 if crit else 1.0)
 	var actual:=0 if "heavy" in profile.immune else mini(int(a.hp),clampi(roundi(raw),int(combat_rules.damage.min_positive),int(combat_rules.damage.max_per_hit)))
-	release_grip("throw")
+	release_grip(action)
 	power_targets[target]=true
 	if actual<=0:
 		return
@@ -1221,13 +1301,9 @@ func commit_throw(tip:Vector3) -> void:
 	a.injury_points=points
 	# Existing ragdoll has no initial launch budget: acquisition zeroed it.
 	# Apply one capped impulse, exactly once after the constraint is released.
-	var budget:=minf(48.0,Vector2(4.5,2.0).length()*float(a.dolls.size())*float(rule.launch)/1000.0)
 	var lift:=float(rule.lift)/1000.0
-	var per_body:Vector3=(grip_heading*sqrt(1-lift*lift)+Vector3.UP*lift)*budget/float(a.dolls.size())
-	for body in a.dolls:
-		if is_instance_valid(body):
-			body.set_meta("ry07_launch_id",id)
-			body.apply_central_impulse(per_body)
+	var vector:=direction*sqrt(1-lift*lift)+Vector3.UP*lift
+	var budget:=launch8_grip(a,vector,float(rule.launch)/1000.0,id)
 	play_kinetic("throw_release")
 	play_kinetic("launch_rise")
 	combat_audio("critical" if crit else "hit",false,false,false,crit,affinity,actual)
@@ -1236,9 +1312,59 @@ func commit_throw(tip:Vector3) -> void:
 	last_hit_positive=true
 	hit_count+=1
 	hit_serial+=1
-	notify("THROW • -%d HP" % actual)
-	print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
-	print("RY07_POWER_CONTACT action=throw serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
+	notify(action.to_upper()+" • -%d HP" % actual)
+	if action=="throw":
+		print("RY07_THROW id=",id," target=",target," damage=",actual," hp=",a.hp," impulse_Ns=",budget," tick=",tick)
+	else:
+		print("RY08_SLAM id=",id," target=",target," damage=",actual," impulse_Ns=",budget," tick=",tick)
+	print("RY07_POWER_CONTACT action=",action," serial=",attack_count," target=",target," count=1 damage=",actual," tick=",tick," epoch=",combat_epoch)
+
+func launch8_grip(a:Dictionary,direction:Vector3,intensity:float,id:String) -> float:
+	var mass:=0.0
+	var momentum:=Vector3.ZERO
+	for b in a.dolls:
+		if is_instance_valid(b):
+			mass+=float(b.mass)
+			momentum+=b.linear_velocity*float(b.mass)
+	if mass<=0:
+		return 0.0
+	var policy:Dictionary=sim8.launch
+	var velocity:=momentum/mass
+	var strength:=clampf(float(stats.strength)*10.0,float(policy.strength_min_permille),float(policy.strength_max_permille))/1000.0
+	var nominal:=Vector2(4.5,2.0).length()*float(a.dolls.size())*intensity
+	var cap:=minf(float(policy.absolute_impulse_cap_ns),nominal*strength*sqrt(clampf(mass,float(policy.mass_min_kg),float(policy.mass_max_kg))/float(policy.nominal_mass_kg)))
+	var used:=momentum.length()
+	var work_left:=maxf(0.0,float(policy.absolute_work_cap_j)-.5*mass*velocity.length_squared())
+	# Conservative aligned-velocity bound; never add force above speed/work limits.
+	var budget:=maxf(0.0,minf(cap-used,minf(mass*maxf(0.0,float(policy.speed_cap_mps)-velocity.length()),mass*(sqrt(velocity.length_squared()+2.0*work_left/mass)-velocity.length()))))
+	for b in a.dolls:
+		if is_instance_valid(b):
+			b.set_meta("ry07_launch_id",id)
+			b.apply_central_impulse(direction.normalized()*budget*float(b.mass)/mass)
+	a.ry08_landing_required=true
+	a.ry08_ground_ticks=0
+	print("RY08_LAUNCH_BUDGET id=",id," mass_kg=",mass," impulse_Ns=",budget," existing_Ns=",used," cap_Ns=",cap," work_left_J=",work_left)
+	return budget
+
+func landed8(a:Dictionary) -> bool:
+	if not bool(a.get("ry08_landing_required",false)):
+		return true
+	var support:=false
+	var settled:=true
+	for b in a.dolls:
+		if not is_instance_valid(b):
+			continue
+		if b.linear_velocity.length()>1.0:
+			settled=false
+		for other in b.get_colliding_bodies():
+			if is_instance_valid(other) and other.has_meta("ground"):
+				support=true
+	a.ry08_ground_ticks=int(a.get("ry08_ground_ticks",0))+1 if support and settled else 0
+	if int(a.ry08_ground_ticks)>=ceili(float(sim8.launch.landing_stable_ms)*.06):
+		a.ry08_landing_required=false
+		print("RY08_TARGET_LAND target=",a.id," tick=",tick," stable=true")
+		return true
+	return false
 
 # Explicit optional test instrument: place a visible frozen ram next to a
 # parked sedan, then release it with a second key press. It acts on its own
@@ -1612,6 +1738,8 @@ func step_core(dt: float) -> void:
 		if a.down > 0:
 			sync_doll(a)
 			a.down = maxf(0,float(a.down)-dt)
+			if not a.terminal and not landed8(a):
+				a.down=maxf(float(a.down),.05)
 			if a.down <= 0 and not a.terminal:
 				recover(a)
 			if a.terminal:
