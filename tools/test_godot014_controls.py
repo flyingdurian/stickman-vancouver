@@ -120,78 +120,91 @@ def world_drive(button,x,z,max_ticks,done=None,limit=0):
   for k in held:key("keyup",k)
  return bool(done and done())
 
-def reverse_turn8():
- start=tick();held=set()
- try:
-  while tick()-start<520:
-   q=drive_row()
-   if ang(q["yaw"],math.pi)<.27 and q["pos"][0]<-4:return True
-   if any("failed=true" in l for l in rows("RY06_FORCE ")[-2:]):return False
-   want={"d"}|({"s"} if abs(q["speed"])<5.4 else set())
-   for k in held-want:key("keyup",k)
-   for k in want-held:key("keydown",k)
-   held=want;wait_ticks(6)
- finally:
-  for k in held:key("keyup",k)
- return False
-
 def freeplay_facade8():
- # Default yard, no N/P/Z/8 fixtures or injected transform/impulse.
- for attempt in range(2):
+ # Reach the real mounted panels from ordinary free driving. A partial turn
+ # is not an impact; track actual release and keep a single epoch per trial.
+ for attempt in range(3):
   reset();enter()
-  n=len(rows("RY08_FACADE_RELEASE "))
-  turned=reverse_turn8();hold(["space"],35)
-  print("RY08_FACADE_ROUTE",attempt,turned,drive_row(),flush=True)
-  if turned:
-   world_drive("w",-6,-12.5,260,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
-   wait_ticks(45);shot("freeplay_facade")
-   if len(rows("RY08_FACADE_RELEASE "))>n:return True
+  n=len(rows("RY08_FACADE_RELEASE "));episode_n=len(rows("RY07_ENV_EPISODE "))
+  if attempt==0:
+   world_drive("s",-2.5,-9.0,260,limit=4.5)
+   hold(["space"],24)
+   button="s"
+  else:
+   world_drive("w",7,-1.5,130,limit=4)
+   world_drive("w",0,-1.0,250,limit=3.5)
+   world_drive("w",-6,-5.0,250,limit=4)
+   hold(["space"],24)
+   button="w"
+  print("RY08_FACADE_APPROACH",attempt,drive_row(),flush=True)
+  for strike in range(3):
+   world_drive(button,-6,-12.5,280,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
+   wait_ticks(30)
+   if len(rows("RY08_FACADE_RELEASE "))>n:
+    shot("freeplay_facade");return True
+   print("RY08_FACADE_ROUTE",attempt,strike,drive_row(),[l for l in rows("RY07_ENV_EPISODE ")[episode_n:] if "facade_f" in l],flush=True)
+   if drive_row()["hp"]<=0:break
+   # Back off to a physically separated approach before another impact.
+   opposite="w" if button=="s" else "s"
+   world_drive(opposite,-6,-7.0,160,limit=4)
+   hold(["space"],24)
  return False
 
 def freeplay_sheet8():
  passed=set()
- for x in [5.3,3.8,4.5]:
-  reset();enter()
-  world_drive("w",7,-.5,210);hold(["space"],35)
-  before=len(rows("RY08_SHEET_PASS "))
-  world_drive("s",x,-12.65,360,lambda:len(rows("RY08_SHEET_PASS "))>before)
-  wait_ticks(30)
-  observed=rows("RY08_SHEET_PASS ")[before:]
-  passed.update(re.search(r"family=(\S+)",l)[1] for l in observed)
-  print("RY08_SHEET_ROUTE",x,drive_row(),rows("RY08_SHEET_CONTACT ")[-6:],observed,flush=True)
-  shot("freeplay_sheet_"+str(x))
-  if passed=={"sheet_cardboard","sheet_plastic"}:break
+ for family,x in (("sheet_cardboard",3.8),("sheet_plastic",5.3)):
+  for offset in (0,-.25,.25):
+   reset();enter()
+   target=x+offset
+   world_drive("w",7,1.0,230,limit=5);hold(["space"],24)
+   # Align the chassis before the sheet, not diagonally across the wheels.
+   world_drive("s",target,-5.4,250,limit=3.5);hold(["space"],24)
+   before=len(rows("RY08_SHEET_PASS "));contact_n=len(rows("RY08_SHEET_CONTACT "))
+   world_drive("s",target,-13.0,330,lambda:any("family="+family+" " in l for l in rows("RY08_SHEET_PASS ")[before:]))
+   wait_ticks(30)
+   observed=rows("RY08_SHEET_PASS ")[before:]
+   passed.update(re.search(r"family=(\S+)",l)[1] for l in observed)
+   print("RY08_SHEET_ROUTE",family,target,drive_row(),rows("RY08_SHEET_CONTACT ")[contact_n:],observed,flush=True)
+   shot("freeplay_sheet_"+family+"_"+str(offset))
+   if family in passed:break
  return passed
 
 def freeplay_slam8():
- engage()
- tap("j");wait_ticks(32)
- for _ in range(25):
-  p=walk_row()
-  if p[2]<=-6.0:break
-  hold(["s"],8);wait_ticks(4)
-  q=actor_row("toybox.brace")
-  if q and dist(p,q[0])>2.8:wait_ticks(12)
- n=len(rows("RY08_SLAM "));contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "))
- for attempt in range(5):
-  if player_hp_now()<=0:break
-  q=actor_row("toybox.brace")
-  if not q or q[1]<=0:break
-  if not approach_actor("toybox.brace",.8):continue
-  p=walk_row();q=actor_row("toybox.brace")
-  if q:
-   dx=q[0][0]-p[0];dz=q[0][2]-p[2]
-   hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],2);wait_ticks(9)
-  end=len(rows("RY07_POWER_END "));tap("g")
-  try:
-   done=wait_for(lambda:next((l for l in rows("RY07_POWER_END ")[end:] if "kind=grapple " in l),None),timeout=5)
-   if "targets=1" in done:wait_ticks(9);tap("k");wait_ticks(125)
-  except RuntimeError as e:print("RY08_GROUND_ROUTE_GRIP",attempt,str(e),flush=True)
-  if len(rows("RY08_GROUND_STAGE "))>stage_n:break
-  wait_ticks(40)
- slams=rows("RY08_SLAM ")[n:];ids={re.search(r"id=(\S+)",l)[1] for l in slams}
- contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
- stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]
+ # Lure Brace over the real patch at (0,-5.35), then use an ordinary
+ # parry opening to acquire the grab rather than chasing during a windup.
+ contact_n=len(rows("RY07_KINETIC_CONTACT "));stage_n=len(rows("RY08_GROUND_STAGE "));slam_n=len(rows("RY08_SLAM "))
+ for trial in range(3):
+  engage();tap("j");wait_ticks(30)
+  for _ in range(35):
+   pos=walk_row()
+   if pos[2]<=-6.0-trial*.15:break
+   hold(["s"],6);wait_ticks(4)
+  start=tick()
+  for attempt in range(7):
+   if tick()-start>1050 or player_hp_now()<=0:break
+   q=actor_row("toybox.brace");pos=walk_row()
+   if not q or q[1]<=0:break
+   gap=dist(pos,q[0]);patch=math.hypot(q[0][0],q[0][2]+5.35)
+   print("RY08_GROUND_POSITION",trial,attempt,pos,q,"gap",round(gap,2),"patch",round(patch,2),"hp",player_hp_now(),flush=True)
+   if gap>1.05:
+    wait_ticks(30);continue
+   # Face the approaching target via combat focus and a short normal step.
+   dx,dz=q[0][0]-pos[0],q[0][2]-pos[2]
+   hold(["a" if dx>0 else "d"] if abs(dx)>abs(dz) else ["w" if dz>0 else "s"],2)
+   wait_ticks(8)
+   boss_parry("toybox.brace")
+   end=len(rows("RY07_POWER_END "));tap("g")
+   try:
+    done=wait_power_end("grapple",end)
+    if "targets=1" in done:
+     wait_ticks(9);tap("k");wait_ticks(125)
+   except RuntimeError as exc:print("RY08_GROUND_ROUTE_GRIP",trial,attempt,str(exc),flush=True)
+   if len(rows("RY08_GROUND_STAGE "))>stage_n:break
+   wait_ticks(24)
+  slams=rows("RY08_SLAM ")[slam_n:];ids={re.search(r"id=(\S+)",l)[1] for l in slams}
+  contact=[l for l in rows("RY07_KINETIC_CONTACT ")[contact_n:] if "target=ground8.socket " in l and re.search(r"launch=(\S+)",l)[1] in ids]
+  stages=[l for l in rows("RY08_GROUND_STAGE ")[stage_n:] if "proxy_confirmed=true" in l]
+  if contact and stages:break
  print("RY08_GROUND_ROUTE",slams,contact,stages,flush=True);shot("freeplay_slam")
  return bool(contact),bool(stages)
 
