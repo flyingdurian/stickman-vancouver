@@ -146,7 +146,7 @@ def world_drive(button,x,z,max_ticks,done=None,limit=0):
   for k in held:key("keyup",k)
  return bool(done and done())
 
-def freeplay_facade8():
+def freeplay_facade8(require_retreat=False,variant=0):
  # The visible facade faces the open westbound reverse lane. Turn in the
  # open area before the rear barrier, using physical steering only.
  for attempt in range(8):
@@ -154,6 +154,8 @@ def freeplay_facade8():
   n=len(rows("RY08_FACADE_RELEASE "));episode_n=len(rows("RY07_ENV_EPISODE "));credit_n=len(rows("RY08_STRUCTURE_CREDIT "));reject_n=len(rows("RY08_STRUCTURE_REJECT "))
   # Extra starting alignments only; preserve the four original routes.
   turn_z=(-2.5,-1.85,-1.20,-.55,-2.15,-1.50,-.85,.10)[attempt]
+  # Persistence-only retry variants; original primary facade route is unchanged.
+  if require_retreat:turn_z+=(-.20,.20,0)[variant%3]
   world_drive("w",7,turn_z,120,limit=4.5)
   hold(["space"],24)
   start=tick()
@@ -169,7 +171,20 @@ def freeplay_facade8():
    world_drive("s",-6,target_z,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
    wait_ticks(30)
    if len(rows("RY08_FACADE_RELEASE "))>n:
-    shot("freeplay_facade");return True
+    shot("freeplay_facade")
+    if not require_retreat:return True
+    # Preserve the exact fresh fracture; require actual ordinary retreat.
+    print("RY08_FACADE_RETREAT_START",variant,attempt,drive_row(),rows("RY08_FACADE_RELEASE ")[n:],flush=True)
+    if drive_row()["hp"]<=0:break
+    q=drive_row()
+    world_drive("w",3.5,q["pos"][2],300,limit=4)
+    hold(["space"],35)
+    q=drive_row()
+    if q["hp"]>0 and math.hypot(q["pos"][0]+6,q["pos"][2]+16.5)>=7:
+     print("RY08_FACADE_RETREAT_CLEAR",variant,attempt,q,flush=True)
+     return True
+    print("RY08_FACADE_RETREAT_BLOCKED",variant,attempt,q,flush=True)
+    break
    print("RY08_FACADE_ROUTE",attempt,strike,drive_row(),[l for l in rows("RY07_ENV_EPISODE ")[episode_n:] if "facade_f" in l], [l for l in rows("RY08_STRUCTURE_CREDIT ")[credit_n:] if "module=facade" in l], [l for l in rows("RY08_STRUCTURE_REJECT ")[reject_n:] if "module=facade" in l][-8:],flush=True)
    if drive_row()["hp"]<=0:break
    world_drive("w",0,-16.5,160,limit=4)
@@ -959,15 +974,16 @@ def ground_sector_roundtrip8():
  print("RY08_GROUND_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
 
-def facade_sector_roundtrip8():
+def facade_sector_trial8(require_retreat=False,variant=0):
  # Separate ordinary vehicle fracture trial; it cannot replace character
  # facade proof. Require preservation of already-released pieces.
- if not freeplay_facade8():
-  # Same real fracture gate, independent fresh route series, never a
-  # simulated fracture or reuse of previous epoch's release.
-  if not freeplay_facade8():return False
+ if not freeplay_facade8(require_retreat,variant):
+  # Preserve the original independent retry. Retreat variants already
+  # exhaust their eight bounded approaches, so do not double each arm.
+  if require_retreat or not freeplay_facade8():return False
  un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));release=len(rows("RY08_FACADE_RELEASE "));dn=len(rows("RY08_SECTOR_DEFER "))
- if drive_row()["hp"]>0:
+ print("RY08_FACADE_SECTOR_CAR",require_retreat,variant,drive_row(),flush=True)
+ if not require_retreat and drive_row()["hp"]>0:
   world_drive("w",4,-8,360)
  hold(["space"],40)
  before=len(rows("FEEL_EXIT "));tap("e")
@@ -986,6 +1002,14 @@ def facade_sector_roundtrip8():
  wait_ticks(90)
  print("RY08_FACADE_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("facade",un,rel) and len(rows("RY08_FACADE_RELEASE "))==release
+
+def facade_sector_roundtrip8():
+ # Original test first. Additional independent real fracture+retreat
+ # arms only when necessary; neither contact nor clearance is waived.
+ if facade_sector_trial8():return True
+ for variant in range(3):
+  if facade_sector_trial8(True,variant):return True
+ return False
 
 def engage():
  reset()

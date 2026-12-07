@@ -129,6 +129,16 @@ func sector8_can_unload(key:String) -> bool:
 	for pair in episodes:
 		for id in ids:
 			if str(pair).ends_with(":"+str(id)) and is_instance_id_valid(int(str(pair).get_slice(":",0))) and (not episodes[pair].touching.is_empty() or tick-int(episodes[pair].left)<5):
+				# Read-only diagnostic: distinguish a stranded contacting sedan
+				# from an historical ledger entry. Do not clear/rearm contacts.
+				if key=="facade" and bool(host.get("trace_mode")) and tick-int(sector8_last_reason.get(key,-999))>=120:
+					var source_body:=instance_from_id(int(str(pair).get_slice(":",0))) as RigidBody3D
+					if is_instance_valid(source_body) and source_body.is_inside_tree():
+						var actual:Array=[]
+						for other in source_body.get_colliding_bodies():
+							if is_instance_valid(other):
+								actual.append(other.get_instance_id())
+						print("RY08_SECTOR_CONTACT_DETAIL key=",key," pair=",pair," source=",source_body.get_meta("ry07_source_kind","unknown")," pos=",source_body.global_position," velocity=",source_body.linear_velocity," observed_ids=",actual," ledger_ids=",episodes[pair].touching.keys()," car_pos=",host.car.global_position," tick=",tick," epoch=",epoch)
 				return sector8_block(key,"live_episode:"+str(pair))
 	for node in sector8_nodes[key]:
 		if node is RigidBody3D and not node.freeze:
