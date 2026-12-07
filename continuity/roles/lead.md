@@ -1,5 +1,5 @@
 # Lead Developer — live checkpoint (2026-12-07 PST)
-**Active:** ENGINE-015 #104 / draft #110, work/engine-015-rainline-08 HEAD f1392cb2c959360d66687bed69611dbcc7fdfe24. CI47860751887 in progress, no export.
+**Active:** ENGINE-015 #104 / draft #110, work/engine-015-rainline-08 HEAD f1392cb2c959360d66687bed69611dbcc7fdfe24. CI47860751887 job146773891095 still in progress on repeated verification; available log ends during import (16:01:17 UTC), no primary result or new manifold rows. No export.
 
 **Specialists:** ART012 #111 @86dd3d1e, ART013 #114 @c525fd3b, GP006 #113 @31a781ad, SIM008 #115 @dc40cfa9, AUDIO008 #112 @b44966b2 staged 28347ed9; audio246 hashes/71 PCM pairs. ART013 #117 @c42a49d7 e65918a5. SIM118 @1df65e48/GP119 @785e65a8 e4cf622b GP51/SIM41 pass. SIM120 @8de764a7/GP121 @39627d09 ef57c476 62/34 pass. SIM122 @c961901393a5875de30c88e5f83c9235a80d91a9/GP123 @769dfc1fbea75f3acc978799eb51e2ee4da0ceba exact16 blobs admitted d2422a55, integrated Node69/66 and hashes PASS CI47743336597. PRs open, no self merge.
 
@@ -8,6 +8,8 @@
 **Specialist reviews:** ART #108 comment7486802385 / SIM #106 comment7486788547 independently confirmed exact v0.4 geometry, zero seam gap, .02m row gap, 11kg each, actual persistent contact; SIM28/28 analytical checks. No compatible new correction or PR. No geometry admission. Positive initial seam cannot guarantee eventual separation; exact original union/volume constrains changes. Effective Jolt margin and counterpart child identity not yet measured.
 
 **This activation:** f1392cb2 only native/toybox/yard07_kinetics.gd read-only trace: stable fragment/counterpart instance IDs/RIDs/mounted flags, shapes/configured resource margins, transforms, angular/linear velocity, cluster, available direct-state raw manifold points/normals/shape indices/impulses, release details. Empty sleeping direct state is not separation proof. No changes to physics, gate, ledger, or tests. Unvalidated.
+
+**2026-12-07 08:18 PST review:** no new engine commit: pending solver evidence is a genuine dependency, do not guess contact identity or change guards. Reanalyzed completed CI47852601221 mixed vehicle pre-damage: 28 logged strikes, 26 zero accepted parent energy, 11 terminal HP0; maximum 25.917843J in arm6 strike1 HP5, far below mixed entry criteria 440/488.27J. No mixed arm advanced to linked throw. Distinct approach/energy repeatability issue, not proof of geometry impossibility. Original intact arms retained. No specialist activation or duplicate CI.
 
 **Next:** verify CI47860751887, inspect contact identity/manifold and release detail; require genuine separation and same-epoch physical transaction, no bypass. Decide compatible correction from measured data; no further specialist assignments until evidence. Storefront additive scope proposal #104 comment7471457114 still unapproved; retain 500J masonry, all existing gates. Atomic internal-contact cache alternative only if separately reviewed/approved, not substituted. QA/export HOLD; matched angle A/B outstanding. Session cache only.
 
