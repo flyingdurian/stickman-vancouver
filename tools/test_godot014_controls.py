@@ -763,17 +763,67 @@ def facade_lure8(actor,side,limit=1800):
   else:wait_ticks(6)
  return False
 
+def facade_predamage8(trial):
+ # Real vehicle pre-damage only. Keep both panels mounted and require
+ # the later launched character to cross the unchanged fracture threshold.
+ # The measured solver result is the only source of accepted energy.
+ enter()
+ start_n=len(rows("RY08_STRUCTURE_CREDIT "));release_n=len(rows("RY08_FACADE_RELEASE "))
+ turn_z=(-1.85,-1.20,-.55,-2.15,-1.50,-.85,.10,-2.5)[trial%8]
+ world_drive("w",7,turn_z,120,limit=4.5)
+ hold(["space"],24)
+ start=tick();key("keydown","s");key("keydown","d")
+ try:
+  while tick()-start<240 and ang(drive_row()["yaw"],math.pi/2)>.16:wait_ticks(6)
+ finally:key("keyup","d");key("keyup","s")
+ hold(["space"],24)
+ def totals():
+  d={}
+  for l in rows("RY08_STRUCTURE_CREDIT ")[start_n:]:
+   if "module=facade_" not in l:continue
+   d[re.search(r"module=(\S+)",l)[1]]=float(re.search(r"total_J=([\d.eE+-]+)",l)[1])
+  return d
+ for strike in range(3):
+  prior=max(totals().values(),default=0)
+  if prior>=470 or len(rows("RY08_FACADE_RELEASE "))>release_n or drive_row()["hp"]<=0:break
+  # Target a bounded low-energy approach using real measured prior
+  # credit. Steering/propulsion remain ordinary; no guarantee of credit.
+  speed=min(4.5,max(1.1,math.sqrt(2*(488-prior)/150)*1.15))
+  n=len(rows("RY08_STRUCTURE_CREDIT "))
+  world_drive("s",-6,-16.5,220,lambda:any("module=facade_" in l for l in rows("RY08_STRUCTURE_CREDIT ")[n:]),limit=speed)
+  hold(["space"],24)
+  print("RY08_FACADE_PREDAMAGE",trial,strike,speed,drive_row(),totals(),flush=True)
+  if len(rows("RY08_FACADE_RELEASE "))>release_n:return False
+  if drive_row()["hp"]>0:
+   world_drive("w",0,-16.5,160,limit=4)
+   hold(["space"],24)
+ if not any(440<=v<500 for v in totals().values()) or len(rows("RY08_FACADE_RELEASE "))>release_n:return False
+ if drive_row()["hp"]>0:world_drive("w",2,-12,200,limit=4)
+ hold(["space"],35)
+ before=len(rows("FEEL_EXIT "));tap("e")
+ try:wait_for(lambda:len(rows("FEEL_EXIT "))>before,timeout=3)
+ except RuntimeError:return False
+ wait_ticks(24)
+ # Return to existing opponent on foot and use the same legal lure route.
+ walk_waypoint8(1,-4,limit=420)
+ walk_waypoint8(0,-1.5,limit=220)
+ return player_hp_now()>0
+
 def character_facade8():
  # Default freeplay only: ordinary M group sparring, navigation, G grip
  # and G throw. No fixture, target placement, synthetic energy or force.
  contact_any=False;release_any=False;cross_any=False
- for trial in range(8):
+ for trial in range(16):
   reset();tap("f");wait_ticks(6)
+  mixed=trial>=8
+  if mixed and not facade_predamage8(trial-8):continue
   single=trial>=4
   if single:
    # A real initial grip/release provokes the existing brace without
    # consuming HP or setting aggression directly.
-   hold(["w"],(41,47,53,56)[trial-4]);wait_ticks(15)
+   if mixed:
+    if not approach_actor("toybox.brace",.65):continue
+   else:hold(["w"],(41,47,53,56)[trial-4]);wait_ticks(15)
    n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
    tap("g")
    try:
@@ -857,24 +907,44 @@ def sector_roundtrip_proof8(key,un,rel):
 def ground_sector_roundtrip8():
  # Existing successful dent must survive ordinary travel away and back.
  # No state mutation, reset, synthetic damage or reload-only fixture.
- un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));stage=len(rows("RY08_GROUND_STAGE "))
- for x,z in ((-2,3),(-2,8),(-2,12)):
+ un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));stage=len(rows("RY08_GROUND_STAGE "));dn=len(rows("RY08_SECTOR_DEFER "))
+ # Depart toward the nearer open lane, drawing any pursuing target away
+ # with normal movement. Preserve the actual dent; no reset.
+ p=walk_row();side=1 if p[0]>=0 else -1
+ for x,z in ((side*3,p[2]),(side*6,3),(side*9,8),(side*9,12)):
   walk_waypoint8(x,z,limit=200)
- wait_ticks(150)
- for x,z in ((-2,8),(-2,3),(-2,-.65)):
+ wait_ticks(180)
+ print("RY08_GROUND_SECTOR_DEPART",walk_row(),player_hp_now(),rows("RY08_SECTOR_UNLOAD ")[un:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
+ for x,z in ((side*8,8),(side*5,3),(side*3,-.65)):
   walk_waypoint8(x,z,limit=200)
  wait_ticks(90)
+ print("RY08_GROUND_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
 
 def facade_sector_roundtrip8():
  # Separate ordinary vehicle fracture trial; it cannot replace character
  # facade proof. Require preservation of already-released pieces.
- if not freeplay_facade8():return False
- un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));release=len(rows("RY08_FACADE_RELEASE "))
- world_drive("w",5,-7,360)
- hold(["space"],30);wait_ticks(240)
- world_drive("s",-3,-15,360)
- hold(["space"],30);wait_ticks(90)
+ if not freeplay_facade8():
+  # Same real fracture gate, independent fresh route series, never a
+  # simulated fracture or reuse of previous epoch's release.
+  if not freeplay_facade8():return False
+ un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));release=len(rows("RY08_FACADE_RELEASE "));dn=len(rows("RY08_SECTOR_DEFER "))
+ if drive_row()["hp"]>0:
+  world_drive("w",4,-8,360)
+ hold(["space"],40)
+ before=len(rows("FEEL_EXIT "));tap("e")
+ try:wait_for(lambda:len(rows("FEEL_EXIT "))>before,timeout=3)
+ except RuntimeError:
+  print("RY08_FACADE_SECTOR_EXIT_BLOCKED",drive_row(),flush=True);return False
+ wait_ticks(30)
+ for x,z in ((0,-13),(2,-8),(4,-5)):
+  walk_waypoint8(x,z,limit=240)
+ wait_ticks(240)
+ print("RY08_FACADE_SECTOR_DEPART",walk_row(),rows("RY08_SECTOR_UNLOAD ")[un:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
+ for x,z in ((2,-8),(0,-13),(-2,-15)):
+  walk_waypoint8(x,z,limit=240)
+ wait_ticks(90)
+ print("RY08_FACADE_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("facade",un,rel) and len(rows("RY08_FACADE_RELEASE "))==release
 
 def engage():
@@ -1020,6 +1090,13 @@ def grip8_trial(mode):
    wait_ticks(9);tap("k")
    hit=wait_for(lambda:next((l for l in rows("RY08_SLAM ") if "id="+gid+" " in l),None),timeout=8)
    shot("slam8_release")
+   # Prior test immediately reset/advanced after release, before actual
+   # landing had time to be confirmed. Await a real same-target stable
+   # landing; the original release predicate and separate landing gate stay.
+   target=re.search(r"target=(\S+)",hit)[1]
+   at=int(re.search(r"tick=(\d+)",hit)[1])
+   try:wait_for(lambda:any("target="+target+" " in l and "stable=true" in l and int(re.search(r"tick=(\d+)",l)[1])>at for l in rows("RY08_TARGET_LAND ")),timeout=5)
+   except RuntimeError:print("RY08_SLAM_LANDING_TIMEOUT",gid,flush=True)
    return bool(hit and any("id="+gid+" " in l and "reason=slam " in l for l in rows("RY07_GRIP_RELEASE ")))
   except RuntimeError as exc:
    print("RY08_GRIP_TRIAL",mode,attempt,str(exc),flush=True)

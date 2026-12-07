@@ -43,6 +43,14 @@ var ground8_initial_probed:=false
 var sector8_nodes:Dictionary={}
 var sector8_cache:Dictionary={}
 var sector8_confirm:Dictionary={}
+var sector8_rest_since:Dictionary={}
+var sector8_last_reason:Dictionary={}
+
+func sector8_block(key:String,reason:String) -> bool:
+	if bool(host.get("trace_mode")) and tick-int(sector8_last_reason.get(key,-999))>=120:
+		print("RY08_SECTOR_DEFER key=",key," reason=",reason," epoch=",epoch," tick=",tick)
+		sector8_last_reason[key]=tick
+	return false
 
 func _exit_tree() -> void:
 	for sector in sector8_cache.values():
@@ -76,29 +84,51 @@ func sector8_clear(key:String,origin:Vector3,radius:float) -> bool:
 			continue
 		var delta:Vector3=body.global_position-origin
 		delta.y=0
-		if delta.length()<radius:
-			return false
+		# Actual patch half-diagonal is .99m; include body radius, margin
+		# and enough room for safe reload. A parked sedan needs a larger
+		# buffer than a pedestrian. Check detached pieces at their actual
+		# positions too, not only the original facade pivot.
+		var safe_radius:=radius
+		if key=="ground":
+			safe_radius=3.4 if body.get_instance_id()==car_id else 1.65
+		if delta.length()<safe_radius:
+			return sector8_block(key,"near_body:"+str(body.name))
+		if key=="facade":
+			for node in nodes:
+				if not node is PhysicsBody3D:
+					continue
+				var node_pos:Vector3=node.global_position if node.is_inside_tree() else to_global(node.position)
+				var separation:Vector3=body.global_position-node_pos
+				separation.y=0
+				if separation.length()<(3.4 if body.get_instance_id()==car_id else 1.5):
+					return sector8_block(key,"near_fragment:"+str(body.name))
 	return true
 
 func sector8_can_unload(key:String) -> bool:
 	if key=="ground" and not ground8_pending.is_empty():
-		return false
+		return sector8_block(key,"pending_proxy")
 	var ids:Array=["ground8.socket"] if key=="ground" else ["facade_f01","facade_f11"]
 	var changed:=false
 	for id in ids:
 		changed=changed or str(modules[id].stage)!="intact"
 		if not car_group_touches.get(id,{}).is_empty():
-			return false
+			return sector8_block(key,"vehicle_contact:"+str(id))
 	if not changed:
 		return false
 	for pair in episodes:
 		for id in ids:
 			if str(pair).ends_with(":"+str(id)) and is_instance_id_valid(int(str(pair).get_slice(":",0))) and (not episodes[pair].touching.is_empty() or tick-int(episodes[pair].left)<5):
-				return false
+				return sector8_block(key,"live_episode:"+str(pair))
 	for node in sector8_nodes[key]:
 		if node is RigidBody3D and not node.freeze:
-			if not node.sleeping or node.linear_velocity.length()>.05 or node.angular_velocity.length()>.05:
-				return false
+			var id:=node.get_instance_id()
+			if node.linear_velocity.length()>.05 or node.angular_velocity.length()>.05:
+				sector8_rest_since.erase(id)
+				return sector8_block(key,"moving_fragment:"+str(node.name))
+			if not sector8_rest_since.has(id):
+				sector8_rest_since[id]=tick
+			if tick-int(sector8_rest_since[id])<ceili(float(sim8.structure.settled_ms)*.06):
+				return sector8_block(key,"settling_fragment:"+str(node.name))
 	return true
 
 func sector8_step() -> void:
@@ -120,12 +150,14 @@ func sector8_step() -> void:
 				var state:String=str(modules["ground8.socket"].stage)
 				var stage:=2 if state=="fractured" else (1 if state=="damaged" else 0)
 				ok=ok and ground_probe8(stage)
+			if not ok:
+				sector8_block(key,"reload_confirmation_pending")
 			if ok:
 				print("RY08_SECTOR_RELOAD key=",key," epoch=",epoch," tick=",tick," preserved=true snapshot=",JSON.stringify(saved))
 				sector8_confirm.erase(key)
 			continue
 		if sector8_cache.has(key):
-			if delta.length()>7.0 and sector8_clear(key,origin,3.5 if key=="ground" else 6.0):
+			if delta.length()>8.5 and sector8_clear(key,origin,3.5 if key=="ground" else 6.0):
 				continue
 			var saved:Dictionary=sector8_cache[key]
 			if sector8_snapshot(key)!=saved.snapshot:
@@ -138,7 +170,9 @@ func sector8_step() -> void:
 			sector8_confirm[key]=saved.snapshot
 			sector8_cache.erase(key)
 			continue
-		if delta.length()<10.0 or not sector8_can_unload(key) or not sector8_clear(key,origin,2.5 if key=="ground" else 5.0):
+		if delta.length()<10.0:
+			continue
+		if not sector8_can_unload(key) or not sector8_clear(key,origin,2.5 if key=="ground" else 5.0):
 			continue
 		var snapshot:=sector8_snapshot(key)
 		var nodes:Array=sector8_nodes[key].duplicate()
@@ -730,7 +764,8 @@ func configure_structure8(manifest:Dictionary,sim:Dictionary,arena:Node3D) -> vo
 		collider.shape=visual.mesh.create_trimesh_shape()
 		protected.add_child(collider)
 		collider.global_transform=visual.global_transform
-	sector8_nodes["facade"]=[scene,protected]
+	# Protected anchors, roof, side panels and their collision stay in world.
+	sector8_nodes["facade"]=[]
 	for id in ["facade_f01","facade_f11"]:
 		for cell in modules[id].cells.values():
 			sector8_nodes["facade"].append(cell.body)
