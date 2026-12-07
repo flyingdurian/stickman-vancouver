@@ -1,0 +1,67 @@
+{
+  "task_id": "SIM-008",
+  "asset_version": "0.1.0",
+  "contract_version": "0.3",
+  "status": "delivered",
+  "test_status": "reference-tested",
+  "integration_status": "pending",
+  "creative_acceptance": "pending",
+  "units": {
+    "time": "integer simulation ms",
+    "length": "m",
+    "mass": "kg",
+    "velocity": "m/s",
+    "impulse": "N s",
+    "energy": "J",
+    "factor": "per mille"
+  },
+  "compatibility": "SIM007, ART011 and GP005 pinned; GP006 draft a842fbb2 checked; ART013 final mapping pending",
+  "files": [
+    {
+      "path": "data/simulation/sim008/v0.1.0/policies.json",
+      "sha256": "6d5d96de5ae20cfb062ef500ed9df9c8ec8a4e15d3475b235d59490f9f00a460",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/scenarios.json",
+      "sha256": "1ce18efebcca80c2156b5a005f7caad258d9e9a95289fa14892811eee072b091",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/reference.cjs",
+      "sha256": "779a8d65441df43adcd74a25177a3e1030b451490f9ac54386afc133d0b7b4b1",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/validation.json",
+      "sha256": "3d8b334801ead3ff4057000058f7bddc3d152175497ba24d0ae17082034ca85b",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/ordinary_play_acceptance.json",
+      "sha256": "aa260ff7271022f3f397550e52a108aed0b3c3af1435ebe97309ecf00a70ebf2",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/README.md",
+      "sha256": "8b23da6d96745d835ad9dd4192562dd08506031cfdaa0754e88617ee109d7be7",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/proposed_adapter.md",
+      "sha256": "57cf8d1f03cafb51de186c96d39ea79898b6144fe3af9fb9543d0fe195d1de80",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    },
+    {
+      "path": "data/simulation/sim008/v0.1.0/validate.cjs",
+      "sha256": "68cd71648e03fd705961a141b071383ac572f90f6633d580640d5bc4d9c45aea",
+      "license": "Original fictional project-authored data/reference; intended commercial redistribution; owner confirms final license"
+    }
+  ],
+  "validation": "77/77 new cases, 60/60 prior SIM007, 120 direct GP006 planner comparisons, 11 ordinary-play scenarios NOT_RUN_RUNTIME; V8 executed, Node CLI pending",
+  "limitations": [
+    "No engine/shared edits",
+    "No actual runtime or physical performance/creative acceptance",
+    "Final specialist binding pending"
+  ]
+}

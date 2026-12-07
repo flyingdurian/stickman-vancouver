@@ -1,0 +1,82 @@
+{
+  "request_id": "ART-009",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "id_status": "proposed art adapter; lead approval pending",
+  "units": "metres, seconds; Y up, +Z forward",
+  "provenance": "Original project art derived only from earlier verified authored assets. Intended project commercial redistribution; no third-party source assets.",
+  "validation": "assets/art/_delivery/ART-009/validation.json",
+  "limitations": "Offline checks only, runtime integration, physical behavior, performance and creative approval pending.",
+  "files": [
+    {
+      "path": "assets/art/_delivery/ART-009/README.md",
+      "sha256": "892f0c7b9ab74ebd859cd4d72c96b2edd21767a9f308456d7912020a62635348",
+      "bytes": 3570
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/authoring_metrics.json",
+      "sha256": "d1643c07084c8b110ad0540df2237e6c2f255d71538ee26a371f2cfa53432987",
+      "bytes": 502
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/build_models.py",
+      "sha256": "de5b8ecdf7564f934f0b6721f1e123c2fc431073d53245081d4046ef250885df",
+      "bytes": 6259
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/build_motion.py",
+      "sha256": "3651c624b474179fdee436e679526f277f813205c17f6624784eca942ba55729",
+      "bytes": 12882
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/preview.py",
+      "sha256": "43c8fd3c1136fac9a2d036d0e555522b400cd03d8aef62b359c5f43add4999d6",
+      "bytes": 5800
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/prototype_motion_contact.jpg",
+      "sha256": "316d423541edae2a4267bb27a26b09a8061a7e2eeca73420009f8cca97576de7",
+      "bytes": 168573
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/prototype_motion_preview.mp4",
+      "sha256": "63193210c04a2e77e5599cc518e58b1384f8a9f65a5ba5db2db13747cccbdf13",
+      "bytes": 129714
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/validate.py",
+      "sha256": "451c1361bd144a9b9d0231fadee15a40fe592c267383953178af1fb42fb46a26",
+      "bytes": 7816
+    },
+    {
+      "path": "assets/art/_delivery/ART-009/validation.json",
+      "sha256": "9bfa6931ca818f9f6f3b802c951ea30b70d2119028e389dbf3f49f2d207ab0c1",
+      "bytes": 20119
+    },
+    {
+      "path": "assets/art/characters/ART-009/dock_jacket.glb",
+      "sha256": "f7e1926371c8bbf4a278b7b2c1e33d92bdeeee03f28b872ebb3d9389a926b690",
+      "bytes": 454216
+    },
+    {
+      "path": "assets/art/characters/ART-009/prototype_map.json",
+      "sha256": "66d7af0202c9c192711477e1ae2826e5081fe0fa939bcddfa9b71500d6616e0d",
+      "bytes": 2941
+    },
+    {
+      "path": "assets/art/characters/ART-009/rain_runner.glb",
+      "sha256": "d4627f9b48360e36f8b5d73e708abc260898bbaf9be09b7ff92beb1e4a72084d",
+      "bytes": 436944
+    },
+    {
+      "path": "assets/art/characters/motion/ART-009/ART-009_action_map.json",
+      "sha256": "e28338b67ae4776f46ef6ba5027f889e3a1d6c51956aded9446ba6347e8f899d",
+      "bytes": 20939
+    },
+    {
+      "path": "assets/art/characters/motion/ART-009/ART-009_motion.json",
+      "sha256": "c9b98668b180da5a145e76538edf42ed6d72b95be3b868c11b3fdc274fc6ab76",
+      "bytes": 122848
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "runtime": "82b4f6476282fce56c04af1a2736ac25974d12cb",
+  "ci": 47674198444,
+  "job": 146160059579,
+  "trial": 6,
+  "epoch": 58,
+  "actual_socket": {
+    "center_xz_m": [
+      -0.25,
+      -0.65
+    ],
+    "size_m": [
+      1.4,
+      1.4
+    ],
+    "source": "yard07_kinetics.gd ground8_origin, not original SIM local asset placement"
+  },
+  "releases": [
+    {
+      "id": "58:75:toybox.brace",
+      "activation": "58:76",
+      "tick": 28888,
+      "mass_kg": 9,
+      "velocity_mps": [
+        -0.049861,
+        -0.092169,
+        -0.738494
+      ],
+      "prior_impulse_ns": 6.71302843093872,
+      "prior_work_j": 8.41048599779606,
+      "impulse_ns": 39.822825050354,
+      "work_j": 117.806717139875,
+      "direction": [
+        0,
+        -0.95,
+        0.31225
+      ],
+      "bodies": [
+        {
+          "id": "5061719628013",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.582145,
+            0.827338,
+            -1.044822
+          ],
+          "velocity_mps": [
+            -0.442843,
+            -0.731641,
+            -0.264043
+          ],
+          "impulse_ns": 6.63713750839234
+        },
+        {
+          "id": "5061769958878",
+          "mass_kg": 1.5,
+          "pos_m": [
+            0.102916,
+            1.055212,
+            -0.958928
+          ],
+          "velocity_mps": [
+            -0.433176,
+            -0.495257,
+            -0.831858
+          ],
+          "impulse_ns": 6.63713750839234
+        },
+        {
+          "id": "5061837065815",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.148558,
+            0.785372,
+            -0.995114
+          ],
+          "velocity_mps": [
+            0.547642,
+            0.233777,
+            -1.701387
+          ],
+          "impulse_ns": 6.63713750839234
+        },
+        {
+          "id": "5061904173385",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.275151,
+            1.09012,
+            -0.970946
+          ],
+          "velocity_mps": [
+            -0.033885,
+            -1.542132,
+            0.060834
+          ],
+          "impulse_ns": 6.63713750839234
+        },
+        {
+          "id": "5061971285374",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.565742,
+            0.709792,
+            -1.069568
+          ],
+          "velocity_mps": [
+            -0.238912,
+            1.108432,
+            -0.647857
+          ],
+          "impulse_ns": 6.63713750839234
+        },
+        {
+          "id": "5062038394556",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.627518,
+            0.933502,
+            -1.022755
+          ],
+          "velocity_mps": [
+            0.302009,
+            0.873803,
+            -1.046655
+          ],
+          "impulse_ns": 6.63713750839234
+        }
+      ],
+      "grip_tick": 28826,
+      "grip_distance_m": 0.60036528110504,
+      "hp_before": 110,
+      "damage": 29,
+      "player_pos_m": [
+        0,
+        -0.005,
+        -1.201145
+      ],
+      "contact_tip_m": [
+        -0.181019,
+        0.713216,
+        -0.727674
+      ]
+    },
+    {
+      "id": "58:78:toybox.brace",
+      "activation": "58:79",
+      "tick": 29242,
+      "mass_kg": 9,
+      "velocity_mps": [
+        -0.284581,
+        -1.966774,
+        -0.421423
+      ],
+      "prior_impulse_ns": 18.2830410003662,
+      "prior_work_j": 23.3963845968246,
+      "impulse_ns": 28.2528124809265,
+      "work_j": 101.739777232185,
+      "direction": [
+        -0.174348,
+        -0.95,
+        0.259042
+      ],
+      "bodies": [
+        {
+          "id": "5087925637057",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.447765,
+            1.178731,
+            -1.310078
+          ],
+          "velocity_mps": [
+            0.050316,
+            -2.095092,
+            0.096905
+          ],
+          "impulse_ns": 4.70880208015442
+        },
+        {
+          "id": "5087975968718",
+          "mass_kg": 1.5,
+          "pos_m": [
+            0.215127,
+            0.949266,
+            -1.51672
+          ],
+          "velocity_mps": [
+            -0.38841,
+            -2.971305,
+            -0.468551
+          ],
+          "impulse_ns": 4.70880208015442
+        },
+        {
+          "id": "5088043077570",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.087398,
+            1.18234,
+            -1.516765
+          ],
+          "velocity_mps": [
+            -0.463534,
+            -2.171079,
+            -0.390426
+          ],
+          "impulse_ns": 4.70880208015442
+        },
+        {
+          "id": "5088110188624",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.087243,
+            0.944157,
+            -1.311723
+          ],
+          "velocity_mps": [
+            -1.686609,
+            -1.863356,
+            -1.130108
+          ],
+          "impulse_ns": 4.70880208015442
+        },
+        {
+          "id": "5088177293282",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.459913,
+            1.248124,
+            -1.40311
+          ],
+          "velocity_mps": [
+            0.305356,
+            -1.198464,
+            -0.913128
+          ],
+          "impulse_ns": 4.70880208015442
+        },
+        {
+          "id": "5088244402834",
+          "mass_kg": 1.5,
+          "pos_m": [
+            -0.455291,
+            1.111753,
+            -1.211942
+          ],
+          "velocity_mps": [
+            0.475398,
+            -1.50135,
+            0.276772
+          ],
+          "impulse_ns": 4.70880208015442
+        }
+      ],
+      "grip_tick": 29178,
+      "grip_distance_m": 0.60108321905136,
+      "hp_before": 81,
+      "damage": 22,
+      "player_pos_m": [
+        0.123416,
+        -0.005,
+        -1.608633
+      ],
+      "contact_tip_m": [
+        -0.291125,
+        0.713216,
+        -1.316915
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "epoch": 58,
+      "tick": 28842,
+      "pair": "5061971285374:ground8.socket",
+      "seq": 1,
+      "launch": "none",
+      "credit_j": 3.10911577597572,
+      "total_j": 3.10911577597572,
+      "mass_kg": 1.5,
+      "closing_mps": 2.22927689552307,
+      "outgoing_mps": 0.90784788131714,
+      "normal_impulse_ns": 2.89247846603394,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28842,
+      "pair": "5062038394556:ground8.socket",
+      "seq": 1,
+      "launch": "none",
+      "credit_j": 3.00854219697294,
+      "total_j": 6.11765797294866,
+      "mass_kg": 1.5,
+      "closing_mps": 2.05274295806885,
+      "outgoing_mps": 0.03494324162602,
+      "normal_impulse_ns": 2.93124103546143,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28897,
+      "pair": "5061971285374:ground8.socket",
+      "seq": 2,
+      "launch": "58:75:toybox.brace",
+      "credit_j": 11.5146594593001,
+      "total_j": 17.6323174322488,
+      "mass_kg": 1.5,
+      "closing_mps": 3.96898007392883,
+      "outgoing_mps": 0.63239508867264,
+      "normal_impulse_ns": 6.00676012039185,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28897,
+      "pair": "5061719628013:ground8.socket",
+      "seq": 1,
+      "launch": "58:75:toybox.brace",
+      "credit_j": 11.9707692462441,
+      "total_j": 29.6030866784929,
+      "mass_kg": 1.5,
+      "closing_mps": 4.90181446075439,
+      "outgoing_mps": 2.09104061126709,
+      "normal_impulse_ns": 4.88421964645386,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28899,
+      "pair": "5061837065815:ground8.socket",
+      "seq": 1,
+      "launch": "58:75:toybox.brace",
+      "credit_j": 4.09209781426512,
+      "total_j": 33.695184492758,
+      "mass_kg": 1.5,
+      "closing_mps": 3.12119007110596,
+      "outgoing_mps": 0.00397416949272,
+      "normal_impulse_ns": 2.62213945388794,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28899,
+      "pair": "5061904173385:ground8.socket",
+      "seq": 1,
+      "launch": "58:75:toybox.brace",
+      "credit_j": 12.1389427418931,
+      "total_j": 45.8341272346511,
+      "mass_kg": 1.5,
+      "closing_mps": 4.74655723571777,
+      "outgoing_mps": 0.22140710055828,
+      "normal_impulse_ns": 5.11484098434448,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28899,
+      "pair": "5061769958878:ground8.socket",
+      "seq": 1,
+      "launch": "58:75:toybox.brace",
+      "credit_j": 29.4427668717292,
+      "total_j": 75.2768941063803,
+      "mass_kg": 1.5,
+      "closing_mps": 6.66981554031372,
+      "outgoing_mps": 0.46102771162987,
+      "normal_impulse_ns": 8.8286600112915,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 28908,
+      "pair": "5062038394556:ground8.socket",
+      "seq": 2,
+      "launch": "58:75:toybox.brace",
+      "credit_j": 3.45340811554661,
+      "total_j": 78.7303022219269,
+      "mass_kg": 1.5,
+      "closing_mps": 2.55347776412964,
+      "outgoing_mps": 0.20183685421944,
+      "normal_impulse_ns": 2.70486640930176,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 29251,
+      "pair": "5088244402834:ground8.socket",
+      "seq": 1,
+      "launch": "58:78:toybox.brace",
+      "credit_j": 9.19960167347784,
+      "total_j": 87.9299038954047,
+      "mass_kg": 1.5,
+      "closing_mps": 5.25580930709839,
+      "outgoing_mps": 1.51160800457001,
+      "normal_impulse_ns": 3.50073647499084,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 29252,
+      "pair": "5088110188624:ground8.socket",
+      "seq": 1,
+      "launch": "58:78:toybox.brace",
+      "credit_j": 19.0094953893638,
+      "total_j": 106.939399284769,
+      "mass_kg": 1.5,
+      "closing_mps": 6.39446115493774,
+      "outgoing_mps": 0.12132389843464,
+      "normal_impulse_ns": 5.94561290740967,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 29252,
+      "pair": "5087975968718:ground8.socket",
+      "seq": 1,
+      "launch": "58:78:toybox.brace",
+      "credit_j": 15.6098010440412,
+      "total_j": 122.54920032881,
+      "mass_kg": 1.5,
+      "closing_mps": 5.82668447494507,
+      "outgoing_mps": 0.1261619925499,
+      "normal_impulse_ns": 5.35803890228271,
+      "source": "ragdoll"
+    },
+    {
+      "epoch": 58,
+      "tick": 29257,
+      "pair": "5087925637057:ground8.socket",
+      "seq": 1,
+      "launch": "58:78:toybox.brace",
+      "credit_j": 0.72496021357245,
+      "total_j": 123.274160542382,
+      "mass_kg": 1.5,
+      "closing_mps": 1.0264595746994,
+      "outgoing_mps": 0.23029300570488,
+      "normal_impulse_ns": 1.41254508495331,
+      "source": "ragdoll"
+    }
+  ],
+  "stage": {
+    "tick": 29254,
+    "depth_m": 0.065,
+    "proxy_confirmed": true,
+    "total_j": 122.54920032881
+  },
+  "land_ticks": [
+    28925,
+    29267
+  ],
+  "third_timeout": {
+    "player": [
+      0.108177,
+      -1.529526
+    ],
+    "target": [
+      -0.85823,
+      0.698503
+    ],
+    "target_hp": 59,
+    "player_stamina": 100,
+    "player_ready": true,
+    "tick": 30528
+  },
+  "constraint_breaks": 0,
+  "scope": "extracted from exact CI printed trial audit; body positions are COM samples, not shape footprints; not a trajectory simulation"
+}

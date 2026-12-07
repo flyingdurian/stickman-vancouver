@@ -1,0 +1,15 @@
+; ENGINE-006 Godot 4.5.1 probe — source only until verified
+config_version=5
+[application]
+config/name="STICKMAN Vancouver - Jolt feasibility probe"
+run/main_scene="res://probe.tscn"
+[display]
+window/size/viewport_width=1000
+window/size/viewport_height=650
+[physics]
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=60
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

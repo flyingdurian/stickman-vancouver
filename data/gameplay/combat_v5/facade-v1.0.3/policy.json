@@ -1,0 +1,192 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.3-facade-feasibility",
+  "status": "advisory_reference_only",
+  "dependencies": {
+    "gp006": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "gp119": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "gp121": "39627d09aecfacd2bdf5e2d05ed5cedc79ed4191",
+    "sim120": "8de764a708a7eb479b68bd87774bc2d633648832",
+    "art012": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+    "art013": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed",
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "runtime": "4232e1ea70e66a9c6ab903b9896234a2f0cbfd1d",
+    "ci": 47713227243,
+    "job": 146283532880,
+    "lead_comment": 7470396150,
+    "sim122": "c961901393a5875de30c88e5f83c9235a80d91a9"
+  },
+  "invariants": {
+    "throw": {
+      "hp": 22,
+      "cost": 16,
+      "cap": 1,
+      "intensity": 1600,
+      "lift": 400,
+      "cooldown_ms": 1600,
+      "markers_ms": [
+        250,
+        420,
+        820,
+        900
+      ],
+      "release_ms": 330
+    },
+    "grapple": {
+      "reach_m": 0.75,
+      "cost": 18,
+      "hold_ms": 900,
+      "earliest_ms": 200,
+      "escape_ms": 240,
+      "extension_ms": 550
+    },
+    "swing": {
+      "cost": 8,
+      "hold_ms": 1450,
+      "min_travel_mrad": 600,
+      "max_travel_mrad": 6284,
+      "min_radius_mm": 300,
+      "max_radius_mm": 1100,
+      "max_rate_mrad_s": 6500,
+      "release_age_ms": 200
+    },
+    "mass_kg": 9,
+    "segments": 6,
+    "segment_mass_kg": 1.5,
+    "com_speed_mps": 8,
+    "impulse_cap_ns": 420,
+    "work_cap_j": 900,
+    "threshold_j": 500,
+    "damage_stage_j": 150,
+    "ground_thresholds_j": [
+      120,
+      420
+    ],
+    "ground_lift": -950,
+    "sheet_thresholds_j": [
+      4,
+      5
+    ],
+    "landing_stable_ms": 120,
+    "settled_speed_mps": 1,
+    "terminal_zero_thrust": true
+  },
+  "facade": {
+    "origin_m": [
+      -6,
+      0,
+      -16.5
+    ],
+    "normal_into": [
+      -1,
+      0
+    ],
+    "half_width_m": 0.48,
+    "parents": {
+      "facade_f01": {
+        "y": [
+          0.01,
+          0.85
+        ],
+        "children": [
+          "facade_f01_a",
+          "facade_f01_b"
+        ]
+      },
+      "facade_f11": {
+        "y": [
+          0.87,
+          1.71
+        ],
+        "children": [
+          "facade_f11_a",
+          "facade_f11_b"
+        ]
+      }
+    },
+    "east_sample_x": -5.8,
+    "west_sample_x": -6.2,
+    "protected_anchors": true
+  },
+  "route": {
+    "preferred_gap_m": [
+      0.48,
+      0.7
+    ],
+    "preferred_grip_dot": 0.75,
+    "preferred_normal_dot": 0.9,
+    "max_sample_age_ticks": 6,
+    "walk_burst_ticks": 6,
+    "settle_ticks": 4,
+    "route_timeout_ticks": 2600,
+    "max_attempts": 8,
+    "held_slack_ticks": 6,
+    "preferred_target_east_distance_m": [
+      0.35,
+      1.2
+    ],
+    "candidate_center_z_margin_m": 0.12,
+    "ordinary_only": true
+  },
+  "arms": {
+    "direct": "G then G after actual legal hold/recovery",
+    "swing": "G, measured A/D swing then G on actual tangent and ready proof",
+    "matched_fields": [
+      "initial state/seed/loadout",
+      "parent and actual stage/energy",
+      "release side/pose/heading/tangent",
+      "segment mass/position/velocity",
+      "COM and prior impulse/work/caps",
+      "HP and actual damage",
+      "solver normal loss/episode order",
+      "actual release and transit"
+    ],
+    "retain_failures": true,
+    "trial_protocol": {
+      "paired_seeds_min": 6,
+      "predeclare_seed_order": true,
+      "alternate_arm_order": true,
+      "retain_unmatched": true,
+      "retain_all_failures": true,
+      "keep_direct_intact_comparator": true
+    },
+    "diagnostic_match_tolerances": {
+      "position_m": 0.08,
+      "velocity_mps": 0.35,
+      "heading_deg": 10,
+      "grip_age_ticks": 3,
+      "prior_impulse_ns": 3,
+      "prior_work_j": 10,
+      "mass_kg": 0.001,
+      "attack_rate_index": 0,
+      "strength_index": 0
+    },
+    "note": "Matched comparisons are diagnostic; actual swing changes prior body state, unmatched cases remain reported. No angle override."
+  },
+  "mixed": {
+    "vehicle_predamage_min_j": 440,
+    "exclusive_max_j": 500,
+    "no_reset": true,
+    "require_actual_vehicle_credit": true,
+    "require_same_parent": true,
+    "character_final_crossing": true,
+    "transit_same_launch_segment": true,
+    "diagnostic_only": true,
+    "label_separately": true,
+    "never_substitute_intact_requirement": true
+  },
+  "options": [
+    {
+      "id": "mixed_existing_masonry",
+      "status": "lead_trial_under_existing_gate"
+    },
+    {
+      "id": "weak_infill_distinct",
+      "status": "separate_director_lead_art_sim_approval_required_not_substitute"
+    },
+    {
+      "id": "retune_masonry_or_launch",
+      "status": "separate_scope_authorization_required_no_change_proposed"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "request_id": "ART-012",
+  "version": "0.3",
+  "gameplay_pin": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+  "assets": [
+    {
+      "name": "snap_crescent",
+      "kind": "motion_only",
+      "attach": "actual foot sweep pose, never target center",
+      "lifetime_s": 0.105,
+      "path": "assets/art/effects/ART-012/snap_crescent.glb",
+      "sha256": "a0a45f6b6628d4e5bfd8ea8373e89b339819c15dc38400da1e1a17c1a0beaeee",
+      "triangles": 138,
+      "version": "0.3",
+      "units": "m, +Y up +Z forward",
+      "provenance": "original stylized geometry",
+      "status": "structural_checks_only"
+    },
+    {
+      "name": "spin_telegraph",
+      "kind": "motion_only",
+      "attach": "ground projected at actual actor root; radius from visual adapter, not gameplay",
+      "lifetime_s": 0.25,
+      "path": "assets/art/effects/ART-012/spin_telegraph.glb",
+      "sha256": "061f5ce9b96be2e533c232412959d25f5f4abecb5a18dadb6d3d6cc460619ccb",
+      "triangles": 334,
+      "version": "0.3",
+      "units": "m, +Y up +Z forward",
+      "provenance": "original stylized geometry",
+      "status": "structural_checks_only"
+    },
+    {
+      "name": "guard_hex",
+      "kind": "confirmed_guard",
+      "attach": "actual guard contact",
+      "lifetime_s": 0.105,
+      "path": "assets/art/effects/ART-012/guard_hex.glb",
+      "sha256": "f3f01d5dc932f8836b7e078f639b26b547099c4cfd87cf1274f3ee7b06d64d6d",
+      "triangles": 312,
+      "version": "0.3",
+      "units": "m, +Y up +Z forward",
+      "provenance": "original stylized geometry",
+      "status": "structural_checks_only"
+    },
+    {
+      "name": "clean_spark",
+      "kind": "confirmed_clean",
+      "attach": "actual contact point",
+      "lifetime_s": 0.11,
+      "path": "assets/art/effects/ART-012/clean_spark.glb",
+      "sha256": "ea7e9b1faefe1b6f7440e99e0597390c3a40c4e82f95d6cc7f558aba2dcde15f",
+      "triangles": 18,
+      "version": "0.3",
+      "units": "m, +Y up +Z forward",
+      "provenance": "original stylized geometry",
+      "status": "structural_checks_only"
+    },
+    {
+      "name": "power_critical",
+      "kind": "confirmed_power_or_critical",
+      "attach": "actual contact point only",
+      "lifetime_s": 0.145,
+      "path": "assets/art/effects/ART-012/power_critical.glb",
+      "sha256": "ae4ca574702fd2169b7e970c599e47364cc84e98c433cbdee791ce39a31b7bd2",
+      "triangles": 184,
+      "version": "0.3",
+      "units": "m, +Y up +Z forward",
+      "provenance": "original stylized geometry",
+      "status": "structural_checks_only"
+    }
+  ],
+  "events": {
+    "anticipation": {
+      "asset": "spin_telegraph",
+      "trigger": "committed motion, no hit audio",
+      "max_per_activation": 1
+    },
+    "whiff": {
+      "asset": "snap_crescent",
+      "trigger": "actual authored foot sweep, motion only; no impact accent or hitstop"
+    },
+    "immune": {
+      "asset": null
+    },
+    "guard": {
+      "asset": "guard_hex",
+      "trigger": "confirmed guard",
+      "max_per_target": 1
+    },
+    "clean": {
+      "asset": "clean_spark",
+      "trigger": "confirmed resolved contact",
+      "max_per_target": 1
+    },
+    "critical": {
+      "asset": "power_critical",
+      "trigger": "confirmed critical contact",
+      "max_per_target": 1
+    },
+    "power": {
+      "asset": "power_critical",
+      "trigger": "confirmed power contact",
+      "max_per_target": 1
+    }
+  },
+  "caps": {
+    "max_contact_visuals_per_activation": 4,
+    "max_motion_visuals_per_activation": 1,
+    "max_visible_lifetime_s": 0.25
+  },
+  "notes": [
+    "presentation only, no hit, damage, collision, launch, impulse, or target detection authority",
+    "orient to actual source/normal; do not imply a contact on whiff; actual per-target events only",
+    "reduced-motion option suppresses or scales flash and ring",
+    "Godot alpha, emissive, draw order and effect timing require runtime import/tuning"
+  ],
+  "validation": {
+    "assertions": 1029,
+    "scope": "mesh structure, finite coordinates, nondegenerate triangles"
+  }
+}

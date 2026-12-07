@@ -1,0 +1,1502 @@
+{
+  "passed": 46,
+  "total": 46,
+  "scope": "Local proposed reference selection; no native engine, collision or mixer validation.",
+  "cases": [
+    {
+      "name": "resolved_punch",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "punch"
+        }
+      ],
+      "actual": [
+        [
+          "clean_punch"
+        ]
+      ],
+      "expected": [
+        [
+          "clean_punch"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_heavy",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "heavy"
+        }
+      ],
+      "actual": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_snap_high_kick",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "snap_high_kick"
+        }
+      ],
+      "actual": [
+        [
+          "snap_kick"
+        ]
+      ],
+      "expected": [
+        [
+          "snap_kick"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_airborne_punch",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "airborne_punch"
+        }
+      ],
+      "actual": [
+        [
+          "air_punch"
+        ]
+      ],
+      "expected": [
+        [
+          "air_punch"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_airborne_kick",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "airborne_kick"
+        }
+      ],
+      "actual": [
+        [
+          "air_kick"
+        ]
+      ],
+      "expected": [
+        [
+          "air_kick"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_sprint_knee",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "sprint_knee"
+        }
+      ],
+      "actual": [
+        [
+          "flying_knee"
+        ]
+      ],
+      "expected": [
+        [
+          "flying_knee"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_spin",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "spin"
+        }
+      ],
+      "actual": [
+        [
+          "spin_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "spin_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_push",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "push"
+        }
+      ],
+      "actual": [
+        [
+          "push_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "push_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_charge",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "charge"
+        }
+      ],
+      "actual": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_area",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "area"
+        }
+      ],
+      "actual": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_grounded",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "grounded"
+        }
+      ],
+      "actual": [
+        [
+          "grounded"
+        ]
+      ],
+      "expected": [
+        [
+          "grounded"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_low_kick",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "low_kick"
+        }
+      ],
+      "actual": [
+        [
+          "kick_power"
+        ]
+      ],
+      "expected": [
+        [
+          "kick_power"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_paddle",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "paddle"
+        }
+      ],
+      "actual": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "resolved_throw",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "throw"
+        }
+      ],
+      "actual": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "heavy_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "unresolved",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": false,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc"
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "no_contact",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": false,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc"
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "guard_no_critical",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "guarded": true,
+          "critical": true
+        }
+      ],
+      "actual": [
+        [
+          "guard_deflect"
+        ]
+      ],
+      "expected": [
+        [
+          "guard_deflect"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "true_immunity",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 0,
+          "serial": 1,
+          "target": "npc",
+          "immune": true
+        }
+      ],
+      "actual": [
+        [
+          "immune"
+        ]
+      ],
+      "expected": [
+        [
+          "immune"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "stagger_resist_damage",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 4,
+          "serial": 1,
+          "target": "npc",
+          "resisted": true
+        }
+      ],
+      "actual": [
+        [
+          "resisted"
+        ]
+      ],
+      "expected": [
+        [
+          "resisted"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "compound_resist_crit",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "resisted": true,
+          "critical": true
+        }
+      ],
+      "actual": [
+        [
+          "resisted",
+          "critical_accent"
+        ]
+      ],
+      "expected": [
+        [
+          "resisted",
+          "critical_accent"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "actual_crit",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "critical": true
+        }
+      ],
+      "actual": [
+        [
+          "clean_punch",
+          "critical_accent"
+        ]
+      ],
+      "expected": [
+        [
+          "clean_punch",
+          "critical_accent"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "effective",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "effective": true
+        }
+      ],
+      "actual": [
+        [
+          "clean_punch",
+          "effective_flash"
+        ]
+      ],
+      "expected": [
+        [
+          "clean_punch",
+          "effective_flash"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "no_damage_no_impulse",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 0,
+          "serial": 1,
+          "target": "npc"
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "push_impulse",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 0,
+          "serial": 1,
+          "target": "npc",
+          "action": "push",
+          "physical_impulse": true
+        }
+      ],
+      "actual": [
+        [
+          "push_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "push_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "multi_target_once",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "spin"
+        },
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "action": "spin"
+        },
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc2",
+          "action": "spin"
+        }
+      ],
+      "actual": [
+        [
+          "spin_contact"
+        ],
+        [],
+        [
+          "spin_contact"
+        ]
+      ],
+      "expected": [
+        [
+          "spin_contact"
+        ],
+        [],
+        [
+          "spin_contact"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "parry_no_duplicate",
+      "steps": [
+        {
+          "type": "contact",
+          "resolved": true,
+          "contact": true,
+          "damage": 10,
+          "serial": 1,
+          "target": "npc",
+          "parried": true
+        },
+        {
+          "type": "parry",
+          "success": true,
+          "serial": 1
+        },
+        {
+          "type": "parry",
+          "success": true,
+          "serial": 1
+        }
+      ],
+      "actual": [
+        [],
+        [
+          "parry_reward"
+        ],
+        []
+      ],
+      "expected": [
+        [],
+        [
+          "parry_reward"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "whiff_not_contact",
+      "steps": [
+        {
+          "type": "miss",
+          "resolved": true,
+          "any_contact": false
+        },
+        {
+          "type": "miss",
+          "resolved": true,
+          "any_contact": false
+        }
+      ],
+      "actual": [
+        [
+          "attack_whiff"
+        ],
+        []
+      ],
+      "expected": [
+        [
+          "attack_whiff"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "partial_aoe_no_whiff",
+      "steps": [
+        {
+          "type": "miss",
+          "resolved": true,
+          "any_contact": true
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "committed_spin",
+      "steps": [
+        {
+          "type": "motion",
+          "action": "spin",
+          "committed": false
+        },
+        {
+          "type": "motion",
+          "action": "spin",
+          "committed": true
+        },
+        {
+          "type": "motion",
+          "action": "spin",
+          "committed": true
+        }
+      ],
+      "actual": [
+        [],
+        [
+          "spin_motion"
+        ],
+        []
+      ],
+      "expected": [
+        [],
+        [
+          "spin_motion"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "charge_cancel",
+      "steps": [
+        {
+          "type": "charge_state",
+          "active": true
+        },
+        {
+          "type": "charge_state",
+          "active": true,
+          "ready": true
+        },
+        {
+          "type": "charge_state",
+          "active": true,
+          "ready": true
+        },
+        {
+          "type": "charge_state",
+          "active": false
+        }
+      ],
+      "actual": [
+        [
+          "start:charge_loop"
+        ],
+        [
+          "charge_ready"
+        ],
+        [],
+        [
+          "stop:charge_loop"
+        ]
+      ],
+      "expected": [
+        [
+          "start:charge_loop"
+        ],
+        [
+          "charge_ready"
+        ],
+        [],
+        [
+          "stop:charge_loop"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "swing_release",
+      "steps": [
+        {
+          "type": "swing_state",
+          "held": true,
+          "rotating": false
+        },
+        {
+          "type": "swing_state",
+          "held": true,
+          "rotating": true
+        },
+        {
+          "type": "swing_state",
+          "held": false,
+          "rotating": false
+        },
+        {
+          "type": "motion",
+          "action": "swing_release",
+          "committed": true
+        }
+      ],
+      "actual": [
+        [],
+        [
+          "start:swing_hold"
+        ],
+        [
+          "stop:swing_hold"
+        ],
+        [
+          "swing_release"
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          "start:swing_hold"
+        ],
+        [
+          "stop:swing_hold"
+        ],
+        [
+          "swing_release"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "actual_launch_land",
+      "steps": [
+        {
+          "type": "launch",
+          "actual": false
+        },
+        {
+          "type": "launch",
+          "actual": true
+        },
+        {
+          "type": "land",
+          "actual": true,
+          "intensity": 0.4
+        },
+        {
+          "type": "land",
+          "actual": true,
+          "intensity": 0.4
+        }
+      ],
+      "actual": [
+        [],
+        [
+          "launch_rise"
+        ],
+        [
+          "heavy_land"
+        ],
+        []
+      ],
+      "expected": [
+        [],
+        [
+          "launch_rise"
+        ],
+        [
+          "heavy_land"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "warning_once",
+      "steps": [
+        {
+          "type": "boss_warning",
+          "committed": true
+        },
+        {
+          "type": "boss_warning",
+          "committed": true
+        }
+      ],
+      "actual": [
+        [
+          "boss_warning_a"
+        ],
+        []
+      ],
+      "expected": [
+        [
+          "boss_warning_a"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "sheet_not_crash",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "sheet",
+          "crushed": true
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 2,
+          "component": "panel",
+          "family": "sheet"
+        }
+      ],
+      "actual": [
+        [
+          "sheet_crush"
+        ],
+        [
+          "sheet_scuff"
+        ]
+      ],
+      "expected": [
+        [
+          "sheet_crush"
+        ],
+        [
+          "sheet_scuff"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "no_hypothetical_fracture",
+      "steps": [
+        {
+          "type": "material",
+          "actual": false,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "glass",
+          "glass_state": 2
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "glass_monotonic",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "glass",
+          "glass_state": 1
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 2,
+          "component": "panel",
+          "family": "glass",
+          "glass_state": 1
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 3,
+          "component": "panel",
+          "family": "glass",
+          "glass_state": 2
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 4,
+          "component": "panel",
+          "family": "glass",
+          "glass_state": 2
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 5,
+          "component": "panel",
+          "family": "glass",
+          "glass_state": 1
+        }
+      ],
+      "actual": [
+        [
+          "glass_craze"
+        ],
+        [],
+        [
+          "glass_break"
+        ],
+        [],
+        []
+      ],
+      "expected": [
+        [
+          "glass_craze"
+        ],
+        [],
+        [
+          "glass_break"
+        ],
+        [],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "masonry_fracture_once",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "masonry",
+          "fractured": true
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 2,
+          "component": "panel",
+          "family": "masonry",
+          "fractured": true
+        }
+      ],
+      "actual": [
+        [
+          "masonry_fracture"
+        ],
+        [
+          "masonry_hit"
+        ]
+      ],
+      "expected": [
+        [
+          "masonry_fracture"
+        ],
+        [
+          "masonry_hit"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "concrete_stage",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "concrete",
+          "dent_stage": 0
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 2,
+          "component": "panel",
+          "family": "concrete",
+          "dent_stage": 1
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 3,
+          "component": "panel",
+          "family": "concrete",
+          "dent_stage": 1
+        }
+      ],
+      "actual": [
+        [
+          "concrete_slam"
+        ],
+        [
+          "concrete_slam",
+          "concrete_dent"
+        ],
+        [
+          "concrete_slam"
+        ]
+      ],
+      "expected": [
+        [
+          "concrete_slam"
+        ],
+        [
+          "concrete_slam",
+          "concrete_dent"
+        ],
+        [
+          "concrete_slam"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "vehicle_separated_contacts",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "chassis",
+          "severity": 1
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "chassis",
+          "severity": 1
+        },
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.8,
+          "actor": "car",
+          "target": "wall",
+          "serial": 2,
+          "component": "panel",
+          "family": "chassis",
+          "severity": 2
+        }
+      ],
+      "actual": [
+        [
+          "chassis_heavy",
+          "metal_panel"
+        ],
+        [],
+        [
+          "chassis_heavy",
+          "metal_panel"
+        ]
+      ],
+      "expected": [
+        [
+          "chassis_heavy",
+          "metal_panel"
+        ],
+        [],
+        [
+          "chassis_heavy",
+          "metal_panel"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "minor_vehicle",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.2,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "chassis"
+        }
+      ],
+      "actual": [
+        [
+          "chassis_light"
+        ]
+      ],
+      "expected": [
+        [
+          "chassis_light"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "below_threshold",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": 0.01,
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "chassis"
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "nan_reject",
+      "steps": [
+        {
+          "type": "material",
+          "actual": true,
+          "intensity": "NaN (nonfinite fixture)",
+          "actor": "car",
+          "target": "wall",
+          "serial": 1,
+          "component": "panel",
+          "family": "chassis"
+        }
+      ],
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "detach_edge",
+      "steps": [
+        {
+          "type": "detach",
+          "part": "engine",
+          "component": "eng",
+          "actual": false
+        },
+        {
+          "type": "detach",
+          "part": "engine",
+          "component": "eng",
+          "actual": true
+        },
+        {
+          "type": "detach",
+          "part": "engine",
+          "component": "eng",
+          "actual": true
+        }
+      ],
+      "actual": [
+        [],
+        [
+          "engine_detach"
+        ],
+        []
+      ],
+      "expected": [
+        [],
+        [
+          "engine_detach"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "name": "terminal_no_motor_restart",
+      "steps": [
+        {
+          "type": "propulsion",
+          "powered": true,
+          "boost_active": true,
+          "damaged": true
+        },
+        {
+          "type": "propulsion",
+          "failed": true
+        },
+        {
+          "type": "propulsion",
+          "powered": true,
+          "boost_active": true
+        },
+        {
+          "type": "scrape",
+          "moving": true,
+          "actual_contact": true
+        },
+        {
+          "type": "scrape",
+          "moving": false,
+          "actual_contact": true
+        }
+      ],
+      "actual": [
+        [
+          "start:boost_loop",
+          "start:sputter_loop"
+        ],
+        [
+          "stop:boost_loop",
+          "stop:sputter_loop",
+          "engine_fail",
+          "engine_cutout"
+        ],
+        [],
+        [
+          "start:wheel_scrape"
+        ],
+        [
+          "stop:wheel_scrape"
+        ]
+      ],
+      "expected": [
+        [
+          "start:boost_loop",
+          "start:sputter_loop"
+        ],
+        [
+          "stop:boost_loop",
+          "stop:sputter_loop",
+          "engine_fail",
+          "engine_cutout"
+        ],
+        [],
+        [
+          "start:wheel_scrape"
+        ],
+        [
+          "stop:wheel_scrape"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "reset_rearms",
+      "steps": [
+        {
+          "type": "detach",
+          "part": "wheel",
+          "component": "w",
+          "actual": true
+        },
+        {
+          "type": "reset"
+        },
+        {
+          "type": "detach",
+          "part": "wheel",
+          "component": "w",
+          "actual": true
+        }
+      ],
+      "actual": [
+        [
+          "detach_wheel"
+        ],
+        [],
+        [
+          "detach_wheel"
+        ]
+      ],
+      "expected": [
+        [
+          "detach_wheel"
+        ],
+        [],
+        [
+          "detach_wheel"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "reset_stops_loops",
+      "steps": [
+        {
+          "type": "swing_state",
+          "held": true,
+          "rotating": true
+        },
+        {
+          "type": "reset"
+        }
+      ],
+      "actual": [
+        [
+          "start:swing_hold"
+        ],
+        [
+          "stop:swing_hold"
+        ]
+      ],
+      "expected": [
+        [
+          "start:swing_hold"
+        ],
+        [
+          "stop:swing_hold"
+        ]
+      ],
+      "passed": true
+    }
+  ]
+}

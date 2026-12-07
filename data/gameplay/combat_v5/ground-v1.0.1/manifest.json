@@ -1,0 +1,69 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.1-ground",
+  "status": "approved_controlled_trial_offline_tested_not_integrated",
+  "provenance": "Original project-authored code/data; commercial redistribution/modification permitted for project",
+  "compatibility": {
+    "gameplay": {
+      "commit": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+      "path": "data/gameplay/combat_v5/rules.json",
+      "reference": "data/gameplay/combat_v5/reference.cjs"
+    },
+    "simulation": {
+      "commit": "1df65e4896ef4fae1e2457d28b4dbb620b577f3a",
+      "path": "data/simulation/sim008/ground-v0.1.1/policies.json",
+      "acceptance": "data/simulation/sim008/ground-v0.1.1/integration_acceptance.json"
+    },
+    "art": {
+      "commit": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+      "path": "assets/art/characters/motion/ART-012/ART-012_action_map.json"
+    },
+    "runtime": {
+      "commit": "80d0e740a05f18206c50011386e81ae24ee52468",
+      "ci": 47626995098
+    },
+    "lead_comment": 7456518934
+  },
+  "units": {
+    "lift": "per mille",
+    "time": "ms",
+    "impulse": "N s",
+    "work": "J",
+    "mass": "kg",
+    "velocity": "m/s"
+  },
+  "limitations": [
+    "No actual runtime/physical contact/ground stage/regrip verification",
+    "Node CLI not executed; V8 CommonJS tested",
+    "Prior GP001–005 evidence inherited, not rerun",
+    "Lead integration/approval of runtime binding required"
+  ],
+  "evidence": "data/gameplay/combat_v5/ground-v1.0.1/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v5/ground-v1.0.1/policy.json",
+      "sha256": "6a647d1cb2fc406ab4728fa202eb35c66330e5a8224f7bf78325c5006389c19c",
+      "bytes": 5421
+    },
+    {
+      "path": "data/gameplay/combat_v5/ground-v1.0.1/reference.cjs",
+      "sha256": "58370bbc52ba56ad138ec586bcfed2d16118d53d5caa876100d6c5d56e39d651",
+      "bytes": 3528
+    },
+    {
+      "path": "data/gameplay/combat_v5/ground-v1.0.1/tests.cjs",
+      "sha256": "38e2797c99d8b8cb34b9be83b4893fe3a88d973ce61dd7cebca30b738cd80d59",
+      "bytes": 10395
+    },
+    {
+      "path": "data/gameplay/combat_v5/ground-v1.0.1/README.md",
+      "sha256": "886826907a4a5528108023ae43b9f12b96be708cac0cd2793bfa311ce6f2cb08",
+      "bytes": 5684
+    },
+    {
+      "path": "data/gameplay/combat_v5/ground-v1.0.1/validation.json",
+      "sha256": "27bf612d31b6c7fa1661b40263d481ab07bbe3522793b7c793c243df8e301e2a",
+      "bytes": 11864
+    }
+  ]
+}

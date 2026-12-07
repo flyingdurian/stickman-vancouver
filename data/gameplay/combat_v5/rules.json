@@ -1,0 +1,1285 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.0",
+  "upstream": {
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "gp002": "365370afe523c475620e1acc484d294a56c5171f",
+    "gp003": "495603bf6235a733bbd23d4e29d39f250baf4c68",
+    "gp004": "7a32559c0f271a711fc3b0280039fc34ad7e5110",
+    "gp005": "959f10f23a0cb8d5fd56f562520de7af0f8200fa"
+  },
+  "units": {
+    "time": "integer simulation ms",
+    "reach": "mm fictional rig envelope",
+    "resource": "milli-points",
+    "scale": "per mille",
+    "heading": "actor-local millidegrees",
+    "motion": "integer mm, mm/s, mm/s^2; ART m/samples in seconds converted once; launch intensity dimensionless",
+    "launch": "N s only from existing engine-calibrated impulse budgets; dimensionless intensity/lift multipliers; no fixed velocity",
+    "kinetic": "engine-resolved N s, kg, m/s, J; no authored real-world weapon model"
+  },
+  "keys": [
+    "light_L",
+    "light_R",
+    "heavy_L",
+    "heavy_R",
+    "kick_L",
+    "kick_R",
+    "grounded_L",
+    "grounded_R",
+    "high_kick_L",
+    "high_kick_R",
+    "grounded_hand_L",
+    "grounded_hand_R",
+    "grounded_foot_L",
+    "grounded_foot_R",
+    "charge_L",
+    "charge_R",
+    "spin_L",
+    "spin_R",
+    "burst_L",
+    "burst_R",
+    "grapple_L",
+    "grapple_R",
+    "throw_L",
+    "throw_R",
+    "shoulder_rush_L",
+    "shoulder_rush_R",
+    "rebound_spin_L",
+    "rebound_spin_R",
+    "showboat_burst_L",
+    "showboat_burst_R",
+    "blade_arc_R",
+    "pulse_cast_R",
+    "jump_punch_L",
+    "jump_punch_R",
+    "jump_kick_L",
+    "jump_kick_R",
+    "flying_knee_L",
+    "flying_knee_R",
+    "slam_L",
+    "slam_R"
+  ],
+  "aim": [
+    "head",
+    "torso",
+    "arm_L",
+    "arm_R",
+    "leg_L",
+    "leg_R"
+  ],
+  "aliases": {
+    "punch_L_head": [
+      "light_L",
+      "head"
+    ],
+    "punch_R_head": [
+      "light_R",
+      "head"
+    ],
+    "punch_L_body": [
+      "light_L",
+      "torso"
+    ],
+    "punch_R_body": [
+      "light_R",
+      "torso"
+    ],
+    "sidestep_L": [
+      "evade_L"
+    ],
+    "sidestep_R": [
+      "evade_R"
+    ],
+    "weave_L": [
+      "evade_L"
+    ],
+    "weave_R": [
+      "evade_R"
+    ],
+    "bob": [
+      "evade_back"
+    ],
+    "launch_R": [
+      "high_kick_R"
+    ],
+    "boss_slam": [
+      "showboat_burst_R"
+    ],
+    "boss_sweep": [
+      "rebound_spin_R"
+    ],
+    "blade_R": [
+      "blade_arc_R"
+    ],
+    "ranged_R": [
+      "pulse_cast_R"
+    ],
+    "snap_high_kick_L": [
+      "high_kick_L"
+    ],
+    "snap_high_kick_R": [
+      "high_kick_R"
+    ],
+    "airborne_punch": [
+      "jump_punch_R"
+    ],
+    "airborne_kick": [
+      "jump_kick_R"
+    ],
+    "sprint_knee": [
+      "flying_knee_R"
+    ],
+    "push": [
+      "burst_R"
+    ],
+    "fight_bob": [
+      "bob"
+    ],
+    "fight_weave_L": [
+      "weave_L"
+    ],
+    "fight_weave_R": [
+      "weave_R"
+    ]
+  },
+  "combo": {
+    "paths": [
+      [
+        "light",
+        "light",
+        "heavy"
+      ],
+      [
+        "light",
+        "kick"
+      ]
+    ],
+    "buffer": 420,
+    "grace": 220,
+    "maxCut": 100,
+    "minRecovery": 80,
+    "discount": 3,
+    "early_after": 90,
+    "hud": {
+      "anticipating": "Chain: J-J-K or J-L",
+      "ready_one": "J then K, or L",
+      "ready_two": "K finisher",
+      "queued": "Follow-up queued",
+      "completed": "Combination complete"
+    }
+  },
+  "actions": {
+    "light": {
+      "cost": 9,
+      "reach": 850,
+      "wear": 14,
+      "fixture": [
+        120,
+        205,
+        285,
+        350
+      ]
+    },
+    "heavy": {
+      "cost": 20,
+      "reach": 1000,
+      "wear": 32,
+      "fixture": [
+        220,
+        310,
+        510,
+        590
+      ]
+    },
+    "kick": {
+      "cost": 16,
+      "reach": 1050,
+      "wear": 23,
+      "fixture": [
+        200,
+        320,
+        480,
+        560
+      ]
+    },
+    "grounded": {
+      "cost": 15,
+      "reach": 850,
+      "wear": 20,
+      "fixture": [
+        220,
+        360,
+        530,
+        610
+      ]
+    },
+    "high_kick": {
+      "cost": 32,
+      "reach": 1100,
+      "wear": 38,
+      "fixture": [
+        240,
+        350,
+        730,
+        810
+      ]
+    },
+    "charge": {
+      "cost": 30,
+      "reach": 1050,
+      "wear": 40,
+      "fixture": [
+        280,
+        420,
+        820,
+        900
+      ]
+    },
+    "spin": {
+      "cost": 30,
+      "reach": 1250,
+      "wear": 30,
+      "fixture": [
+        300,
+        620,
+        970,
+        1050
+      ]
+    },
+    "burst": {
+      "cost": 38,
+      "reach": 1800,
+      "wear": 32,
+      "fixture": [
+        450,
+        540,
+        1170,
+        1250
+      ]
+    },
+    "grapple": {
+      "cost": 18,
+      "reach": 750,
+      "wear": 0,
+      "fixture": [
+        220,
+        340,
+        570,
+        650
+      ]
+    },
+    "throw": {
+      "cost": 16,
+      "reach": 1000,
+      "wear": 0,
+      "fixture": [
+        250,
+        420,
+        820,
+        900
+      ]
+    },
+    "shoulder_rush": {
+      "cost": 30,
+      "reach": 1100,
+      "wear": 40,
+      "fixture": [
+        380,
+        510,
+        1100,
+        1180
+      ]
+    },
+    "rebound_spin": {
+      "cost": 28,
+      "reach": 1350,
+      "wear": 25,
+      "fixture": [
+        340,
+        680,
+        1120,
+        1200
+      ]
+    },
+    "showboat_burst": {
+      "cost": 40,
+      "reach": 2100,
+      "wear": 32,
+      "fixture": [
+        580,
+        700,
+        1420,
+        1500
+      ]
+    },
+    "blade_arc": {
+      "cost": 24,
+      "reach": 1200,
+      "wear": 24,
+      "fixture": [
+        280,
+        420,
+        750,
+        830
+      ]
+    },
+    "pulse_cast": {
+      "cost": 28,
+      "reach": 2500,
+      "wear": 20,
+      "fixture": [
+        400,
+        500,
+        900,
+        980
+      ]
+    },
+    "jump_punch": {
+      "cost": 18,
+      "reach": 950,
+      "wear": 19,
+      "fixture": [
+        100,
+        240,
+        440,
+        520
+      ]
+    },
+    "jump_kick": {
+      "cost": 24,
+      "reach": 1150,
+      "wear": 26,
+      "fixture": [
+        140,
+        300,
+        540,
+        620
+      ]
+    },
+    "flying_knee": {
+      "cost": 30,
+      "reach": 1050,
+      "wear": 33,
+      "fixture": [
+        120,
+        260,
+        620,
+        700
+      ]
+    },
+    "slam": {
+      "cost": 25,
+      "reach": 1000,
+      "wear": 0,
+      "fixture": [
+        280,
+        430,
+        850,
+        930
+      ]
+    }
+  },
+  "markers": {
+    "fixture_only": true,
+    "source": "trusted engine-verified authored clip markers required; fixture times not ART acceptance",
+    "minStart": 60,
+    "maxActiveEnd": 1200,
+    "maxEnd": 1800
+  },
+  "limbs": {
+    "armDamage": [
+      1000,
+      750,
+      550,
+      350
+    ],
+    "armPoise": [
+      1000,
+      700,
+      500,
+      350
+    ],
+    "legDamage": [
+      1000,
+      800,
+      600,
+      400
+    ],
+    "legPoise": [
+      1000,
+      800,
+      600,
+      400
+    ],
+    "guardWear": [
+      1000,
+      1250,
+      1550,
+      1900
+    ],
+    "evade": [
+      1000,
+      640,
+      480,
+      350
+    ],
+    "mobility": [
+      1000,
+      640,
+      480,
+      350
+    ],
+    "bilateral_floor": 300
+  },
+  "resources": {
+    "max": 100000,
+    "staminaRegen": 30,
+    "guardRegen": 25,
+    "guardBreak": 700,
+    "rearm": 25000
+  },
+  "evade": {
+    "keys": [
+      "evade_L",
+      "evade_R",
+      "evade_back"
+    ],
+    "cost": 22000,
+    "commit": 360,
+    "cooldown": 650,
+    "invulnerable": false
+  },
+  "tool": {
+    "id": "gp.tool.puff",
+    "action": "heavy_R",
+    "damage": 850,
+    "poise": 1150,
+    "reachBonus": 300,
+    "recoveryExtra": 150,
+    "costExtra": 6,
+    "source": "tool_tip_R"
+  },
+  "policy": {
+    "combat_never_grants": true,
+    "aim_is_intent_only": true,
+    "actual_segment_authority": "engine",
+    "same_rules_for_player_and_npc": true,
+    "no_parry_combo_gate": true,
+    "single_resolver": true,
+    "no_silent_mode_loss": true
+  },
+  "high": {
+    "hp": 30,
+    "poise": 82,
+    "injury": 38,
+    "critical_bp": 1000,
+    "targets": [
+      "ready",
+      "stagger"
+    ],
+    "can_down": true,
+    "detach": true,
+    "launch_intensity_permille": 1450,
+    "launch_lift_permille": 450,
+    "launch_budget": "min(existing heavy impulse Ns * intensity, engine cap Ns) less solver impulse already transferred; actual contact normal, one application per action",
+    "snap": {
+      "min_extension_permille": 750,
+      "max_extension_ms": 160,
+      "source": "foot_L/R",
+      "requires_retraction": true
+    }
+  },
+  "motion": {
+    "speed_mmps": 4000,
+    "sprint_mmps": 6200,
+    "accel_mmps2": 9000,
+    "brake_mmps2": 15000,
+    "plant_speed_max_mmps": 180,
+    "plant_dwell_ms": 60,
+    "foot_drift_max_mm": 35,
+    "root_step_max_mm": 220,
+    "root_lateral_max_mm": 60,
+    "root_step_speed_max_mmps": 1600,
+    "step_phase": "pre_active_only",
+    "no_target_homing": true,
+    "no_input_translation_committed": true,
+    "prepare_timeout_ms": 550
+  },
+  "parry": {
+    "optional": true,
+    "credit_ms": 1500,
+    "critical_bonus_bp": 5000,
+    "existing_runtime_authority": true,
+    "counter_poise_permille": 1200
+  },
+  "input": {
+    "J": "light",
+    "K": "heavy_or_grounded_hand",
+    "L": "kick_or_grounded_foot",
+    "Shift_L": "high_kick_or_grounded_foot",
+    "grounded_priority": true,
+    "charge": "Shift+K",
+    "spin": "U",
+    "burst": "O",
+    "grapple": "G"
+  },
+  "runtime_baseline": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "powers": {
+    "charge": {
+      "cost": 30,
+      "reach": 1050,
+      "wear": 40,
+      "fixture": [
+        280,
+        420,
+        820,
+        900
+      ],
+      "hp": 26,
+      "poise": 72,
+      "injury": 32,
+      "critical_bp": 1000,
+      "launch": 1450,
+      "lift": 450,
+      "cooldown": 1100,
+      "cap": 1,
+      "affinity": "heavy"
+    },
+    "spin": {
+      "cost": 30,
+      "reach": 1250,
+      "wear": 30,
+      "fixture": [
+        300,
+        620,
+        970,
+        1050
+      ],
+      "hp": 21,
+      "poise": 61,
+      "injury": 22,
+      "critical_bp": 800,
+      "cooldown": 1500,
+      "cap": 3,
+      "affinity": "kick",
+      "launch": 1250,
+      "lift": 180
+    },
+    "burst": {
+      "cost": 38,
+      "reach": 1800,
+      "wear": 32,
+      "fixture": [
+        450,
+        540,
+        1170,
+        1250
+      ],
+      "hp": 20,
+      "poise": 69,
+      "injury": 20,
+      "critical_bp": 600,
+      "launch": 1400,
+      "lift": 250,
+      "cooldown": 2200,
+      "cap": 4,
+      "affinity": "heavy"
+    },
+    "grapple": {
+      "cost": 18,
+      "reach": 750,
+      "wear": 0,
+      "fixture": [
+        220,
+        340,
+        570,
+        650
+      ],
+      "hp": 1,
+      "poise": 1,
+      "injury": 1,
+      "critical_bp": 0,
+      "cooldown": 1400,
+      "cap": 1,
+      "affinity": "light"
+    },
+    "throw": {
+      "cost": 16,
+      "reach": 1000,
+      "wear": 0,
+      "fixture": [
+        250,
+        420,
+        820,
+        900
+      ],
+      "hp": 22,
+      "poise": 80,
+      "injury": 30,
+      "critical_bp": 800,
+      "launch": 1600,
+      "lift": 400,
+      "cooldown": 1600,
+      "cap": 1,
+      "affinity": "heavy"
+    },
+    "shoulder_rush": {
+      "cost": 30,
+      "reach": 1100,
+      "wear": 40,
+      "fixture": [
+        380,
+        510,
+        1100,
+        1180
+      ],
+      "hp": 26,
+      "poise": 78,
+      "injury": 32,
+      "critical_bp": 900,
+      "launch": 1450,
+      "lift": 250,
+      "cooldown": 3000,
+      "cap": 1,
+      "affinity": "heavy",
+      "boss": "toybox.brace",
+      "minPhase": 1
+    },
+    "rebound_spin": {
+      "cost": 28,
+      "reach": 1350,
+      "wear": 25,
+      "fixture": [
+        340,
+        680,
+        1120,
+        1200
+      ],
+      "hp": 19,
+      "poise": 48,
+      "injury": 22,
+      "critical_bp": 900,
+      "cooldown": 2700,
+      "cap": 3,
+      "affinity": "kick",
+      "boss": "toybox.rebound",
+      "minPhase": 1
+    },
+    "showboat_burst": {
+      "cost": 40,
+      "reach": 2100,
+      "wear": 32,
+      "fixture": [
+        580,
+        700,
+        1420,
+        1500
+      ],
+      "hp": 21,
+      "poise": 70,
+      "injury": 24,
+      "critical_bp": 1000,
+      "launch": 1300,
+      "lift": 350,
+      "cooldown": 4000,
+      "cap": 4,
+      "affinity": "heavy",
+      "boss": "toybox.rare_showboat",
+      "minPhase": 2
+    },
+    "blade_arc": {
+      "cost": 24,
+      "reach": 1200,
+      "wear": 24,
+      "fixture": [
+        280,
+        420,
+        750,
+        830
+      ],
+      "hp": 22,
+      "poise": 40,
+      "injury": 22,
+      "critical_bp": 800,
+      "cooldown": 1000,
+      "cap": 2,
+      "affinity": "heavy",
+      "prototype": "blade"
+    },
+    "pulse_cast": {
+      "cost": 28,
+      "reach": 2500,
+      "wear": 20,
+      "fixture": [
+        400,
+        500,
+        900,
+        980
+      ],
+      "hp": 16,
+      "poise": 38,
+      "injury": 15,
+      "critical_bp": 600,
+      "cooldown": 1400,
+      "cap": 1,
+      "affinity": "light",
+      "prototype": "pulse"
+    },
+    "jump_punch": {
+      "cost": 18,
+      "reach": 950,
+      "wear": 19,
+      "fixture": [
+        100,
+        240,
+        440,
+        520
+      ],
+      "hp": 17,
+      "poise": 44,
+      "injury": 18,
+      "critical_bp": 700,
+      "cooldown": 650,
+      "cap": 1,
+      "affinity": "light",
+      "air": true
+    },
+    "jump_kick": {
+      "cost": 24,
+      "reach": 1150,
+      "wear": 26,
+      "fixture": [
+        140,
+        300,
+        540,
+        620
+      ],
+      "hp": 23,
+      "poise": 64,
+      "injury": 27,
+      "critical_bp": 900,
+      "cooldown": 900,
+      "cap": 1,
+      "affinity": "kick",
+      "air": true,
+      "launch": 1300,
+      "lift": 250
+    },
+    "flying_knee": {
+      "cost": 30,
+      "reach": 1050,
+      "wear": 33,
+      "fixture": [
+        120,
+        260,
+        620,
+        700
+      ],
+      "hp": 28,
+      "poise": 76,
+      "injury": 31,
+      "critical_bp": 1000,
+      "cooldown": 1300,
+      "cap": 1,
+      "affinity": "kick",
+      "air": true,
+      "sprint": true,
+      "launch": 1450,
+      "lift": 240
+    },
+    "slam": {
+      "cost": 25,
+      "reach": 1000,
+      "wear": 0,
+      "fixture": [
+        280,
+        430,
+        850,
+        930
+      ],
+      "hp": 28,
+      "poise": 88,
+      "injury": 32,
+      "critical_bp": 800,
+      "cooldown": 1800,
+      "cap": 1,
+      "affinity": "heavy",
+      "launch": 1500,
+      "lift": -550,
+      "paired": true
+    }
+  },
+  "charge": {
+    "min_ms": 350,
+    "max_ms": 1000,
+    "timeout_ms": 1200,
+    "full_bonus_permille": 1250,
+    "hold_fee": 5
+  },
+  "grapple": {
+    "hold_ms": 900,
+    "escape_after_ms": 240,
+    "escape_cost": 12,
+    "requires_constraint": true,
+    "throw_window_extension_ms": 550,
+    "throw_earliest_ms": 200,
+    "constraint_ids_unique_per_epoch": true
+  },
+  "bosses": {
+    "toybox.brace": {
+      "hp_target": 110,
+      "loadout": [
+        "gp.vest.padded",
+        "gp.tool.bopper"
+      ],
+      "phase_bp": 5500,
+      "skill": "shoulder_rush",
+      "style": "slow frontal pressure; punish whiff",
+      "phase2_cooldown_permille": 850,
+      "phase2_behavior": "shorter skill cooldown, same telegraph and full recovery"
+    },
+    "toybox.rebound": {
+      "hp_target": 105,
+      "loadout": [
+        "gp.cap.canvas",
+        "gp.boots.rebound",
+        "gp.tool.bopper"
+      ],
+      "phase_bp": 6500,
+      "skill": "rebound_spin",
+      "style": "mobile flank, then broad readable sweep",
+      "phase2_cooldown_permille": 800,
+      "phase2_behavior": "shorter spin cooldown, same cap/telegraph"
+    },
+    "toybox.rare_showboat": {
+      "hp_target": 140,
+      "loadout": [
+        "gp.cap.showboat",
+        "gp.vest.breakwater",
+        "gp.tool.spring"
+      ],
+      "phase_bp": 6000,
+      "skill": "showboat_burst",
+      "style": "long warning and area denial; punish recovery",
+      "phase2_cooldown_permille": 1000,
+      "phase2_behavior": "area skill unlocks only below 60% HP, long warning and recovery"
+    }
+  },
+  "controls": {
+    "J": "light / airborne punch",
+    "K": "heavy / grounded hand / slam while holding",
+    "L": "kick / airborne kick / sprint-takeoff knee",
+    "Shift_L": "high_kick_or_grounded_foot",
+    "grounded_priority": true,
+    "U": "spin",
+    "I": "existing shop/context (not burst)",
+    "G": "grab / throw",
+    "Q": "evade / release own grip / escape held",
+    "B": "timed parry / hold guard",
+    "weapon_prototype": "explicit test loadout only, V not reserved",
+    "hints": [
+      "J/K/L attacks; J-J-K/J-L combos",
+      "Shift+L snap high kick; Space then J/L aerial",
+      "Sprint takeoff then L flying knee",
+      "Shift+K charge; U spin; O burst",
+      "G grab/throw; A/D swing; K slam; Q release/evade",
+      "B parry; F1 controls"
+    ],
+    "Shift+K": "hold 350–1000ms then release: charged strike",
+    "rebind_required": true,
+    "hint_policy": "F1 temporary overlay, contextual action acknowledgement, no persistent giant HUD",
+    "O": "area burst",
+    "F1": "temporary help",
+    "T": "reset physics and stow prototype",
+    "prototype": "1 stow; 2/3 select; 5 explicit prototype action; J/K auto-stow",
+    "Space": "existing jump",
+    "Shift+Space": "sprint takeoff; L for knee only if actual sprint provenance",
+    "Shift+K_release": "charge release"
+  },
+  "evadeVariants": {
+    "bob": {
+      "direction": "evade_back",
+      "scale": 550
+    },
+    "weave_L": {
+      "direction": "evade_L",
+      "scale": 750
+    },
+    "weave_R": {
+      "direction": "evade_R",
+      "scale": 750
+    },
+    "sidestep_L": {
+      "direction": "evade_L",
+      "scale": 1000
+    },
+    "sidestep_R": {
+      "direction": "evade_R",
+      "scale": 1000
+    }
+  },
+  "presentation": {
+    "optional_damage_visuals": true,
+    "level_min": 2,
+    "cosmetic_only": true,
+    "never_creates_loot": true,
+    "damage_visuals_default": false
+  },
+  "kinetic": {
+    "terminal_launch": true,
+    "env_episodes": "confirmed separated solver episode only; no direct environment damage from combat",
+    "max_episode_ledger": 4096,
+    "allowed_families": [
+      "yard07.wall_panel",
+      "yard07.floor_tile",
+      "sedan_existing_component"
+    ],
+    "mass_strength": {
+      "reference_kg": 50,
+      "min_mass_kg": 8,
+      "max_mass_kg": 180,
+      "strength_min": 70,
+      "strength_max": 135,
+      "speed_cap_mps": 8,
+      "absolute_impulse_cap_Ns": 420,
+      "absolute_energy_cap_J": 900,
+      "aggregate": "engine supplies residual activation-wide impulse/work cap after prior targets; do not reset budget per target",
+      "max_activation_impulse_Ns": 420,
+      "max_activation_work_J": 900,
+      "velocity_semantics": "actual target COM after existing solver transfer, before supplemental impulse; upper bound assumes aligned vector"
+    },
+    "launch_confirm_timeout_ms": 250
+  },
+  "prototype": {
+    "blade": {
+      "id": "blade_arc_R",
+      "label": "Ribbon Arc",
+      "mode": "explicit sandbox test loadout only",
+      "source": "blade_tip_R"
+    },
+    "pulse": {
+      "id": "pulse_cast_R",
+      "label": "Glow Popper",
+      "mode": "explicit sandbox test loadout only",
+      "source": "pulse_proxy_R"
+    }
+  },
+  "air": {
+    "min_height_mm": 80,
+    "max_takeoff_age_ms": 650,
+    "min_sprint_mmps": 4200,
+    "landing_recovery_ms": 260,
+    "one_action_per_takeoff": true,
+    "source_knee": "shin_L/R",
+    "flight_never_forces_position": true,
+    "max_contact_age_ms": 1800,
+    "down_recovery": "if GP002 grounded phase and confirmed flight, hold grounded phase until actual floor contact; after landing run existing grounded+recovery timers, preserve bleed and terminal"
+  },
+  "swing": {
+    "hold_max_ms": 1450,
+    "start_ms": 180,
+    "cost": 8,
+    "max_rate_mrad_s": 6500,
+    "max_travel_mrad": 6284,
+    "min_radius_mm": 300,
+    "max_radius_mm": 1100,
+    "min_sample_ms": 20,
+    "max_sample_ms": 200,
+    "min_release_travel_mrad": 600,
+    "require_actual_constraint": true,
+    "release_sample_max_age_ms": 200,
+    "max_release_tangent_change_deg": 45,
+    "sample_direction": "positive travel magnitude; direction fixed at swing_begin; tangent follows actual radial displacement and signed travel"
+  },
+  "evadeProfiles": {
+    "bob": {
+      "active": [
+        65,
+        220
+      ],
+      "max_offset_mm": 450,
+      "axis": "vertical",
+      "motion_kind": "pose",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          750
+        ],
+        [
+          120,
+          1000
+        ],
+        [
+          220,
+          750
+        ],
+        [
+          360,
+          0
+        ]
+      ]
+    },
+    "weave_L": {
+      "active": [
+        75,
+        260
+      ],
+      "max_offset_mm": 600,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "weave_R": {
+      "active": [
+        75,
+        260
+      ],
+      "max_offset_mm": 600,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "sidestep_L": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "sidestep_R": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "evade_back": {
+      "active": [
+        70,
+        270
+      ],
+      "max_offset_mm": 650,
+      "axis": "back",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "evade_L": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    },
+    "evade_R": {
+      "active": [
+        70,
+        280
+      ],
+      "max_offset_mm": 850,
+      "axis": "lateral",
+      "motion_kind": "root",
+      "curve": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          180
+        ],
+        [
+          170,
+          720
+        ],
+        [
+          280,
+          1000
+        ],
+        [
+          360,
+          1000
+        ]
+      ]
+    }
+  },
+  "feedback": {
+    "whiff": {
+      "hitstop_ms": 0,
+      "camera_permille": 0,
+      "audio": "whiff"
+    },
+    "immune": {
+      "hitstop_ms": 0,
+      "camera_permille": 0,
+      "audio": "immune"
+    },
+    "guard": {
+      "hitstop_ms": 32,
+      "camera_permille": 120,
+      "audio": "guard"
+    },
+    "clean": {
+      "hitstop_ms": 48,
+      "camera_permille": 250,
+      "audio": "hit"
+    },
+    "critical": {
+      "hitstop_ms": 70,
+      "camera_permille": 380,
+      "audio": "critical"
+    },
+    "power": {
+      "hitstop_ms": 82,
+      "camera_permille": 450,
+      "audio": "power_hit"
+    },
+    "max_activation_hitstop_ms": 90,
+    "max_activation_camera_permille": 500,
+    "max_contact_voices": 3,
+    "simulation_clock_paused": false,
+    "reduced_motion_optional": true,
+    "contact_visual": "per-confirmed-target accent; no extra physics or damage; critical/guard/immune distinct",
+    "audio_priority": "one primary contact voice per resolved target within activation cap, mixer prioritizes actual critical/guard; contact metadata always emitted even when presentation budget spent",
+    "no_damage_from_presentation": true
+  }
+}

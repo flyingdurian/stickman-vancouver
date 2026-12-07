@@ -1,0 +1,756 @@
+{
+  "request_id": "ART-013",
+  "version": "0.4",
+  "passed": 103,
+  "total": 103,
+  "failed": [],
+  "tests": [
+    {
+      "name": "facade_f01_a convex watertight child",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f01_a mass from equal-area subdivision",
+      "passed": true,
+      "detail": {
+        "mass_kg": 11,
+        "computed": 11,
+        "cap": 12
+      }
+    },
+    {
+      "name": "facade_f01_b convex watertight child",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f01_b mass from equal-area subdivision",
+      "passed": true,
+      "detail": {
+        "mass_kg": 11,
+        "computed": 11,
+        "cap": 12
+      }
+    },
+    {
+      "name": "facade_f01 parent area, volume and mass exactly conserved",
+      "passed": true,
+      "detail": {
+        "area_m2": 0.79275,
+        "original_mass_kg": 22,
+        "children_kg": [
+          11,
+          11
+        ],
+        "cut_x_m": -0.008124999999999997
+      }
+    },
+    {
+      "name": "facade_f01 child interiors disjoint at shared seam",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_a convex watertight child",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_a mass from equal-area subdivision",
+      "passed": true,
+      "detail": {
+        "mass_kg": 11,
+        "computed": 11,
+        "cap": 12
+      }
+    },
+    {
+      "name": "facade_f11_b convex watertight child",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_b mass from equal-area subdivision",
+      "passed": true,
+      "detail": {
+        "mass_kg": 11,
+        "computed": 11,
+        "cap": 12
+      }
+    },
+    {
+      "name": "facade_f11 parent area, volume and mass exactly conserved",
+      "passed": true,
+      "detail": {
+        "area_m2": 0.79275,
+        "original_mass_kg": 22,
+        "children_kg": [
+          11,
+          11
+        ],
+        "cut_x_m": -0.008124999999999997
+      }
+    },
+    {
+      "name": "facade_f11 child interiors disjoint at shared seam",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 528
+      }
+    },
+    {
+      "name": "facade_intact serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact protected anchors and decor unchanged",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact non-target geometry placements retained",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact logical parent transform, no parent mesh/collision facade_f01",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact exact child pivot and convex proxy facade_f01_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact decorations follow child facade_f01_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact exact child pivot and convex proxy facade_f01_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact decorations follow child facade_f01_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact logical parent transform, no parent mesh/collision facade_f11",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact exact child pivot and convex proxy facade_f11_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact decorations follow child facade_f11_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact exact child pivot and convex proxy facade_f11_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_intact decorations follow child facade_f11_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 828
+      }
+    },
+    {
+      "name": "facade_cracked serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked protected anchors and decor unchanged",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked non-target geometry placements retained",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked logical parent transform, no parent mesh/collision facade_f01",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked exact child pivot and convex proxy facade_f01_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked decorations follow child facade_f01_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked exact child pivot and convex proxy facade_f01_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked decorations follow child facade_f01_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked logical parent transform, no parent mesh/collision facade_f11",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked exact child pivot and convex proxy facade_f11_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked decorations follow child facade_f11_a",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked exact child pivot and convex proxy facade_f11_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_cracked decorations follow child facade_f11_b",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_breached serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 376
+      }
+    },
+    {
+      "name": "facade_breached serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_breached protected anchors and decor unchanged",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_breached non-target geometry placements retained",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_breached no released cells facade_f01",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_breached no released cells facade_f11",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f01_a_detached serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 48
+      }
+    },
+    {
+      "name": "facade_f01_a_detached serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f01_a_detached standalone local pivot/geometry identical",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f01_b_detached serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 52
+      }
+    },
+    {
+      "name": "facade_f01_b_detached serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f01_b_detached standalone local pivot/geometry identical",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_a_detached serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 48
+      }
+    },
+    {
+      "name": "facade_f11_a_detached serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_a_detached standalone local pivot/geometry identical",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_b_detached serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 52
+      }
+    },
+    {
+      "name": "facade_f11_b_detached serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "facade_f11_b_detached standalone local pivot/geometry identical",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "combined release within SIM008 per-fracture cap",
+      "passed": true,
+      "detail": {
+        "children": 4,
+        "cap": 6
+      }
+    },
+    {
+      "name": "support DAG valid; protected anchors and all-support semantics",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sheet_cardboard_s0 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 24
+      }
+    },
+    {
+      "name": "sheet_cardboard_s0 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sheet_cardboard_s0 serialized visual inside current box, floor origin",
+      "passed": true,
+      "detail": {
+        "bounds_m": [
+          [
+            -0.389999986,
+            1e-9,
+            -0.289999992
+          ],
+          [
+            0.389999986,
+            0.22,
+            0.289999992
+          ]
+        ],
+        "proxy": {
+          "shape": "box",
+          "size_m": [
+            0.78,
+            0.22,
+            0.58
+          ],
+          "center_m": [
+            0,
+            0.11,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "sheet_cardboard_s0 SIM mass/height cap",
+      "passed": true,
+      "detail": {
+        "height_m": 0.0345,
+        "cap_m": 0.035
+      }
+    },
+    {
+      "name": "sheet_cardboard_s1 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 24
+      }
+    },
+    {
+      "name": "sheet_cardboard_s1 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sheet_cardboard_s1 serialized visual inside current box, floor origin",
+      "passed": true,
+      "detail": {
+        "bounds_m": [
+          [
+            -0.389999986,
+            -1e-9,
+            -0.289999992
+          ],
+          [
+            0.389999986,
+            0.034000001,
+            0.289999992
+          ]
+        ],
+        "proxy": {
+          "shape": "box",
+          "size_m": [
+            0.78,
+            0.0345,
+            0.58
+          ],
+          "center_m": [
+            0,
+            0.01725,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "sheet_cardboard_s1 SIM mass/height cap",
+      "passed": true,
+      "detail": {
+        "height_m": 0.0345,
+        "cap_m": 0.035
+      }
+    },
+    {
+      "name": "sheet_cardboard_s1 actual compressed visual height",
+      "passed": true,
+      "detail": {
+        "mesh_height_m": 0.034000001,
+        "proxy_height_m": 0.0345
+      }
+    },
+    {
+      "name": "sheet_plastic_s0 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 24
+      }
+    },
+    {
+      "name": "sheet_plastic_s0 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sheet_plastic_s0 serialized visual inside current box, floor origin",
+      "passed": true,
+      "detail": {
+        "bounds_m": [
+          [
+            -0.389999986,
+            1e-9,
+            -0.289999992
+          ],
+          [
+            0.389999986,
+            0.22,
+            0.289999992
+          ]
+        ],
+        "proxy": {
+          "shape": "box",
+          "size_m": [
+            0.78,
+            0.22,
+            0.58
+          ],
+          "center_m": [
+            0,
+            0.11,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "sheet_plastic_s0 SIM mass/height cap",
+      "passed": true,
+      "detail": {
+        "height_m": 0.0245,
+        "cap_m": 0.025
+      }
+    },
+    {
+      "name": "sheet_plastic_s1 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 24
+      }
+    },
+    {
+      "name": "sheet_plastic_s1 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "sheet_plastic_s1 serialized visual inside current box, floor origin",
+      "passed": true,
+      "detail": {
+        "bounds_m": [
+          [
+            -0.389999986,
+            0,
+            -0.289999992
+          ],
+          [
+            0.389999986,
+            0.024,
+            0.289999992
+          ]
+        ],
+        "proxy": {
+          "shape": "box",
+          "size_m": [
+            0.78,
+            0.0245,
+            0.58
+          ],
+          "center_m": [
+            0,
+            0.01225,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "sheet_plastic_s1 SIM mass/height cap",
+      "passed": true,
+      "detail": {
+        "height_m": 0.0245,
+        "cap_m": 0.025
+      }
+    },
+    {
+      "name": "sheet_plastic_s1 actual compressed visual height",
+      "passed": true,
+      "detail": {
+        "mesh_height_m": 0.024,
+        "proxy_height_m": 0.0245
+      }
+    },
+    {
+      "name": "ground_patch_s0 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s0 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "ground_patch_s0_collision serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s0_collision serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "ground_patch_s0 visual/collision serialized triangle equality",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s0 closed solid, identical flat perimeter, correct depth and bounds",
+      "passed": true,
+      "detail": {
+        "top_min_m": 0,
+        "top_max_m": 0,
+        "bottom_m": -0.24,
+        "volume_m3": 0.4704,
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s0 bounded walkable reference slope",
+      "passed": true,
+      "detail": {
+        "max_slope": 0,
+        "max_angle_deg": 0
+      }
+    },
+    {
+      "name": "ground_patch_s0 retained solid thickness above protected substrate",
+      "passed": true,
+      "detail": {
+        "min_thickness_m": 0.24
+      }
+    },
+    {
+      "name": "ground_patch_s1 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s1 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "ground_patch_s1_collision serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s1_collision serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "ground_patch_s1 visual/collision serialized triangle equality",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s1 closed solid, identical flat perimeter, correct depth and bounds",
+      "passed": true,
+      "detail": {
+        "top_min_m": -0.065,
+        "top_max_m": 0,
+        "bottom_m": -0.24,
+        "volume_m3": 0.448536801,
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s1 bounded walkable reference slope",
+      "passed": true,
+      "detail": {
+        "max_slope": 0.184534717,
+        "max_angle_deg": 10.45543947
+      }
+    },
+    {
+      "name": "ground_patch_s1 retained solid thickness above protected substrate",
+      "passed": true,
+      "detail": {
+        "min_thickness_m": 0.175
+      }
+    },
+    {
+      "name": "ground_patch_s2 serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s2 serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "ground_patch_s2_collision serialized GLB header/accessor/finite triangle checks",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s2_collision serialized node hierarchy",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "ground_patch_s2 visual/collision serialized triangle equality",
+      "passed": true,
+      "detail": {
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s2 closed solid, identical flat perimeter, correct depth and bounds",
+      "passed": true,
+      "detail": {
+        "top_min_m": -0.17,
+        "top_max_m": 0,
+        "bottom_m": -0.24,
+        "volume_m3": 0.413219327,
+        "triangles": 560
+      }
+    },
+    {
+      "name": "ground_patch_s2 bounded walkable reference slope",
+      "passed": true,
+      "detail": {
+        "max_slope": 0.482629285,
+        "max_angle_deg": 25.76331753
+      }
+    },
+    {
+      "name": "ground_patch_s2 retained solid thickness above protected substrate",
+      "passed": true,
+      "detail": {
+        "min_thickness_m": 0.07
+      }
+    },
+    {
+      "name": "ground stages share identical socket/perimeter/substrate",
+      "passed": true,
+      "detail": {}
+    }
+  ],
+  "glb_count": 17,
+  "scope": "deterministic generator, serialized GLB geometry/metadata, watertight mesh/proxy topology, volume/mass, support graph, sheet caps, ground slope, static socket; no Godot import/solver/runtime"
+}

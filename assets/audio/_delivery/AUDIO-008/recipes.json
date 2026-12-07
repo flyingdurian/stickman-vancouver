@@ -1,0 +1,141 @@
+{
+  "punch": [
+    [
+      "clean_punch",
+      0,
+      -1
+    ]
+  ],
+  "critical_punch": [
+    [
+      "heavy_contact",
+      0,
+      -1
+    ],
+    [
+      "critical_accent",
+      0.012,
+      -9
+    ]
+  ],
+  "snap_kick": [
+    [
+      "snap_kick",
+      0,
+      -1
+    ]
+  ],
+  "air_kick": [
+    [
+      "air_kick",
+      0,
+      -1
+    ]
+  ],
+  "spin": [
+    [
+      "spin_motion",
+      0,
+      -9
+    ],
+    [
+      "spin_contact",
+      0.16,
+      -1
+    ]
+  ],
+  "chassis_minor": [
+    [
+      "chassis_light",
+      0,
+      -5
+    ],
+    [
+      "metal_panel",
+      0.012,
+      -12
+    ]
+  ],
+  "chassis_major": [
+    [
+      "chassis_heavy",
+      0,
+      -2
+    ],
+    [
+      "metal_panel",
+      0.018,
+      -9
+    ]
+  ],
+  "engine_detached": [
+    [
+      "chassis_heavy",
+      0,
+      -2
+    ],
+    [
+      "metal_panel",
+      0.018,
+      -9
+    ],
+    [
+      "engine_detach",
+      0.13,
+      -10
+    ]
+  ],
+  "glass_fracture": [
+    [
+      "chassis_light",
+      0,
+      -5
+    ],
+    [
+      "glass_break",
+      0.025,
+      -8
+    ]
+  ],
+  "masonry_fracture": [
+    [
+      "masonry_fracture",
+      0,
+      -5
+    ]
+  ],
+  "floor_dent": [
+    [
+      "concrete_slam",
+      0,
+      -3
+    ],
+    [
+      "concrete_dent",
+      0.065,
+      -12
+    ]
+  ],
+  "area": [
+    [
+      "area_release",
+      0,
+      -8
+    ],
+    [
+      "spin_contact",
+      0.09,
+      -1
+    ],
+    [
+      "air_punch",
+      0.145,
+      -5
+    ],
+    [
+      "spin_contact",
+      0.22,
+      -6
+    ]
+  ]
+}

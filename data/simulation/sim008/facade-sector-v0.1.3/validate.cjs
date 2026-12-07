@@ -1,0 +1,4 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto"),path=require("node:path"),api=require("./reference.cjs"),v=require("./vectors.json"),obs=require("./observed.json"),record=require("./validation.json");
+const run=()=>v.map(x=>({id:x.id,actual:api[x.fn](x.input),expected:x.expected}));
+const a=run();a.forEach(x=>assert.equal(x.actual,x.expected,x.id));assert.deepEqual(a,run());assert.deepEqual(a,record.traces);assert.deepEqual(api.audit(obs.trials),record.audit);for(const l of fs.readFileSync(path.join(__dirname,"SHA256SUMS"),"utf8").trim().split("\n")){const [h,p]=l.split("  ");assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname,p))).digest("hex"),h,p);}console.log(a.length+"/"+v.length+" reference vectors, replay, audit and SHA256 verified");

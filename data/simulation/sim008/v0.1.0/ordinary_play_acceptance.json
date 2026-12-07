@@ -1,0 +1,131 @@
+{
+  "task_id": "SIM-008",
+  "version": "0.1.0",
+  "baseline": "b19d432916409f23f5293bce039c48ab8bbea126",
+  "baseline_run": 47545002380,
+  "baseline_engineering_gates": 266,
+  "baseline_qa_hold": true,
+  "scope": "Lead/independent QA runtime requirements, not executed by specialist. Record exact candidate, default arena, physical input trace, continuous footage, solver traces, actual audio/hardware where available. No optional N/P/Z/6/7/8 bay or state injection as ordinary freeplay proof. Retain failed attempts.",
+  "scenarios": [
+    {
+      "id": "RY08-M01-sheet-underbody",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Fresh sedan, default driveable route with registered cardboard and plastic litter.",
+      "actions": "Drive forward over each sheet, continue without reset, repeat reverse and with partially damaged sedan.",
+      "evidence": "Actual episode, contact point/normal, dissipated energy, verified old/new collider dimensions, clearance, velocity, motor and HP.",
+      "pass": "Actual contact precedes safe nonpenetrating compressed proxy; no sustained snag, unexplained HP/velocity change or duplicate crush edge.",
+      "negative": "Comparable-mass rigid crate remains collidable; unknown/noncompressible shapes never pass through by global collision disable."
+    },
+    {
+      "id": "RY08-M02-rigid-chain",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Default arena crate, masonry and metal objects near route.",
+      "actions": "Drive into crate; observe secondary contact; separate and collide again.",
+      "evidence": "Distinct body/episode IDs, impulse, relative speed, energy, region damage, motion.",
+      "pass": "Rigid and secondary impacts remain physical; each separated logical episode counted at most once.",
+      "negative": "Held contact/manifold samples do not farm damage."
+    },
+    {
+      "id": "RY08-V01-repeated-crashes",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Same sedan and comparable baseline/candidate routes and speeds.",
+      "actions": "At least five separated impacts across front/rear/left/right without repair; inspect and drive away when permitted.",
+      "evidence": "Crush/stages, HP, engine factor, attached/support IDs, actual throttle/thrust/speed, detach IDs.",
+      "pass": "Cumulative damage, measurable preterminal mobility improvement versus matched Yard07 baseline, bilateral severe coverage, existing terminal thresholds.",
+      "negative": "No throttle farming, health reset or fake detach."
+    },
+    {
+      "id": "RY08-V02-support-terminal",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Default reachable sedan, progressive actual wheel loss.",
+      "actions": "Drive on four, three then two attached supporting wheels; boost, reverse, brake, reach failure, coast or collide again.",
+      "evidence": "Attachment/support IDs, motor request and thrust both signs, boost, actual velocity and downstream episodes.",
+      "pass": "Three-wheel boost eligible; two-wheel positive travel, boost off; terminal zero thrust both signs, coasting/late impacts preserved.",
+      "negative": "Temporary airborne support loss not detachment; no spontaneous repair/resurrection."
+    },
+    {
+      "id": "RY08-S01-facade",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Recognizable accessible modular building with breakable facade, protected anchors, nearby hostile NPC.",
+      "actions": "Ordinary charge/high kick/throw launch NPC toward facade; ordinary vehicle impact separate panel.",
+      "evidence": "Actual rig mass/impulse, launch identity, episode, module stage, support graph, collider swap, fragments.",
+      "pass": "At least one ordinary launched-character solver contact creates progressive damage and a physically demonstrated pass-through opening; vehicle affects actual target only.",
+      "negative": "No animation-only damage, fixture substitute, or citywide claim."
+    },
+    {
+      "id": "RY08-S02-ground-slam",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Default accessible damageable patch with retained walkable substrate.",
+      "actions": "Ordinary G grab then K slam per GP006; repeat after separation; walk/drive across patch.",
+      "evidence": "Constraint/release, actual ground contact energy, patch ID, stage, collision/walkability, fragments.",
+      "pass": "Actual slam produces visible local dent/crater from solver evidence; walkable substrate survives.",
+      "negative": "No whiff damage, visual-only proof, gravity fixture or floor teleport."
+    },
+    {
+      "id": "RY08-S03-support-persistence",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Local building with authored dependency.",
+      "actions": "Damage support by ordinary impacts; observe dependent, leave/return, save/load if supported.",
+      "evidence": "Graph IDs, stage/release edges, support candidates, fragment IDs, sector lifecycle/restored state.",
+      "pass": "Only eligible unsupported pieces release with engine authorization; protected structure survives; persistent stage/attachment/dedupe if reload supported.",
+      "negative": "Absent streaming/save subgate HOLD; JSON snapshot is not actual save proof."
+    },
+    {
+      "id": "RY08-L01-mass-strength",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Existing actors with different actual rig masses and legal strengths, matched starts.",
+      "actions": "Same ordinary throw/launch, compare trajectory/landing; naturally terminal contact if possible.",
+      "evidence": "Actual target/action ID, mass, strength, prior transfer, residual activation caps, COM velocity, landing/recovery.",
+      "pass": "Different mass/strength response within GP006 envelope; no per-proxy multiplication, actual landing recovery, terminal remains terminal.",
+      "negative": "No synthetic force, early recovery, offscreen teleport or unearned guarded/whiff launch."
+    },
+    {
+      "id": "RY08-L02-swing",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Default grapple-ready target and unobstructed space.",
+      "actions": "G grab; held A/D swing; G throw; repeat with obstruction, Q release/escape, K slam separately.",
+      "evidence": "Constraint ID, actual radius/travel/tangent/time, release, impulse/velocity, landing/interruption.",
+      "pass": "Physical circular constraint, tangent-consistent release, bounded time/travel; obstruction/escape cancels, no double release.",
+      "negative": "No stale/impossible sample, teleport or silent input loss."
+    },
+    {
+      "id": "RY08-C01-crowd-regression",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Three existing boss/hostile archetypes.",
+      "actions": "Ordinary attacks/evades/parry, charge/spin/burst, airborne actions; observe recovery.",
+      "evidence": "Reservation owner, phase/warnings/active intervals, actual overlap, per-activation target IDs and outcome.",
+      "pass": "Fair distinct skills, existing one-offense policy, actual AoE caps and no duplicate hits, committed movement/recovery.",
+      "negative": "No boss/launch slot bypass, input reading, perfect defense or cosmetic hit proof."
+    },
+    {
+      "id": "RY08-R01-full-regression",
+      "status": "NOT_RUN_RUNTIME",
+      "route": "ordinary default freeplay, no optional fixtures or state injection",
+      "setup": "Exact candidate and preserved exact Yard07.",
+      "actions": "All 266 source/export gates or approved equivalent stronger mapping; independent ordinary gameplay.",
+      "evidence": "Exact SHA/run, logs, negative attempts, platform, hardware, audio listening and duration.",
+      "pass": "No weakened gate; source/export separately, native Windows/human quality independently recorded.",
+      "negative": "Linux, fixtures and synthetic references cannot substitute for Windows, listening, 20-min soak."
+    }
+  ],
+  "city_scaling": {
+    "status": "proposed_not_implemented",
+    "stages": [
+      "One local registered building and patches; prove ordinary contacts first.",
+      "Partition stable sector/module IDs; validate bounded acyclic support graphs at import, protect immutable anchors/substrate; no cross-sector collapse without separate design.",
+      "Persist sparse changed stage, energy, confirmed detach, dedupe and epoch/version; unchanged geometry from immutable baseline. Restore collision on reload, not replay damage.",
+      "Stream distant static proxies and visuals; do not simulate dormant debris. Bound local active dynamics and solver-summary queues, prioritize gameplay relevant bodies, retire authorized cosmetic only. Profile global budgets on real hardware.",
+      "Expand representative sectors after streaming/reload, support, collision, ordinary destruction and performance gates pass. No universal city destruction claim."
+    ]
+  }
+}

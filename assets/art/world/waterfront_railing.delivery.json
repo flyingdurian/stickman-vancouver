@@ -1,0 +1,59 @@
+{
+  "request_id": "ART-002F-waterfront_railing",
+  "id_status": "proposed for lead approval",
+  "version": "0.3",
+  "status": "delivered_offline_tested_pending_integration",
+  "path": "assets/art/world/waterfront_railing.glb",
+  "sha256": "af35755ba98a92c8ee7816a923dc9a4b0e2844e1b833121acee0b65c76545623",
+  "units": "metre",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "origin": "ground center",
+  "bounds_m": [
+    [
+      -1.0700000002980232,
+      -3.725290284584126e-10,
+      -0.07000000029802322
+    ],
+    [
+      1.0700000002980232,
+      1.0725000008940697,
+      0.07000000029802322
+    ]
+  ],
+  "triangles": 264,
+  "materials": [
+    "metal"
+  ],
+  "node_transforms": {},
+  "sockets": [],
+  "colliders": [
+    {
+      "id": "barrier",
+      "node": "asset_root",
+      "shape": "box",
+      "center_m": [
+        0,
+        0.53,
+        0
+      ],
+      "size_m": [
+        2.1,
+        1.06,
+        0.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "provenance": "Original procedural geometry authored for STICKMAN: VANCOUVER; no external geometry, texture, logo or brand assets. Intended for project commercial redistribution.",
+  "compatibility": "glTF 2.0, contract v0.3; art-side metadata proposal, no engine changes",
+  "lod_intent": "Single low-poly LOD0; runtime LOD policy lead-owned",
+  "known_limitations": [
+    "Independent module; runtime placement and collision pending."
+  ]
+}

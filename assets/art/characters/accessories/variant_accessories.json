@@ -1,0 +1,154 @@
+{
+  "request_id": "ART-002D",
+  "version": "0.3",
+  "status": "proposed_additive_adapter",
+  "base_rig": "assets/art/characters/stickman_base.glb",
+  "base_variants": "assets/art/characters/variants.json",
+  "replace_primitive_preview_not_duplicate": true,
+  "attachments": [
+    {
+      "variant_id": "harbour_commuter",
+      "accessory_id": "backpack",
+      "attach_joint": "chest",
+      "path": "assets/art/characters/accessories/backpack.glb",
+      "local_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_variant_scale": true,
+      "material_override_slot": "accent"
+    },
+    {
+      "variant_id": "gastown_regular",
+      "accessory_id": "beanie",
+      "attach_joint": "head",
+      "path": "assets/art/characters/accessories/beanie.glb",
+      "local_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_variant_scale": true,
+      "material_override_slot": "accent"
+    },
+    {
+      "variant_id": "waterfront_runner",
+      "accessory_id": "cap",
+      "attach_joint": "head",
+      "path": "assets/art/characters/accessories/cap.glb",
+      "local_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_variant_scale": true,
+      "material_override_slot": "accent"
+    },
+    {
+      "variant_id": "rainy_day_shopper",
+      "accessory_id": "scarf",
+      "attach_joint": "neck",
+      "path": "assets/art/characters/accessories/scarf.glb",
+      "local_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_variant_scale": true,
+      "material_override_slot": "accent"
+    },
+    {
+      "variant_id": "late_shift_worker",
+      "accessory_id": "crossbody_bag",
+      "attach_joint": "pelvis",
+      "path": "assets/art/characters/accessories/crossbody_bag.glb",
+      "local_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_variant_scale": true,
+      "material_override_slot": "accent"
+    },
+    {
+      "variant_id": "downtown_visitor",
+      "accessory_id": "earmuffs",
+      "attach_joint": "head",
+      "path": "assets/art/characters/accessories/earmuffs.glb",
+      "local_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "local_rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "local_scale": [
+        1,
+        1,
+        1
+      ],
+      "inherit_variant_scale": true,
+      "material_override_slot": "accent"
+    }
+  ]
+}

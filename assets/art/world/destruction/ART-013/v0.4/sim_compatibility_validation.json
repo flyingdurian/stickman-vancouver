@@ -1,0 +1,949 @@
+{
+  "request_id": "ART-013",
+  "version": "0.4",
+  "sim_ref": "dc40cfa9b867795acbfc4f0e2b3d9c99b579a0af",
+  "sim_reference_sha256": "779a8d65441df43adcd74a25177a3e1030b451490f9ac54386afc133d0b7b4b1",
+  "sim_policy_sha256": "6d5d96de5ae20cfb062ef500ed9df9c8ec8a4e15d3475b235d59490f9f00a460",
+  "dependency_pins": [
+    {
+      "commit": "b0fb1158eb2a31b37f90c02253359c1c2de7d783",
+      "path": "data/simulation/sim007/v0.1.0/policies.json",
+      "sha256": "f9c524bbf4d851b88772f20d3e9cb6cc89cf31d48f060cce4fa8b40dd0301ebc"
+    },
+    {
+      "commit": "142dc7cb",
+      "path": "assets/art/world/destruction/ART-011/environment_map.json",
+      "sha256": "310d1842177b8db8c7af1ccad854cb8a5b4043de68beed165db46386d3227e26"
+    },
+    {
+      "commit": "959f10f2",
+      "path": "data/gameplay/combat_v4/rules.json",
+      "sha256": "bb32f16184abbc5622fb01a9a14df5184d76f5d74f6a96739d69298e18f96abe"
+    },
+    {
+      "commit": "a842fbb24d4d2eecf188e9ac9163bb2f1806873a",
+      "path": "data/gameplay/combat_v5/rules.json",
+      "status": "pinned coordination draft; final runtime binding pending",
+      "sha256": "26e8e2d874ccca07934a141d0ee525c143de256fea10cf47c44a196c8c5a6b96"
+    }
+  ],
+  "map_sha256": "629a87d23a37ab0d039657b355319ac0c115f22da75ca6dc5175e65e354c36c7",
+  "result": "PASS",
+  "cases": 19,
+  "expected_fields": 47,
+  "metamorphic_checks": 52,
+  "dependencies_verified": {
+    "sim007": true,
+    "art011": true,
+    "gp005": true,
+    "gp006_draft": true
+  },
+  "detail": [
+    {
+      "id": "sheet_cardboard_exact_clearance",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "compression_candidate",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_cardboard_insufficient_clearance",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_cardboard_unverified_proxy",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_cardboard_unsafe_swap",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_plastic_exact_clearance",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "compression_candidate"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "compression_candidate",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_plastic_insufficient_clearance",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_plastic_unverified_proxy",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sheet_plastic_unsafe_swap",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "old_35mm_plastic_rejected",
+      "result": "PASS",
+      "actual": {
+        "accepted": 1,
+        "credits": [
+          50
+        ],
+        "decisions": [
+          "preserve_contact"
+        ],
+        "trace": [
+          {
+            "id": "1",
+            "decision": "preserve_contact",
+            "credit_j": 50,
+            "physics_unchanged": true
+          }
+        ],
+        "ledger": {
+          "epoch": "e1",
+          "seen": [
+            "1"
+          ],
+          "pairs": [
+            "[\"sedan\",\"sheet.1\"]"
+          ]
+        }
+      }
+    },
+    {
+      "id": "corrected_four_fragments_admitted",
+      "result": "PASS",
+      "actual": {
+        "admitted": 4,
+        "deferred": 0,
+        "suppressed": 0,
+        "active": 4,
+        "retired": [],
+        "released": [
+          "facade_f01_a",
+          "facade_f01_b",
+          "facade_f11_a",
+          "facade_f11_b"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "facade_f01_a",
+            "facade_f01_b",
+            "facade_f11_a",
+            "facade_f11_b"
+          ],
+          "edges": [
+            "confirmed"
+          ],
+          "active": [
+            [
+              "facade_f01_a",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "facade_f01_b",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "facade_f11_a",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "facade_f11_b",
+              {
+                "cosmetic": false
+              }
+            ]
+          ],
+          "released": [
+            "facade_f01_a",
+            "facade_f01_b",
+            "facade_f11_a",
+            "facade_f11_b"
+          ],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "old_22kg_cells_rejected",
+      "result": "PASS",
+      "actual": {
+        "admitted": 0,
+        "deferred": 0,
+        "suppressed": 2,
+        "active": 0,
+        "retired": [],
+        "released": [],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [],
+          "edges": [
+            "confirmed"
+          ],
+          "active": [],
+          "released": [],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "unconfirmed_edge_no_release",
+      "result": "PASS",
+      "actual": {
+        "admitted": 0,
+        "deferred": 0,
+        "suppressed": 0,
+        "active": 0,
+        "retired": [],
+        "released": [],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [],
+          "edges": [],
+          "active": [],
+          "released": [],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "repeat_confirmed_edge_no_duplicate",
+      "result": "PASS",
+      "actual": {
+        "admitted": 4,
+        "deferred": 0,
+        "suppressed": 0,
+        "active": 4,
+        "retired": [],
+        "released": [
+          "facade_f01_a",
+          "facade_f01_b",
+          "facade_f11_a",
+          "facade_f11_b"
+        ],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "facade_f01_a",
+            "facade_f01_b",
+            "facade_f11_a",
+            "facade_f11_b"
+          ],
+          "edges": [
+            "confirmed"
+          ],
+          "active": [
+            [
+              "facade_f01_a",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "facade_f01_b",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "facade_f11_a",
+              {
+                "cosmetic": false
+              }
+            ],
+            [
+              "facade_f11_b",
+              {
+                "cosmetic": false
+              }
+            ]
+          ],
+          "released": [
+            "facade_f01_a",
+            "facade_f01_b",
+            "facade_f11_a",
+            "facade_f11_b"
+          ],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "noneligible_neighbor_rejected",
+      "result": "PASS",
+      "actual": {
+        "admitted": 0,
+        "deferred": 0,
+        "suppressed": 1,
+        "active": 0,
+        "retired": [],
+        "released": [],
+        "pending": [],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [],
+          "edges": [
+            "confirmed"
+          ],
+          "active": [],
+          "released": [],
+          "retired": [],
+          "pending": []
+        }
+      }
+    },
+    {
+      "id": "overflow_keeps_three_children_pending",
+      "result": "PASS",
+      "actual": {
+        "admitted": 24,
+        "deferred": 3,
+        "suppressed": 0,
+        "active": 24,
+        "retired": [],
+        "released": [
+          "facade_f01_a",
+          "fill0_0",
+          "fill0_1",
+          "fill0_2",
+          "fill0_3",
+          "fill0_4",
+          "fill0_5",
+          "fill1_0",
+          "fill1_1",
+          "fill1_2",
+          "fill1_3",
+          "fill1_4",
+          "fill1_5",
+          "fill2_0",
+          "fill2_1",
+          "fill2_2",
+          "fill2_3",
+          "fill2_4",
+          "fill2_5",
+          "fill3_0",
+          "fill3_1",
+          "fill3_2",
+          "fill3_3",
+          "fill3_4"
+        ],
+        "pending": [
+          "facade_f01_b",
+          "facade_f11_a",
+          "facade_f11_b"
+        ],
+        "snapshot": {
+          "epoch": "e1",
+          "seen": [
+            "fill0_0",
+            "fill0_1",
+            "fill0_2",
+            "fill0_3",
+            "fill0_4",
+            "fill0_5",
+            "fill1_0",
+            "fill1_1",
+            "fill1_2",
+            "fill1_3",
+            "fill1_4",
+            "fill1_5",
+            "fill2_0",
+            "fill2_1",
+            "fill2_2",
+            "fill2_3",
+            "fill2_4",
+            "fill2_5",
+            "fill3_0",
+            "fill3_1",
+            "fill3_2",
+            "fill3_3",
+            "fill3_4",
+            "facade_f01_a"
+          ],
+          "edges": [
+            "fill0",
+            "fill1",
+            "fill2",
+            "fill3",
+            "release"
+          ],
+          "active": [
+            [
+              "fill0_0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill0_1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill0_2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill0_3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill0_4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill0_5",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill1_0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill1_1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill1_2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill1_3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill1_4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill1_5",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill2_0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill2_1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill2_2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill2_3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill2_4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill2_5",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill3_0",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill3_1",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill3_2",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill3_3",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "fill3_4",
+              {
+                "cosmetic": true
+              }
+            ],
+            [
+              "facade_f01_a",
+              {
+                "cosmetic": false
+              }
+            ]
+          ],
+          "released": [
+            "fill0_0",
+            "fill0_1",
+            "fill0_2",
+            "fill0_3",
+            "fill0_4",
+            "fill0_5",
+            "fill1_0",
+            "fill1_1",
+            "fill1_2",
+            "fill1_3",
+            "fill1_4",
+            "fill1_5",
+            "fill2_0",
+            "fill2_1",
+            "fill2_2",
+            "fill2_3",
+            "fill2_4",
+            "fill2_5",
+            "fill3_0",
+            "fill3_1",
+            "fill3_2",
+            "fill3_3",
+            "fill3_4",
+            "facade_f01_a"
+          ],
+          "retired": [],
+          "pending": [
+            [
+              "facade_f01_b",
+              {
+                "id": "facade_f01_b",
+                "mass_kg": 11,
+                "eligible": true,
+                "cosmetic": false,
+                "edge": "release"
+              }
+            ],
+            [
+              "facade_f11_a",
+              {
+                "id": "facade_f11_a",
+                "mass_kg": 11,
+                "eligible": true,
+                "cosmetic": false,
+                "edge": "release"
+              }
+            ],
+            [
+              "facade_f11_b",
+              {
+                "id": "facade_f11_b",
+                "mass_kg": 11,
+                "eligible": true,
+                "cosmetic": false,
+                "edge": "release"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "actual_graph_parent_stage_thresholds",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "facade_f01:damaged",
+          "facade_f01:fractured"
+        ],
+        "confirmed": [
+          "facade_f01:fractured"
+        ],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"facade_f01\",\"npc.launched\"]"
+            ]
+          },
+          "energy": {
+            "facade_f01": 500
+          },
+          "proposed": {
+            "facade_f01": "fractured"
+          },
+          "actual": {
+            "facade_f01": "fractured"
+          },
+          "released": [],
+          "confirmation_edges": [
+            "edge1"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "no_duplicate_credit_mounted_children",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "facade_f11:damaged"
+        ],
+        "confirmed": [],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1"
+            ],
+            "pairs": [
+              "[\"facade_f11\",\"npc.launched\"]"
+            ]
+          },
+          "energy": {
+            "facade_f11": 300
+          },
+          "proposed": {
+            "facade_f11": "damaged"
+          },
+          "actual": {},
+          "released": [],
+          "confirmation_edges": [
+            "edge1"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "ground_stage_preserves_substrate",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [
+          "ground_patch:damaged",
+          "ground_patch:fractured"
+        ],
+        "confirmed": [
+          "ground_patch:fractured"
+        ],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"ground_patch\",\"npc.launched\"]"
+            ]
+          },
+          "energy": {
+            "ground_patch": 420
+          },
+          "proposed": {
+            "ground_patch": "fractured"
+          },
+          "actual": {
+            "ground_patch": "fractured"
+          },
+          "released": [],
+          "confirmation_edges": [
+            "edge1"
+          ],
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "id": "protected_anchor_and_neighbor_no_fracture",
+      "result": "PASS",
+      "actual": {
+        "valid_graph": true,
+        "candidates": [],
+        "confirmed": [],
+        "unsupported": [],
+        "released": [],
+        "protected_intact": true,
+        "snapshot": {
+          "ledger": {
+            "epoch": "e1",
+            "seen": [
+              "1",
+              "2"
+            ],
+            "pairs": [
+              "[\"npc.launched\",\"support_L\"]",
+              "[\"facade_f00\",\"npc.launched\"]"
+            ]
+          },
+          "energy": {},
+          "proposed": {},
+          "actual": {},
+          "released": [],
+          "confirmation_edges": [],
+          "unsupported": []
+        }
+      }
+    }
+  ],
+  "scope": "actual unmodified SIM008 reference evaluated in V8 with exact dependency pins, artificial contact/confirmation vectors only; no runtime solver or release authority"
+}
