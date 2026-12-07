@@ -974,7 +974,7 @@ def ground_sector_roundtrip8():
  print("RY08_GROUND_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
 
-def facade_sector_trial8(require_retreat=False,variant=0):
+def facade_sector_trial8(require_retreat=False,variant=0,drive_depart=False):
  # Separate ordinary vehicle fracture trial; it cannot replace character
  # facade proof. Require preservation of already-released pieces.
  if not freeplay_facade8(require_retreat,variant):
@@ -982,7 +982,22 @@ def facade_sector_trial8(require_retreat=False,variant=0):
   # exhaust their eight bounded approaches, so do not double each arm.
   if require_retreat or not freeplay_facade8():return False
  un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));release=len(rows("RY08_FACADE_RELEASE "));dn=len(rows("RY08_SECTOR_DEFER "))
+ detail_n=len(rows("RY08_SECTOR_CONTACT_DETAIL "))
  print("RY08_FACADE_SECTOR_CAR",require_retreat,variant,drive_row(),flush=True)
+ # Additional ordinary driving arm: remain seated until beyond the same
+ # 12m departure target, then legally exit and return on foot. No reset,
+ # no forced motion, no change to sector clearance or transaction proof.
+ if drive_depart:
+  q=drive_row()
+  world_drive("w",7.5,q["pos"][2],240,limit=4)
+  hold(["space"],40)
+  q=drive_row()
+  distance=math.hypot(q["pos"][0]+6,q["pos"][2]+16.5)
+  print("RY08_FACADE_DRIVE_DEPART",q,distance,flush=True)
+  if q["hp"]<=0 or distance<12:
+   print("RY08_FACADE_DRIVE_DEPART_BLOCKED",rows("RY08_SECTOR_DEFER ")[dn:],rows("RY08_SECTOR_CONTACT_DETAIL ")[detail_n:],flush=True)
+   return False
+  wait_ticks(240)
  if not require_retreat and drive_row()["hp"]>0:
   world_drive("w",4,-8,360)
  hold(["space"],40)
@@ -995,12 +1010,13 @@ def facade_sector_trial8(require_retreat=False,variant=0):
   walk_waypoint8(x,z,limit=240)
  if math.hypot(walk_row()[0]+6,walk_row()[2]+16.5)<12:sector_travel8((-6,-16.5),True,1)
  wait_ticks(240)
- print("RY08_FACADE_SECTOR_DEPART",walk_row(),rows("RY08_SECTOR_UNLOAD ")[un:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
+ print("RY08_FACADE_SECTOR_DEPART",walk_row(),rows("RY08_SECTOR_UNLOAD ")[un:],rows("RY08_SECTOR_DEFER ")[dn:],rows("RY08_SECTOR_CONTACT_DETAIL ")[detail_n:],flush=True)
  for x,z in ((2,-8),(0,-13),(-2,-15)):
   walk_waypoint8(x,z,limit=240)
  if math.hypot(walk_row()[0]+6,walk_row()[2]+16.5)>6:sector_travel8((-6,-16.5),False,1)
  wait_ticks(90)
- print("RY08_FACADE_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
+ print("RY08_FACADE_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],rows("RY08_SECTOR_CONTACT_DETAIL ")[detail_n:],flush=True)
+ if drive_depart and math.hypot(walk_row()[0]+6,walk_row()[2]+16.5)>6:return False
  return sector_roundtrip_proof8("facade",un,rel) and len(rows("RY08_FACADE_RELEASE "))==release
 
 def facade_sector_roundtrip8():
@@ -1009,7 +1025,9 @@ def facade_sector_roundtrip8():
  if facade_sector_trial8():return True
  for variant in range(3):
   if facade_sector_trial8(True,variant):return True
- return False
+ # Keep every prior arm; try the demonstrated mobile retreat route with
+ # an ordinary seated departure and on-foot return only as a fallback.
+ return facade_sector_trial8(True,0,drive_depart=True)
 
 def engage():
  reset()
