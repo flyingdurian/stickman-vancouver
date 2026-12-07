@@ -1,0 +1,100 @@
+{
+  "task": "SIM-008",
+  "version": "0.1.3",
+  "status": "proposed adapter/reference tested, runtime unverified",
+  "units": {
+    "mass": "kg",
+    "velocity": "m/s",
+    "impulse": "N s",
+    "energy": "J",
+    "distance": "m",
+    "time": "60Hz tick; event ordinal"
+  },
+  "unchanged": {
+    "facade": {
+      "damaged": 150,
+      "fractured": 500
+    },
+    "ground": {
+      "damaged": 120,
+      "fractured": 420,
+      "depth": [
+        0.065,
+        0.17
+      ]
+    },
+    "sheets": {
+      "plastic": 4,
+      "cardboard": 5
+    },
+    "launch": {
+      "speed": 8,
+      "impulse": 420,
+      "work": 900
+    },
+    "structure": {
+      "maxDynamic": 24,
+      "maxPerFracture": 6,
+      "maxFragmentKg": 12,
+      "settledMs": 1500
+    },
+    "terminal": "zero propulsion",
+    "episode": {
+      "max": 2048,
+      "minSeparationTicks": 5
+    }
+  },
+  "feasibility": {
+    "rigMass": 9,
+    "segments": 6,
+    "conditionalTranslationalEnergy": 288,
+    "conditionalTotalMomentum": 72,
+    "perSegmentConditionalEnergy": 48,
+    "bestObservedLaunchParent": 11.732194612270622,
+    "bestObservedParent": 16.583940499184926,
+    "remainingAtBestObservedParent": 483.4160595008151,
+    "illustrativeMixedPriorMin": 488.26780538772937,
+    "warning": "not a universal bound or guaranteed route; contact speed can change after release, multiple legitimate episodes, rotation, gravity, constraints and other actors can transfer energy; do not multiply the cap by contacts"
+  },
+  "facade": {
+    "parentScoped": true,
+    "sameEpoch": true,
+    "thresholdCrossing": "ordinary accepted ragdoll final credit, immediate synchronous same parent/launch release, both authorized children actual unmounted, actual same body same launch passage",
+    "mixed": "real ordinary vehicle prior damage below 500, all mounted, same parent, no earlier release; preserve all separate vehicle and intact-only requirements; mixed evidence labeled, not a substitute if intact-only explicitly required",
+    "weakInfill": "separate lead/art/contract proposal, distinct ID/material/collider/acceptance; never substitute for existing masonry gate"
+  },
+  "sector": {
+    "scope": "session local only",
+    "guard": [
+      "changed",
+      "distanceClear",
+      "foreignSweptClear",
+      "queueDrained",
+      "noPendingProxy",
+      "noPendingRelease",
+      "noActiveEpisode",
+      "separationConfirmed",
+      "noVehicleContact",
+      "allFragmentsSettled",
+      "ledgerBelowCap",
+      "protectedSafe"
+    ],
+    "retain": [
+      "protected anchors and substrate",
+      "stable parent/child IDs",
+      "stage and energy",
+      "episode sequence, observed, consumed, last separation, touching IDs",
+      "confirmed edges and detached IDs",
+      "caps and counters",
+      "actual transform/collision fingerprint/layer/mask/mounted/frozen/sleeping"
+    ],
+    "proof": [
+      "unique transaction token and epoch",
+      "actual all cached bodies absent from physics space",
+      "safe foreign swept bounds on both transitions",
+      "restore exact collision and probe actual openings/depth/protected support",
+      "no reset, recredit, duplicate release or audio replay"
+    ],
+    "note": "reference compares evidence facts; runtime must independently obtain them; no actual streaming/disk claim"
+  }
+}

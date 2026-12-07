@@ -1,0 +1,68 @@
+{
+  "id": "GAMEPLAY-006",
+  "version": "1.0.3-facade-feasibility",
+  "status": "offline_tested_advisory_not_integrated",
+  "provenance": "Original project code/data; commercial redistribution/modification permitted for project; exact repository CI evidence",
+  "compatibility": {
+    "gp006": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "gp119": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "gp121": "39627d09aecfacd2bdf5e2d05ed5cedc79ed4191",
+    "sim120": "8de764a708a7eb479b68bd87774bc2d633648832",
+    "art012": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+    "art013": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed",
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "runtime": "4232e1ea70e66a9c6ab903b9896234a2f0cbfd1d",
+    "ci": 47713227243,
+    "job": 146283532880,
+    "lead_comment": 7470396150,
+    "sim122": "c961901393a5875de30c88e5f83c9235a80d91a9"
+  },
+  "units": {
+    "time": "60Hz tick and ms",
+    "position": "m",
+    "velocity": "m/s",
+    "mass": "kg",
+    "impulse": "N s",
+    "work": "J",
+    "lift": "per mille"
+  },
+  "limitations": [
+    "No runtime mixed or intact breach proof",
+    "Diagnostic reference is not solver/force authority",
+    "Standalone Node CLI and Godot not run",
+    "Latest lead CI pending at inspected checkpoint"
+  ],
+  "evidence": "data/gameplay/combat_v5/facade-v1.0.3/validation.json",
+  "files": [
+    {
+      "path": "data/gameplay/combat_v5/facade-v1.0.3/policy.json",
+      "sha256": "9b1820c908073ca2219f330d50f55bb3339b4d656863b66049f0d00362a7854b",
+      "bytes": 4789
+    },
+    {
+      "path": "data/gameplay/combat_v5/facade-v1.0.3/ci_evidence.json",
+      "sha256": "feda8e541e49a72952c8575fa56d5f90e8ee5df487760c6e921b38b0db28f1a0",
+      "bytes": 18991
+    },
+    {
+      "path": "data/gameplay/combat_v5/facade-v1.0.3/reference.cjs",
+      "sha256": "56c995d078aaff10f9993e50b28f6c61a24687f8c6caa094874abc8ccc3cb198",
+      "bytes": 13615
+    },
+    {
+      "path": "data/gameplay/combat_v5/facade-v1.0.3/tests.cjs",
+      "sha256": "5eb5642f9f6fe2f05f1f4dfd53b82856393499c679582e0d94a66c6270e32114",
+      "bytes": 9042
+    },
+    {
+      "path": "data/gameplay/combat_v5/facade-v1.0.3/README.md",
+      "sha256": "f16052e0e67f58cdfb7c07b00c83f0e0b33bd42b97babbde4d737540f3b54aa7",
+      "bytes": 9271
+    },
+    {
+      "path": "data/gameplay/combat_v5/facade-v1.0.3/validation.json",
+      "sha256": "2a6f6239f013dbb642c405e2f5e57e5a56eeea2efbfb16675c51c3c5bf5e5181",
+      "bytes": 15517
+    }
+  ]
+}
