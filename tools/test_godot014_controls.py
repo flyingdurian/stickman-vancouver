@@ -146,7 +146,7 @@ def world_drive(button,x,z,max_ticks,done=None,limit=0):
   for k in held:key("keyup",k)
  return bool(done and done())
 
-def freeplay_facade8(require_retreat=False,variant=0,clear_debris=False):
+def freeplay_facade8(require_retreat=False,variant=0,clear_debris=False,stage_approach=False):
  # The visible facade faces the open westbound reverse lane. Turn in the
  # open area before the rear barrier, using physical steering only.
  for attempt in range(8):
@@ -155,7 +155,7 @@ def freeplay_facade8(require_retreat=False,variant=0,clear_debris=False):
   # Extra starting alignments only; preserve the four original routes.
   turn_z=(-2.5,-1.85,-1.20,-.55,-2.15,-1.50,-.85,.10)[attempt]
   # Persistence-only retry variants; original primary facade route is unchanged.
-  if require_retreat:turn_z+=(-.20,.20,0)[variant%3]
+  if require_retreat or stage_approach:turn_z+=(-.20,.20,0)[variant%3]
   world_drive("w",7,turn_z,120,limit=4.5)
   hold(["space"],24)
   start=tick()
@@ -166,9 +166,27 @@ def freeplay_facade8(require_retreat=False,variant=0,clear_debris=False):
   finally:key("keyup","d");key("keyup","s")
   hold(["space"],24)
   print("RY08_FACADE_APPROACH",attempt,drive_row(),flush=True)
+  if stage_approach:
+   # Prior turns often finish against the wall at x=-3.8 and consume HP
+   # before the intended strike. Back away east in forward gear, then
+   # require an actual run-up and alignment before the ordinary reverse hit.
+   # No state/HP/velocity writes. Existing routes run first unchanged.
+   q=drive_row()
+   if q["hp"]<=0:continue
+   staging_z=(-16.5,-16.73,-16.27)[variant%3]
+   world_drive("w",2.5,staging_z,240,limit=4)
+   hold(["space"],24)
+   q=drive_row()
+   print("RY08_FACADE_STAGED_APPROACH",variant,attempt,q,staging_z,flush=True)
+   if q["hp"]<=0 or q["pos"][0]<1.0 or abs(q["pos"][2]-staging_z)>.8 or ang(q["yaw"],math.pi/2)>.35:continue
+   if len(rows("RY08_FACADE_RELEASE "))>n:
+    # A genuine release during the approach is already valid for the
+    # original primary gate; the persistence arm still needs retreat.
+    if not require_retreat:shot("freeplay_facade");return True
   for strike in range(3):
    target_z=(-16.5,-16.5,-16.5,-16.5,-16.1,-16.9,-16.3,-16.7)[attempt]
-   world_drive("s",-6,target_z,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n)
+   if stage_approach:target_z=(-16.5,-16.73,-16.27)[variant%3]
+   world_drive("s",-6,target_z,220,lambda:len(rows("RY08_FACADE_RELEASE "))>n,limit=5.0 if stage_approach else 0)
    wait_ticks(30)
    if len(rows("RY08_FACADE_RELEASE "))>n:
     shot("freeplay_facade")
@@ -991,10 +1009,10 @@ def ground_sector_roundtrip8(sprint_first=False):
  print("RY08_GROUND_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
 
-def facade_sector_trial8(require_retreat=False,variant=0,drive_depart=False,clear_debris=False):
+def facade_sector_trial8(require_retreat=False,variant=0,drive_depart=False,clear_debris=False,stage_approach=False):
  # Separate ordinary vehicle fracture trial; it cannot replace character
  # facade proof. Require preservation of already-released pieces.
- if not freeplay_facade8(require_retreat,variant,clear_debris):
+ if not freeplay_facade8(require_retreat,variant,clear_debris,stage_approach):
   # Preserve the original independent retry. Retreat variants already
   # exhaust their eight bounded approaches, so do not double each arm.
   if require_retreat or not freeplay_facade8():return False
@@ -1047,7 +1065,10 @@ def facade_sector_roundtrip8():
  if facade_sector_trial8(True,0,drive_depart=True):return True
  # Existing separation requirement is unchanged. A fifth independent arm
  # attempts ordinary physical clearing, then the identical transaction audit.
- return facade_sector_trial8(True,0,drive_depart=True,clear_debris=True)
+ if facade_sector_trial8(True,0,drive_depart=True,clear_debris=True):return True
+ # A controlled run-up is an independent trial, not reuse of a release
+ # from another epoch. All persistence safety guards and proofs unchanged.
+ return facade_sector_trial8(True,1,drive_depart=True,stage_approach=True)
 
 def engage():
  reset()
@@ -1575,7 +1596,12 @@ try:
   report("ground8_actual_socket_proxy",any("stage=0 actual_depth_m=0 perimeter=true " in l for l in rows("RY08_GROUND_PROXY ")))
   report("chassis8_runtime_assembly",any("wheel_proxies=4 " in l for l in rows("RY08_CHASSIS_READY ")))
   report("sheet8_runtime_assembly",all(any("family="+family+" " in l for l in rows("RY08_SHEET_READY ")) for family in ["sheet_cardboard","sheet_plastic"]))
-  report("freeplay8_facade_real_release",freeplay_facade8())
+  facade_release=freeplay_facade8()
+  if not facade_release:
+   for variant in range(3):
+    if freeplay_facade8(variant=variant,stage_approach=True):
+     facade_release=True;break
+  report("freeplay8_facade_real_release",facade_release)
   passed_sheets=freeplay_sheet8()
   contact,dent=freeplay_slam8()
   ground_persist=dent and ground_sector_roundtrip8()
