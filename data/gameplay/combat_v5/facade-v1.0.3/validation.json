@@ -1,0 +1,526 @@
+{
+  "status": "offline_passed_runtime_not_run",
+  "runner": "V8 serialized CommonJS pinned actual dependencies; standalone Node CLI and Godot not run",
+  "dependencies": {
+    "gp006": "31a781ad99f01db9d3561d9d3f046679708cb1d4",
+    "gp119": "785e65a8ea30e2d25c4892c0aa09f8f8e2ffd752",
+    "gp121": "39627d09aecfacd2bdf5e2d05ed5cedc79ed4191",
+    "sim120": "8de764a708a7eb479b68bd87774bc2d633648832",
+    "art012": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
+    "art013": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed",
+    "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
+    "runtime": "4232e1ea70e66a9c6ab903b9896234a2f0cbfd1d",
+    "ci": 47713227243,
+    "job": 146283532880,
+    "lead_comment": 7470396150,
+    "sim122": "c961901393a5875de30c88e5f83c9235a80d91a9"
+  },
+  "new_suite": {
+    "passed": 66,
+    "tests": [
+      "pinned GP ART and catalog invariant",
+      "reject changed throw force or masonry threshold",
+      "exact 10 throws 3 epochs",
+      "actual peak parent and single launch",
+      "max impulse missed credit",
+      "do not sum parents or epochs",
+      "dedupe repeated contact",
+      "matched impulse-only envelope 70/1",
+      "matched impulse-only envelope 70/0.9",
+      "matched impulse-only envelope 70/0.5",
+      "matched impulse-only envelope 105/1",
+      "matched impulse-only envelope 105/0.9",
+      "matched impulse-only envelope 105/0.5",
+      "matched impulse-only envelope 130/1",
+      "matched impulse-only envelope 130/0.9",
+      "matched impulse-only envelope 130/0.5",
+      "matched impulse-only envelope 135/1",
+      "matched impulse-only envelope 135/0.9",
+      "matched impulse-only envelope 135/0.5",
+      "no extra swing multiplier",
+      "existing prior momentum debits budget",
+      "finite HP includes terminal last release only",
+      "440 is insufficient at observed peak rate",
+      "490 near threshold not proof",
+      "legal ordinary grip",
+      "out of reach",
+      "wrong approach",
+      "off center",
+      "stale",
+      "guard",
+      "unplanted",
+      "no clearance",
+      "dead",
+      "no stable recovery",
+      "real predamage",
+      "fake predamage",
+      "already fractured",
+      "timeout",
+      "guard only",
+      "legal direct throw",
+      "wrong heading release and reposition not home",
+      "constraint loss",
+      "measured swing not arbitrary extra force",
+      "no A/D swing before real readiness",
+      "synthetic valid same-parent final crossing and same-segment transit",
+      "vehicle final crossing",
+      "different launch",
+      "unconfirmed solver",
+      "wrong release parent",
+      "missing child proxy removal",
+      "protected anchor removed",
+      "different transit body",
+      "different transit launch",
+      "wrong aperture height",
+      "no actual physics",
+      "stale epoch",
+      "ambiguous order",
+      "wrong body credit",
+      "late credit not retrospective crossing",
+      "no force damage or mutation",
+      "reject previously unmounted child",
+      "mixed result cannot claim pure intact",
+      "synthetic pure branch remains independently classified",
+      "conflicting repeated episode invalidates diagnostic",
+      "nonmonotonic event ticks rejected",
+      "observed credit rows and real gate remain distinct"
+    ],
+    "observed": {
+      "throws": 10,
+      "rows": 33,
+      "peakParent": {
+        "trial": 6,
+        "parent": "facade_f11",
+        "j": 16.58394049918493
+      },
+      "peakLaunch": {
+        "id": "53:67:toybox.brace",
+        "parent": "facade_f11",
+        "j": 11.73219461227063
+      },
+      "maxImpulse": {
+        "id": "53:69:toybox.brace",
+        "ns": 47.2670085811615,
+        "credit_j": 0
+      },
+      "maxNormal": 4.30131244659424,
+      "perTrial": [
+        {
+          "trial": 4,
+          "throws": 4,
+          "parent_totals_j": {
+            "facade_f01": 11.83322279396018,
+            "facade_f11": 14.846914436100828
+          }
+        },
+        {
+          "trial": 5,
+          "throws": 3,
+          "parent_totals_j": {
+            "facade_f11": 16.02397514889439,
+            "facade_f01": 9.72834399830138
+          }
+        },
+        {
+          "trial": 6,
+          "throws": 3,
+          "parent_totals_j": {
+            "facade_f11": 16.58394049918493,
+            "facade_f01": 12.8843268771381
+          }
+        }
+      ],
+      "perLaunch": [
+        {
+          "id": "51:48:toybox.brace",
+          "parent": "facade_f01",
+          "j": 3.43917600765953,
+          "damage": 23,
+          "hp": 87,
+          "impulse_ns": 34.5102196121216
+        },
+        {
+          "id": "51:48:toybox.brace",
+          "parent": "facade_f11",
+          "j": 0,
+          "damage": 23,
+          "hp": 87,
+          "impulse_ns": 34.5102196121216
+        },
+        {
+          "id": "51:50:toybox.brace",
+          "parent": "facade_f01",
+          "j": 0,
+          "damage": 23,
+          "hp": 64,
+          "impulse_ns": 39.031024017334
+        },
+        {
+          "id": "51:50:toybox.brace",
+          "parent": "facade_f11",
+          "j": 7.47174579672045,
+          "damage": 23,
+          "hp": 64,
+          "impulse_ns": 39.031024017334
+        },
+        {
+          "id": "51:52:toybox.brace",
+          "parent": "facade_f01",
+          "j": 6.628430458158,
+          "damage": 23,
+          "hp": 41,
+          "impulse_ns": 35.3758154296875
+        },
+        {
+          "id": "51:52:toybox.brace",
+          "parent": "facade_f11",
+          "j": 2.8143712747566294,
+          "damage": 23,
+          "hp": 41,
+          "impulse_ns": 35.3758154296875
+        },
+        {
+          "id": "51:54:toybox.brace",
+          "parent": "facade_f01",
+          "j": 1.76561632814265,
+          "damage": 23,
+          "hp": 18,
+          "impulse_ns": 33.9245930099487
+        },
+        {
+          "id": "51:54:toybox.brace",
+          "parent": "facade_f11",
+          "j": 4.56079736462375,
+          "damage": 23,
+          "hp": 18,
+          "impulse_ns": 33.9245930099487
+        },
+        {
+          "id": "52:57:toybox.brace",
+          "parent": "facade_f01",
+          "j": 0,
+          "damage": 23,
+          "hp": 87,
+          "impulse_ns": 41.5450048828125
+        },
+        {
+          "id": "52:57:toybox.brace",
+          "parent": "facade_f11",
+          "j": 1.83357942066477,
+          "damage": 23,
+          "hp": 87,
+          "impulse_ns": 41.5450048828125
+        },
+        {
+          "id": "52:59:toybox.brace",
+          "parent": "facade_f01",
+          "j": 3.9415577331975897,
+          "damage": 23,
+          "hp": 64,
+          "impulse_ns": 35.0319309616089
+        },
+        {
+          "id": "52:59:toybox.brace",
+          "parent": "facade_f11",
+          "j": 4.01397242885523,
+          "damage": 23,
+          "hp": 64,
+          "impulse_ns": 35.0319309616089
+        },
+        {
+          "id": "52:61:toybox.brace",
+          "parent": "facade_f01",
+          "j": 5.786786265103791,
+          "damage": 23,
+          "hp": 41,
+          "impulse_ns": 41.3496170425415
+        },
+        {
+          "id": "52:61:toybox.brace",
+          "parent": "facade_f11",
+          "j": 10.17642329937439,
+          "damage": 23,
+          "hp": 41,
+          "impulse_ns": 41.3496170425415
+        },
+        {
+          "id": "53:65:toybox.brace",
+          "parent": "facade_f01",
+          "j": 3.9364621521906797,
+          "damage": 35,
+          "hp": 75,
+          "impulse_ns": 39.7753343963623
+        },
+        {
+          "id": "53:65:toybox.brace",
+          "parent": "facade_f11",
+          "j": 4.8517458869143,
+          "damage": 35,
+          "hp": 75,
+          "impulse_ns": 39.7753343963623
+        },
+        {
+          "id": "53:67:toybox.brace",
+          "parent": "facade_f01",
+          "j": 8.94786472494742,
+          "damage": 23,
+          "hp": 52,
+          "impulse_ns": 45.0834923171997
+        },
+        {
+          "id": "53:67:toybox.brace",
+          "parent": "facade_f11",
+          "j": 11.73219461227063,
+          "damage": 23,
+          "hp": 52,
+          "impulse_ns": 45.0834923171997
+        },
+        {
+          "id": "53:69:toybox.brace",
+          "parent": "facade_f01",
+          "j": 0,
+          "damage": 23,
+          "hp": 29,
+          "impulse_ns": 47.2670085811615
+        },
+        {
+          "id": "53:69:toybox.brace",
+          "parent": "facade_f11",
+          "j": 0,
+          "damage": 23,
+          "hp": 29,
+          "impulse_ns": 47.2670085811615
+        }
+      ],
+      "remaining_after_best_j": 483.4160595008151,
+      "observed_launches_at_peak_rate": 43,
+      "authority": "diagnostic_only"
+    },
+    "diagnostic_envelopes": [
+      {
+        "strength": 70,
+        "heading_dot": 1,
+        "budget_ns": 33.09216221403491,
+        "work_bound_j": 60.83839999999998,
+        "impulse_only_j": 60.83839999999998,
+        "impulse_only_normal_j": 51.10425599999998,
+        "normal_fraction": 0.84,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 70,
+        "heading_dot": 0.9,
+        "budget_ns": 33.09216221403491,
+        "work_bound_j": 60.83839999999998,
+        "impulse_only_j": 60.83839999999998,
+        "impulse_only_normal_j": 41.39444735999999,
+        "normal_fraction": 0.6804,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 70,
+        "heading_dot": 0.5,
+        "budget_ns": 33.09216221403491,
+        "work_bound_j": 60.83839999999998,
+        "impulse_only_j": 60.83839999999998,
+        "impulse_only_normal_j": 12.776063999999995,
+        "normal_fraction": 0.21,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 105,
+        "heading_dot": 1,
+        "budget_ns": 49.63824332105236,
+        "work_bound_j": 136.88639999999995,
+        "impulse_only_j": 136.88639999999995,
+        "impulse_only_normal_j": 114.98457599999996,
+        "normal_fraction": 0.84,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 105,
+        "heading_dot": 0.9,
+        "budget_ns": 49.63824332105236,
+        "work_bound_j": 136.88639999999995,
+        "impulse_only_j": 136.88639999999995,
+        "impulse_only_normal_j": 93.13750655999996,
+        "normal_fraction": 0.6804,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 105,
+        "heading_dot": 0.5,
+        "budget_ns": 49.63824332105236,
+        "work_bound_j": 136.88639999999995,
+        "impulse_only_j": 136.88639999999995,
+        "impulse_only_normal_j": 28.74614399999999,
+        "normal_fraction": 0.21,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 130,
+        "heading_dot": 1,
+        "budget_ns": 61.45687268320769,
+        "work_bound_j": 209.83039999999997,
+        "impulse_only_j": 209.83039999999997,
+        "impulse_only_normal_j": 176.25753599999996,
+        "normal_fraction": 0.84,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 130,
+        "heading_dot": 0.9,
+        "budget_ns": 61.45687268320769,
+        "work_bound_j": 209.83039999999997,
+        "impulse_only_j": 209.83039999999997,
+        "impulse_only_normal_j": 142.76860415999997,
+        "normal_fraction": 0.6804,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 130,
+        "heading_dot": 0.5,
+        "budget_ns": 61.45687268320769,
+        "work_bound_j": 209.83039999999997,
+        "impulse_only_j": 209.83039999999997,
+        "impulse_only_normal_j": 44.06438399999999,
+        "normal_fraction": 0.21,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 135,
+        "heading_dot": 1,
+        "budget_ns": 63.820598555638746,
+        "work_bound_j": 226.2815999999999,
+        "impulse_only_j": 226.2815999999999,
+        "impulse_only_normal_j": 190.07654399999993,
+        "normal_fraction": 0.84,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 135,
+        "heading_dot": 0.9,
+        "budget_ns": 63.820598555638746,
+        "work_bound_j": 226.2815999999999,
+        "impulse_only_j": 226.2815999999999,
+        "impulse_only_normal_j": 153.96200063999993,
+        "normal_fraction": 0.6804,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      },
+      {
+        "strength": 135,
+        "heading_dot": 0.5,
+        "budget_ns": 63.820598555638746,
+        "work_bound_j": 226.2815999999999,
+        "impulse_only_j": 226.2815999999999,
+        "impulse_only_normal_j": 47.51913599999998,
+        "normal_fraction": 0.21,
+        "com_translational_cap_j": 288,
+        "not_contact_credit": true,
+        "force_applied": false
+      }
+    ],
+    "mixed_windows": [
+      {
+        "prior_j": 440,
+        "deficit_j": 60,
+        "observed_peak_rate_releases": 6,
+        "remaining_hp_releases": 5,
+        "within_observed_rate_budget": false,
+        "within_one_observed_peak": false,
+        "not_prediction": true
+      },
+      {
+        "prior_j": 470,
+        "deficit_j": 30,
+        "observed_peak_rate_releases": 3,
+        "remaining_hp_releases": 5,
+        "within_observed_rate_budget": true,
+        "within_one_observed_peak": false,
+        "not_prediction": true
+      },
+      {
+        "prior_j": 480,
+        "deficit_j": 20,
+        "observed_peak_rate_releases": 2,
+        "remaining_hp_releases": 5,
+        "within_observed_rate_budget": true,
+        "within_one_observed_peak": false,
+        "not_prediction": true
+      },
+      {
+        "prior_j": 488,
+        "deficit_j": 12,
+        "observed_peak_rate_releases": 2,
+        "remaining_hp_releases": 5,
+        "within_observed_rate_budget": true,
+        "within_one_observed_peak": false,
+        "not_prediction": true
+      },
+      {
+        "prior_j": 490,
+        "deficit_j": 10,
+        "observed_peak_rate_releases": 1,
+        "remaining_hp_releases": 5,
+        "within_observed_rate_budget": true,
+        "within_one_observed_peak": true,
+        "not_prediction": true
+      },
+      {
+        "prior_j": 499,
+        "deficit_j": 1,
+        "observed_peak_rate_releases": 1,
+        "remaining_hp_releases": 5,
+        "within_observed_rate_budget": true,
+        "within_one_observed_peak": true,
+        "not_prediction": true
+      }
+    ]
+  },
+  "gp006": {
+    "baseline": 43,
+    "effective": 43,
+    "complete_output_identical": true
+  },
+  "gp119": {
+    "passed": 51
+  },
+  "gp121": {
+    "passed": 62
+  },
+  "sim122": {
+    "passed": 69,
+    "deterministic_replay": true,
+    "committed_trace_match": true,
+    "observed_audit_match": true
+  },
+  "prior_gp001_005": {
+    "passed": 232,
+    "status": "inherited_not_rerun"
+  },
+  "sim118_120": "inherited_not_rerun",
+  "runtime_gate": "HOLD",
+  "scope": "advisory diagnostic only"
+}
