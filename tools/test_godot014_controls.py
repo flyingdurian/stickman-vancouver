@@ -698,7 +698,7 @@ def character_facade_audit8(ordered,throws,contacts,credits,releases,bodies):
    if total<500 or total-added>=500:continue
    key=(parent,launch)
    released.setdefault(key,set()).add(field(l,"child"))
-   if len(released[key])==2:triggers[key]=ordinal
+   if released[key]=={parent+"_a",parent+"_b"}:triggers[key]=(ordinal,field(credit,"pair").split(":")[0])
   elif l in body_set and l.startswith("RY08_FACADE_BODY "):
    launch=field(l,"launch")
    if launch not in ids:continue
@@ -709,7 +709,7 @@ def character_facade_audit8(ordered,throws,contacts,credits,releases,bodies):
     identity=(parent,launch,body)
     if abs(z+16.5)<=.48 and lo<=y<=hi:
      if x>=-5.80:before.add(identity)
-     if x<=-6.20 and identity in before and (parent,launch) in triggers and ordinal>triggers[(parent,launch)]:
+     if x<=-6.20 and identity in before and (parent,launch) in triggers and ordinal>triggers[(parent,launch)][0] and body==triggers[(parent,launch)][1]:
       crossed=True
  return contact,bool(triggers),crossed
 
@@ -785,10 +785,10 @@ def facade_predamage8(trial):
   return d
  for strike in range(3):
   prior=max(totals().values(),default=0)
-  if prior>=470 or len(rows("RY08_FACADE_RELEASE "))>release_n or drive_row()["hp"]<=0:break
+  if prior>=(470 if trial<8 else 488.27) or len(rows("RY08_FACADE_RELEASE "))>release_n or drive_row()["hp"]<=0:break
   # Target a bounded low-energy approach using real measured prior
   # credit. Steering/propulsion remain ordinary; no guarantee of credit.
-  speed=min(4.5,max(1.1,math.sqrt(2*(488-prior)/150)*1.15))
+  speed=min(4.5,max(1.1,math.sqrt(2*((488 if trial<8 else 494)-prior)/150)*(1.15 if trial<8 else (1.10,1.12,1.14,1.16)[trial%4])))
   n=len(rows("RY08_STRUCTURE_CREDIT "))
   world_drive("s",-6,-16.5,220,lambda:any("module=facade_" in l for l in rows("RY08_STRUCTURE_CREDIT ")[n:]),limit=speed)
   hold(["space"],24)
@@ -797,7 +797,7 @@ def facade_predamage8(trial):
   if drive_row()["hp"]>0:
    world_drive("w",0,-16.5,160,limit=4)
    hold(["space"],24)
- if not any(440<=v<500 for v in totals().values()) or len(rows("RY08_FACADE_RELEASE "))>release_n:return False
+ if not any((440 if trial<8 else 488.27)<=v<500 for v in totals().values()) or len(rows("RY08_FACADE_RELEASE "))>release_n:return False
  if drive_row()["hp"]>0:world_drive("w",2,-12,200,limit=4)
  hold(["space"],35)
  before=len(rows("FEEL_EXIT "));tap("e")
@@ -813,7 +813,7 @@ def character_facade8():
  # Default freeplay only: ordinary M group sparring, navigation, G grip
  # and G throw. No fixture, target placement, synthetic energy or force.
  contact_any=False;release_any=False;cross_any=False
- for trial in range(16):
+ for trial in range(24):
   reset();tap("f");wait_ticks(6)
   mixed=trial>=8
   if mixed and not facade_predamage8(trial-8):continue
@@ -822,6 +822,7 @@ def character_facade8():
    # A real initial grip/release provokes the existing brace without
    # consuming HP or setting aggression directly.
    if mixed:
+    # Require an actual fresh approach to the living target, no relocation.
     if not approach_actor("toybox.brace",.65):continue
    else:hold(["w"],(41,47,53,56)[trial-4]);wait_ticks(15)
    n=len(rows("RY07_GRIP_ACQUIRED "));end=len(rows("RY07_POWER_END "))
@@ -887,6 +888,7 @@ def character_facade8():
   sync_log()
   result=character_facade_audit8(_log_lines,rows("RY07_THROW ")[tn:],rows("RY07_KINETIC_CONTACT ")[cn:],rows("RY08_STRUCTURE_CREDIT ")[cr:],rows("RY08_FACADE_RELEASE ")[rn:],rows("RY08_FACADE_BODY ")[bn:])
   contact_any=contact_any or result[0];release_any=release_any or result[1];cross_any=cross_any or result[2]
+  print("RY08_CHARACTER_FACADE_ARM",trial,"mixed" if mixed else "intact",result,flush=True)
   print("RY08_CHARACTER_FACADE_TRIAL",trial,result,"throws",rows("RY07_THROW ")[tn:],"credit",[l for l in rows("RY08_STRUCTURE_CREDIT ")[cr:] if "module=facade_" in l],"release",rows("RY08_FACADE_RELEASE ")[rn:],flush=True)
   shot("character_facade_"+str(trial))
   if cross_any:break
@@ -898,10 +900,44 @@ def sector_roundtrip_proof8(key,un,rel):
  for u in rows("RY08_SECTOR_UNLOAD ")[un:]:
   if "key="+key+" " not in u or "absent=true " not in u:continue
   epoch=re.search(r"epoch=(\d+)",u)[1]
+  transaction=re.search(r"transaction=(\d+)",u)[1]
   snapshot=u.split(" snapshot=",1)[1]
   for r in rows("RY08_SECTOR_RELOAD ")[rel:]:
-   if "key="+key+" " in r and "epoch="+epoch+" " in r and "preserved=true " in r and r.split(" snapshot=",1)[1]==snapshot and int(re.search(r"tick=(\d+)",r)[1])>int(re.search(r"tick=(\d+)",u)[1]):
+   if "key="+key+" " in r and "epoch="+epoch+" " in r and "transaction="+transaction+" " in r and "preserved=true " in r and r.split(" snapshot=",1)[1]==snapshot and int(re.search(r"tick=(\d+)",r)[1])>int(re.search(r"tick=(\d+)",u)[1]):
     return True
+ return False
+
+def sector_travel8(origin,depart,side,limit=1100):
+ # Read-only distance feedback, sprint in open lanes and route around
+ # obstructions when displacement stalls. No position/HP writes.
+ start=tick();blocked=0;last=walk_row()
+ while tick()-start<limit and player_hp_now()>0:
+  p=walk_row();dx=p[0]-origin[0];dz=p[2]-origin[1]
+  radius=math.hypot(dx,dz)
+  if (depart and radius>=12.0) or (not depart and radius<=6.0):
+   print("RY08_SECTOR_TRAVEL",depart,p,radius,"reached",True,flush=True);return True
+  if depart:
+   vx,vz=dx/max(radius,.1),dz/max(radius,.1)
+   if radius<.2:vx,vz=side,0
+   # Stay inside existing arena bounds, favor available lateral lane.
+   if abs(p[0])>9.5 and vx*p[0]>0:vx,vz=0,1 if p[2]<0 else -1
+   if abs(p[2])>17.5 and vz*p[2]>0:vx,vz=1 if p[0]<0 else -1,0
+  else:vx,vz=-dx/max(radius,.1),-dz/max(radius,.1)
+  if math.hypot(p[0]-last[0],p[2]-last[2])<.12:blocked+=1
+  else:blocked=0
+  last=p
+  if blocked>=3:
+   # Alternating side detours are based on measured lack of progress.
+   sign=side if (blocked//6)%2==0 else -side
+   vx,vz=-vz*sign,vx*sign
+  keys=[]
+  if abs(vx)>.25:keys.append("a" if vx>0 else "d")
+  if abs(vz)>.25:keys.append("w" if vz>0 else "s")
+  if keys:hold(["Shift_L"]+keys,12)
+  wait_ticks(3)
+  if blocked>=12:
+   hold(["b"],12);wait_ticks(6)
+ print("RY08_SECTOR_TRAVEL",depart,walk_row(),player_hp_now(),"reached",False,flush=True)
  return False
 
 def ground_sector_roundtrip8():
@@ -913,10 +949,12 @@ def ground_sector_roundtrip8():
  p=walk_row();side=1 if p[0]>=0 else -1
  for x,z in ((side*3,p[2]),(side*6,3),(side*9,8),(side*9,12)):
   walk_waypoint8(x,z,limit=200)
+ if math.hypot(walk_row()[0]+.25,walk_row()[2]+.65)<12:sector_travel8((-.25,-.65),True,side)
  wait_ticks(180)
  print("RY08_GROUND_SECTOR_DEPART",walk_row(),player_hp_now(),rows("RY08_SECTOR_UNLOAD ")[un:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  for x,z in ((side*8,8),(side*5,3),(side*3,-.65)):
   walk_waypoint8(x,z,limit=200)
+ if math.hypot(walk_row()[0]+.25,walk_row()[2]+.65)>6:sector_travel8((-.25,-.65),False,side)
  wait_ticks(90)
  print("RY08_GROUND_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
@@ -939,10 +977,12 @@ def facade_sector_roundtrip8():
  wait_ticks(30)
  for x,z in ((0,-13),(2,-8),(4,-5)):
   walk_waypoint8(x,z,limit=240)
+ if math.hypot(walk_row()[0]+6,walk_row()[2]+16.5)<12:sector_travel8((-6,-16.5),True,1)
  wait_ticks(240)
  print("RY08_FACADE_SECTOR_DEPART",walk_row(),rows("RY08_SECTOR_UNLOAD ")[un:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  for x,z in ((2,-8),(0,-13),(-2,-15)):
   walk_waypoint8(x,z,limit=240)
+ if math.hypot(walk_row()[0]+6,walk_row()[2]+16.5)>6:sector_travel8((-6,-16.5),False,1)
  wait_ticks(90)
  print("RY08_FACADE_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("facade",un,rel) and len(rows("RY08_FACADE_RELEASE "))==release

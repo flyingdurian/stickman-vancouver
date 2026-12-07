@@ -45,6 +45,8 @@ var sector8_cache:Dictionary={}
 var sector8_confirm:Dictionary={}
 var sector8_rest_since:Dictionary={}
 var sector8_last_reason:Dictionary={}
+var sector8_transaction:=0
+var sector8_protected:StaticBody3D
 
 func sector8_block(key:String,reason:String) -> bool:
 	if bool(host.get("trace_mode")) and tick-int(sector8_last_reason.get(key,-999))>=120:
@@ -59,7 +61,7 @@ func _exit_tree() -> void:
 				node.free()
 
 func sector8_snapshot(key:String) -> Dictionary:
-	var result:Dictionary={"modules":{},"episodes":{}}
+	var result:Dictionary={"modules":{},"episodes":{},"bodies":{}}
 	var ids:Array=["ground8.socket"] if key=="ground" else ["facade_f01","facade_f11"]
 	for id in ids:
 		var m:Dictionary=modules[id]
@@ -74,6 +76,13 @@ func sector8_snapshot(key:String) -> Dictionary:
 			if str(pair).ends_with(":"+str(id)):
 				var row:Dictionary=episodes[pair]
 				result.episodes[pair]={"seq":row.seq,"consumed":row.consumed,"observed":row.observed,"left":row.left,"touching":row.touching.keys()}
+	for node in sector8_nodes[key]:
+		if node is PhysicsBody3D:
+			var shapes:Array=[]
+			for child in node.get_children():
+				if child is CollisionShape3D and child.shape!=null:
+					shapes.append({"rid":child.shape.get_rid().get_id(),"transform":str(child.transform),"disabled":child.disabled})
+			result.bodies[str(node.get_instance_id())]={"transform":str(node.transform),"layer":node.collision_layer,"mask":node.collision_mask,"mounted":bool(node.get_meta("ry07_mounted",false)),"shapes":shapes,"frozen":node.freeze if node is RigidBody3D else true}
 	return result
 
 func sector8_clear(key:String,origin:Vector3,radius:float) -> bool:
@@ -105,6 +114,8 @@ func sector8_clear(key:String,origin:Vector3,radius:float) -> bool:
 	return true
 
 func sector8_can_unload(key:String) -> bool:
+	if not queue.is_empty():
+		return sector8_block(key,"queue_pending")
 	if key=="ground" and not ground8_pending.is_empty():
 		return sector8_block(key,"pending_proxy")
 	var ids:Array=["ground8.socket"] if key=="ground" else ["facade_f01","facade_f11"]
@@ -122,7 +133,7 @@ func sector8_can_unload(key:String) -> bool:
 	for node in sector8_nodes[key]:
 		if node is RigidBody3D and not node.freeze:
 			var id:int=node.get_instance_id()
-			if node.linear_velocity.length()>.05 or node.angular_velocity.length()>.05:
+			if not node.sleeping or node.linear_velocity.length()>.05 or node.angular_velocity.length()>.05:
 				sector8_rest_since.erase(id)
 				return sector8_block(key,"moving_fragment:"+str(node.name))
 			if not sector8_rest_since.has(id):
@@ -140,7 +151,8 @@ func sector8_step() -> void:
 		var delta:=focus-origin
 		delta.y=0
 		if sector8_confirm.has(key):
-			var saved:Dictionary=sector8_confirm[key]
+			var pending:Dictionary=sector8_confirm[key]
+			var saved:Dictionary=pending.snapshot
 			var ok:bool=sector8_snapshot(key)==saved
 			for node in sector8_nodes[key]:
 				ok=ok and is_instance_valid(node) and node.is_inside_tree()
@@ -150,10 +162,12 @@ func sector8_step() -> void:
 				var state:String=str(modules["ground8.socket"].stage)
 				var stage:=2 if state=="fractured" else (1 if state=="damaged" else 0)
 				ok=ok and ground_probe8(stage)
+			if key=="facade":
+				ok=ok and is_instance_valid(sector8_protected) and sector8_protected.is_inside_tree() and PhysicsServer3D.body_get_space(sector8_protected.get_rid())==get_world_3d().space
 			if not ok:
 				sector8_block(key,"reload_confirmation_pending")
 			if ok:
-				print("RY08_SECTOR_RELOAD key=",key," epoch=",epoch," tick=",tick," preserved=true snapshot=",JSON.stringify(saved))
+				print("RY08_SECTOR_RELOAD key=",key," epoch=",epoch," tick=",tick," transaction=",pending.token," preserved=true snapshot=",JSON.stringify(saved))
 				sector8_confirm.erase(key)
 			continue
 		if sector8_cache.has(key):
@@ -167,7 +181,7 @@ func sector8_step() -> void:
 				add_child(node)
 				if node is RigidBody3D and not node.freeze:
 					node.sleeping=true
-			sector8_confirm[key]=saved.snapshot
+			sector8_confirm[key]={"snapshot":saved.snapshot,"token":saved.token}
 			sector8_cache.erase(key)
 			continue
 		if delta.length()<10.0:
@@ -178,13 +192,14 @@ func sector8_step() -> void:
 		var nodes:Array=sector8_nodes[key].duplicate()
 		for node in nodes:
 			remove_child(node)
-		sector8_cache[key]={"nodes":nodes,"snapshot":snapshot}
+		sector8_transaction+=1
+		sector8_cache[key]={"nodes":nodes,"snapshot":snapshot,"token":sector8_transaction}
 		var absent:=true
 		for node in nodes:
 			absent=absent and not node.is_inside_tree()
 			if node is PhysicsBody3D:
 				absent=absent and not PhysicsServer3D.body_get_space(node.get_rid()).is_valid()
-		print("RY08_SECTOR_UNLOAD key=",key," epoch=",epoch," tick=",tick," nodes=",nodes.size()," absent=",absent," snapshot=",JSON.stringify(snapshot))
+		print("RY08_SECTOR_UNLOAD key=",key," epoch=",epoch," tick=",tick," transaction=",sector8_transaction," nodes=",nodes.size()," absent=",absent," snapshot=",JSON.stringify(snapshot))
 
 
 func configure(owner_node:Node,manifest:Dictionary,sim:Dictionary,run_epoch:int,vehicle:RigidBody3D,lane_mode:bool,floor_bay:bool,chain_bay:bool) -> void:
@@ -756,6 +771,7 @@ func configure_structure8(manifest:Dictionary,sim:Dictionary,arena:Node3D) -> vo
 	var protected:=StaticBody3D.new()
 	add_child(protected)
 	protected.name="Facade8Protected"
+	sector8_protected=protected
 	for mesh in scene.find_children("*","MeshInstance3D",true,false):
 		var visual:=mesh as MeshInstance3D
 		if visual.mesh==null:

@@ -19,6 +19,7 @@ done
 (cd data/simulation/sim008/v0.1.0 && sha256sum -c SHA256SUMS)
 (cd data/simulation/sim008/ground-v0.1.1 && sha256sum -c SHA256SUMS)
 (cd data/simulation/sim008/compatibility-v0.1.2 && sha256sum -c SHA256SUMS)
+(cd data/simulation/sim008/facade-sector-v0.1.3 && sha256sum -c SHA256SUMS)
 python3 - "$root" "$work" <<'PY'
 import hashlib,json,sys,shutil
 from pathlib import Path
@@ -35,6 +36,10 @@ for a in ground['files']:
  assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
 targeted=json.loads((root/'data/gameplay/combat_v5/ground-v1.0.2/manifest.json').read_text())
 for a in targeted['files']:
+ p=root/a['path']
+ assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
+facade=json.loads((root/'data/gameplay/combat_v5/facade-v1.0.3/manifest.json').read_text())
+for a in facade['files']:
  p=root/a['path']
  assert p.stat().st_size==a['bytes'] and sha(p)==a['sha256'],p
 binding=json.loads((root/'assets/art/characters/ART-012/integration_binding.json').read_text())
@@ -98,6 +103,16 @@ gp=json.loads((out/'gp006_targeted.json').read_text())
 sim=json.loads((out/'sim008_targeted.json').read_text())
 assert gp['passed']==62 and sim['cases']==34
 print('ENGINE015_TARGETED_REFERENCE_GATE_PASS')
+PY
+mkdir -p "$work/source/assets/art/world/destruction/ART-013/v0.4"
+cp "$root/assets/art/world/destruction/ART-013/v0.4/environment_map.json" "$work/source/assets/art/world/destruction/ART-013/v0.4/environment_map.json"
+node "$root/data/simulation/sim008/facade-sector-v0.1.3/validate.cjs" | tee "$out/sim008_facade.log"
+grep -Fq '69/69 reference vectors, replay, audit and SHA256 verified' "$out/sim008_facade.log"
+node "$work/source/data/gameplay/combat_v5/facade-v1.0.3/tests.cjs" | tee "$out/gp006_facade.json"
+python3 - "$out/gp006_facade.json" <<'PY'
+import json,sys
+assert json.load(open(sys.argv[1]))['passed']==66
+print('ENGINE015_FACADE_REFERENCE_GATE_PASS')
 PY
 # Reproduce only new PCM24/16 pairs using the exact delivered source and the
 # inherited pinned numerical environment; the prior runtime bank stays intact.
