@@ -1,0 +1,382 @@
+{
+  "status": "reference-tested",
+  "execution": "V8 function execution, not Node CLI or Godot",
+  "vectors": 69,
+  "passed": 69,
+  "deterministicReplay": true,
+  "audit": {
+    "rows": 33,
+    "throws": 10,
+    "duplicates": 0,
+    "invalid": 0,
+    "maxError": 1.509903313490213e-14,
+    "maxClosing": 4.30131244659424,
+    "maxNormalImpulse": 5.03690719604492,
+    "maxLaunchParent": 11.732194612270622,
+    "maxParent": 16.583940499184926,
+    "groups": {
+      "51:48:toybox.brace|facade_f01": 3.4391760076595457,
+      "51:50:toybox.brace|facade_f11": 7.4717457967204535,
+      "51:52:toybox.brace|facade_f11": 2.814371274756634,
+      "51:52:toybox.brace|facade_f01": 6.6284304581579985,
+      "51:54:toybox.brace|facade_f11": 4.560797364623749,
+      "51:54:toybox.brace|facade_f01": 1.765616328142638,
+      "52:57:toybox.brace|facade_f11": 1.8335794206647797,
+      "52:59:toybox.brace|facade_f01": 3.941557733197574,
+      "52:59:toybox.brace|facade_f11": 4.013972428855232,
+      "52:61:toybox.brace|facade_f11": 10.176423299374417,
+      "52:61:toybox.brace|facade_f01": 5.7867862651038,
+      "53:65:toybox.brace|facade_f11": 4.851745886914305,
+      "53:65:toybox.brace|facade_f01": 3.9364621521906775,
+      "53:67:toybox.brace|facade_f11": 11.732194612270622,
+      "53:67:toybox.brace|facade_f01": 8.947864724947417
+    }
+  },
+  "traces": [
+    {
+      "id": "mixed-real-credit-reference",
+      "actual": "PROOF",
+      "expected": "PROOF"
+    },
+    {
+      "id": "vehicle-alone-crossing",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "wrong-parent-credit",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "wrong-launch",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "same-tick-not-same-launch",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "one-child-only",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "duplicate-child",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "protected-child",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "not-unmounted",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "different-body",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "wrong-opening",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "outside-width",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "no-actual-transit",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "out-of-order",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "epoch-reset",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "unverified-solver",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "unmounted-contact",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "fixture-credit",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "inflated-total",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "episode-replay",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "missing-launch-legality",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "440J-insufficient",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "transit-before-release",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "quiescent",
+      "actual": "READY",
+      "expected": "READY"
+    },
+    {
+      "id": "guard-changed",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-distanceClear",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-foreignSweptClear",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-queueDrained",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-noPendingProxy",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-noPendingRelease",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-noActiveEpisode",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-separationConfirmed",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-noVehicleContact",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-allFragmentsSettled",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-ledgerBelowCap",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "guard-protectedSafe",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-valid-model",
+      "actual": "PROOF",
+      "expected": "PROOF"
+    },
+    {
+      "id": "sector-actualPhysicsAbsence",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-actualPhysicsRestore",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-collisionProbe",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-protectedProbe",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-foreignSweptClearAtReload",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-noReplay",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-noReset",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sector-sameSession",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "energy-drift",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "stage-regression",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "lost-detached",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "shape-drift",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "transform-drift",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "mask-drift",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "remount",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "sequence-reset",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "consumed-reset",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "confirmation-lost",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "budget-reset",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "protected-lost",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "missing-physics-node",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "duplicate-physics-node",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "reversed-order",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "foreign-body",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "wrong-token",
+      "actual": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "id": "duplicate-stable-id",
+      "actual": "INVALID",
+      "expected": "INVALID"
+    },
+    {
+      "id": "normal-loss",
+      "actual": 11.25,
+      "expected": 11.25
+    },
+    {
+      "id": "impulse-bound",
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "id": "separating",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "outgoing-greater",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "excess-impulse",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "tiny",
+      "actual": 0,
+      "expected": 0
+    }
+  ]
+}
