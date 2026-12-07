@@ -10,10 +10,11 @@
     "art012": "86dd3d1ef95ffd6bae566336cff0eba606f84de0",
     "art013": "c42a49d75221cbb1b20aaeb0fc93e3525cc1bbed",
     "gp001": "c52670ab87c7d7b7d504c4718d49954b846ecf17",
-    "runtime": "4232e1ea",
+    "runtime": "4232e1ea70e66a9c6ab903b9896234a2f0cbfd1d",
     "ci": 47713227243,
     "job": 146283532880,
-    "lead_comment": 7470396150
+    "lead_comment": 7470396150,
+    "sim122": "c961901393a5875de30c88e5f83c9235a80d91a9"
   },
   "invariants": {
     "throw": {
@@ -140,7 +141,27 @@
       "solver normal loss/episode order",
       "actual release and transit"
     ],
-    "retain_failures": true
+    "retain_failures": true,
+    "trial_protocol": {
+      "paired_seeds_min": 6,
+      "predeclare_seed_order": true,
+      "alternate_arm_order": true,
+      "retain_unmatched": true,
+      "retain_all_failures": true,
+      "keep_direct_intact_comparator": true
+    },
+    "diagnostic_match_tolerances": {
+      "position_m": 0.08,
+      "velocity_mps": 0.35,
+      "heading_deg": 10,
+      "grip_age_ticks": 3,
+      "prior_impulse_ns": 3,
+      "prior_work_j": 10,
+      "mass_kg": 0.001,
+      "attack_rate_index": 0,
+      "strength_index": 0
+    },
+    "note": "Matched comparisons are diagnostic; actual swing changes prior body state, unmatched cases remain reported. No angle override."
   },
   "mixed": {
     "vehicle_predamage_min_j": 440,
@@ -150,7 +171,9 @@
     "require_same_parent": true,
     "character_final_crossing": true,
     "transit_same_launch_segment": true,
-    "diagnostic_only": true
+    "diagnostic_only": true,
+    "label_separately": true,
+    "never_substitute_intact_requirement": true
   },
   "options": [
     {
