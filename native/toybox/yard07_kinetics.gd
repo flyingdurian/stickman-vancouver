@@ -113,6 +113,40 @@ func sector8_clear(key:String,origin:Vector3,radius:float) -> bool:
 					return sector8_block(key,"near_fragment:"+str(body.name))
 	return true
 
+# Trace-only identities for exact solver/ledger reconciliation. Resource
+# margins are configured values, not measured effective backend clearance.
+func facade8_trace_body(body:Node) -> Dictionary:
+	if not is_instance_valid(body):
+		return {"valid":false}
+	var out:Dictionary={"id":body.get_instance_id(),"name":str(body.name),"class":body.get_class(),"module":str(body.get_meta("ry07_module","none")),"fragment":str(body.get_meta("ry07_fragment","none")),"mounted":bool(body.get_meta("ry07_mounted",false)),"in_tree":body.is_inside_tree()}
+	if body is PhysicsBody3D:
+		out["rid"]=body.get_rid().get_id()
+		out["space"]=PhysicsServer3D.body_get_space(body.get_rid()).get_id()
+		out["transform"]=str(body.global_transform)
+		var shapes:Array=[]
+		for child in body.get_children():
+			if child is CollisionShape3D and child.shape!=null:
+				shapes.append({"rid":child.shape.get_rid().get_id(),"margin_resource_m":child.shape.margin,"type":child.shape.get_class(),"transform":str(child.global_transform),"disabled":child.disabled})
+		out["shapes"]=shapes
+	if body is RigidBody3D:
+		out["linear"]=str(body.linear_velocity)
+		out["angular"]=str(body.angular_velocity)
+		out["sleeping"]=body.sleeping
+		out["frozen"]=body.freeze
+	return out
+
+func facade8_trace_manifold(body:RigidBody3D) -> Dictionary:
+	# No wake, test motion, force, mask, pose or ledger write. An unavailable
+	# or empty sleeping-body direct state is NOT evidence of separation.
+	var state:PhysicsDirectBodyState3D=PhysicsServer3D.body_get_direct_state(body.get_rid())
+	if state==null:
+		return {"available":false,"contacts":[]}
+	var contacts:Array=[]
+	for i in range(state.get_contact_count()):
+		var other:Object=state.get_contact_collider_object(i)
+		contacts.append({"other_id":other.get_instance_id() if is_instance_valid(other) else -1,"local_shape":state.get_contact_local_shape(i),"other_shape":state.get_contact_collider_shape(i),"local_point_raw":str(state.get_contact_local_position(i)),"other_point_raw":str(state.get_contact_collider_position(i)),"normal_raw":str(state.get_contact_local_normal(i)),"impulse":str(state.get_contact_impulse(i))})
+	return {"available":true,"contacts":contacts}
+
 func sector8_can_unload(key:String) -> bool:
 	if not queue.is_empty():
 		return sector8_block(key,"queue_pending")
@@ -138,7 +172,13 @@ func sector8_can_unload(key:String) -> bool:
 						for other in source_body.get_colliding_bodies():
 							if is_instance_valid(other):
 								actual.append(other.get_instance_id())
-						print("RY08_SECTOR_CONTACT_DETAIL key=",key," pair=",pair," source=",source_body.get_meta("ry07_source_kind","unknown")," pos=",source_body.global_position," velocity=",source_body.linear_velocity," observed_ids=",actual," ledger_ids=",episodes[pair].touching.keys()," car_pos=",host.car.global_position," tick=",tick," epoch=",epoch)
+						var counterparts:Array=[]
+						for other_id in actual:
+							counterparts.append(facade8_trace_body(instance_from_id(int(other_id)) as Node))
+						var cluster:Array=[]
+						for member in sector8_nodes[key]:
+							cluster.append(facade8_trace_body(member))
+						print("RY08_SECTOR_CONTACT_DETAIL key=",key," pair=",pair," source=",source_body.get_meta("ry07_source_kind","unknown")," pos=",source_body.global_position," velocity=",source_body.linear_velocity," observed_ids=",actual," ledger_ids=",episodes[pair].touching.keys()," car_pos=",host.car.global_position," tick=",tick," epoch=",epoch," source_detail=",JSON.stringify(facade8_trace_body(source_body))," counterpart_detail=",JSON.stringify(counterparts)," cluster=",JSON.stringify(cluster)," manifold=",JSON.stringify(facade8_trace_manifold(source_body)))
 				return sector8_block(key,"live_episode:"+str(pair))
 	for node in sector8_nodes[key]:
 		if node is RigidBody3D and not node.freeze:
@@ -913,6 +953,8 @@ func stage_structure8(id:String,state:String) -> void:
 			dynamic_count+=1
 			remaining-=1
 			print("RY08_FACADE_RELEASE parent=",id," child=",id8," mass_kg=",body.mass," tick=",tick)
+			if bool(host.get("trace_mode")):
+				print("RY08_FACADE_RELEASE_DETAIL epoch=",epoch," tick=",tick," parent=",id," child=",id8," body=",JSON.stringify(facade8_trace_body(body)))
 		var complete:=true
 		for cell in m.cells.values():
 			complete=complete and bool(cell.detached)
