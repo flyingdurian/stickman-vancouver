@@ -121,7 +121,7 @@ func sector8_can_unload(key:String) -> bool:
 				return sector8_block(key,"live_episode:"+str(pair))
 	for node in sector8_nodes[key]:
 		if node is RigidBody3D and not node.freeze:
-			var id:=node.get_instance_id()
+			var id:int=node.get_instance_id()
 			if node.linear_velocity.length()>.05 or node.angular_velocity.length()>.05:
 				sector8_rest_since.erase(id)
 				return sector8_block(key,"moving_fragment:"+str(node.name))
