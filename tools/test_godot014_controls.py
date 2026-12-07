@@ -146,7 +146,7 @@ def world_drive(button,x,z,max_ticks,done=None,limit=0):
   for k in held:key("keyup",k)
  return bool(done and done())
 
-def freeplay_facade8(require_retreat=False,variant=0):
+def freeplay_facade8(require_retreat=False,variant=0,clear_debris=False):
  # The visible facade faces the open westbound reverse lane. Turn in the
  # open area before the rear barrier, using physical steering only.
  for attempt in range(8):
@@ -176,6 +176,19 @@ def freeplay_facade8(require_retreat=False,variant=0):
     # Preserve the exact fresh fracture; require actual ordinary retreat.
     print("RY08_FACADE_RETREAT_START",variant,attempt,drive_row(),rows("RY08_FACADE_RELEASE ")[n:],flush=True)
     if drive_row()["hp"]<=0:break
+    if clear_debris:
+     # Fresh physical clearing attempt before the persistence baseline.
+     # CI47838458272 observed a resting fragment near z=-16.73 still
+     # contacting the facade. Use normal vehicle contact only; no impulses,
+     # collider changes, episode deletion, or new damage authority.
+     for sweep,z in enumerate((-16.73,-16.50)):
+      if drive_row()["hp"]<=0:break
+      world_drive("w",.25,z,180,limit=3)
+      hold(["space"],24)
+      world_drive("s",-6.2,z,180,limit=3)
+      hold(["space"],24)
+      print("RY08_FACADE_CLEAR_SWEEP",variant,attempt,sweep,drive_row(),rows("RY08_FACADE_RELEASE ")[n:],flush=True)
+     if drive_row()["hp"]<=0:break
     q=drive_row()
     world_drive("w",3.5,q["pos"][2],300,limit=4)
     hold(["space"],35)
@@ -955,14 +968,18 @@ def sector_travel8(origin,depart,side,limit=1100):
  print("RY08_SECTOR_TRAVEL",depart,walk_row(),player_hp_now(),"reached",False,flush=True)
  return False
 
-def ground_sector_roundtrip8():
+def ground_sector_roundtrip8(sprint_first=False):
  # Existing successful dent must survive ordinary travel away and back.
  # No state mutation, reset, synthetic damage or reload-only fixture.
  un=len(rows("RY08_SECTOR_UNLOAD "));rel=len(rows("RY08_SECTOR_RELOAD "));stage=len(rows("RY08_GROUND_STAGE "));dn=len(rows("RY08_SECTOR_DEFER "))
  # Depart toward the nearer open lane, drawing any pursuing target away
  # with normal movement. Preserve the actual dent; no reset.
  p=walk_row();side=1 if p[0]>=0 else -1
- for x,z in ((side*3,p[2]),(side*6,3),(side*9,8),(side*9,12)):
+ if sprint_first:
+  # Fresh audited dent retry only. Sprint away from pursuing opponents
+  # immediately instead of the original slow waypoint departure.
+  sector_travel8((-.25,-.65),True,side)
+ for x,z in (() if sprint_first and math.hypot(walk_row()[0]+.25,walk_row()[2]+.65)>=12 else ((side*3,p[2]),(side*6,3),(side*9,8),(side*9,12))):
   walk_waypoint8(x,z,limit=200)
  if math.hypot(walk_row()[0]+.25,walk_row()[2]+.65)<12:sector_travel8((-.25,-.65),True,side)
  wait_ticks(180)
@@ -974,10 +991,10 @@ def ground_sector_roundtrip8():
  print("RY08_GROUND_SECTOR_RETURN",walk_row(),rows("RY08_SECTOR_RELOAD ")[rel:],rows("RY08_SECTOR_DEFER ")[dn:],flush=True)
  return sector_roundtrip_proof8("ground",un,rel) and len(rows("RY08_GROUND_STAGE "))==stage
 
-def facade_sector_trial8(require_retreat=False,variant=0,drive_depart=False):
+def facade_sector_trial8(require_retreat=False,variant=0,drive_depart=False,clear_debris=False):
  # Separate ordinary vehicle fracture trial; it cannot replace character
  # facade proof. Require preservation of already-released pieces.
- if not freeplay_facade8(require_retreat,variant):
+ if not freeplay_facade8(require_retreat,variant,clear_debris):
   # Preserve the original independent retry. Retreat variants already
   # exhaust their eight bounded approaches, so do not double each arm.
   if require_retreat or not freeplay_facade8():return False
@@ -1027,7 +1044,10 @@ def facade_sector_roundtrip8():
   if facade_sector_trial8(True,variant):return True
  # Keep every prior arm; try the demonstrated mobile retreat route with
  # an ordinary seated departure and on-foot return only as a fallback.
- return facade_sector_trial8(True,0,drive_depart=True)
+ if facade_sector_trial8(True,0,drive_depart=True):return True
+ # Existing separation requirement is unchanged. A fifth independent arm
+ # attempts ordinary physical clearing, then the identical transaction audit.
+ return facade_sector_trial8(True,0,drive_depart=True,clear_debris=True)
 
 def engage():
  reset()
@@ -1571,6 +1591,12 @@ try:
   report("freeplay8_character_facade_contact",char_contact)
   report("freeplay8_character_facade_release",char_release)
   report("freeplay8_character_facade_transit",char_transit)
+  if not ground_persist:
+   # Independent new full dent proof, never a reset inside a roundtrip.
+   # Preserve the original ground and character trial order and results.
+   retry_contact,retry_dent=freeplay_slam8()
+   ground_persist=retry_contact and retry_dent and ground_sector_roundtrip8(sprint_first=True)
+   print("RY08_GROUND_SECTOR_RETRY",retry_contact,retry_dent,ground_persist,flush=True)
   report("freeplay8_ground_sector_roundtrip",ground_persist)
   report("freeplay8_facade_sector_roundtrip",facade_sector_roundtrip8())
  tap("Escape")
