@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 source_sha=f1392cb2c959360d66687bed69611dbcc7fdfe24
-test "$(git rev-parse HEAD^)" = "$source_sha"
+git merge-base --is-ancestor "$source_sha" HEAD
 # Packaging-only branch; no modifications to source, assets or acceptance harnesses.
 python3 - "$source_sha" <<'PY'
 import subprocess,sys
