@@ -1,0 +1,63 @@
+{
+  "id": "QA-004",
+  "version": "1.1",
+  "candidate": "Rainline Yard08 PRIVATE DEVELOPMENT PREVIEW",
+  "source": "f1392cb2c959360d66687bed69611dbcc7fdfe24",
+  "packaging": "49fe8e5faa3ba117e9acd15aff0eb103586ecb21",
+  "ci": 47971990483,
+  "decision": "Conditional GO for private Director first native launch and playtest; native smoke outstanding; full release HOLD",
+  "report": "reports/qa004-yard08-dev-preview-f1392cb2-review.md",
+  "input": {
+    "windows_sha256": "ab4e60e2ecab77bd5105c311a84014561472c8576d164656496251a76904a443",
+    "engineering_sha256": "53235ac0420f63ac26f27a16036583a30f4cbb147da9208f6af7c2183d8c1517",
+    "exe_sha256": "c56ccc1e38af7682c98942540e9bcd0b093b924abf14e5fa67b4738c9a057ad4",
+    "pck_sha256": "7c7647396eef6f05d821f9c422db071518b5f447d22b92ffc688deed5eaf0721",
+    "lead_primary": "72/75",
+    "lead_inherited": "23/23 + 36/36 + 8/8 + 5/5"
+  },
+  "independent": {
+    "template_sha256": "014f6d02e9b97d4a652c29c0301d39f9b37a1faff90a3240c061a490ae44f55f",
+    "graphical_sessions": 7,
+    "normal_exits": 7,
+    "graphical_error_lines": 0,
+    "screenshots": 31,
+    "prototype_and_reset_actual_hits": 6,
+    "successful_slams": 4,
+    "independent_confirmed_ground_dent": false,
+    "terminal_integrity": 9,
+    "terminal_thrust_N": 0,
+    "fps_samples": 438,
+    "median_software_fps": 8,
+    "peak_dummy_dbfs": -8.12509632110596,
+    "forced_headless_resource_warning": true
+  },
+  "evidence": {
+    "path": "/STICKMAN VANCOUVER Engineering Evidence/QA004_Yard08_DEV_PREVIEW_f1392cb2_evidence.zip",
+    "bytes": 5795833,
+    "entries": 57,
+    "sha256": "827796dd6a1184144a825d7106bae0baaf382ab92657741a58958dab97b1c56a",
+    "runner_sha256": "2030a830df43507093264bda62d3a3727f0c6c856e932d7b5490de6434d64415"
+  },
+  "limitations": [
+    "No native Windows execution, audible quality, hardware performance or continuous20min soak",
+    "Diagnostic replay exact Windows PCK with prior verified Godot Linux template; not exact exported Linux binary",
+    "Character masonry release, transit and facade sector persistence remain failed",
+    "Independent ground dent and right-side contact not reproduced; lead passes separately authenticated",
+    "Forced-headless shutdown diagnostics retained"
+  ],
+  "provenance": "Original QA input scripts, screenshots and logs; authenticated lead result files distinct",
+  "license": "Repository project terms; no separate license grant",
+  "units": [
+    "HP",
+    "N",
+    "Ns",
+    "J",
+    "m",
+    "m/s",
+    "ms",
+    "ticks",
+    "dBFS",
+    "FPS"
+  ],
+  "compatibility": "Godot 4.5.1 Linux diagnostic template + exact Windows PCK; native Windows pending"
+}
