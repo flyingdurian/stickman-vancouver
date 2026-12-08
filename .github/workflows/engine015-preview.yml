@@ -1,0 +1,42 @@
+name: ENGINE-015 private Yard08 development preview (not release)
+on:
+  push:
+    branches: [work/engine-015-yard08-preview]
+    paths:
+      - '.github/workflows/engine015-preview.yml'
+      - 'tools/preview015/**'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Install graphical dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool ffmpeg python3-pil
+      - name: Verify exact source, stage assets, validate and export preview
+        run: bash tools/preview015/run.sh
+      - name: Encrypt private preview and engineering evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -d builds/engine014-foundation ]; then exit 0; fi
+          mkdir -p builds/private-preview015
+          tar --exclude='./Linux/*.x86_64' --exclude='./Windows/*.exe' -czf builds/preview015.tar.gz -C builds/engine014-foundation .
+          sha256sum builds/preview015.tar.gz > builds/private-preview015/plaintext.sha256
+          password=$(mktemp)
+          trap 'rm -f "$password" builds/preview015.tar.gz' EXIT
+          openssl rand -hex 32 > "$password"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in builds/preview015.tar.gz -out builds/private-preview015/preview.enc -pass file:"$password"
+          openssl pkeyutl -encrypt -pubin -inkey tools/preview015/transfer-public.pem -in "$password" -out builds/private-preview015/key.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          sha256sum builds/private-preview015/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: encrypted-yard08-development-preview
+          path: builds/private-preview015/*
+          retention-days: 7
+          if-no-files-found: error
